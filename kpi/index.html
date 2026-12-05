@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>12 月 KPI 达成 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>12 月 KPI 达成</h2><div class="msub">数据日期 2026-12-04（T-1） ｜ 考核周期 2026-12-01 ~ 2027-01-01（剩余 27/31 天） ｜ 拉取时间 2026-12-05 19:33 ｜ 口径与风神「绩效考核达成」一致，最终以月结为准</div></div>
+  <div><span class="chip">月累计 · 每日快照</span></div>
+</div>
+<div class="kpis" id="cards"></div>
+<div class="wrap">
+  <div class="card"><h3>各站考核得分（12 月 MTD） <span class="tag">按得分降序 · 颜色＝星级</span></h3><div id="chart"></div>
+  <div class="hint">卡片按 MTD 得分降序排列，左上角数字为城市内得分名次（前三名以金/银/铜标识），右上角为当前星级，卡片底色光晕对应星级颜色；底部为该站所在考核组名次（名次/同组站点数）与日均接单。得分为「基础指标加权得分（满分 100）＋时段有效出勤加分（0–12 分）」，12 月满分 112。星级颜色：5★深绿 / 4★绿 / 3★蓝 / 2★橙 / 1★红。</div></div>
+  <div class="card"><h3>站点考核明细（MTD 得分 / 排名 / 星级）</h3><div class="scroll"><table id="tMain"></table></div>
+  <div class="hint">排名为所在考核组内名次：10 个站点属 32 站组，新城/洲村属 12 站组，官窑属 4 站组，因此名次与得分不完全同序；「较初始星级」对比星级初始与当前星级，降级站点标红。</div></div>
+  <div class="card"><h3>关键分项指标（正常天口径）</h3><div class="scroll"><table id="tSub"></table></div>
+  <div class="hint">完全T8准时率为 KPI 考核口径（完全T8，仅正常天）；12 月 MTD 尚无周末考核日，周末列 0% 为空值口径、非实际达成；服务不满意率数值极低，按 3 位小数展示；拜访率 0% 表示当月无拜访达成。</div></div>
+  <div class="card"><h3>星级分布</h3><div id="starNote" class="starnote"></div></div>
+  <div class="card"><h3>激励构成 <span class="tag">月累计 · 元</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="legend" id="amtLegend"></div>
+  <div id="chart2"></div>
+  <div class="scroll" style="margin-top:10px"><table id="tAmt"></table></div>
+  <div class="hint">激励方案（2026年12月-新专送月累计激励）：最终金额＝基础服务费＋服务质量奖励＋超额补贴＋留存激励＋新增骑手激励之和；留存达成率＝有效骑手留存目标达成率，可超过 100%。合计 34,205.24 元（MTD，截至 2026-12-04）。</div></div>
+  <details class="card"><summary>数据说明</summary><div class="note" style="margin-top:10px">
+  本页由风神 KPI 管理接口实时拉取（queryPlans → querySummaryResult / queryTableResult，登录态直连），口径与风神「考核账单达成（新）→ 绩效考核达成」页面一致；考核得分＝基础指标分项加权（满分 100）＋时段有效出勤达标加分（0–12 分），12 月满分 112 分；数据截至 2026-12-04（T-1），考核周期剩余 27/31 天，最终以月结为准。拉取时间：2026-12-05 19:33。
+  </div></details>
+</div>
+<script>const K={"title":"2026年12月-新专送月累计得分","date":"2026-12-04","period":"2026-12-01 ~ 2027-01-01","remain":"27/31","avg":96.64,"amount":34205.24,"n":12,"city":"佛山","agency":"海南新盈科技有限公司","agencyId":"31031532","planId":"202611273242507","incentivePlanId":"202611273242506","fetchedAt":"2026-12-05 11:47","st":[{"n":"洲村","tid":"917577410","score":80.2501,"rank":11,"pool":12,"net":2147,"door":0,"avgOrd":537.2,"t8wd":0.963534,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.000466,"nsatwe":0.0,"overtime":9.887,"call":0.833912,"im":0.842105,"visit":0.0,"star0":1,"star1":1,"star":1,"amt":137.19,"base":114.325,"svc":0.0,"extra":0.0,"retain":22.865,"newb":0.0,"retRate":1.0,"active":1},{"n":"杏坛","tid":"917582927","score":106.75,"rank":8,"pool":32,"net":7395,"door":0,"avgOrd":1856.8,"t8wd":0.99076,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":1.863,"call":0.895589,"im":0.974895,"visit":0.0,"star0":4,"star1":4,"star":4,"amt":5341.2805,"base":2449.2,"svc":1813.7252,"extra":1043.18,"retain":35.1753,"newb":0.0,"retRate":1.0,"active":1},{"n":"新城","tid":"917578316","score":85.1601,"rank":8,"pool":12,"net":5909,"door":1400,"avgOrd":1831.2,"t8wd":0.981444,"t8we":0.0,"tpwd":0.99949,"tpwe":0.0,"nsatwd":0.001015,"nsatwe":0.0,"overtime":5.86,"call":0.87786,"im":0.954128,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":3988.4152,"base":2080.39,"svc":1186.7273,"extra":638.9837,"retain":82.3142,"newb":0.0,"retRate":1.0,"active":1},{"n":"嘉州","tid":"917581376","score":98.189,"rank":20,"pool":32,"net":4748,"door":0,"avgOrd":1195.2,"t8wd":0.980301,"t8we":0.0,"tpwd":0.999788,"tpwe":0.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":2.699,"call":0.890945,"im":0.966346,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":2947.1204,"base":1586.13,"svc":978.7485,"extra":362.9522,"retain":19.2897,"newb":0.0,"retRate":1.0,"active":1},{"n":"黄岐","tid":"917576909","score":95.5708,"rank":22,"pool":32,"net":14407,"door":110,"avgOrd":3636.0,"t8wd":0.979902,"t8we":0.0,"tpwd":0.999809,"tpwe":0.0,"nsatwd":0.00019,"nsatwe":0.0,"overtime":5.175,"call":0.826243,"im":0.894246,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":9425.3826,"base":4872.27,"svc":3007.4768,"extra":1526.3686,"retain":19.2672,"newb":0.0,"retRate":0.693,"active":1},{"n":"勒流","tid":"917583212","score":85.1505,"rank":24,"pool":32,"net":2917,"door":385,"avgOrd":827.0,"t8wd":0.975635,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.002057,"nsatwe":0.0,"overtime":4.808,"call":0.882932,"im":0.888889,"visit":0.0,"star0":2,"star1":2,"star":2,"amt":2025.9734,"base":1081.86,"svc":534.1827,"extra":404.1619,"retain":5.7688,"newb":0.0,"retRate":0.9243,"active":1},{"n":"官窑","tid":"917576402","score":86.3726,"rank":3,"pool":4,"net":1923,"door":0,"avgOrd":479.2,"t8wd":0.990104,"t8we":0.0,"tpwd":0.998958,"tpwe":0.0,"nsatwd":0.00052,"nsatwe":0.0,"overtime":1.018,"call":0.851122,"im":0.934426,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":1059.9298,"base":505.02,"svc":301.3113,"extra":157.5273,"retain":96.0712,"newb":0.0,"retRate":1.0,"active":1},{"n":"罗村","tid":"917576363","score":101.8009,"rank":13,"pool":32,"net":2847,"door":0,"avgOrd":713.8,"t8wd":0.983369,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.000351,"nsatwe":0.0,"overtime":5.082,"call":0.830729,"im":0.883721,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":1838.7797,"base":985.53,"svc":608.3526,"extra":243.0446,"retain":1.8525,"newb":0.0,"retRate":0.8163,"active":1},{"n":"龙江","tid":"917583083","score":98.8435,"rank":19,"pool":32,"net":4022,"door":388,"avgOrd":1106.5,"t8wd":0.980731,"t8we":0.0,"tpwd":0.999749,"tpwe":0.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":3.144,"call":0.907495,"im":0.964789,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":3033.1289,"base":1500.33,"svc":925.8966,"extra":596.7712,"retain":10.1311,"newb":0.0,"retRate":0.8928,"active":1},{"n":"九江","tid":"917581142","score":109.875,"rank":3,"pool":32,"net":2284,"door":369,"avgOrd":665.8,"t8wd":0.982425,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":4.936,"call":0.896771,"im":0.942029,"visit":1.0,"star0":5,"star1":5,"star":5,"amt":1637.4009,"base":711.75,"svc":633.212,"extra":282.339,"retain":10.0999,"newb":0.0,"retRate":0.989,"active":1},{"n":"和顺","tid":"917582978","score":99.6921,"rank":16,"pool":32,"net":2090,"door":13,"avgOrd":525.8,"t8wd":0.980345,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.000478,"nsatwe":0.0,"overtime":2.595,"call":0.898254,"im":0.926829,"visit":0.0,"star0":3,"star1":3,"star":3,"amt":1439.2944,"base":706.29,"svc":435.7866,"extra":295.5969,"retain":1.6209,"newb":0.0,"retRate":0.7142,"active":1},{"n":"祥瑞","tid":"917581643","score":112.0,"rank":1,"pool":32,"net":1664,"door":0,"avgOrd":416.2,"t8wd":0.989111,"t8we":0.0,"tpwd":1.0,"tpwe":0.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":0.784,"call":0.883281,"im":0.974359,"visit":0.0,"star0":5,"star1":5,"star":5,"amt":1331.3475,"base":564.72,"svc":505.4819,"extra":256.6069,"retain":4.5387,"newb":0.0,"retRate":1.0,"active":1}]};
+
+const STAR_COL={5:'#1e7a46',4:'#1f8a55',3:'#2f6db5',2:'#d68910',1:'#cf3b2f'};
+const AMT_COL={base:'#5b8a96',svc:'#1f8a55',extra:'#f27b1c',retain:'#2f6db5',newb:'#8e6bb3'};
+const AMT_NAME={base:'基础服务费',svc:'服务质量奖励',extra:'超额补贴',retain:'留存激励',newb:'新增骑手激励'};
+function starTxt(n){return n?('★'.repeat(n)):'—';}
+function pct2(x){return (x==null||isNaN(x))?'—':(x*100).toFixed(2)+'%';}
+function pct3(x){return (x==null||isNaN(x))?'—':(x*100).toFixed(3)+'%';}
+function money(x){return x==null?'—':x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.getElementById('cards').innerHTML=`
+ <div class="kpi"><div class="kv">${K.avg.toFixed(2)}</div><div class="kl">平均考核得分（MTD）</div></div>
+ <div class="kpi good"><div class="kv">¥${(K.amount/10000).toFixed(2)}<span class="unit">万</span></div><div class="kl">预估总金额（激励 · MTD）</div></div>
+ <div class="kpi pur"><div class="kv">${K.n}</div><div class="kl">考核对象（站点）</div></div>
+ <div class="kpi mut"><div class="kv" style="font-size:19px">${K.date}</div><div class="kl">数据日期（月累计）</div></div>
+ <div class="kpi mut"><div class="kv" style="font-size:17px">${K.period}</div><div class="kl">考核周期 · ${String(K.remain).startsWith("0/")?"已结算（"+K.remain+"）":"剩余 "+K.remain+" 天"}</div></div>`;
+const arr=K.st.slice().sort((a,b)=>b.score-a.score);
+(function(){
+ const medal=['#c9971c','#8f9ba0','#a9682e'];
+ let h='<div class="scoreGrid">';
+ arr.forEach((s,i)=>{
+  const c=STAR_COL[s.star]||'#8a979b';
+  const d=+(s.score-K.avg).toFixed(2);
+  const rc=i<3?medal[i]:'#eef2f7', tc=i<3?'#fff':'#5b6b77';
+  const sh=i===0?'box-shadow:0 3px 12px rgba(201,151,28,.20);':'';
+  h+=`<div class="sCard" style="--c:${c};${sh}">
+   <div class="sHead"><span class="sRank" style="background:${rc};color:${tc}">${i+1}</span><span class="sName">${s.n}</span><span class="sStars">${starTxt(s.star)}</span></div>
+   <div class="sVal">${s.score.toFixed(2)}<span class="u">分</span></div>
+   <div class="sDelta" style="color:${d>=0?'var(--good)':'var(--bad)'}">${d>=0?'+':''}${d.toFixed(2)}<span class="mut">较均值</span></div>
+   <div class="sFoot">组内 ${s.rank}/${s.pool} ｜ 日均 ${s.avgOrd==null?'—':s.avgOrd.toFixed(1)} 单</div>
+  </div>`;
+ });
+ h+='</div>';
+ document.getElementById('chart').innerHTML=h;
+})();
+(function(){
+ let t='<thead><tr><th>站点</th><th>MTD 得分</th><th>与均值差</th><th>排名</th><th>星级</th><th>较初始星级</th><th>大网接单</th><th>日均接单</th></tr></thead><tbody>';
+ arr.forEach(s=>{
+  const d=+(s.score-K.avg).toFixed(2),dc=d>0?'var(--good)':d<0?'var(--bad)':'#8a979b';
+  const starCell=`<span style="color:${STAR_COL[s.star]||'#8a979b'};font-weight:700">${starTxt(s.star)}</span>`;
+  const chg=(s.star0!==s.star)?`<span class="no">${s.star0}★→${s.star}★</span>`:'<span style="color:#c4ccd0">—</span>';
+  t+=`<tr><td class="st">${s.n}</td><td class="c" style="font-weight:700;color:#0d4a80">${s.score.toFixed(2)}</td>`
+   +`<td class="c" style="color:${dc}">${d>0?'+':''}${d.toFixed(2)}</td>`
+   +`<td class="c">${s.rank}/${s.pool}</td><td class="c">${starCell}</td><td class="c">${chg}</td>`
+   +`<td class="c">${s.net.toLocaleString()}</td><td class="c">${s.avgOrd==null?'—':s.avgOrd.toFixed(1)}</td></tr>`;
+ });
+ t+='</tbody>';document.getElementById('tMain').innerHTML=t;
+})();
+(function(){
+ let u='<thead><tr><th>站点</th><th>完全T8准时率<br>周中</th><th>完全T8准时率<br>周末</th><th>完全妥投率<br>周中</th><th>完全妥投率<br>周末</th><th>服务不满意率<br>周中</th><th>服务不满意率<br>周末</th><th>单均复合超时<br>(分钟)</th><th>送达电联率</th><th>IM及时回复率</th><th>新专送拜访率</th></tr></thead><tbody>';
+ arr.forEach(s=>{
+  u+=`<tr><td class="st">${s.n}</td>`
+   +`<td class="c">${pct2(s.t8wd)}</td><td class="c">${pct2(s.t8we)}</td>`
+   +`<td class="c">${pct2(s.tpwd)}</td><td class="c">${pct2(s.tpwe)}</td>`
+   +`<td class="c">${pct3(s.nsatwd)}</td><td class="c">${pct3(s.nsatwe)}</td>`
+   +`<td class="c">${s.overtime==null?'—':s.overtime.toFixed(2)}</td>`
+   +`<td class="c">${pct2(s.call)}</td><td class="c">${pct2(s.im)}</td><td class="c">${pct2(s.visit)}</td></tr>`;
+ });
+ u+='</tbody>';document.getElementById('tSub').innerHTML=u;
+})();
+(function(){
+ const byStar={};arr.forEach(s=>{(byStar[s.star]=byStar[s.star]||[]).push(s.n);});
+ const gline=[5,4,3,2,1].filter(k=>byStar[k]).map(k=>`<span style="color:${STAR_COL[k]};font-weight:700">${k}★</span>：${byStar[k].join('、')}（${byStar[k].length}站）`).join(' ｜ ');
+ const demoted=arr.filter(s=>s.star0>s.star).map(s=>`${s.n}（${s.star0}★→${s.star}★）`);
+ document.getElementById('starNote').innerHTML=`星级分布（当前星级）：${gline}<br>${demoted.length?'降级：<span class="no">'+demoted.join('、')+'</span>':'当前无降级（12 站当前星级均与初始星级一致）。'}`;
+})();
+(function(){
+ const a=arr.slice().sort((x,y)=>y.amt-x.amt);
+ const maxA=Math.max(...a.map(s=>s.amt));
+ const W=1000,rowH=30,Tp=26,Bt=30,L=96,R=150,H=Tp+a.length*rowH+Bt;
+ const X=v=>L+v/maxA*(W-L-R);
+ let g='';
+ for(let i=0;i<=4;i++){const v=maxA*i/4,xx=X(v).toFixed(1);g+=`<line x1="${xx}" y1="${Tp}" x2="${xx}" y2="${H-Bt}" stroke="#edf2f7"/><text x="${xx}" y="${H-Bt+16}" text-anchor="middle" font-size="10.5" fill="#9aa7ab">${(v/10000).toFixed(1)}万</text>`;}
+ const segs=[['base','base'],['svc','svc'],['extra','extra'],['retain','retain'],['newb','newb']];
+ a.forEach((s,i)=>{
+  const y=Tp+i*rowH+6,bh=rowH-13;let x=L;
+  g+=`<text x="${L-8}" y="${y+bh-2}" text-anchor="end" font-size="12" fill="#17242d" font-weight="600">${s.n}</text>`;
+  segs.forEach(([key,val])=>{
+   const w=s[val]/maxA*(W-L-R);
+   if(w>0.2){g+=`<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${bh}" fill="${AMT_COL[key]}"><title>${s.n} ${AMT_NAME[key]} ${money(s[val])} 元</title></rect>`;}
+   x+=w;
+  });
+  g+=`<text x="${(X(s.amt)+6).toFixed(1)}" y="${y+bh-2}" font-size="11.5" font-weight="700" fill="#0d4a80">${money(s.amt)}</text>`;
+ });
+ document.getElementById('chart2').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`;
+ document.getElementById('amtLegend').innerHTML=segs.map(([k])=>`<span><i style="background:${AMT_COL[k]}"></i>${AMT_NAME[k]}</span>`).join('');
+ let t='<thead><tr><th>站点</th><th>激励金额(元)</th><th>基础服务费</th><th>服务质量奖励</th><th>超额补贴</th><th>留存激励</th><th>新增骑手激励</th><th>留存达成率</th></tr></thead><tbody>';
+ a.forEach(s=>{
+  t+=`<tr><td class="st">${s.n}</td><td class="c" style="font-weight:700;color:#0d4a80">${money(s.amt)}</td>`
+   +`<td class="c">${money(s.base)}</td><td class="c">${money(s.svc)}</td><td class="c">${money(s.extra)}</td>`
+   +`<td class="c">${money(s.retain)}</td><td class="c">${money(s.newb)}</td><td class="c">${pct2(s.retRate)}</td></tr>`;
+ });
+ const sum=k=>a.reduce((x,s)=>x+(s[k]||0),0);
+ t+=`</tbody><tfoot><tr><td class="st">合计</td><td class="c">${money(sum('amt'))}</td><td class="c">${money(sum('base'))}</td><td class="c">${money(sum('svc'))}</td><td class="c">${money(sum('extra'))}</td><td class="c">${money(sum('retain'))}</td><td class="c">${money(sum('newb'))}</td><td class="c">—</td></tr></tfoot>`;
+ document.getElementById('tAmt').innerHTML=t;
+})();
+</script><script>
+(function(){
+ var BOARD='kpi';
+ var NAMES={today:'今日 T8 实时',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg){
+   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+   return req(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:BOARD})}).then(function(res){
+     if(res.s===409&&res.j&&res.j.job){
+      var jb=res.j.job.board;
+      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+      say('已有刷新任务，等待完成…');
+      poll(cfg,res.j.job.id);return;
+     }
+     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+     poll(cfg,res.j.id);
+    });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script></body></html>

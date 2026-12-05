@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>12 月时段考核12分 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>12 月时段考核 12 分</h2><div class="msub">数据截至 2026-12-04（T-1） ｜ 周期 2026-12-01 ~ 2026-12-04（已运营 4 天） ｜ 口径：月度运力标准&amp;定价同步（权重 / 95% 达标线）＋日指标达成 ｜ 快照拉取 2026-12-05 11:48 ｜ 最终以月结为准</div></div>
+  <div><span class="chip">12 月 MTD · 每日快照</span></div>
+</div>
+<div class="kpis" id="cards"></div>
+<div class="wrap">
+  <div class="card"><h3>各站 12 月时段考核得分 <span class="tag">MTD · 满分 12 · 数据截至 2026-12-04</span><span class="swipe">左右滑动查看</span></h3><div id="chart"></div>
+  <div class="hint">得分＝Σ每日时段得分 ÷ 已运营天数（12/01–12/04 共 4 天），封顶 12 分；红色虚线＝12 站均值；条尾为累计失分与排名。每个时段达成率 ≥95% 得该时段全部权重，否则该时段 0 分。</div></div>
+  <div class="card"><h3>站点 × 时段 达成率热力 <span class="tag">MTD · %</span></h3>
+  <div class="legend" id="hmLegend"></div>
+  <div class="scroll" id="heat"></div>
+  <div class="hint">数值为该站该时段 12/01–12/04 累计达成率（有效出勤 ÷ 规划出勤，超 100% 按 100% 计）；右上角 ×n 表示期间有 n 天低于 95% 达标线（这些天该时段失分）。空白＝当月无规划出勤（按 100% 计、恒达标）。</div></div>
+  <div class="card"><h3>各站每日得分明细（12/01–12/04）</h3><div class="scroll"><table id="tbl"></table></div>
+  <div class="hint">天得分＝Σ当日达标时段权重（满分 12）；MTD＝各天得分均值（÷已运营天数）；「主要失分」为累计失分最多的时段及分值（最多列 2 项）。</div></div>
+  <div class="card"><h3>时段权重、达成与失分（12 站汇总）<span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="slotTbl"></table></div>
+  <div class="hint">权重＝该时段分值（城市合计 12 分）；城市加权达成率＝Σ min(有效出勤, 规划出勤) ÷ Σ规划出勤（站点×日口径，规划为 0 的时段不计入）；未达标站次＝12 站 × 4 天中达成率 &lt;95% 的次数。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>规则出处</b>：《2026年12月新专送合作商考核结算方案》「时段有效出勤」考核项（12 分）；时段设置、权重与达标线以风神「考核数据明细 → 月度运力标准&amp;定价同步」为准：佛山共 11 个时段，权重合计 12 分，城市达标线 95%。<br>
+  <b>计分公式</b>：天得分＝Σ（各时段达成率 ≥95% 时该时段权重，否则 0）；月得分＝Σ天得分 ÷ 月度运营天数（当前按 12/01–12/04 共 4 天计），区间 [0, 12]。<br>
+  <b>达成率口径</b>：时段达成率＝时段有效出勤骑手数 ÷ 时段规划出勤骑手数，上限 100%；有效骑手＝时段有排班，且有效在线时长、完单量同时达到要求；规划出勤为 0 的时段按 100% 计（恒达标）。<br>
+  <b>特殊规则</b>：凌晨 1/2/3 时段若当日该时段无完单且物流责任单量为 0，按 100% 计；商圈大网预测单量达成率 &lt;95% 时，有效出勤要求豁免（本期未触发）。<br>
+  <b>数据来源</b>：风神「绩效考核明细 → 日指标达成（TEAM_SUMMARY）」，为「骑手时段明细（QSSDMX）」按站点×时段汇总后的平台口径数据；规划出勤取自运力规划而非排班人数，与骑手时段明细逐条重算会有差异，计分以日指标达成为准。本次快照拉取 2026-12-05 11:48，数据截至 2026-12-04（T-1），未含今日。<br>
+  <b>时段要求</b>（有效在线 / 完单）：凌晨1 1.5h/1 ｜ 凌晨2 1.3h/1 ｜ 凌晨3 1.2h/1 ｜ 早餐1 1.5h/1 ｜ 早餐2 2h/1 ｜ 下午茶1 1.5h/2 ｜ 下午茶2 1.5h/2 ｜ 午高峰 2.5h/5 ｜ 晚高峰 2h/3 ｜ 夜宵1 1.5h/2 ｜ 夜宵2 1.5h/2。<br>
+  <b>说明</b>：本页为 2026 年 12 月时段考核 12 分的逐日明细（即 KPI 得分中的「时段有效出勤」加分项，0–12 分）；月得分随运营天数滚动，最终以月结为准。
+  </div></details>
+</div>
+<script>const SD={"meta":{"asof":"2026-12-04","period":"2026-12-01 ~ 2026-12-04","days":4,"dates":["20261201","20261202","20261203","20261204"],"slots":["凌晨1","凌晨2","凌晨3","早餐1","早餐2","下午茶1","下午茶2","午高峰","晚高峰","夜宵1","夜宵2"],"coef":[0.5,0.5,0.5,1,0.5,0.5,0.5,3,2,1.5,1.5],"line":0.95,"source":"风神 考核数据明细·日指标达成（TEAM_SUMMARY）","planId":"202611273242507","fetchedAt":"2026-12-05T03:48:52.000Z"},"stations":[{"sid":"917581376","name":"嘉州","days":[12.0,12.0,12.0,12.0],"mtd":12.0,"lost":[],"lostPts":0,"slotRates":[{"slot":"凌晨1","eff":27,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐2","eff":50,"plan":41,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":86,"plan":80,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":92,"plan":87,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":133,"plan":128,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":136,"plan":136,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵1","eff":88,"plan":81,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":81,"plan":62,"rate":1.0,"ok":true,"na":false}],"rank":1},{"sid":"917581643","name":"祥瑞","days":[12.0,12.0,12.0,12.0],"mtd":12.0,"lost":[],"lostPts":0,"slotRates":[{"slot":"凌晨1","eff":4,"plan":4,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐2","eff":22,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":40,"plan":24,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":35,"plan":27,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":44,"plan":37,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":44,"plan":41,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵1","eff":35,"plan":25,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":18,"plan":16,"rate":1.0,"ok":true,"na":false}],"rank":2},{"sid":"917582927","name":"杏坛","days":[11.0,12.0,12.0,12.0],"mtd":11.75,"lost":[{"d":"20261201","slot":"早餐1","rate":0.75,"coef":1}],"lostPts":1,"slotRates":[{"slot":"凌晨1","eff":29,"plan":16,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":31,"plan":33,"rate":0.9394,"ok":false,"na":false},{"slot":"早餐2","eff":96,"plan":57,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":186,"plan":109,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":128,"plan":119,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":189,"plan":173,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":183,"plan":182,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵1","eff":146,"plan":109,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":90,"plan":76,"rate":1.0,"ok":true,"na":false}],"rank":3},{"sid":"917583083","name":"龙江","days":[11.5,11.5,12.0,12.0],"mtd":11.75,"lost":[{"d":"20261201","slot":"下午茶2","rate":0.8824,"coef":0.5},{"d":"20261202","slot":"下午茶2","rate":0.8824,"coef":0.5}],"lostPts":1.0,"slotRates":[{"slot":"凌晨1","eff":41,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":18,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨3","eff":14,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"早餐1","eff":20,"plan":17,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":51,"plan":37,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":86,"plan":71,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":66,"plan":70,"rate":0.9429,"ok":false,"na":false},{"slot":"午高峰","eff":110,"plan":111,"rate":0.991,"ok":true,"na":false},{"slot":"晚高峰","eff":113,"plan":114,"rate":0.9912,"ok":true,"na":false},{"slot":"夜宵1","eff":87,"plan":72,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":80,"plan":53,"rate":1.0,"ok":true,"na":false}],"rank":4},{"sid":"917583212","name":"勒流","days":[11.0,11.5,12.0,11.5],"mtd":11.5,"lost":[{"d":"20261201","slot":"早餐1","rate":0.75,"coef":1},{"d":"20261202","slot":"凌晨2","rate":0.0,"coef":0.5},{"d":"20261204","slot":"凌晨2","rate":0.0,"coef":0.5}],"lostPts":2.0,"slotRates":[{"slot":"凌晨1","eff":13,"plan":8,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":2,"plan":4,"rate":0.5,"ok":false,"na":false},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":16,"plan":16,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":40,"plan":29,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":64,"plan":52,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":68,"plan":56,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":94,"plan":83,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":92,"plan":87,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵1","eff":78,"plan":52,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":43,"plan":39,"rate":1.0,"ok":true,"na":false}],"rank":5},{"sid":"917582978","name":"和顺","days":[11.5,12.0,12.0,10.5],"mtd":11.5,"lost":[{"d":"20261201","slot":"早餐2","rate":0.75,"coef":0.5},{"d":"20261204","slot":"早餐1","rate":0.5,"coef":1},{"d":"20261204","slot":"早餐2","rate":0.8,"coef":0.5}],"lostPts":2.0,"slotRates":[{"slot":"凌晨1","eff":9,"plan":5,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":7,"plan":8,"rate":0.875,"ok":false,"na":false},{"slot":"早餐2","eff":18,"plan":17,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":50,"plan":31,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":51,"plan":32,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":50,"plan":49,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":52,"plan":50,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵1","eff":32,"plan":29,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":26,"plan":21,"rate":1.0,"ok":true,"na":false}],"rank":6},{"sid":"917576402","name":"官窑","days":[7.0,12.0,9.0,12.0],"mtd":10.0,"lost":[{"d":"20261201","slot":"午高峰","rate":0.8182,"coef":3},{"d":"20261201","slot":"晚高峰","rate":0.9167,"coef":2},{"d":"20261203","slot":"早餐1","rate":0.5,"coef":1},{"d":"20261203","slot":"晚高峰","rate":0.9167,"coef":2}],"lostPts":8,"slotRates":[{"slot":"凌晨1","eff":14,"plan":6,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":9,"plan":9,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":16,"plan":16,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":41,"plan":28,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":44,"plan":31,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":43,"plan":43,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":47,"plan":49,"rate":0.9592,"ok":true,"na":false},{"slot":"夜宵1","eff":33,"plan":29,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":21,"plan":21,"rate":1.0,"ok":true,"na":false}],"rank":7},{"sid":"917581142","name":"九江","days":[11.5,9.0,7.0,12.0],"mtd":9.88,"lost":[{"d":"20261201","slot":"凌晨1","rate":0.5,"coef":0.5},{"d":"20261202","slot":"午高峰","rate":0.9375,"coef":3},{"d":"20261203","slot":"午高峰","rate":0.7857,"coef":3},{"d":"20261203","slot":"晚高峰","rate":0.8667,"coef":2}],"lostPts":8.5,"slotRates":[{"slot":"凌晨1","eff":12,"plan":8,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":14,"plan":14,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":24,"plan":20,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":60,"plan":40,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":54,"plan":43,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":56,"plan":60,"rate":0.9333,"ok":false,"na":false},{"slot":"晚高峰","eff":62,"plan":63,"rate":0.9841,"ok":true,"na":false},{"slot":"夜宵1","eff":54,"plan":39,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":35,"plan":28,"rate":1.0,"ok":true,"na":false}],"rank":8},{"sid":"917578316","name":"新城","days":[10.0,10.0,12.0,6.5],"mtd":9.62,"lost":[{"d":"20261201","slot":"晚高峰","rate":0.8913,"coef":2},{"d":"20261202","slot":"晚高峰","rate":0.8913,"coef":2},{"d":"20261204","slot":"下午茶1","rate":0.9032,"coef":0.5},{"d":"20261204","slot":"午高峰","rate":0.9038,"coef":3},{"d":"20261204","slot":"晚高峰","rate":0.9412,"coef":2}],"lostPts":9.5,"slotRates":[{"slot":"凌晨1","eff":34,"plan":17,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":36,"plan":17,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨3","eff":37,"plan":17,"rate":1.0,"ok":true,"na":false},{"slot":"早餐1","eff":63,"plan":41,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":94,"plan":62,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":113,"plan":114,"rate":0.9912,"ok":true,"na":false},{"slot":"下午茶2","eff":123,"plan":125,"rate":0.984,"ok":true,"na":false},{"slot":"午高峰","eff":181,"plan":187,"rate":0.9679,"ok":true,"na":false},{"slot":"晚高峰","eff":173,"plan":187,"rate":0.9251,"ok":false,"na":false},{"slot":"夜宵1","eff":137,"plan":113,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":99,"plan":88,"rate":1.0,"ok":true,"na":false}],"rank":9},{"sid":"917576909","name":"黄岐","days":[4.5,11.0,12.0,10.5],"mtd":9.5,"lost":[{"d":"20261201","slot":"早餐2","rate":0.8846,"coef":0.5},{"d":"20261201","slot":"下午茶2","rate":0.8983,"coef":0.5},{"d":"20261201","slot":"午高峰","rate":0.9072,"coef":3},{"d":"20261201","slot":"晚高峰","rate":0.8878,"coef":2},{"d":"20261201","slot":"夜宵1","rate":0.931,"coef":1.5},{"d":"20261202","slot":"早餐1","rate":0.9375,"coef":1},{"d":"20261204","slot":"早餐1","rate":0.9444,"coef":1},{"d":"20261204","slot":"早餐2","rate":0.92,"coef":0.5}],"lostPts":10.0,"slotRates":[{"slot":"凌晨1","eff":115,"plan":35,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":44,"plan":37,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨3","eff":38,"plan":37,"rate":1.0,"ok":true,"na":false},{"slot":"早餐1","eff":65,"plan":67,"rate":0.9701,"ok":true,"na":false},{"slot":"早餐2","eff":96,"plan":100,"rate":0.96,"ok":true,"na":false},{"slot":"下午茶1","eff":252,"plan":247,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶2","eff":233,"plan":241,"rate":0.9668,"ok":true,"na":false},{"slot":"午高峰","eff":382,"plan":394,"rate":0.9695,"ok":true,"na":false},{"slot":"晚高峰","eff":380,"plan":398,"rate":0.9548,"ok":true,"na":false},{"slot":"夜宵1","eff":235,"plan":236,"rate":0.9958,"ok":true,"na":false},{"slot":"夜宵2","eff":169,"plan":166,"rate":1.0,"ok":true,"na":false}],"rank":10},{"sid":"917576363","name":"罗村","days":[6.5,8.5,10.5,12.0],"mtd":9.38,"lost":[{"d":"20261201","slot":"下午茶1","rate":0.8571,"coef":0.5},{"d":"20261201","slot":"晚高峰","rate":0.913,"coef":2},{"d":"20261201","slot":"夜宵1","rate":0.75,"coef":1.5},{"d":"20261201","slot":"夜宵2","rate":0.625,"coef":1.5},{"d":"20261202","slot":"早餐1","rate":0.6667,"coef":1},{"d":"20261202","slot":"下午茶1","rate":0.8571,"coef":0.5},{"d":"20261202","slot":"下午茶2","rate":0.9167,"coef":0.5},{"d":"20261202","slot":"夜宵2","rate":0.875,"coef":1.5},{"d":"20261203","slot":"夜宵2","rate":0.75,"coef":1.5}],"lostPts":10.5,"slotRates":[{"slot":"凌晨1","eff":13,"plan":10,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":11,"plan":12,"rate":0.9167,"ok":false,"na":false},{"slot":"早餐2","eff":34,"plan":29,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":52,"plan":56,"rate":0.9286,"ok":false,"na":false},{"slot":"下午茶2","eff":51,"plan":50,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":93,"plan":89,"rate":1.0,"ok":true,"na":false},{"slot":"晚高峰","eff":94,"plan":95,"rate":0.9895,"ok":true,"na":false},{"slot":"夜宵1","eff":51,"plan":48,"rate":1.0,"ok":true,"na":false},{"slot":"夜宵2","eff":27,"plan":33,"rate":0.8182,"ok":false,"na":false}],"rank":11},{"sid":"917577410","name":"洲村","days":[6.5,6.5,3.0,3.0],"mtd":4.75,"lost":[{"d":"20261201","slot":"下午茶1","rate":0.8182,"coef":0.5},{"d":"20261201","slot":"晚高峰","rate":0.7895,"coef":2},{"d":"20261201","slot":"夜宵1","rate":0.7,"coef":1.5},{"d":"20261201","slot":"夜宵2","rate":0.875,"coef":1.5},{"d":"20261202","slot":"下午茶1","rate":0.8182,"coef":0.5},{"d":"20261202","slot":"晚高峰","rate":0.9,"coef":2},{"d":"20261202","slot":"夜宵1","rate":0.7273,"coef":1.5},{"d":"20261202","slot":"夜宵2","rate":0.875,"coef":1.5},{"d":"20261203","slot":"早餐2","rate":0.8333,"coef":0.5},{"d":"20261203","slot":"下午茶1","rate":0.8182,"coef":0.5},{"d":"20261203","slot":"午高峰","rate":0.9444,"coef":3},{"d":"20261203","slot":"晚高峰","rate":0.8,"coef":2},{"d":"20261203","slot":"夜宵1","rate":0.6364,"coef":1.5},{"d":"20261203","slot":"夜宵2","rate":0.7778,"coef":1.5},{"d":"20261204","slot":"早餐2","rate":0.8333,"coef":0.5},{"d":"20261204","slot":"下午茶1","rate":0.9091,"coef":0.5},{"d":"20261204","slot":"午高峰","rate":0.8947,"coef":3},{"d":"20261204","slot":"晚高峰","rate":0.7619,"coef":2},{"d":"20261204","slot":"夜宵1","rate":0.6364,"coef":1.5},{"d":"20261204","slot":"夜宵2","rate":0.7778,"coef":1.5}],"lostPts":29.0,"slotRates":[{"slot":"凌晨1","eff":26,"plan":8,"rate":1.0,"ok":true,"na":false},{"slot":"凌晨2","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"凌晨3","eff":0,"plan":0,"rate":null,"ok":true,"na":true},{"slot":"早餐1","eff":13,"plan":12,"rate":1.0,"ok":true,"na":false},{"slot":"早餐2","eff":22,"plan":22,"rate":1.0,"ok":true,"na":false},{"slot":"下午茶1","eff":37,"plan":44,"rate":0.8409,"ok":false,"na":false},{"slot":"下午茶2","eff":53,"plan":50,"rate":1.0,"ok":true,"na":false},{"slot":"午高峰","eff":69,"plan":72,"rate":0.9583,"ok":true,"na":false},{"slot":"晚高峰","eff":65,"plan":80,"rate":0.8125,"ok":false,"na":false},{"slot":"夜宵1","eff":29,"plan":43,"rate":0.6744,"ok":false,"na":false},{"slot":"夜宵2","eff":28,"plan":34,"rate":0.8235,"ok":false,"na":false}],"rank":12}],"failSlots":[{"slot":"凌晨1","coef":0.5,"fails":1,"lostPts":0.5,"cityRate":2.3901},{"slot":"凌晨2","coef":0.5,"fails":2,"lostPts":1.0,"cityRate":1.4286},{"slot":"凌晨3","coef":0.5,"fails":0,"lostPts":0.0,"cityRate":1.3485},{"slot":"早餐1","coef":1,"fails":7,"lostPts":7,"cityRate":1.0873},{"slot":"早餐2","coef":0.5,"fails":6,"lostPts":3.0,"cityRate":1.2738},{"slot":"下午茶1","coef":0.5,"fails":7,"lostPts":3.5,"cityRate":1.1908},{"slot":"下午茶2","coef":0.5,"fails":4,"lostPts":2.0,"cityRate":1.072},{"slot":"午高峰","coef":3,"fails":7,"lostPts":21,"cityRate":1.0126},{"slot":"晚高峰","coef":2,"fails":12,"lostPts":24,"cityRate":0.9723},{"slot":"夜宵1","coef":1.5,"fails":6,"lostPts":9.0,"cityRate":1.1473},{"slot":"夜宵2","coef":1.5,"fails":7,"lostPts":10.5,"cityRate":1.1256}],"city":{"avg":10.3,"full":2,"n":12}};
+
+(function(){
+ if(!SD||!SD.stations||!SD.stations.length){document.getElementById('cards').innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">时段考核12分数据未拉取</div></div>';return;}
+ var M=SD.meta,N=M.days,LINE=M.line,SLOTS=M.slots,ORD=[0,1,2,3,4,7,5,6,8,9,10];
+ var WIN={'凌晨1':'00:00–02:00','凌晨2':'02:00–04:00','凌晨3':'04:00–06:00','早餐1':'06:00–08:00','早餐2':'08:00–10:30','下午茶1':'13:30–15:30','下午茶2':'15:30–17:30','午高峰':'10:30–13:30','晚高峰':'17:30–20:00','夜宵1':'20:00–22:00','夜宵2':'22:00–24:00'};
+ var REQ={'凌晨1':'1.5h/1单','凌晨2':'1.3h/1单','凌晨3':'1.2h/1单','早餐1':'1.5h/1单','早餐2':'2h/1单','下午茶1':'1.5h/2单','下午茶2':'1.5h/2单','午高峰':'2.5h/5单','晚高峰':'2h/3单','夜宵1':'1.5h/2单','夜宵2':'1.5h/2单'};
+ var dfmt=function(d){return String(d).slice(4,6)+'/'+String(d).slice(6);};
+ var st=SD.stations.slice().sort(function(a,b){return b.mtd-a.mtd;});
+ var full=st.filter(function(s){return s.mtd>=11.999;});
+ var low=st[st.length-1];
+ var worst=SD.failSlots.slice().sort(function(a,b){return b.lostPts-a.lostPts;})[0];
+ document.getElementById('cards').innerHTML=
+  '<div class="kpi"><div class="kv">'+SD.city.avg.toFixed(2)+'<span class="unit">/12</span></div><div class="kl">城市平均得分（MTD · '+N+' 天）</div></div>'
+  +'<div class="kpi good"><div class="kv">'+full.length+'<span class="unit">/'+SD.city.n+'</span></div><div class="kl">满分站点（12 分）</div></div>'
+  +'<div class="kpi bad"><div class="kv" style="color:#cf3b2f">'+low.mtd.toFixed(2)+'</div><div class="kl">最低得分（'+low.name+'）</div></div>'
+  +'<div class="kpi warn"><div class="kv" style="font-size:17px">'+worst.slot+' <span style="color:#cf3b2f">−'+worst.lostPts+'</span></div><div class="kl">最大失分时段（'+worst.fails+' 站次未达标）</div></div>'
+  +'<div class="kpi pur"><div class="kv">'+SD.city.lostTotal+'</div><div class="kl">12 站累计失分（'+N+' 天）</div></div>'
+  +'<div class="kpi mut"><div class="kv" style="font-size:17px">'+M.asof+'</div><div class="kl">数据日期（T-1）· 运营 '+N+' 天</div></div>';
+ (function(){
+  var W=1000,rowH=30,Tp=18,Bt=34,L=96,R=150,H=Tp+st.length*rowH+Bt;
+  var X=function(v){return L+v/12*(W-L-R);};
+  var g='';
+  for(var v=0;v<=12;v+=2){var xx=X(v).toFixed(1);g+='<line x1="'+xx+'" y1="'+Tp+'" x2="'+xx+'" y2="'+(H-Bt)+'" stroke="#eef2f3"/><text x="'+xx+'" y="'+(H-Bt+16)+'" text-anchor="middle" font-size="10.5" fill="#9aa7ab">'+v+'</text>';}
+  var xa=X(SD.city.avg).toFixed(1);
+  g+='<line x1="'+xa+'" y1="'+Tp+'" x2="'+xa+'" y2="'+(H-Bt)+'" stroke="#cf3b2f" stroke-dasharray="5 3" stroke-width="1.2"/><text x="'+(+xa+4).toFixed(1)+'" y="'+(Tp-6)+'" font-size="10.5" fill="#cf3b2f">均值 '+SD.city.avg.toFixed(2)+'</text>';
+  st.forEach(function(s,i){
+   var y=Tp+i*rowH+6,bh=rowH-13;
+   var col=s.mtd>=11.999?'#1f8a55':(s.mtd>=SD.city.avg?'#2e8b57':(s.mtd>=8?'#d68910':'#cf3b2f'));
+   g+='<text x="'+(L-8)+'" y="'+(y+bh-2)+'" text-anchor="end" font-size="12" fill="#17242d" font-weight="600">'+s.name+'</text>';
+   var bw=Math.max(1,X(s.mtd)-L);
+   g+='<rect x="'+L+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="0.85"><title>'+s.name+' MTD '+s.mtd.toFixed(2)+'/12｜'+N+' 天得分 '+s.days.map(function(v){return v.toFixed(2);}).join(' / ')+'｜累计失分 '+s.lostPts+'</title></rect>';
+   if(bw>70){g+='<text x="'+(X(s.mtd)-7).toFixed(1)+'" y="'+(y+bh-2)+'" text-anchor="end" font-size="11.5" font-weight="700" fill="#fff">'+s.mtd.toFixed(2)+'</text>';}
+   else{g+='<text x="'+(X(s.mtd)+6).toFixed(1)+'" y="'+(y+bh-2)+'" font-size="11.5" font-weight="700" fill="'+col+'">'+s.mtd.toFixed(2)+'</text>';}
+   g+='<text x="'+(W-R+8)+'" y="'+(y+bh-2)+'" font-size="11" fill="#64747f">失 '+s.lostPts+' · 第 '+s.rank+'/12</text>';
+  });
+  document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+g+'</svg>';
+ })();
+ (function(){
+  var t='<thead><tr><th>站点</th>'+M.dates.map(function(d){return '<th>'+dfmt(d)+'</th>';}).join('')+'<th>MTD 得分</th><th>累计失分</th><th>主要失分时段</th></tr></thead><tbody>';
+  st.forEach(function(s){
+   t+='<tr><td class="st">'+s.name+'</td>';
+   s.days.forEach(function(v){var c=v>=11.999?'#1f8a55':(v>=10?'#17242d':'#cf3b2f');t+='<td class="c" style="font-weight:700;color:'+c+'">'+v.toFixed(2)+'</td>';});
+   var bySlot={};s.lost.forEach(function(x){bySlot[x.slot]=(bySlot[x.slot]||0)+x.coef;});
+   var top=Object.entries(bySlot).sort(function(a,b){return b[1]-a[1];}).slice(0,2).map(function(kv){return kv[0]+' −'+kv[1];}).join('、')||'—';
+   t+='<td class="c" style="font-weight:700;color:#0d4a80">'+s.mtd.toFixed(2)+'</td><td class="c" style="color:'+(s.lostPts>0?'#cf3b2f':'#1f8a55')+'">'+(s.lostPts>0?'−'+s.lostPts:'0')+'</td><td class="c" style="font-size:11.5px;color:#64747f">'+top+'</td></tr>';
+  });
+  var dayAvg=M.dates.map(function(d,i){var v=st.reduce(function(a,s){return a+(s.days[i]||0);},0)/st.length;return v.toFixed(2);});
+  t+='</tbody><tfoot><tr><td class="st">12 站均值</td>'+dayAvg.map(function(v){return '<td class="c">'+v+'</td>';}).join('')+'<td class="c">'+SD.city.avg.toFixed(2)+'</td><td class="c" style="color:#cf3b2f">−'+SD.city.lostTotal+'</td><td class="c">—</td></tr></tfoot>';
+  document.getElementById('tbl').innerHTML=t;
+ })();
+ (function(){
+  var u='<thead><tr><th>时段</th><th>时间片</th><th>权重(分)</th><th>有效在线/完单</th><th>城市加权达成率</th><th>未达标站次</th><th>失分合计</th></tr></thead><tbody>';
+  var sf=0,sl=0;
+  ORD.forEach(function(k){
+   var slot=SLOTS[k],f=null;
+   for(var i=0;i<SD.failSlots.length;i++)if(SD.failSlots[i].slot===slot)f=SD.failSlots[i];
+   if(!f)f={cityRate:null,fails:0,lostPts:0};
+   sf+=f.fails;sl+=f.lostPts;
+   u+='<tr><td class="st">'+slot+'</td><td class="c" style="font-size:11.5px;color:#64747f">'+WIN[slot]+'</td><td class="c">'+M.coef[k]+'</td><td class="c" style="font-size:11.5px;color:#64747f">'+REQ[slot]+'</td>'
+    +'<td class="c" style="font-weight:700;color:'+(f.cityRate!=null&&f.cityRate>=LINE?'#1f8a55':'#cf3b2f')+'">'+(f.cityRate==null?'—':(f.cityRate*100).toFixed(1)+'%')+'</td>'
+    +'<td class="c">'+f.fails+'</td><td class="c" style="font-weight:700;color:'+(f.lostPts>0?'#cf3b2f':'#1f8a55')+'">'+(f.lostPts>0?'−'+f.lostPts:'0')+'</td></tr>';
+  });
+  u+='</tbody><tfoot><tr><td class="st">合计</td><td class="c">—</td><td class="c">12</td><td class="c">—</td><td class="c">—</td><td class="c">'+sf+'</td><td class="c" style="color:#cf3b2f">−'+(Math.round(sl*10)/10)+'</td></tr></tfoot>';
+  document.getElementById('slotTbl').innerHTML=u;
+ })();
+ (function(){
+  var cw=64,rh=26,L=88,Tp=32;
+  var W=L+ORD.length*cw+10,H=Tp+st.length*rh+8;
+  var rc=function(r){return r==null?'#f1f4f5':(r>=0.999?'#1f6fc4':(r>=0.95?'#9cc7ea':(r>=0.9?'#d68910':'#cf3b2f')));};
+  var tc=function(r){return r==null?'#b3bdc1':(r>=0.95&&r<0.999?'#0e3a46':'#fff');};
+  var rtxt=function(r){if(r==null)return '—';var v=Math.round(r*1000)/10;return (v%1===0)?String(v):v.toFixed(1);};
+  var g='';
+  ORD.forEach(function(k,j){g+='<text x="'+(L+j*cw+cw/2).toFixed(1)+'" y="'+(Tp-10)+'" text-anchor="middle" font-size="9.5" fill="#64747f" font-weight="600">'+SLOTS[k]+'</text>';});
+  st.forEach(function(s,i){
+   var y=Tp+i*rh;
+   g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+s.name+'</text>';
+   var failBy={};s.lost.forEach(function(x){failBy[x.slot]=(failBy[x.slot]||0)+1;});
+   var rm={};s.slotRates.forEach(function(x){rm[x.slot]=x;});
+   ORD.forEach(function(k,j){
+    var slot=SLOTS[k],x=L+j*cw,cell=rm[slot]||{rate:null,eff:0,plan:0,na:true};
+    var r=cell.na?null:cell.rate;
+    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(r)+'"><title>'+s.name+' '+slot+'｜达成率 '+(r==null?'无规划（按 100% 计）':(r*100).toFixed(1)+'%')+'｜有效出勤 '+cell.eff+' / 规划 '+cell.plan+'</title></rect>';
+    g+='<text x="'+(x+cw/2)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.2" fill="'+tc(r)+'">'+rtxt(r)+'</text>';
+    var fn=failBy[slot]||0;
+    if(fn>0){var mc=(r==null||r>=0.95)?'#8e1f14':'#ffe9e5';g+='<text x="'+(x+cw-4)+'" y="'+(y+9.5)+'" text-anchor="end" font-size="7.5" font-weight="700" fill="'+mc+'">×'+fn+'</text>';}
+   });
+  });
+  document.getElementById('heat').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
+  document.getElementById('hmLegend').innerHTML=
+   '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达标</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达标</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无规划（按 100% 计）</span><span>×n＝低于 95% 的天数</span>';
+ })();
+})();
+</script><script>
+(function(){
+ var BOARD='sd';
+ var NAMES={today:'今日 T8 实时',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg){
+   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+   return req(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:BOARD})}).then(function(res){
+     if(res.s===409&&res.j&&res.j.job){
+      var jb=res.j.job.board;
+      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+      say('已有刷新任务，等待完成…');
+      poll(cfg,res.j.job.id);return;
+     }
+     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+     poll(cfg,res.j.id);
+    });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script></body></html>

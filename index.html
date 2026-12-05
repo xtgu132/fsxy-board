@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>佛山新盈 · 数据看板中心</title><style>
+:root{--brand1:#08345f;--brand2:#1f6fc4;--brand3:#3f9df0;--ink:#14232f;--mut:#5f707c;--bg:#eef2f7;--line:#dfe8f1;--card:#fff}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#08345f 0%,#1f6fc4 55%,#3f9df0 100%);color:#fff;padding:16px 22px 0;box-shadow:0 6px 22px rgba(15,64,120,.25);position:sticky;top:0;z-index:50;border-radius:0 0 18px 18px}
+.hi{max-width:1680px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+h1{margin:0;font-size:20px;letter-spacing:.5px}
+.mline{font-size:12px;color:#d7e9fb;margin-top:5px;line-height:1.6}
+.mline b{color:#fff;font-weight:600}
+.rt{text-align:right}
+.clock{font-size:13px;color:#eaf5ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dev{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;margin-top:8px}
+.dev button{border:0;background:transparent;color:rgba(255,255,255,.85);font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit}
+.dev button.on{background:#fff;color:#0b4a86;font-weight:700}
+.tabsbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}
+.tabs{display:flex;gap:8px;padding:4px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{background:rgba(255,255,255,.22)}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:#57e0a0}
+.tab .bd{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px}
+.tab.on{background:#fff;color:#0b4a86;font-weight:700;border-color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.tab.on .bd{background:#e4effb;color:#0b4a86}
+.openlink{font-size:12px;color:#eaf5ff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;margin-bottom:14px;white-space:nowrap}
+.openlink:hover{background:rgba(255,255,255,.15)}
+.acts{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.acts .openlink{margin-bottom:0}
+.rfbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 13px;white-space:nowrap;cursor:pointer;font-family:inherit;font-weight:600}
+.rfbtn:hover{background:rgba(255,255,255,.28)}
+.rfbtn:disabled{opacity:.75;cursor:default}
+.rfbtn.busy .ic{display:inline-block;animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+.rfmsg{position:fixed;right:16px;bottom:76px;z-index:60;max-width:min(80vw,360px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none}
+.rfmsg.err{background:rgba(160,35,24,.95)}
+.rfmsg.ok{background:rgba(24,112,68,.95)}
+.stage{flex:1;position:relative;width:100%;max-width:1680px;margin:0 auto;padding:14px 22px 6px;display:flex;justify-content:center;align-items:flex-start}
+iframe{border:0;width:100%;height:80vh;display:block;background:transparent;border-radius:16px}
+body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30px rgba(15,48,80,.2);border-radius:22px}
+.loading{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:40;background:rgba(255,255,255,.94);border:1px solid #dbe7f3;border-radius:14px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:13px;color:#47607a;box-shadow:0 10px 34px rgba(15,64,120,.16)}
+.loading.hide{display:none}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid #cfe0f5;border-top-color:#2b6bd8;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot{max-width:1680px;margin:0 auto;padding:4px 22px 16px;font-size:11px;color:#7b8b98;text-align:center;line-height:1.7}
+@media(max-width:760px){
+ .hero{padding:12px 12px 0;border-radius:0 0 14px 14px}
+ h1{font-size:16px}.logo{width:36px;height:36px;font-size:18px;border-radius:10px}
+ .mline{font-size:10px;line-height:1.55}
+ .rt{display:flex;align-items:center;gap:8px}
+ .clock{font-size:11px}
+ .dev{margin-top:0}.dev button{padding:4px 9px;font-size:11px}
+ .tab{font-size:12.5px;padding:7px 12px}
+ .stage{padding:10px 8px 4px}
+ .acts{gap:6px;margin-bottom:10px}
+ .rfbtn{font-size:11px;padding:5px 10px}
+ .openlink{display:none}
+ .rfmsg{right:10px;bottom:68px;font-size:11.5px}
+ .foot{font-size:10px;padding:2px 10px 12px}
+}
+</style></head><body>
+<header class="hero">
+ <div class="hi">
+  <div class="row">
+   <div class="brand"><div class="logo">🐝</div>
+    <div class="bt">
+     <h1>佛山新盈 · 数据看板中心</h1>
+     <div class="mline">城市：佛山 ｜ 代理商：海南新盈科技有限公司（31031532） ｜ KPI 周期 <b id="mPeriod"></b>（<b id="mRemain"></b>） ｜ 数据日期 <b id="mDate"></b>（T-1） ｜ 今日 T8 截至 <b id="mAsOf"></b></div>
+    </div>
+   </div>
+   <div class="rt">
+    <div class="clock"><span id="clock">--:--:--</span></div>
+    <div class="dev" id="dev"><button data-d="auto" class="on">自动</button><button data-d="mobile">手机</button><button data-d="desktop">桌面</button></div>
+   </div>
+  </div>
+  <div class="tabsbar">
+   <nav class="tabs" id="tabs"></nav>
+   <div class="acts">
+    <button class="rfbtn" id="rfbtn" type="button"><span class="ic">↻</span> 刷新当前板块</button>
+    <a class="openlink" id="openlink" target="_blank" rel="noopener">↗ 单独打开当前板</a>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="rfmsg" id="rfmsg"></div>
+<main class="stage" id="stage">
+ <div class="loading" id="loading"><div class="spinner"></div><div id="loadTxt">正在加载…</div></div>
+ <iframe id="frame" title="看板内容"></iframe>
+</main>
+<footer class="foot">数据来源：蜂鸟风神（登录态实时快照） ｜ 今日 T8 每 30 分钟自动更新 ｜ 点击「刷新当前板块」实时拉取最新数据 ｜ 页面在每小时 :05 / :35 自动重载</footer>
+<script>
+var META={"date": "2026-12-04", "period": "2026-12-01 ~ 2027-01-01", "remain": "27/31", "asof": "2026-12-05 19:33", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261205193303"};
+var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "badge": "97.00%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "badge": "96.6分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "badge": "B 75.00", "desc": "子商季度评级与站点组月度评分"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "badge": "10.30分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-04）"}];
+var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
+document.getElementById('mPeriod').textContent=META.period;
+document.getElementById('mRemain').textContent=String(META.remain).startsWith('0/')?'已结算 '+META.remain:'剩余 '+META.remain+' 天';
+document.getElementById('mDate').textContent=META.date;
+document.getElementById('mAsOf').textContent=META.asof;
+function clock(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};document.getElementById('clock').textContent=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());}
+clock();setInterval(clock,1000);
+function isMobileUA(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<500;}
+function setDev(d,save){
+ if(d==='auto')d=isMobileUA()?'mobile':'desktop';
+ document.body.classList.toggle('mobile',d==='mobile');
+ [].forEach.call(document.querySelectorAll('#dev button'),function(b){b.classList.toggle('on',b.getAttribute('data-d')===(d==='mobile'?'mobile':'desktop'));});
+ if(save!==false){try{localStorage.setItem('fs_dev',d);}catch(e){}}
+}
+document.getElementById('dev').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setDev(b.getAttribute('data-d'));});
+var cur=-1;
+function activate(i,save){
+ if(i===cur)return;cur=i;var b=BOARDS[i];
+ [].forEach.call(tabs.children,function(t,j){t.classList.toggle('on',j===i);});
+ if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.replaceState(null,'','#'+b.key);}catch(e){}}
+ openlink.href=b.url;
+ loading.classList.remove('hide');loadTxt.textContent='正在加载「'+b.name+'」…';
+ frame.style.height='72vh';frame.src=b.url+'?v='+encodeURIComponent(META.ver||'');
+}
+function fit(){try{var d=frame.contentDocument;if(!d||!d.documentElement)return;var h=Math.max(d.documentElement.scrollHeight,(d.body&&d.body.scrollHeight)||0);if(h>200)frame.style.height=(h+4)+'px';}catch(e){}}
+frame.addEventListener('load',function(){loading.classList.add('hide');fit();setTimeout(fit,400);setTimeout(fit,1500);});
+setInterval(fit,4000);window.addEventListener('resize',fit);
+BOARDS.forEach(function(b,i){
+ var btn=document.createElement('button');btn.className='tab';
+ btn.innerHTML='<span class="dot" style="background:'+(b.dot||'#57e0a0')+'"></span>'+b.name+(b.badge?'<span class="bd">'+b.badge+'</span>':'');
+ btn.title=b.desc||'';btn.onclick=function(){activate(i,true);};
+ tabs.appendChild(btn);
+});
+function initial(){
+ var h=(location.hash||'').replace('#',''),i=-1,j;
+ for(j=0;j<BOARDS.length;j++)if(BOARDS[j].key===h)i=j;
+ if(i<0){try{var s=localStorage.getItem('fs_tab');for(j=0;j<BOARDS.length;j++)if(BOARDS[j].key===s)i=j;}catch(e){}}
+ if(i<0)i=0;activate(i,true);
+}
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');for(var j=0;j<BOARDS.length;j++)if(BOARDS[j].key===h)activate(j,false);});
+try{var sd=localStorage.getItem('fs_dev');setDev(sd||'auto',false);}catch(e){setDev('auto',false);}
+initial();
+var rfbtn=document.getElementById('rfbtn'),rfmsg=document.getElementById('rfmsg'),rfBusy=false;
+function rfSay(t,cls){rfmsg.textContent=t;rfmsg.className='rfmsg'+(cls?' '+cls:'');rfmsg.style.display='block';}
+function rfSet(txt,dis,busy){rfbtn.innerHTML='<span class="ic">\u21bb</span> '+txt;rfbtn.disabled=!!dis;rfbtn.classList.toggle('busy',!!busy);}
+function rfBase(u){return String(u||'').replace(/\/+$/,'');}
+function rfReq(cfg,path,opt){
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+ opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+ opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+ return fetch(rfBase(cfg.base)+path,opt).then(function(r){
+  clearTimeout(to);
+  return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+ },function(e){clearTimeout(to);throw e;});
+}
+function rfPoll(cfg,id){
+ var t0=Date.now();
+ function tick(){
+  rfReq(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+   var j=res.j||{};
+   if(res.s!==200)throw new Error('job '+res.s);
+   if(j.state==='running'){
+    rfSay((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+    rfSet(j.step||'刷新中…',true,true);
+    setTimeout(tick,3500);return;
+   }
+   if(j.state==='done'){
+    rfSay('采集完成，正在载入最新数据…','ok');rfSet('载入中…',true,true);
+    setTimeout(function(){location.replace(location.pathname+'?v='+Date.now()+(location.hash||''));},900);
+    return;
+   }
+   rfBusy=false;rfSet('刷新当前板块',false,false);
+   rfSay('刷新失败：'+(j.error||'未知错误'),'err');
+  }).catch(function(){
+   if(Date.now()-t0>15*60*1000){rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('任务超时，请稍后重试','err');return;}
+   setTimeout(tick,5000);
+  });
+ }
+ tick();
+}
+rfbtn.addEventListener('click',function(){
+ if(rfBusy)return;
+ var b=BOARDS[cur];if(!b)return;
+ rfBusy=true;rfSet('刷新中…',true,true);rfSay('正在连接采集服务…');
+ fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error('endpoint '+r.status);
+  return r.json();
+ }).then(function(cfg){
+  if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+  return rfReq(cfg,'/api/refresh',{method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({board:b.key})}).then(function(res){
+   if(res.s===409&&res.j&&res.j.job){
+    var jb=res.j.job.board;
+    if(jb&&jb!==b.key){
+     var nm='';BOARDS.forEach(function(x){if(x.key===jb)nm=x.name;});
+     rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('「'+(nm||jb)+'」正在刷新，请稍后重试','err');return;
+    }
+    rfSay('已有刷新任务，等待完成…');rfPoll(cfg,res.j.job.id);return;
+   }
+   if(res.s===429){rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试','err');return;}
+   if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+   rfPoll(cfg,res.j.id);
+  });
+ }).catch(function(){
+  rfBusy=false;rfSet('刷新当前板块',false,false);
+  rfSay(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据','err');
+ });
+});
+</script></body></html>

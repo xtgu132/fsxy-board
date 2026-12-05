@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>今日 T8 实时 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>今日 T8 实时</h2><div class="msub">数据截点 <b id="asof">--</b> ｜ 口径：当日完成单中超平台期望送达时长 &gt;8 分钟计为未准时（未剔除二呼/大店，仅作过程监控）</div></div>
+  <div><span class="chip"><span class="pulse"></span><span id="liveDate">--</span> 实时</span></div>
+</div>
+<div id="stale" class="stalebar" style="display:none"></div>
+<div class="kpis" id="cards"></div>
+<div class="wrap">
+  <div class="card"><h3>今日各站 T8 准时率 <span class="tag">按 T8 率降序</span><span class="swipe">左右滑动查看</span></h3><div id="chart"></div>
+  <div class="hint">红色虚线＝98% 目标；绿色为今日达标站点，红色为未达标；条尾为约完成单量与未准时单量。数据每 30 分钟自动更新。</div></div>
+  <div class="card"><h3>今日站点 T8 达成明细</h3><div class="scroll"><table id="tbl"></table></div>
+  <div class="hint">今日完成单＝当日 00:00 至截点、按订单终态时间（trackingFinishAt）归日的配送成功单；未准时单＝其中超平台期望送达时长 &gt;480 秒的订单。与月累计官方日指标存在小幅口径差，仅作当日过程监控。</div></div>
+</div>
+<script>const D={"city":"佛山","date":"2026-12-05","asof":"2026-12-05 19:33","totals":{"done":11995,"late":360,"rate":97.0},"stations":[{"n":"罗村","done":675,"late":16,"rate":97.63},{"n":"官窑","done":384,"late":15,"rate":96.09},{"n":"黄岐","done":3115,"late":88,"rate":97.17},{"n":"洲村","done":430,"late":29,"rate":93.26},{"n":"新城","done":1609,"late":49,"rate":96.95},{"n":"九江","done":620,"late":13,"rate":97.9},{"n":"嘉州","done":965,"late":32,"rate":96.68},{"n":"祥瑞","done":411,"late":4,"rate":99.03},{"n":"杏坛","done":1729,"late":37,"rate":97.86},{"n":"和顺","done":459,"late":22,"rate":95.21},{"n":"龙江","done":951,"late":25,"rate":97.37},{"n":"勒流","done":647,"late":30,"rate":95.36}],"staleMin":0,"staleText":"0 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-05 19:03"},"okN":1,"n":12,"st":[{"n":"祥瑞","done":411,"late":4,"rate":99.03},{"n":"九江","done":620,"late":13,"rate":97.9},{"n":"杏坛","done":1729,"late":37,"rate":97.86},{"n":"罗村","done":675,"late":16,"rate":97.63},{"n":"龙江","done":951,"late":25,"rate":97.37},{"n":"黄岐","done":3115,"late":88,"rate":97.17},{"n":"新城","done":1609,"late":49,"rate":96.95},{"n":"嘉州","done":965,"late":32,"rate":96.68},{"n":"官窑","done":384,"late":15,"rate":96.09},{"n":"勒流","done":647,"late":30,"rate":95.36},{"n":"和顺","done":459,"late":22,"rate":95.21},{"n":"洲村","done":430,"late":29,"rate":93.26}]};
+
+const TT=D.totals;
+document.getElementById('asof').textContent=D.asof;
+document.getElementById('liveDate').textContent=D.date;
+if(D.stale){
+ const st=D.status||{}, parts=(st.identity||'').split(' / ');
+ const who=parts.length>=2?parts[0]+' / '+parts[1]:(st.identity||'');
+ let why='';
+ if(st.result==='skip'&&who){why='当前浏览器登录的是「'+who+'」账号，没有佛山站点权限；切回佛山账号后，下一刷新时点（每小时 :01 / :31）自动恢复，无需重启。';}
+ else if(st.result==='skip'){why='当前浏览器登录的账号没有佛山站点权限；切回佛山账号后，下一刷新时点（每小时 :01 / :31）自动恢复。';}
+ else if(st.result==='fail'){why='最近一次拉取失败：'+st.reason+'；将在下一刷新时点自动重试。';}
+ else{why='本机刷新进程可能未运行，将在下一刷新时点自动重试。';}
+ const el=document.getElementById('stale');
+ el.innerHTML='<b>实时数据已停更 '+D.staleText+'</b>（数据截点 '+D.asof+'）。'+why;
+ el.style.display='block';
+}
+const okAll=TT.rate>=98;
+document.getElementById('cards').innerHTML=`
+ <div class="kpi ${okAll?'good':'bad'}"><div class="kv" style="color:${okAll?'var(--good)':'var(--bad)'}">${TT.rate.toFixed(2)}%</div><div class="kl">今日实时 T8 准时率 · 目标 98%</div><div class="sub" style="color:${okAll?'var(--good)':'var(--bad)'}">${okAll?'高于':'低于'}目标 ${Math.abs(TT.rate-98).toFixed(2)}pp</div></div>
+ <div class="kpi"><div class="kv">${D.okN}<span class="unit">/${D.n}</span></div><div class="kl">今日达标站点（≥98%）</div></div>
+ <div class="kpi warn"><div class="kv">${TT.late.toLocaleString()}</div><div class="kl">今日未准时单（超期望 &gt;8 分钟）</div></div>
+ <div class="kpi mut"><div class="kv">${TT.done.toLocaleString()}</div><div class="kl">今日完成单（截至截点）</div></div>
+ <div class="kpi pur"><div class="kv" style="font-size:20px">${D.asof.slice(11)}</div><div class="kl">数据截点 · ${D.date}</div></div>`;
+(function(){
+ const a=D.st;
+ const W=1000,rowH=32,Tp=26,Bt=34,L=100,R=210,H=Tp+a.length*rowH+Bt;
+ const lo=96.0,hi=99.5;
+ const X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+ let g='';
+ for(let v=lo;v<=hi+0.001;v+=0.5){const xx=X(v).toFixed(1);g+=`<line x1="${xx}" y1="${Tp}" x2="${xx}" y2="${H-Bt}" stroke="#edf2f7"/><text x="${xx}" y="${H-Bt+17}" text-anchor="middle" font-size="10.5" fill="#9aa7ab">${v.toFixed(1)}</text>`;}
+ const xt=X(98).toFixed(1);
+ g+=`<line x1="${xt}" y1="${Tp-8}" x2="${xt}" y2="${H-Bt}" stroke="#cf3b2f" stroke-dasharray="5 3" stroke-width="1.2"/><text x="${(+xt+4).toFixed(1)}" y="${Tp-12}" font-size="10.5" fill="#cf3b2f">目标 98%</text>`;
+ a.forEach((s,i)=>{
+  const y=Tp+i*rowH+7,bh=rowH-15,ok=s.rate>=98,c=ok?'#1f8a55':'#cf3b2f';
+  g+=`<text x="${L-10}" y="${y+bh-3}" text-anchor="end" font-size="12" fill="#17242d" font-weight="600">${s.n}</text>`;
+  const xr=Math.min(X(s.rate),W-R);
+  const bw=Math.max(1,xr-L);
+  g+=`<rect x="${L}" y="${y}" width="${bw.toFixed(1)}" height="${bh}" rx="4" fill="${c}" opacity="0.88"><title>${s.n} 今日 T8 率 ${s.rate.toFixed(2)}%｜完成 ${s.done}｜未准时 ${s.late}</title></rect>`;
+  if((W-R-xr)<64&&bw>64){g+=`<text x="${(xr-7).toFixed(1)}" y="${y+bh-3}" text-anchor="end" font-size="11.5" font-weight="700" fill="#fff">${s.rate.toFixed(2)}%</text>`;}
+  else{g+=`<text x="${(xr+7).toFixed(1)}" y="${y+bh-3}" font-size="11.5" font-weight="700" fill="${c}">${s.rate.toFixed(2)}%</text>`;}
+  g+=`<text x="${W-R+10}" y="${y+bh-3}" font-size="11" fill="#64747f">完成 ${s.done.toLocaleString()} · 未准时 ${s.late}</text>`;
+ });
+ document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`;
+})();
+(function(){
+ const a=D.st;
+ let t='<thead><tr><th>站点</th><th>今日完成单</th><th>未准时单<br>(&gt;8分钟)</th><th>今日 T8 率</th><th>距 98% 目标</th><th>达标状态</th></tr></thead><tbody>';
+ a.forEach(s=>{
+  const ok=s.rate>=98,gc=ok?'var(--good)':'var(--bad)',gap=+(s.rate-98).toFixed(2);
+  t+=`<tr><td class="st">${s.n}</td><td class="c">${s.done.toLocaleString()}</td><td class="c">${s.late}</td>`
+   +`<td class="c" style="font-weight:700;color:${gc}">${s.rate.toFixed(2)}%</td>`
+   +`<td class="c" style="color:${gc}">${gap>=0?'+':''}${gap.toFixed(2)}pp</td>`
+   +`<td class="c"><span class="${ok?'ok':'no'}">${ok?'达标':'不达标'}</span></td></tr>`;
+ });
+ const ga=+(TT.rate-98).toFixed(2);
+ t+=`</tbody><tfoot><tr><td class="st">合计</td><td class="c">${TT.done.toLocaleString()}</td><td class="c">${TT.late}</td><td class="c">${TT.rate.toFixed(2)}%</td><td class="c" style="color:${ga>=0?'var(--good)':'var(--bad)'}">${ga>=0?'+':''}${ga.toFixed(2)}pp</td><td class="c">${D.okN}/${D.n} 达标</td></tr></tfoot>`;
+ document.getElementById('tbl').innerHTML=t;
+})();
+(function(){var n=new Date(),m=n.getMinutes(),s=n.getSeconds();var t=(m<5?5:(m<35?35:65));var w=(t-m)*60000-s*1000;setTimeout(function(){location.reload();},Math.max(w,10000));})();
+</script><script>
+(function(){
+ var BOARD='today';
+ var NAMES={today:'今日 T8 实时',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg){
+   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+   return req(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:BOARD})}).then(function(res){
+     if(res.s===409&&res.j&&res.j.job){
+      var jb=res.j.job.board;
+      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+      say('已有刷新任务，等待完成…');
+      poll(cfg,res.j.job.id);return;
+     }
+     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+     poll(cfg,res.j.id);
+    });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script></body></html>

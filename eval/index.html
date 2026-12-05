@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>合作商评价 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>合作商评价</h2><div class="msub">数据日期 2026-12-03（平台最新 · 每日自动拉取） ｜ 子商评价：月度 · 50 项指标 ｜ 站点组：月度评价 ｜ 快照 2026-12-05 16:04 ｜ 口径与风神「物流合作商评价看板」一致</div></div>
+  <div><span class="chip">每日快照 · 子商月度评价</span></div>
+</div>
+<div class="kpis" id="cards"></div>
+<div class="wrap">
+  <div class="card"><h3>子商评价（月度 · 50 项指标） <span class="tag">数据日期 2026-12-03</span></h3><div id="subBlock"></div>
+  <div class="hint">子商评级按季度周期（3-5月、6-8月、9-11月、12-次年2月）结算、评分按月刷新；本卡展示平台「子商月度评价」最新一期全量 50 项指标，每日自动拉取，展开底部可查看全部指标明细。</div></div>
+  <div class="card"><h3>站点组评分 <span class="tag">按评分降序</span><span class="swipe">左右滑动查看</span></h3><div id="evalChart"></div>
+  <div class="hint">红色虚线＝战区后 20% 分位；站点组评分＝站点组 KPI 得分 × 难度系数；绿色为达标站点，红色为不达标。</div></div>
+  <div class="card"><h3>站点组评价明细（2026-12-03）</h3><div class="scroll"><table id="evalTbl"></table></div>
+  <div class="hint">「较后 20% 分位」为站点组评分与战区后 20% 分位线的差值；不达标判定以平台「站点组是否不达标」字段为准。</div></div>
+  <div class="card"><h3>整商 / 战区商评价</h3><div class="hint">整商评价、战区商评价均为季度评价（2026 年 12 月-次年 2 月），本期进行中、接口暂无汇总行（月度数据可在平台回溯）；子商评价 50 项指标已在上方展示。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>数据来源</b>：风神「物流合作商评价看板」（FBI 报表 1899478）子商月度评价 + 站点组评价，登录态接口拉取；报表设置行级权限，本账号仅可见海南新盈（31031532）自身数据。<br>
+  <b>数据日期</b>：2026-12-03（平台最新，通常为 T-1）；子商评价每日 08:10 自动拉取一次，站点组评价随同一任务更新；本页快照拉取时间 2026-12-05 16:04。<br>
+  <b>评级口径</b>：子商/战区商/整商为季度评价（评分按月刷新），站点组/商圈片为月度评价；不达标以平台字段为准。
+  </div></details>
+</div>
+<script>const EVAL={"reportId":1899478,"asof":"2026-12-03","asofRaw":"20261203","fetchedAt":"2026-12-05 16:04","sub":{"asof":"2026-12-03","period":"2026年12-次年2月","month":"202612","wholeId":"22476763","wholeName":"海南新盈科技有限公司","subId":"31031436","subName":"海南新盈科技有限公司","shift":"二班","warZone":"物流上海直辖市","city":"上海","joinDate":"20260312","startMonth":"202611","endMonth":"202612","grade":"B","score":74.99836331637314,"warAvg":76.10975667952599,"p10":83.05212073114882,"pBottom10":67.7074074886323,"p20":71.3915178982562,"p30":74.99836331637314,"rank":9.0,"quality":69.99836331637314,"qualityRank":9.0,"monthDone":118606.0,"scaleMin":10000.0,"scaleFit":30161.35902,"scaleMax":50000.0,"stock":5.0,"stockRank":1.0,"baseDiffShare":1.0,"inc":0.0,"incRank":8.0,"endDiffShare":1.0,"endCityDiffShare":0.8838055076974379,"safetyProd":0.0,"safetyProdRank":1.0,"safetyDuty":0.0,"safetyDutyRank":0.0,"traffic":0.0,"trafficRank":0.0,"ticket":0.0,"ticketRank":0.0,"safetyComp":0.0,"safetyCompRank":1.0,"risk":0.0,"riskRank":1.0,"emergency":0.0,"emergencyRank":1.0,"exitStations":0.0,"exitDeduct":0.0,"raw":[{"k":"数据日期","v":"2026-12-03 00:00:00"},{"k":"评级周期","v":"2026年12-次年2月"},{"k":"数据月份","v":"202612"},{"k":"整商id","v":"22476763"},{"k":"整商名称","v":"海南新盈科技有限公司"},{"k":"子商id","v":"31031436"},{"k":"子商名称","v":"海南新盈科技有限公司"},{"k":"分班","v":"二班"},{"k":"战区名称","v":"物流上海直辖市"},{"k":"城市名称","v":"上海"},{"k":"子商入驻日期","v":"20260312"},{"k":"期初月份","v":"202611"},{"k":"期末月份","v":"202612"},{"k":"子商评级","v":"B"},{"k":"子商评分","v":"74.99836331637314"},{"k":"战区平均分","v":"76.10975667952599"},{"k":"分班战区前10p子商评分","v":"83.05212073114882"},{"k":"分班战区后10p子商评分","v":"67.7074074886323"},{"k":"分班战区后20p子商评分","v":"71.3915178982562"},{"k":"分班战区后30p子商评分","v":"74.99836331637314"},{"k":"子商评分排名","v":"9"},{"k":"履约质量得分","v":"69.99836331637314"},{"k":"履约质量得分排名","v":"9"},{"k":"月完单","v":"118606"},{"k":"子商规模下限","v":"10000"},{"k":"子商合理规模","v":"30161.35902"},{"k":"子商规模上限","v":"50000"},{"k":"存量贡献得分","v":"5"},{"k":"期初难度单量占比","v":"1"},{"k":"增量贡献得分","v":"0"},{"k":"存量贡献得分排名","v":"1"},{"k":"增量贡献得分排名","v":"8"},{"k":"期末难度单量占比","v":"1"},{"k":"期末城市难度单量占比","v":"0.8838055076974379"},{"k":"安全生产得分","v":"0"},{"k":"安全生产得分排名","v":"1"},{"k":"安全尽职考核得分","v":"0"},{"k":"安全尽职考核得分排名","v":"0"},{"k":"交安违规治理得分","v":"0"},{"k":"交安违规治理得分排名","v":"0"},{"k":"工单处置考核得分","v":"0"},{"k":"工单处置考核得分排名","v":"0"},{"k":"安全合规得分","v":"0"},{"k":"安全合规得分排名","v":"1"},{"k":"风险治理得分","v":"0"},{"k":"风险治理得分排名","v":"1"},{"k":"应急处置得分","v":"0"},{"k":"应急处置得分排名","v":"1"},{"k":"退出站点组数量","v":"0"},{"k":"退出扣分","v":"0"}]},"stations":[{"name":"郑州新盈-英才站","id":"917578172","area":"郑州惠济区英才商圈片","firstDay":"20260501","monthDone":5605.0,"opDays":6.0,"kpi":112.0,"diff":1.0005741340970384,"score":112.0643030188683,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"郑州新盈-瀚海北金站","id":"917577869","area":"郑州金水区会展中心商圈片","firstDay":"20260501","monthDone":5285.0,"opDays":6.0,"kpi":109.94518390040001,"diff":0.995889424445691,"score":109.49324591514501,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"深圳新盈-黄麻布站","id":"917579783","area":"深圳宝安区黄麻布商圈片","firstDay":"20260501","monthDone":1684.0,"opDays":6.0,"kpi":112.0,"diff":0.9671241102007501,"score":108.31790034248401,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"海南新盈-嘉定仓场路站-新专送","id":"917578499","area":"上海嘉定区仓场路商圈片","firstDay":"20260501","monthDone":26823.0,"opDays":6.0,"kpi":104.10330988119999,"diff":1.0004797721931733,"score":104.15325575449829,"warAvg":0.0,"war20p":80.17449566002696,"ok":true},{"name":"龙江站","id":"917583083","area":"佛山顺德区龙江镇商圈片","firstDay":"20260501","monthDone":3170.0,"opDays":6.0,"kpi":107.08333333330002,"diff":0.9697052495564167,"score":103.83927047330064,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"无锡新盈-杨市站","id":"917583344","area":"无锡惠山区杨市商圈片","firstDay":"20260501","monthDone":1391.0,"opDays":6.0,"kpi":110.827940328,"diff":0.9348284829263085,"score":103.60511532267168,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"九江站","id":"917581142","area":"佛山顺德区九江镇商圈片","firstDay":"20260501","monthDone":1881.0,"opDays":6.0,"kpi":107.8838761304,"diff":0.9588619321930293,"score":103.44574191886878,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"重庆新盈-鱼嘴站","id":"917579087","area":"重庆江北区鱼嘴商圈片","firstDay":"20260501","monthDone":3357.0,"opDays":6.0,"kpi":106.6666666667,"diff":0.9558032337415242,"score":101.9523449324611,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"常州新盈-薛埠站","id":"917579771","area":"常州金坛区薛埠镇商圈片","firstDay":"20260501","monthDone":882.0,"opDays":6.0,"kpi":111.38663484490002,"diff":0.913880864893253,"score":101.79411418960618,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"北京-新盈-高校北外民族站","id":"917579945","area":"北京海淀区四道口商圈片","firstDay":"20260501","monthDone":10150.0,"opDays":6.0,"kpi":101.4069492989,"diff":1.0004925528695225,"score":101.4568975827667,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"银川新盈-鼓楼站","id":"917559779","area":"银川兴庆区鼓楼商圈片","firstDay":"20260401","monthDone":10181.0,"opDays":6.0,"kpi":99.1295261692,"diff":1.0000807398191036,"score":99.13752986921074,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"新城站","id":"917578316","area":"佛山禅城区智慧新城商圈片","firstDay":"20260501","monthDone":5341.0,"opDays":6.0,"kpi":98.5537213554,"diff":1.0002320372672728,"score":98.57658949158288,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"无锡新盈-南泉站","id":"917582258","area":"无锡滨湖区融创茂商圈片","firstDay":"20260501","monthDone":7612.0,"opDays":6.0,"kpi":98.8025851959,"diff":0.994345259387394,"score":98.24388220476227,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"无锡新盈-顾山站","id":"917581286","area":"无锡江阴市顾山商圈片","firstDay":"20260501","monthDone":1805.0,"opDays":6.0,"kpi":105.3333333333,"diff":0.931393913541022,"score":98.10682555962327,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"无锡新盈-羊尖站","id":"917577989","area":"无锡锡山区羊尖商圈片","firstDay":"20260501","monthDone":4308.0,"opDays":6.0,"kpi":102.4555953337,"diff":0.9570359106227835,"score":98.05368397858699,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"深圳新盈-西乡站","id":"917579180","area":"深圳宝安区西乡商圈片","firstDay":"20260501","monthDone":8710.0,"opDays":6.0,"kpi":97.82464557520123,"diff":1.0011778080435119,"score":97.9398642296134,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"勒流站","id":"917583212","area":"佛山顺德区勒流镇商圈片","firstDay":"20260501","monthDone":2414.0,"opDays":6.0,"kpi":102.1240332461,"diff":0.9558169724015295,"score":97.61188426672045,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"嘉州站","id":"917581376","area":"佛山南海区里水商圈片","firstDay":"20260501","monthDone":3435.0,"opDays":6.0,"kpi":97.4908580429,"diff":0.9914745664413083,"score":96.65970621007541,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"海南新盈-下桥站","id":"917579711","area":"东莞东城万达广场商圈片","firstDay":"20260501","monthDone":1234.0,"opDays":6.0,"kpi":99.3187146807,"diff":0.9670604542183281,"score":96.04720133149827,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"罗村站","id":"917576363","area":"佛山禅城区罗村镇商圈片","firstDay":"20260501","monthDone":2039.0,"opDays":6.0,"kpi":95.7907150529,"diff":0.9926435126905382,"score":95.08603187324907,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"海南新盈-杨浦杨浦公园站-新专送","id":"917577086","area":"上海杨浦区周家嘴商圈片","firstDay":"20260501","monthDone":12370.0,"opDays":6.0,"kpi":94.5063969968,"diff":1.0004528454707953,"score":94.54919379064118,"warAvg":0.0,"war20p":80.17449566002696,"ok":true},{"name":"无锡新盈-阳山站","id":"917577428","area":"无锡滨湖区阳山商圈片","firstDay":"20260501","monthDone":2666.0,"opDays":6.0,"kpi":101.9673888314,"diff":0.9199259691209083,"score":93.80244898945412,"warAvg":0.0,"war20p":89.26821401812639,"ok":true},{"name":"海南新盈-谢岗站","id":"917583197","area":"东莞谢岗镇汽车站商圈片","firstDay":"20260501","monthDone":6545.0,"opDays":6.0,"kpi":96.0206923475,"diff":0.9728639378560758,"score":93.41506887285561,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"北京-新盈-南礼士路站","id":"917576420","area":"北京西城区天安门西商圈片","firstDay":"20260501","monthDone":11895.0,"opDays":6.0,"kpi":93.26363345789999,"diff":1.0003145252582688,"score":93.29296722630042,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"银川新盈-望远站","id":"917559383","area":"银川永宁县望远商圈片","firstDay":"20260401","monthDone":5913.0,"opDays":6.0,"kpi":96.5088979398,"diff":0.9646278268540759,"score":93.09516849175107,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"北京-新盈-车公庄西站","id":"917579963","area":"北京西城区天安门西商圈片","firstDay":"20260501","monthDone":5212.0,"opDays":6.0,"kpi":92.8740313503,"diff":1.0003381383529881,"score":92.90543562229615,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"和顺站","id":"917582978","area":"佛山南海区官窑和顺商圈片","firstDay":"20260501","monthDone":1510.0,"opDays":6.0,"kpi":97.6393346552,"diff":0.9433590223210936,"score":92.10894728041154,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"深圳新盈-固戍站","id":"917581268","area":"深圳宝安区深圳机场商圈片","firstDay":"20260501","monthDone":6725.0,"opDays":6.0,"kpi":92.0282558341509,"diff":1.0006087607944736,"score":92.08427902828652,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"深圳新盈-后瑞站","id":"917608673","area":"深圳宝安区深圳机场商圈片","firstDay":"20260501","monthDone":7261.0,"opDays":6.0,"kpi":92.0282558341509,"diff":1.0006087607944736,"score":92.08427902828652,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"海南新盈-厚街白濠站","id":"917583398","area":"东莞厚街镇白濠广场商圈片","firstDay":"20260501","monthDone":2086.0,"opDays":6.0,"kpi":94.0372137405,"diff":0.9716167452537182,"score":91.36813154727284,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"沈阳新盈-肇工站","id":"917576411","area":"沈阳铁西区大都汇商圈片","firstDay":"20260501","monthDone":4128.0,"opDays":6.0,"kpi":90.6357034251,"diff":0.9992137426472059,"score":90.56444043685634,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"郑州新盈-科技市场站","id":"917578523","area":"郑州金水区会展中心商圈片","firstDay":"20260501","monthDone":11228.0,"opDays":6.0,"kpi":90.0768627115,"diff":1.0010812212178282,"score":90.17425572669907,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"深圳新盈-西丽站","id":"917579882","area":"深圳南山区西丽留仙洞商圈片","firstDay":"20260501","monthDone":16174.0,"opDays":6.0,"kpi":89.6355541613,"diff":1.0009622129201756,"score":89.72180264962111,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"沈阳新盈-方家栏站","id":"917576804","area":"沈阳沈河区五爱市场商圈片","firstDay":"20260501","monthDone":3708.0,"opDays":6.0,"kpi":89.3303093593,"diff":1.00003883640022,"score":89.33377862694606,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"深圳新盈-灵芝站","id":"917608676","area":"深圳宝安区新安商圈片","firstDay":"20260501","monthDone":9815.0,"opDays":6.0,"kpi":88.49354382263547,"diff":1.0008447476310849,"score":88.56829853414595,"warAvg":0.0,"war20p":84.58981675890047,"ok":true},{"name":"呼市新盈-摩尔城站","id":"917559824","area":"呼和浩特赛罕区市中心大学商圈片","firstDay":"20260401","monthDone":5921.0,"opDays":6.0,"kpi":88.3614854834,"diff":1.0003950811740936,"score":88.39639544282944,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"呼市新盈-金桥站","id":"917559548","area":"呼和浩特赛罕区金桥商圈片","firstDay":"20260401","monthDone":1339.0,"opDays":6.0,"kpi":88.5899447429,"diff":0.9950354640047933,"score":88.1501367734105,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"银川新盈-东城站","id":"917559143","area":"银川兴庆区东城商圈片","firstDay":"20260401","monthDone":5566.0,"opDays":6.0,"kpi":91.1121708448,"diff":0.9656629737026812,"score":87.9836498384963,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"上海闵行区华泾路商圈片","id":"100000347045","area":"上海闵行区华泾路商圈片","firstDay":"20261001","monthDone":4936.0,"opDays":6.0,"kpi":87.4553635103,"diff":1.00307211706179,"score":87.72403662468504,"warAvg":0.0,"war20p":80.17449566002696,"ok":true},{"name":"无锡新盈-东湖塘站","id":"917582264","area":"无锡锡山区东湖塘商圈片","firstDay":"20260501","monthDone":4151.0,"opDays":6.0,"kpi":93.2117313236,"diff":0.9337939036636494,"score":87.04054645991172,"warAvg":0.0,"war20p":89.26821401812639,"ok":false},{"name":"重庆新盈-民安站","id":"917581943","area":"重庆大渡口区民安商圈片","firstDay":"20260501","monthDone":3589.0,"opDays":6.0,"kpi":87.3455411056,"diff":0.9858344815330706,"score":86.1082462300647,"warAvg":0.0,"war20p":83.69063479869978,"ok":true},{"name":"呼市新盈-市政府站","id":"917685149","area":"呼和浩特赛罕区市中心大学商圈片","firstDay":"20261201","monthDone":2824.0,"opDays":6.0,"kpi":84.5753121261,"diff":1.0007943076849668,"score":84.64249094648022,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"无锡新盈-玉祁站","id":"917577482","area":"无锡惠山区玉祁商圈片","firstDay":"20260501","monthDone":8211.0,"opDays":6.0,"kpi":87.6975698316,"diff":0.9387796859126337,"score":82.32869706181071,"warAvg":0.0,"war20p":89.26821401812639,"ok":false},{"name":"沈阳新盈-苏家屯站","id":"917666483","area":"沈阳苏家屯区城建学院商圈片","firstDay":"20261022","monthDone":11286.0,"opDays":6.0,"kpi":82.6351226715,"diff":0.9765144213945938,"score":80.6943890024311,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"海南新盈-横东站","id":"917667260","area":"东莞大朗镇商圈片","firstDay":"20261023","monthDone":1636.0,"opDays":6.0,"kpi":80.3926525219,"diff":0.9618662833997926,"score":77.32698189389092,"warAvg":0.0,"war20p":84.58981675890047,"ok":false},{"name":"重庆新盈-杨家坪站","id":"917580647","area":"重庆九龙坡区杨家坪商圈片","firstDay":"20260501","monthDone":10426.0,"opDays":6.0,"kpi":73.8903907037,"diff":1.0008412144396819,"score":73.9525483673137,"warAvg":0.0,"war20p":83.69063479869978,"ok":false},{"name":"海南新盈-荔香站","id":"917667248","area":"东莞大朗镇商圈片","firstDay":"20261023","monthDone":8522.0,"opDays":6.0,"kpi":65.2636152303,"diff":0.9983696296682063,"score":65.15721136828293,"warAvg":0.0,"war20p":84.58981675890047,"ok":false},{"name":"大连新盈-黄河路站","id":"917559170","area":"大连沙河口区西安路商圈片","firstDay":"20260401","monthDone":9295.0,"opDays":6.0,"kpi":64.694061461,"diff":1.0006759979342275,"score":64.73779451290443,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"大连新盈-亿合城站","id":"917559524","area":"大连甘井子区华南商圈片","firstDay":"20260401","monthDone":8050.0,"opDays":6.0,"kpi":55.5002014416,"diff":1.0005707712305478,"score":55.53187935987247,"warAvg":0.0,"war20p":78.30155187981686,"ok":true},{"name":"呼市新盈-五里营站","id":"917559599","area":"呼和浩特玉泉区五里营商圈片","firstDay":"20260401","monthDone":6091.0,"opDays":6.0,"kpi":46.818586709,"diff":1.0004201403113449,"score":46.83825708459665,"warAvg":0.0,"war20p":78.30155187981686,"ok":false}],"okCount":44,"n":50};
+
+(function(){
+ const E=EVAL||{}, arr=(E.stations||[]).slice().sort((a,b)=>(b.score||0)-(a.score||0)), sub=E.sub||{};
+ const f2=x=>(x==null||isNaN(x))?'—':(+x).toFixed(2);
+ const f3=x=>(x==null||isNaN(x))?'—':(+x).toFixed(3);
+ const fmp=x=>(x==null||isNaN(x))?'—':(+x).toLocaleString('zh-CN',{maximumFractionDigits:0});
+ const f1p=x=>(x==null||isNaN(x))?'—':(+x).toLocaleString('zh-CN',{minimumFractionDigits:1,maximumFractionDigits:1});
+ const pct2s=x=>(x==null||isNaN(x))?'—':((+x)*100).toFixed(2)+'%';
+ const rf=x=>(x==null||+x===0)?'—':('第 '+(+x)+' 名');
+ const dfmt=d=>{d=String(d||'');return d.length===8?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):(d||'—')};
+ const mfmt=m=>{m=String(m||'');return m.length===6?m.slice(0,4)+'-'+m.slice(4):(m||'—')};
+ const avg=arr.length?arr.reduce((a,s)=>a+(s.score||0),0)/arr.length:null;
+ const okN=E.okCount||0, nn=E.n||arr.length;
+ const diff=sub.score!=null&&sub.warAvg!=null?sub.score-sub.warAvg:null;
+ const dcol=diff==null?'var(--mut)':(diff>=0?'var(--good)':'var(--bad)');
+ document.getElementById('cards').innerHTML=`
+  <div class="kpi warn"><div class="kv" style="color:#b07d28">${sub.grade||'—'}</div><div class="kl">子商评级（季度）</div></div>
+  <div class="kpi"><div class="kv">${f2(sub.score)}</div><div class="kl">子商评分（月度 ${sub.month||'—'}）</div></div>
+  <div class="kpi pur"><div class="kv">${sub.rank==null?'—':('#'+(+sub.rank))}</div><div class="kl">分班战区排名</div></div>
+  <div class="kpi ${diff==null?'mut':(diff>=0?'good':'bad')}"><div class="kv">${diff==null?'—':((diff>=0?'+':'')+diff.toFixed(2))}</div><div class="kl">较战区均值（${f2(sub.warAvg)}）</div></div>
+  <div class="kpi good"><div class="kv">${okN}<span class="unit">/${nn}</span></div><div class="kl">站点组达标数</div></div>
+  <div class="kpi mut"><div class="kv" style="font-size:19px">${E.asof||'—'}</div><div class="kl">数据日期（平台最新）</div></div>`;
+ (function(){
+  if(!sub.grade){document.getElementById('subBlock').innerHTML='<div class="hint">本期子商评价数据未拉取（可在下次刷新时重试）。</div>';return;}
+  const dims=[
+   {n:'履约质量得分',v:sub.quality,r:sub.qualityRank,d:2},
+   {n:'存量贡献得分',v:sub.stock,r:sub.stockRank,d:3},
+   {n:'增量贡献得分',v:sub.inc,r:sub.incRank,d:3},
+   {n:'安全生产得分',v:sub.safetyProd,r:sub.safetyProdRank,d:0}
+  ];
+  const safety=[['安全尽职',sub.safetyDuty,sub.safetyDutyRank],['交安违规治理',sub.traffic,sub.trafficRank],['工单处置',sub.ticket,sub.ticketRank],['安全合规',sub.safetyComp,sub.safetyCompRank],['风险治理',sub.risk,sub.riskRank],['应急处置',sub.emergency,sub.emergencyRank]];
+  const raw=sub.raw||[], half=Math.ceil(raw.length/2);
+  let rows='';
+  for(let i=0;i<half;i++){
+   const a=raw[i]||{}, b=raw[i+half]||{};
+   rows+=`<tr><td class="k">${a.k||''}</td><td class="v">${a.v==null?'—':a.v}</td><td class="k">${b.k||''}</td><td class="v">${b.v==null?'—':b.v}</td></tr>`;
+  }
+  const pts=[['后10%',sub.pBottom10],['后20%',sub.p20],['后30%',sub.p30],['战区均值',sub.warAvg],['前10%',sub.p10]];
+  const nums=pts.map(p=>p[1]).filter(v=>v!=null).concat(sub.score!=null?[sub.score]:[]);
+  let dist='';
+  if(nums.length>=2){
+   const lo=Math.floor(Math.min.apply(null,nums)-1), hi=Math.ceil(Math.max.apply(null,nums)+1);
+   const W=900,H=74,L=30,R=30,Tp=34,X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+   let g=`<line x1="${L}" y1="${Tp}" x2="${W-R}" y2="${Tp}" stroke="#dbe6ee" stroke-width="2"/>`;
+   pts.forEach(p=>{if(p[1]==null)return;const x=X(p[1]).toFixed(1);
+    g+=`<line x1="${x}" y1="${Tp-5}" x2="${x}" y2="${Tp+5}" stroke="#b9c8d4"/>`;
+    g+=`<text x="${x}" y="${Tp+20}" text-anchor="middle" font-size="10" fill="#8a9aa6">${p[0]}</text>`;
+    g+=`<text x="${x}" y="${Tp+33}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64747f">${(+p[1]).toFixed(2)}</text>`;
+   });
+   if(sub.score!=null){const x=X(sub.score).toFixed(1);
+    g+=`<circle cx="${x}" cy="${Tp}" r="7" fill="#0d4a80" stroke="#fff" stroke-width="2"/>`;
+    g+=`<text x="${x}" y="${Tp-14}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d4a80">本商 ${(+sub.score).toFixed(2)}</text>`;
+   }
+   g+=`<text x="${L}" y="${H-2}" font-size="10" fill="#9aa7ab">${lo}</text><text x="${W-R}" y="${H-2}" text-anchor="end" font-size="10" fill="#9aa7ab">${hi}</text>`;
+   dist=`<div class="subDist"><svg viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
+  }
+  document.getElementById('subBlock').innerHTML=`
+   <div class="subHero">
+     <div class="subGrade">${sub.grade}</div>
+     <div><div class="sv">${f2(sub.score)}</div><div class="sl">子商评分 · 月度 ${sub.month||'—'}（满分 100）</div></div>
+     <div class="subPill">分班战区排名 <b>${rf(sub.rank)}</b></div>
+     <div class="subPill">较战区均值 <b style="color:${dcol}">${diff==null?'—':((diff>=0?'+':'')+diff.toFixed(2))}</b></div>
+     <div class="subPill">评级周期 <b>${sub.period||'—'}</b></div>
+   </div>
+   <div class="subFacts">
+     <div><span class="lbl">子商</span><b>${sub.subName||'—'}</b>（${sub.subId||'—'}）</div>
+     <div><span class="lbl">整商</span><b>${sub.wholeName||'—'}</b>（${sub.wholeId||'—'}）</div>
+     <div><span class="lbl">城市 / 战区</span><b>${sub.city||'—'}</b> / ${sub.warZone||'—'}</div>
+     <div><span class="lbl">分班</span><b>${sub.shift||'—'}</b>　<span class="lbl">入驻</span>${dfmt(sub.joinDate)}</div>
+     <div><span class="lbl">数据日期</span><b>${sub.asof||E.asof||'—'}</b>　<span class="lbl">数据月份</span>${sub.month||'—'}</div>
+     <div><span class="lbl">月完单</span><b>${fmp(sub.monthDone)}</b> 单　<span class="lbl">合理规模</span>${f1p(sub.scaleFit)}（${fmp(sub.scaleMin)}–${fmp(sub.scaleMax)}）</div>
+   </div>
+   ${dist}
+   <div class="subDims">${dims.map(x=>`<div class="subDim"><div class="dv">${x.v==null?'—':(+x.v).toFixed(x.d)}</div><div class="dl">${x.n}</div><div class="dr">分班战区 ${rf(x.r)}</div></div>`).join('')}</div>
+   <div class="subOps">
+     <div><b>难度单量占比</b>：期初 ${mfmt(sub.startMonth)} <b>${pct2s(sub.baseDiffShare)}</b> → 期末 ${mfmt(sub.endMonth)} <b>${pct2s(sub.endDiffShare)}</b>　｜　期末城市占比 <b>${pct2s(sub.endCityDiffShare)}</b></div>
+     <div><b>安全合规</b>：${safety.map(x=>`${x[0]} <b>${x[1]==null?'—':(+x[1]).toFixed(0)}</b>（${rf(x[2])}）`).join('　')}　｜　退出站点组 <b>${fmp(sub.exitStations)}</b> · 退出扣分 <b>${sub.exitDeduct==null?'—':(+sub.exitDeduct).toFixed(0)}</b></div>
+   </div>
+   <details class="subAll"><summary>查看全部 ${raw.length} 项指标明细</summary><div class="scroll"><table>${rows}</table></div></details>`;
+ })();
+ (function(){
+  const W=1000,rowH=30,Tp=26,Bt=34,L=96,R=196,H=Tp+arr.length*rowH+Bt;
+  const lo=50,hi=100, X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  let g='';
+  for(let v=lo;v<=hi+0.001;v+=10){const xx=X(v).toFixed(1);g+=`<line x1="${xx}" y1="${Tp}" x2="${xx}" y2="${H-Bt}" stroke="#eef2f3"/><text x="${xx}" y="${H-Bt+16}" text-anchor="middle" font-size="10.5" fill="#9aa7ab">${v}</text>`;}
+  const w20=arr.length?arr[0].war20p:null;
+  if(w20){const xw=X(w20).toFixed(1);g+=`<line x1="${xw}" y1="${Tp}" x2="${xw}" y2="${H-Bt}" stroke="#cf3b2f" stroke-dasharray="5 3" stroke-width="1.2"/><text x="${(+xw+4).toFixed(1)}" y="${Tp-6}" font-size="10.5" fill="#cf3b2f">后20%分位 ${w20.toFixed(2)}</text>`;}
+  arr.forEach((s,i)=>{
+   const y=Tp+i*rowH+6,bh=rowH-13,col=s.ok?'#1f8a55':'#cf3b2f';
+   g+=`<text x="${L-8}" y="${y+bh-2}" text-anchor="end" font-size="12" fill="#17242d" font-weight="600">${s.name}</text>`;
+   const bw=Math.max(1,X(s.score)-L);
+   g+=`<rect x="${L}" y="${y}" width="${bw.toFixed(1)}" height="${bh}" rx="4" fill="${col}" opacity="0.85"><title>${s.name} 站点组评分 ${s.score.toFixed(2)}｜KPI得分 ${s.kpi.toFixed(2)}｜难度 ${s.diff.toFixed(3)}｜月完单 ${(s.monthDone||0).toLocaleString()}</title></rect>`;
+   if(bw>70){g+=`<text x="${(X(s.score)-7).toFixed(1)}" y="${y+bh-2}" text-anchor="end" font-size="11.5" font-weight="700" fill="#fff">${s.score.toFixed(2)}</text>`;}
+   else{g+=`<text x="${(X(s.score)+6).toFixed(1)}" y="${y+bh-2}" font-size="11.5" font-weight="700" fill="${col}">${s.score.toFixed(2)}</text>`;}
+   g+=`<text x="${W-R+8}" y="${y+bh-2}" font-size="11" fill="#64747f">KPI ${s.kpi.toFixed(1)} · <tspan fill="${col}" font-weight="700">${s.ok?'达标':'不达标'}</tspan></text>`;
+  });
+  document.getElementById('evalChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`;
+ })();
+ (function(){
+  let t='<thead><tr><th>排名</th><th>站点</th><th>商圈片</th><th>月完单</th><th>运营天数</th><th>站点组KPI得分</th><th>难度系数</th><th>站点组评分</th><th>较后20%分位</th><th>达标状态</th></tr></thead><tbody>';
+  arr.forEach((s,i)=>{
+   const d=(s.score!=null&&s.war20p!=null)?(s.score-s.war20p):null;
+   const dc=d==null?'#8a979b':(d>=0?'#1f8a55':'#cf3b2f');
+   const area=(s.area||'').replace(/^佛山/,'');
+   t+=`<tr><td class="c">${i+1}</td><td class="st">${s.name}</td><td class="c" style="text-align:left;color:#64747f">${area||'—'}</td>`
+    +`<td class="c">${s.monthDone==null?'—':s.monthDone.toLocaleString()}</td><td class="c">${s.opDays==null?'—':s.opDays}</td>`
+    +`<td class="c">${f2(s.kpi)}</td><td class="c">${f3(s.diff)}</td>`
+    +`<td class="c" style="font-weight:700;color:#0d4a80">${f2(s.score)}</td>`
+    +`<td class="c" style="color:${dc}">${d==null?'—':((d>0?'+':'')+d.toFixed(2))}</td>`
+    +`<td class="c"><span class="${s.ok?'ok':'no'}">${s.ok?'达标':'不达标'}</span></td></tr>`;
+  });
+  const sumDone=arr.reduce((a,s)=>a+(s.monthDone||0),0);
+  t+=`</tbody><tfoot><tr><td class="c">—</td><td class="st">合计 / 均值</td><td class="c">—</td><td class="c">${sumDone.toLocaleString()}</td><td class="c">—</td><td class="c">${f2(arr.length?arr.reduce((a,s)=>a+s.kpi,0)/arr.length:null)}</td><td class="c">—</td><td class="c">${f2(avg)}</td><td class="c">—</td><td class="c">${okN}/${nn} 达标</td></tr></tfoot>`;
+  document.getElementById('evalTbl').innerHTML=t;
+ })();
+})();
+</script><script>
+(function(){
+ var BOARD='eval';
+ var NAMES={today:'今日 T8 实时',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg){
+   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+   return req(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:BOARD})}).then(function(res){
+     if(res.s===409&&res.j&&res.j.job){
+      var jb=res.j.job.board;
+      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+      say('已有刷新任务，等待完成…');
+      poll(cfg,res.j.job.id);return;
+     }
+     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+     poll(cfg,res.j.id);
+    });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script></body></html>
