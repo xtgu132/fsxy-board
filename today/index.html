@@ -23,6 +23,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.copyimg{margin-left:auto;border:1px solid #d3e4f8;background:#f4f8fd;color:#0d4a80;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4}
+.copyimg:hover{background:#e7f0fb}
+.copyimg.done{background:#e6f6ec;border-color:#bfe3cc;color:#1c7a4a}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:12.5px;width:100%}
 th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -127,12 +130,21 @@ details.card[open] summary:before{transform:rotate(90deg)}
 <div id="stale" class="stalebar" style="display:none"></div>
 <div class="kpis" id="cards"></div>
 <div class="wrap">
-  <div class="card"><h3>今日站点 T8 达成矩阵 <span class="tag">站点 × 时段 · 含复合超时</span><span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="mtx"></table></div>
+  <div class="card"><h3>今日站点 T8 达成矩阵 <span class="tag">站点 × 时段 · 含复合超时</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyMtx" type="button">复制为图片</button></h3><div class="scroll"><table id="mtx"></table></div>
   <div class="hint">行＝站点，列＝全天与 11 个时段；格子为该站该段 T8 准时率，色块 ≥98% 绿、97–98% 浅绿、96–97% 黄、95–96% 橙、&lt;95% 红，— 表示该时段尚无完成单。首列固定，左右滑动看全部时段；完成单与未准时均按订单终态时间（trackingFinishAt）归段。全天准时率后两列为复合超时：单均复合超时＝Σ各超时单复合超时 ÷ T8 超时单数，单张按超出平台期望时长 X（秒）分层折算（X≤480→0；480&lt;X≤900→X−480；900&lt;X≤1800→420+(X−900)×1.5；X&gt;1800→1800+MIN(X−1800,5400)×4）；得分＝100 − 8 × max(0, 单均 − 5.0)，加权（/15）＝得分 × 15%。实时值为当日全量过程口径（含二呼/大店及非站点责任超时），官方 KPI 为月累计正常天口径（剔除二呼/大店等订单），两者数值不可直接对比，请以 KPI 板块月累计为准。</div></div>
 </div>
-<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 22:31","pAsOf":"2026-12-06 22:31","totals":{"done":15024,"late":374,"rate":97.51,"cot":6.91,"cotN":374},"stations":[{"n":"罗村","done":881,"late":24,"rate":97.28,"cot":7.48,"cn":24,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[90,3],[194,4],[86,3],[21,0]]},{"n":"官窑","done":500,"late":17,"rate":96.6,"cot":5.52,"cn":17,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[61,0],[114,5],[64,0],[9,1]]},{"n":"黄岐","done":4030,"late":109,"rate":97.3,"cot":8.0,"cn":109,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[474,15],[726,24],[392,8],[121,3]]},{"n":"洲村","done":583,"late":37,"rate":93.65,"cot":7.94,"cn":37,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[87,6],[143,3],[53,5],[15,0]]},{"n":"新城","done":1867,"late":44,"rate":97.64,"cot":5.18,"cn":44,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[192,5],[350,5],[206,4],[45,1]]},{"n":"九江","done":765,"late":14,"rate":98.17,"cot":4.59,"cn":14,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[112,2],[145,3],[73,0],[15,0]]},{"n":"嘉州","done":1178,"late":28,"rate":97.62,"cot":6.05,"cn":28,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[132,2],[248,7],[146,4],[30,2]]},{"n":"祥瑞","done":466,"late":8,"rate":98.28,"cot":10.08,"cn":8,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[51,0],[96,0],[46,1],[9,0]]},{"n":"杏坛","done":2213,"late":37,"rate":98.33,"cot":7.72,"cn":37,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[211,4],[386,6],[246,1],[73,4]]},{"n":"和顺","done":537,"late":13,"rate":97.58,"cot":9.76,"cn":13,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[66,1],[129,2],[58,0],[12,0]]},{"n":"龙江","done":1162,"late":18,"rate":98.45,"cot":5.16,"cn":18,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[103,2],[191,2],[134,2],[26,0]]},{"n":"勒流","done":842,"late":25,"rate":97.03,"cot":3.81,"cn":25,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[90,3],[189,7],[115,2],[27,0]]}],"periods":[{"n":"凌晨1","hm":"00:00–02:00","done":882,"late":45,"rate":94.9},{"n":"凌晨2","hm":"02:00–04:00","done":226,"late":9,"rate":96.02},{"n":"凌晨3","hm":"04:00–06:00","done":168,"late":0,"rate":100.0},{"n":"早餐1","hm":"06:00–08:00","done":220,"late":3,"rate":98.64},{"n":"早餐2","hm":"08:00–10:30","done":868,"late":14,"rate":98.39},{"n":"午高峰","hm":"10:30–13:30","done":4040,"late":104,"rate":97.43},{"n":"下午茶1","hm":"13:30–15:30","done":2018,"late":47,"rate":97.67},{"n":"下午茶2","hm":"15:30–17:30","done":1669,"late":43,"rate":97.42},{"n":"晚高峰","hm":"17:30–20:00","done":2911,"late":68,"rate":97.66},{"n":"夜宵1","hm":"20:00–22:00","done":1619,"late":30,"rate":98.15},{"n":"夜宵2","hm":"22:00–24:00","done":403,"late":11,"rate":97.27}],"staleMin":8,"staleText":"8 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 22:31"},"okN":4,"n":12,"st":[{"n":"龙江","done":1162,"late":18,"rate":98.45,"cot":5.16,"cn":18,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[103,2],[191,2],[134,2],[26,0]]},{"n":"杏坛","done":2213,"late":37,"rate":98.33,"cot":7.72,"cn":37,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[211,4],[386,6],[246,1],[73,4]]},{"n":"祥瑞","done":466,"late":8,"rate":98.28,"cot":10.08,"cn":8,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[51,0],[96,0],[46,1],[9,0]]},{"n":"九江","done":765,"late":14,"rate":98.17,"cot":4.59,"cn":14,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[112,2],[145,3],[73,0],[15,0]]},{"n":"新城","done":1867,"late":44,"rate":97.64,"cot":5.18,"cn":44,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[192,5],[350,5],[206,4],[45,1]]},{"n":"嘉州","done":1178,"late":28,"rate":97.62,"cot":6.05,"cn":28,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[132,2],[248,7],[146,4],[30,2]]},{"n":"和顺","done":537,"late":13,"rate":97.58,"cot":9.76,"cn":13,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[66,1],[129,2],[58,0],[12,0]]},{"n":"黄岐","done":4030,"late":109,"rate":97.3,"cot":8.0,"cn":109,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[474,15],[726,24],[392,8],[121,3]]},{"n":"罗村","done":881,"late":24,"rate":97.28,"cot":7.48,"cn":24,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[90,3],[194,4],[86,3],[21,0]]},{"n":"勒流","done":842,"late":25,"rate":97.03,"cot":3.81,"cn":25,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[90,3],[189,7],[115,2],[27,0]]},{"n":"官窑","done":500,"late":17,"rate":96.6,"cot":5.52,"cn":17,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[61,0],[114,5],[64,0],[9,1]]},{"n":"洲村","done":583,"late":37,"rate":93.65,"cot":7.94,"cn":37,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[87,6],[143,3],[53,5],[15,0]]}]};
+<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 22:31","pAsOf":"2026-12-06 22:31","totals":{"done":15024,"late":374,"rate":97.51,"cot":6.91,"cotN":374},"stations":[{"n":"罗村","done":881,"late":24,"rate":97.28,"cot":7.48,"cn":24,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[90,3],[194,4],[86,3],[21,0]]},{"n":"官窑","done":500,"late":17,"rate":96.6,"cot":5.52,"cn":17,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[61,0],[114,5],[64,0],[9,1]]},{"n":"黄岐","done":4030,"late":109,"rate":97.3,"cot":8.0,"cn":109,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[474,15],[726,24],[392,8],[121,3]]},{"n":"洲村","done":583,"late":37,"rate":93.65,"cot":7.94,"cn":37,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[87,6],[143,3],[53,5],[15,0]]},{"n":"新城","done":1867,"late":44,"rate":97.64,"cot":5.18,"cn":44,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[192,5],[350,5],[206,4],[45,1]]},{"n":"九江","done":765,"late":14,"rate":98.17,"cot":4.59,"cn":14,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[112,2],[145,3],[73,0],[15,0]]},{"n":"嘉州","done":1178,"late":28,"rate":97.62,"cot":6.05,"cn":28,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[132,2],[248,7],[146,4],[30,2]]},{"n":"祥瑞","done":466,"late":8,"rate":98.28,"cot":10.08,"cn":8,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[51,0],[96,0],[46,1],[9,0]]},{"n":"杏坛","done":2213,"late":37,"rate":98.33,"cot":7.72,"cn":37,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[211,4],[386,6],[246,1],[73,4]]},{"n":"和顺","done":537,"late":13,"rate":97.58,"cot":9.76,"cn":13,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[66,1],[129,2],[58,0],[12,0]]},{"n":"龙江","done":1162,"late":18,"rate":98.45,"cot":5.16,"cn":18,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[103,2],[191,2],[134,2],[26,0]]},{"n":"勒流","done":842,"late":25,"rate":97.03,"cot":3.81,"cn":25,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[90,3],[189,7],[115,2],[27,0]]}],"periods":[{"n":"凌晨1","hm":"00:00–02:00","done":882,"late":45,"rate":94.9},{"n":"凌晨2","hm":"02:00–04:00","done":226,"late":9,"rate":96.02},{"n":"凌晨3","hm":"04:00–06:00","done":168,"late":0,"rate":100.0},{"n":"早餐1","hm":"06:00–08:00","done":220,"late":3,"rate":98.64},{"n":"早餐2","hm":"08:00–10:30","done":868,"late":14,"rate":98.39},{"n":"午高峰","hm":"10:30–13:30","done":4040,"late":104,"rate":97.43},{"n":"下午茶1","hm":"13:30–15:30","done":2018,"late":47,"rate":97.67},{"n":"下午茶2","hm":"15:30–17:30","done":1669,"late":43,"rate":97.42},{"n":"晚高峰","hm":"17:30–20:00","done":2911,"late":68,"rate":97.66},{"n":"夜宵1","hm":"20:00–22:00","done":1619,"late":30,"rate":98.15},{"n":"夜宵2","hm":"22:00–24:00","done":403,"late":11,"rate":97.27}],"staleMin":17,"staleText":"17 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 22:31"},"okN":4,"n":12,"st":[{"n":"龙江","done":1162,"late":18,"rate":98.45,"cot":5.16,"cn":18,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[103,2],[191,2],[134,2],[26,0]]},{"n":"杏坛","done":2213,"late":37,"rate":98.33,"cot":7.72,"cn":37,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[211,4],[386,6],[246,1],[73,4]]},{"n":"祥瑞","done":466,"late":8,"rate":98.28,"cot":10.08,"cn":8,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[51,0],[96,0],[46,1],[9,0]]},{"n":"九江","done":765,"late":14,"rate":98.17,"cot":4.59,"cn":14,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[112,2],[145,3],[73,0],[15,0]]},{"n":"新城","done":1867,"late":44,"rate":97.64,"cot":5.18,"cn":44,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[192,5],[350,5],[206,4],[45,1]]},{"n":"嘉州","done":1178,"late":28,"rate":97.62,"cot":6.05,"cn":28,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[132,2],[248,7],[146,4],[30,2]]},{"n":"和顺","done":537,"late":13,"rate":97.58,"cot":9.76,"cn":13,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[66,1],[129,2],[58,0],[12,0]]},{"n":"黄岐","done":4030,"late":109,"rate":97.3,"cot":8.0,"cn":109,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[474,15],[726,24],[392,8],[121,3]]},{"n":"罗村","done":881,"late":24,"rate":97.28,"cot":7.48,"cn":24,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[90,3],[194,4],[86,3],[21,0]]},{"n":"勒流","done":842,"late":25,"rate":97.03,"cot":3.81,"cn":25,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[90,3],[189,7],[115,2],[27,0]]},{"n":"官窑","done":500,"late":17,"rate":96.6,"cot":5.52,"cn":17,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[61,0],[114,5],[64,0],[9,1]]},{"n":"洲村","done":583,"late":37,"rate":93.65,"cot":7.94,"cn":37,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[87,6],[143,3],[53,5],[15,0]]}]};
 
 const TT=D.totals;
+function fsWtBg(v,lo,hi){
+ const t=(hi>lo)?Math.max(0,Math.min(1,(v-lo)/(hi-lo))):0.5;
+ const st=[[255,199,206],[255,235,156],[198,239,206]];
+ let a,b,u;
+ if(t<=0.5){a=st[0];b=st[1];u=t*2;}else{a=st[1];b=st[2];u=(t-0.5)*2;}
+ return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*u);}).join(',')+')';
+}
+function fsHeat(r){return r>=98?'#d8f0e2':r>=97?'#e7f4ea':r>=96?'#fdf3cf':r>=95?'#fde3c8':'#f9d2d2';}
+function fsHtxt(r){return r>=98?'#1c7a4a':r>=97?'#4f7d3f':r>=96?'#8a6d1f':r>=95?'#a25a1c':'#a13030';}
 document.getElementById('asof').textContent=D.asof;
 document.getElementById('liveDate').textContent=D.date;
 if(D.stale){
@@ -159,16 +171,23 @@ document.getElementById('cards').innerHTML=`
  if(!P.length)return;
  const heat=r=>r>=98?'#d8f0e2':r>=97?'#e7f4ea':r>=96?'#fdf3cf':r>=95?'#fde3c8':'#f9d2d2';
  const htxt=r=>r>=98?'#1c7a4a':r>=97?'#4f7d3f':r>=96?'#8a6d1f':r>=95?'#a25a1c':'#a13030';
+ const wvals=a.map(s=>{
+  const v=(typeof s.cot==='number')?s.cot:null;
+  return v==null?null:Math.max(0,Math.min(100,100-8*Math.max(0,v-5)))*0.15;
+ }).filter(v=>v!=null);
+ const wlo=wvals.length?Math.min.apply(null,wvals):0;
+ const whi=wvals.length?Math.max.apply(null,wvals):15;
  let t='<thead><tr><th rowspan="2" class="stk">站点</th><th colspan="5">全天</th><th colspan="'+P.length+'">分时段准点</th></tr>'
   +'<tr><th>完单</th><th>超时单</th><th>准时率</th><th>单均复合超时（分钟）</th><th>加权（/15）</th>'+P.map(p=>`<th>${p.n}</th>`).join('')+'</tr></thead><tbody>';
  a.forEach(s=>{
   const ok=s.rate>=98;
   const sv=(typeof s.cot==='number')?s.cot:null;
   const sc=(sv==null)?null:Math.max(0,Math.min(100,100-8*Math.max(0,sv-5)));
+  const wv=(sc==null)?null:sc*0.15;
   t+=`<tr><td class="st stk">${s.n}</td><td class="c">${s.done.toLocaleString()}</td><td class="c">${s.late}</td>`
    +`<td class="c" style="font-weight:700;color:${ok?'var(--good)':'var(--bad)'}">${s.rate.toFixed(2)}%</td>`
    +`<td class="c">${s.late&&sv!=null?sv.toFixed(2):'—'}</td>`
-   +`<td class="c">${sc==null?'—':(sc*0.15).toFixed(2)}</td>`;
+   +`<td class="c" style="background:${wv==null?'':fsWtBg(wv,wlo,whi)};font-weight:700" title="复合超时得分 ${sc==null?'—':sc.toFixed(1)}">${wv==null?'—':wv.toFixed(2)}</td>`;
   const pp=s.p||[];
   P.forEach((p,i)=>{
    const v=pp[i];
@@ -189,6 +208,122 @@ document.getElementById('cards').innerHTML=`
  });
  t+='</tr></tfoot>';
  document.getElementById('mtx').innerHTML=t;
+})();
+function fsDrawMtx(){
+ const a=D.st||[],P=D.periods||[];
+ if(!a.length||!P.length)return null;
+ const S=2,pad=22;
+ const cw=[86,76,64,78,150,92].concat(P.map(function(){return 72;}));
+ const tw=cw.reduce(function(x,y){return x+y;},0);
+ const hh1=32,hh2=28,rh=30,fh=30,top=20,th=26,sh=18,gap=10,note=30;
+ const W=tw+pad*2;
+ const H=top+th+sh+gap+hh1+hh2+rh*a.length+fh+note+16;
+ const cvs=document.createElement('canvas');
+ cvs.width=W*S;cvs.height=H*S;
+ const ctx=cvs.getContext('2d');
+ ctx.scale(S,S);
+ const F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+ ctx.textBaseline='middle';
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+ ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
+ ctx.fillText('今日站点 T8 达成矩阵（含复合超时）',pad,top+th/2+1);
+ ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
+ ctx.fillText('佛山 12 站 · 数据截点 '+D.asof+' · T8 准时率目标 98% · 加权（/15）色阶：红低绿高',pad,top+th+sh/2);
+ const xs=[pad];
+ cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
+ const y0=top+th+sh+gap;
+ const wvals=a.map(function(s){
+  const v=(typeof s.cot==='number')?s.cot:null;
+  return v==null?null:Math.max(0,Math.min(100,100-8*Math.max(0,v-5)))*0.15;
+ }).filter(function(v){return v!=null;});
+ const wlo=wvals.length?Math.min.apply(null,wvals):0;
+ const whi=wvals.length?Math.max.apply(null,wvals):15;
+ function cell(x,y,w,h,txt,bg,color,font,align){
+  if(bg){ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);}
+  ctx.strokeStyle='#dfe6ec';ctx.lineWidth=1;ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  if(txt!=null){
+   ctx.fillStyle=color||'#33434c';ctx.font=font||('400 11.5px '+F);
+   ctx.textAlign=align||'center';
+   ctx.fillText(txt,align==='left'?x+8:x+w/2,y+h/2+0.5);
+  }
+ }
+ const HF='600 11.5px '+F, HC='#5b6b77';
+ ctx.fillStyle='#f2f6fa';ctx.fillRect(xs[0],y0,tw,hh1+hh2);
+ cell(xs[0],y0,cw[0],hh1+hh2,'站点','#f2f6fa',HC,HF);
+ cell(xs[1],y0,xs[6]-xs[1],hh1,'全天','#f2f6fa',HC,HF);
+ cell(xs[6],y0,xs[cw.length]-xs[6],hh1,'分时段准点（T8 准时率 %）','#f2f6fa',HC,HF);
+ const y1=y0+hh1;
+ ['完单','超时单','准时率','单均复合超时（分钟）','加权（/15）'].forEach(function(h,i){
+  cell(xs[1+i],y1,cw[1+i],hh2,h,'#f2f6fa',HC,HF);
+ });
+ P.forEach(function(p,i){cell(xs[6+i],y1,cw[6+i],hh2,p.n,'#f2f6fa',HC,'600 11px '+F);});
+ let y=y1+hh2;
+ a.forEach(function(s){
+  const ok=s.rate>=98;
+  cell(xs[0],y,cw[0],rh,s.n,null,'#33434c','600 11.5px '+F,'left');
+  cell(xs[1],y,cw[1],rh,s.done.toLocaleString());
+  cell(xs[2],y,cw[2],rh,String(s.late));
+  cell(xs[3],y,cw[3],rh,s.rate.toFixed(2)+'%',null,ok?'#1c7a4a':'#a13030','700 11.5px '+F);
+  const sv=(typeof s.cot==='number')?s.cot:null;
+  cell(xs[4],y,cw[4],rh,s.late&&sv!=null?sv.toFixed(2):'—');
+  const sc=(sv==null)?null:Math.max(0,Math.min(100,100-8*Math.max(0,sv-5)));
+  const wv=(sc==null)?null:sc*0.15;
+  cell(xs[5],y,cw[5],rh,wv==null?'—':wv.toFixed(2),wv==null?null:fsWtBg(wv,wlo,whi),'#33434c','700 11.5px '+F);
+  const pp=s.p||[];
+  P.forEach(function(p,i){
+   const v=pp[i];
+   if(!v||!v[0]){cell(xs[6+i],y,cw[6+i],rh,'—',null,'#c6ced3','400 11.5px '+F);return;}
+   const r=(v[0]-v[1])/v[0]*100;
+   cell(xs[6+i],y,cw[6+i],rh,r.toFixed(2),fsHeat(r),fsHtxt(r),'600 11px '+F);
+  });
+  y+=rh;
+ });
+ const tcv=(typeof TT.cot==='number')?TT.cot:null;
+ const tsc=(tcv==null)?null:Math.max(0,Math.min(100,100-8*Math.max(0,tcv-5)));
+ ctx.fillStyle='#f7fafc';ctx.fillRect(xs[0],y,tw,fh);
+ cell(xs[0],y,cw[0],fh,'合计','#f7fafc','#103e63','700 11.5px '+F,'left');
+ cell(xs[1],y,cw[1],fh,TT.done.toLocaleString(),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[2],y,cw[2],fh,String(TT.late),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[3],y,cw[3],fh,TT.rate.toFixed(2)+'%','#f7fafc',TT.rate>=98?'#1c7a4a':'#a13030','700 11.5px '+F);
+ cell(xs[4],y,cw[4],fh,TT.late&&tcv!=null?tcv.toFixed(2):'—','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[5],y,cw[5],fh,tsc==null?'—':(tsc*0.15).toFixed(2),'#f7fafc','#103e63','700 11.5px '+F);
+ P.forEach(function(p,i){
+  cell(xs[6+i],y,cw[6+i],fh,p.done?p.rate.toFixed(2):'—',p.done?fsHeat(p.rate):'#f7fafc',p.done?fsHtxt(p.rate):'#c6ced3','700 11px '+F);
+ });
+ y+=fh;
+ ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
+ ctx.fillText('口径：单均复合超时＝Σ分层复合超时÷T8超时单数；得分＝100−8×max(0,单均−5)；加权＝得分×15%。实时为当日全量过程口径，官方 KPI 以月累计为准。',pad,y+15);
+ return cvs;
+}
+function fsDownloadImg(blob,btn,old){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='今日T8达成矩阵_'+(D.date||'')+'.png';
+ document.body.appendChild(a);a.click();a.remove();
+ btn.textContent='已下载';btn.classList.add('done');
+ setTimeout(function(){btn.textContent=old;btn.classList.remove('done');URL.revokeObjectURL(a.href);},1800);
+}
+function fsCopyMtx(btn){
+ const old=btn.textContent;
+ let cvs=null;
+ try{cvs=fsDrawMtx();}catch(e){}
+ if(!cvs){btn.textContent='生成失败';setTimeout(function(){btn.textContent=old;},1500);return;}
+ cvs.toBlob(function(blob){
+  if(!blob){btn.textContent='生成失败';setTimeout(function(){btn.textContent=old;},1500);return;}
+  if(navigator.clipboard&&window.ClipboardItem){
+   navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+    btn.textContent='已复制';btn.classList.add('done');
+    setTimeout(function(){btn.textContent=old;btn.classList.remove('done');},1800);
+   },function(){fsDownloadImg(blob,btn,old);});
+  }else{
+   fsDownloadImg(blob,btn,old);
+  }
+ },'image/png');
+}
+(function(){
+ const b=document.getElementById('copyMtx');
+ if(b)b.addEventListener('click',function(){fsCopyMtx(b);});
 })();
 (function(){var n=new Date(),m=n.getMinutes(),s=n.getSeconds();var t=(m<5?5:(m<35?35:65));var w=(t-m)*60000-s*1000;setTimeout(function(){location.reload();},Math.max(w,10000));})();
 </script><script>
