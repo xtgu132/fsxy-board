@@ -31,6 +31,9 @@ tbody tr:hover{background:#f8fbfe}
 td.st{text-align:left;font-weight:700}
 td.c{font-variant-numeric:tabular-nums}
 tfoot td{background:#f7fafc;font-weight:700}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f2f6fa;z-index:3}
+#mtx tfoot td.stk{background:#f7fafc}
 .ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
 .hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
 .stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
@@ -130,10 +133,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="hint">按订单终态时间（trackingFinishAt）归段：完成单＝该时段配送成功单，未准时＝其中超平台期望送达时长 &gt;8 分钟的订单；数据截点之后的时段显示 —。与上方全天口径一致，仅作过程监控。</div></div>
   <div class="card"><h3>今日各站 T8 准时率 <span class="tag">按 T8 率降序</span><span class="swipe">左右滑动查看</span></h3><div id="chart"></div>
   <div class="hint">红色虚线＝98% 目标；绿色为今日达标站点，红色为未达标；条尾为约完成单量与未准时单量。数据每 30 分钟自动更新。</div></div>
-  <div class="card"><h3>今日站点 T8 达成明细</h3><div class="scroll"><table id="tbl"></table></div>
-  <div class="hint">今日完成单＝当日 00:00 至截点、按订单终态时间（trackingFinishAt）归日的配送成功单；未准时单＝其中超平台期望送达时长 &gt;480 秒的订单。与月累计官方日指标存在小幅口径差，仅作当日过程监控。</div></div>
+  <div class="card"><h3>今日站点 T8 达成矩阵 <span class="tag">站点 × 时段</span><span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="mtx"></table></div>
+  <div class="hint">行＝站点，列＝全天与 11 个时段；格子为该站该段 T8 准时率，色块 ≥98% 绿、97–98% 浅绿、96–97% 黄、95–96% 橙、&lt;95% 红，— 表示该时段尚无完成单。首列固定，左右滑动看全部时段；完成单与未准时均按订单终态时间（trackingFinishAt）归段。</div></div>
 </div>
-<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 15:47","totals":{"done":8638,"late":232,"rate":97.31},"stations":[{"n":"罗村","done":500,"late":14,"rate":97.2},{"n":"官窑","done":265,"late":11,"rate":95.85},{"n":"黄岐","done":2395,"late":63,"rate":97.37},{"n":"洲村","done":291,"late":24,"rate":91.75},{"n":"新城","done":1092,"late":30,"rate":97.25},{"n":"九江","done":427,"late":10,"rate":97.66},{"n":"嘉州","done":638,"late":13,"rate":97.96},{"n":"祥瑞","done":273,"late":7,"rate":97.44},{"n":"杏坛","done":1323,"late":23,"rate":98.26},{"n":"和顺","done":279,"late":10,"rate":96.42},{"n":"龙江","done":723,"late":14,"rate":98.06},{"n":"勒流","done":432,"late":13,"rate":96.99}],"periods":[{"n":"凌晨1","hm":"00:00–02:00","done":882,"late":45,"rate":94.9},{"n":"凌晨2","hm":"02:00–04:00","done":226,"late":9,"rate":96.02},{"n":"凌晨3","hm":"04:00–06:00","done":168,"late":0,"rate":100.0},{"n":"早餐1","hm":"06:00–08:00","done":220,"late":3,"rate":98.64},{"n":"早餐2","hm":"08:00–10:30","done":868,"late":14,"rate":98.39},{"n":"午高峰","hm":"10:30–13:30","done":4040,"late":104,"rate":97.43},{"n":"下午茶1","hm":"13:30–15:30","done":2018,"late":47,"rate":97.67},{"n":"下午茶2","hm":"15:30–17:30","done":235,"late":10,"rate":95.74},{"n":"晚高峰","hm":"17:30–20:00","done":0,"late":0,"rate":0},{"n":"夜宵1","hm":"20:00–22:00","done":0,"late":0,"rate":0},{"n":"夜宵2","hm":"22:00–24:00","done":0,"late":0,"rate":0}],"staleMin":0,"staleText":"0 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 15:25"},"okN":2,"n":12,"st":[{"n":"杏坛","done":1323,"late":23,"rate":98.26},{"n":"龙江","done":723,"late":14,"rate":98.06},{"n":"嘉州","done":638,"late":13,"rate":97.96},{"n":"九江","done":427,"late":10,"rate":97.66},{"n":"祥瑞","done":273,"late":7,"rate":97.44},{"n":"黄岐","done":2395,"late":63,"rate":97.37},{"n":"新城","done":1092,"late":30,"rate":97.25},{"n":"罗村","done":500,"late":14,"rate":97.2},{"n":"勒流","done":432,"late":13,"rate":96.99},{"n":"和顺","done":279,"late":10,"rate":96.42},{"n":"官窑","done":265,"late":11,"rate":95.85},{"n":"洲村","done":291,"late":24,"rate":91.75}]};
+<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 16:00","totals":{"done":8743,"late":237,"rate":97.29},"stations":[{"n":"罗村","done":504,"late":14,"rate":97.22,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[16,0],[0,0],[0,0],[0,0]]},{"n":"官窑","done":268,"late":11,"rate":95.9,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[16,0],[0,0],[0,0],[0,0]]},{"n":"黄岐","done":2435,"late":66,"rate":97.29,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[130,7],[0,0],[0,0],[0,0]]},{"n":"洲村","done":294,"late":24,"rate":91.84,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[11,1],[0,0],[0,0],[0,0]]},{"n":"新城","done":1102,"late":31,"rate":97.19,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[34,2],[0,0],[0,0],[0,0]]},{"n":"九江","done":433,"late":10,"rate":97.69,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[14,1],[0,0],[0,0],[0,0]]},{"n":"嘉州","done":644,"late":13,"rate":97.98,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[25,0],[0,0],[0,0],[0,0]]},{"n":"祥瑞","done":280,"late":7,"rate":97.5,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[17,0],[0,0],[0,0],[0,0]]},{"n":"杏坛","done":1336,"late":23,"rate":98.28,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[52,1],[0,0],[0,0],[0,0]]},{"n":"和顺","done":283,"late":10,"rate":96.47,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[15,0],[0,0],[0,0],[0,0]]},{"n":"龙江","done":729,"late":14,"rate":98.08,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[26,2],[0,0],[0,0],[0,0]]},{"n":"勒流","done":435,"late":14,"rate":96.78,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[18,1],[0,0],[0,0],[0,0]]}],"periods":[{"n":"凌晨1","hm":"00:00–02:00","done":882,"late":45,"rate":94.9},{"n":"凌晨2","hm":"02:00–04:00","done":226,"late":9,"rate":96.02},{"n":"凌晨3","hm":"04:00–06:00","done":168,"late":0,"rate":100.0},{"n":"早餐1","hm":"06:00–08:00","done":220,"late":3,"rate":98.64},{"n":"早餐2","hm":"08:00–10:30","done":868,"late":14,"rate":98.39},{"n":"午高峰","hm":"10:30–13:30","done":4040,"late":104,"rate":97.43},{"n":"下午茶1","hm":"13:30–15:30","done":2018,"late":47,"rate":97.67},{"n":"下午茶2","hm":"15:30–17:30","done":429,"late":15,"rate":96.5},{"n":"晚高峰","hm":"17:30–20:00","done":0,"late":0,"rate":0},{"n":"夜宵1","hm":"20:00–22:00","done":0,"late":0,"rate":0},{"n":"夜宵2","hm":"22:00–24:00","done":0,"late":0,"rate":0}],"staleMin":0,"staleText":"0 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 15:47"},"okN":2,"n":12,"st":[{"n":"杏坛","done":1336,"late":23,"rate":98.28,"p":[[86,1],[0,0],[0,0],[21,0],[139,0],[728,16],[323,5],[52,1],[0,0],[0,0],[0,0]]},{"n":"龙江","done":729,"late":14,"rate":98.08,"p":[[132,5],[46,1],[24,0],[16,0],[61,2],[305,4],[124,0],[26,2],[0,0],[0,0],[0,0]]},{"n":"嘉州","done":644,"late":13,"rate":97.98,"p":[[71,1],[0,0],[0,0],[0,0],[60,0],[333,7],[158,5],[25,0],[0,0],[0,0],[0,0]]},{"n":"九江","done":433,"late":10,"rate":97.69,"p":[[12,0],[0,0],[0,0],[12,0],[52,4],[227,5],[117,0],[14,1],[0,0],[0,0],[0,0]]},{"n":"祥瑞","done":280,"late":7,"rate":97.5,"p":[[1,0],[0,0],[0,0],[0,0],[40,0],[140,6],[83,1],[17,0],[0,0],[0,0],[0,0]]},{"n":"黄岐","done":2435,"late":66,"rate":97.29,"p":[[296,16],[84,2],[86,0],[67,1],[180,4],[979,20],[625,16],[130,7],[0,0],[0,0],[0,0]]},{"n":"罗村","done":504,"late":14,"rate":97.22,"p":[[37,3],[2,0],[0,0],[8,0],[71,2],[251,9],[121,0],[16,0],[0,0],[0,0],[0,0]]},{"n":"新城","done":1102,"late":31,"rate":97.19,"p":[[117,11],[89,6],[58,0],[56,1],[120,2],[465,6],[169,3],[34,2],[0,0],[0,0],[0,0]]},{"n":"勒流","done":435,"late":14,"rate":96.78,"p":[[35,1],[2,0],[0,0],[11,1],[52,0],[221,6],[100,5],[18,1],[0,0],[0,0],[0,0]]},{"n":"和顺","done":283,"late":10,"rate":96.47,"p":[[22,1],[1,0],[0,0],[11,0],[44,0],[116,5],[78,4],[15,0],[0,0],[0,0],[0,0]]},{"n":"官窑","done":268,"late":11,"rate":95.9,"p":[[46,3],[2,0],[0,0],[12,0],[17,0],[116,5],[59,3],[16,0],[0,0],[0,0],[0,0]]},{"n":"洲村","done":294,"late":24,"rate":91.84,"p":[[27,3],[0,0],[0,0],[6,0],[32,0],[159,15],[61,5],[11,1],[0,0],[0,0],[0,0]]}]};
 
 const TT=D.totals;
 document.getElementById('asof').textContent=D.asof;
@@ -179,18 +182,33 @@ document.getElementById('cards').innerHTML=`
  document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`;
 })();
 (function(){
- const a=D.st;
- let t='<thead><tr><th>站点</th><th>今日完成单</th><th>未准时单<br>(&gt;8分钟)</th><th>今日 T8 率</th><th>距 98% 目标</th><th>达标状态</th></tr></thead><tbody>';
+ const a=D.st,P=D.periods||[];
+ if(!P.length)return;
+ const heat=r=>r>=98?'#d8f0e2':r>=97?'#e7f4ea':r>=96?'#fdf3cf':r>=95?'#fde3c8':'#f9d2d2';
+ const htxt=r=>r>=98?'#1c7a4a':r>=97?'#4f7d3f':r>=96?'#8a6d1f':r>=95?'#a25a1c':'#a13030';
+ let t='<thead><tr><th rowspan="2" class="stk">站点</th><th colspan="3">全天</th><th colspan="'+P.length+'">分时段准点</th></tr>'
+  +'<tr><th>完单</th><th>超时单</th><th>准时率</th>'+P.map(p=>`<th>${p.n}</th>`).join('')+'</tr></thead><tbody>';
  a.forEach(s=>{
-  const ok=s.rate>=98,gc=ok?'var(--good)':'var(--bad)',gap=+(s.rate-98).toFixed(2);
-  t+=`<tr><td class="st">${s.n}</td><td class="c">${s.done.toLocaleString()}</td><td class="c">${s.late}</td>`
-   +`<td class="c" style="font-weight:700;color:${gc}">${s.rate.toFixed(2)}%</td>`
-   +`<td class="c" style="color:${gc}">${gap>=0?'+':''}${gap.toFixed(2)}pp</td>`
-   +`<td class="c"><span class="${ok?'ok':'no'}">${ok?'达标':'不达标'}</span></td></tr>`;
+  const ok=s.rate>=98;
+  t+=`<tr><td class="st stk">${s.n}</td><td class="c">${s.done.toLocaleString()}</td><td class="c">${s.late}</td>`
+   +`<td class="c" style="font-weight:700;color:${ok?'var(--good)':'var(--bad)'}">${s.rate.toFixed(2)}%</td>`;
+  const pp=s.p||[];
+  P.forEach((p,i)=>{
+   const v=pp[i];
+   if(!v||!v[0]){t+='<td class="c" style="color:#c6ced3">—</td>';return;}
+   const r=(v[0]-v[1])/v[0]*100;
+   t+=`<td class="c" style="background:${heat(r)};color:${htxt(r)};font-weight:600" title="${s.n} ${p.n}：完成 ${v[0]} · 未准时 ${v[1]}">${r.toFixed(2)}</td>`;
+  });
+  t+='</tr>';
  });
- const ga=+(TT.rate-98).toFixed(2);
- t+=`</tbody><tfoot><tr><td class="st">合计</td><td class="c">${TT.done.toLocaleString()}</td><td class="c">${TT.late}</td><td class="c">${TT.rate.toFixed(2)}%</td><td class="c" style="color:${ga>=0?'var(--good)':'var(--bad)'}">${ga>=0?'+':''}${ga.toFixed(2)}pp</td><td class="c">${D.okN}/${D.n} 达标</td></tr></tfoot>`;
- document.getElementById('tbl').innerHTML=t;
+ t+='</tbody><tfoot><tr><td class="st stk">合计</td>';
+ t+=`<td class="c">${TT.done.toLocaleString()}</td><td class="c">${TT.late}</td><td class="c" style="color:${TT.rate>=98?'var(--good)':'var(--bad)'}">${TT.rate.toFixed(2)}%</td>`;
+ P.forEach(p=>{
+  if(!p.done){t+='<td class="c" style="color:#c6ced3">—</td>';return;}
+  t+=`<td class="c" style="background:${heat(p.rate)};color:${htxt(p.rate)};font-weight:700">${p.rate.toFixed(2)}</td>`;
+ });
+ t+='</tr></tfoot>';
+ document.getElementById('mtx').innerHTML=t;
 })();
 (function(){
  const P=D.periods||[];
