@@ -124,12 +124,14 @@ details.card[open] summary:before{transform:rotate(90deg)}
 <div id="stale" class="stalebar" style="display:none"></div>
 <div class="kpis" id="cards"></div>
 <div class="wrap">
+  <div class="card" id="pcard" style="display:none"><h3>今日分时段 T8 达成 <span class="tag">首行＝全天汇总</span><span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="ptbl"></table></div>
+  <div class="hint">按订单终态时间（trackingFinishAt）归段：完成单＝该时段配送成功单，未准时＝其中超平台期望送达时长 &gt;8 分钟的订单；数据截点之后的时段显示 —。与上方全天口径一致，仅作过程监控。</div></div>
   <div class="card"><h3>今日各站 T8 准时率 <span class="tag">按 T8 率降序</span><span class="swipe">左右滑动查看</span></h3><div id="chart"></div>
   <div class="hint">红色虚线＝98% 目标；绿色为今日达标站点，红色为未达标；条尾为约完成单量与未准时单量。数据每 30 分钟自动更新。</div></div>
   <div class="card"><h3>今日站点 T8 达成明细</h3><div class="scroll"><table id="tbl"></table></div>
   <div class="hint">今日完成单＝当日 00:00 至截点、按订单终态时间（trackingFinishAt）归日的配送成功单；未准时单＝其中超平台期望送达时长 &gt;480 秒的订单。与月累计官方日指标存在小幅口径差，仅作当日过程监控。</div></div>
 </div>
-<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 15:02","totals":{"done":7995,"late":211,"rate":97.36},"stations":[{"n":"罗村","done":457,"late":14,"rate":96.94},{"n":"官窑","done":239,"late":10,"rate":95.82},{"n":"黄岐","done":2181,"late":52,"rate":97.62},{"n":"洲村","done":274,"late":22,"rate":91.97},{"n":"新城","done":1044,"late":29,"rate":97.22},{"n":"九江","done":387,"late":9,"rate":97.67},{"n":"嘉州","done":590,"late":13,"rate":97.8},{"n":"祥瑞","done":253,"late":7,"rate":97.23},{"n":"杏坛","done":1225,"late":21,"rate":98.29},{"n":"和顺","done":260,"late":9,"rate":96.54},{"n":"龙江","done":682,"late":12,"rate":98.24},{"n":"勒流","done":403,"late":13,"rate":96.77}],"staleMin":0,"staleText":"0 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 14:32"},"okN":2,"n":12,"st":[{"n":"杏坛","done":1225,"late":21,"rate":98.29},{"n":"龙江","done":682,"late":12,"rate":98.24},{"n":"嘉州","done":590,"late":13,"rate":97.8},{"n":"九江","done":387,"late":9,"rate":97.67},{"n":"黄岐","done":2181,"late":52,"rate":97.62},{"n":"祥瑞","done":253,"late":7,"rate":97.23},{"n":"新城","done":1044,"late":29,"rate":97.22},{"n":"罗村","done":457,"late":14,"rate":96.94},{"n":"勒流","done":403,"late":13,"rate":96.77},{"n":"和顺","done":260,"late":9,"rate":96.54},{"n":"官窑","done":239,"late":10,"rate":95.82},{"n":"洲村","done":274,"late":22,"rate":91.97}]};
+<script>const D={"city":"佛山","date":"2026-12-06","asof":"2026-12-06 15:25","totals":{"done":8353,"late":221,"rate":97.35},"stations":[{"n":"罗村","done":484,"late":14,"rate":97.11},{"n":"官窑","done":251,"late":11,"rate":95.62},{"n":"黄岐","done":2284,"late":58,"rate":97.46},{"n":"洲村","done":284,"late":23,"rate":91.9},{"n":"新城","done":1072,"late":29,"rate":97.29},{"n":"九江","done":416,"late":9,"rate":97.84},{"n":"嘉州","done":617,"late":13,"rate":97.89},{"n":"祥瑞","done":262,"late":7,"rate":97.33},{"n":"杏坛","done":1289,"late":22,"rate":98.29},{"n":"和顺","done":270,"late":10,"rate":96.3},{"n":"龙江","done":705,"late":12,"rate":98.3},{"n":"勒流","done":419,"late":13,"rate":96.9}],"periods":[{"n":"凌晨1","hm":"00:00–02:00","done":882,"late":45,"rate":94.9},{"n":"凌晨2","hm":"02:00–04:00","done":226,"late":9,"rate":96.02},{"n":"凌晨3","hm":"04:00–06:00","done":168,"late":0,"rate":100.0},{"n":"早餐1","hm":"06:00–08:00","done":220,"late":3,"rate":98.64},{"n":"早餐2","hm":"08:00–10:30","done":868,"late":14,"rate":98.39},{"n":"午高峰","hm":"10:30–13:30","done":4040,"late":104,"rate":97.43},{"n":"下午茶1","hm":"13:30–15:30","done":1963,"late":46,"rate":97.66},{"n":"下午茶2","hm":"15:30–17:30","done":0,"late":0,"rate":0},{"n":"晚高峰","hm":"17:30–20:00","done":0,"late":0,"rate":0},{"n":"夜宵1","hm":"20:00–22:00","done":0,"late":0,"rate":0},{"n":"夜宵2","hm":"22:00–24:00","done":0,"late":0,"rate":0}],"staleMin":0,"staleText":"0 分钟","stale":false,"status":{"result":"ok","reason":"","identity":"张平 / 佛山新盈-嘉州站_新专送 / org 31031532 / team 917581376","ts":"2026-12-06 15:02"},"okN":2,"n":12,"st":[{"n":"龙江","done":705,"late":12,"rate":98.3},{"n":"杏坛","done":1289,"late":22,"rate":98.29},{"n":"嘉州","done":617,"late":13,"rate":97.89},{"n":"九江","done":416,"late":9,"rate":97.84},{"n":"黄岐","done":2284,"late":58,"rate":97.46},{"n":"祥瑞","done":262,"late":7,"rate":97.33},{"n":"新城","done":1072,"late":29,"rate":97.29},{"n":"罗村","done":484,"late":14,"rate":97.11},{"n":"勒流","done":419,"late":13,"rate":96.9},{"n":"和顺","done":270,"late":10,"rate":96.3},{"n":"官窑","done":251,"late":11,"rate":95.62},{"n":"洲村","done":284,"late":23,"rate":91.9}]};
 
 const TT=D.totals;
 document.getElementById('asof').textContent=D.asof;
@@ -187,6 +189,22 @@ document.getElementById('cards').innerHTML=`
  const ga=+(TT.rate-98).toFixed(2);
  t+=`</tbody><tfoot><tr><td class="st">合计</td><td class="c">${TT.done.toLocaleString()}</td><td class="c">${TT.late}</td><td class="c">${TT.rate.toFixed(2)}%</td><td class="c" style="color:${ga>=0?'var(--good)':'var(--bad)'}">${ga>=0?'+':''}${ga.toFixed(2)}pp</td><td class="c">${D.okN}/${D.n} 达标</td></tr></tfoot>`;
  document.getElementById('tbl').innerHTML=t;
+})();
+(function(){
+ const P=D.periods||[];
+ if(!P.length)return;
+ document.getElementById('pcard').style.display='';
+ const ga=+(TT.rate-98).toFixed(2);
+ let t='<thead><tr><th>时段</th><th>完成单</th><th>未准时单<br>(&gt;8分钟)</th><th>T8 达成率</th><th>距 98% 目标</th></tr></thead><tbody>';
+ t+=`<tr style="background:#eef5fb;font-weight:700"><td class="st">全天汇总</td><td class="c">${TT.done.toLocaleString()}</td><td class="c">${TT.late}</td><td class="c" style="color:${TT.rate>=98?'var(--good)':'var(--bad)'}">${TT.rate.toFixed(2)}%</td><td class="c" style="color:${ga>=0?'var(--good)':'var(--bad)'}">${ga>=0?'+':''}${ga.toFixed(2)}pp</td></tr>`;
+ P.forEach(p=>{
+  const lab=`${p.n}<span style="color:#9aa7ab;font-weight:400;font-size:10.5px;margin-left:4px">${p.hm||''}</span>`;
+  if(!p.done){t+=`<tr><td class="st">${lab}</td><td class="c" style="color:#b7c2c7">—</td><td class="c" style="color:#b7c2c7">—</td><td class="c" style="color:#b7c2c7">—</td><td class="c" style="color:#b7c2c7">—</td></tr>`;return;}
+  const ok=p.rate>=98,gc=ok?'var(--good)':'var(--bad)',gap=+(p.rate-98).toFixed(2);
+  t+=`<tr><td class="st">${lab}</td><td class="c">${p.done.toLocaleString()}</td><td class="c">${p.late}</td><td class="c" style="font-weight:700;color:${gc}">${p.rate.toFixed(2)}%</td><td class="c" style="color:${gc}">${gap>=0?'+':''}${gap.toFixed(2)}pp</td></tr>`;
+ });
+ t+='</tbody>';
+ document.getElementById('ptbl').innerHTML=t;
 })();
 (function(){var n=new Date(),m=n.getMinutes(),s=n.getSeconds();var t=(m<5?5:(m<35?35:65));var w=(t-m)*60000-s*1000;setTimeout(function(){location.reload();},Math.max(w,10000));})();
 </script><script>
