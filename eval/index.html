@@ -36,16 +36,6 @@ tfoot td{background:#f7fafc;font-weight:700}
 #mtx tfoot td.stk{background:#f7fafc}
 .ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
 .hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
-.cotGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 4px}
-.cotItem{border:1px solid var(--line);border-radius:12px;padding:13px 16px 11px;background:#fbfdfe;position:relative;overflow:hidden}
-.cotItem:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#cfdae4}
-.cotItem.good:before{background:var(--good)}.cotItem.bad:before{background:var(--bad)}.cotItem.pur:before{background:var(--pur)}
-.cotItem .cv{font-size:30px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.1}
-.cotItem .cv .cu{font-size:12px;color:var(--mut);font-weight:600;margin-left:3px}
-.cotItem .cl{font-size:11.5px;color:var(--mut);margin-top:5px}
-.cotItem .cs{font-size:10.5px;margin-top:3px;color:#8a99a3}
-.cotItem.good .cs{color:var(--good)}.cotItem.bad .cs{color:var(--bad)}
-.cotTbl{margin-top:12px}
 .stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
 .stalebar b{color:#8e1f14}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
@@ -113,11 +103,6 @@ details.card[open] summary:before{transform:rotate(90deg)}
  .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
  .subAll td.k{width:26%}.subAll td.v{width:24%}
  .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
- .cotGrid{grid-template-columns:1fr;gap:8px}
- .cotItem{padding:10px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
- .cotItem .cv{font-size:22px}
- .cotItem .cl{margin-top:0}
- .cotItem .cs{margin-top:0;margin-left:auto}
  #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
  #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
 }
