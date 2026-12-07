@@ -1,1 +1,1 @@
-https://website-alex-blair-incentive.trycloudflare.com
+https://api.trycloudflare.com
