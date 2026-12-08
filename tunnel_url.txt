@@ -1,1 +1,1 @@
-https://wishing-ctrl-remainder-contacting.trycloudflare.com
+https://api.trycloudflare.com
