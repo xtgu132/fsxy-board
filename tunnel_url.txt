@@ -1,1 +1,1 @@
-https://ceo-hardly-reception-compete.trycloudflare.com
+https://api.trycloudflare.com
