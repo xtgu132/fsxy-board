@@ -1,1 +1,1 @@
-https://habitat-webster-aspect-overcome.trycloudflare.com
+https://api.trycloudflare.com
