@@ -1,1 +1,1 @@
-https://foam-staying-collect-solid.trycloudflare.com
+https://api.trycloudflare.com
