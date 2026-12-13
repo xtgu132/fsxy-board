@@ -1,1 +1,1 @@
-https://mtv-style-implementing-eric.trycloudflare.com
+https://api.trycloudflare.com
