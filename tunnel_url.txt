@@ -1,1 +1,1 @@
-https://especially-dated-corporate-volume.trycloudflare.com
+https://api.trycloudflare.com
