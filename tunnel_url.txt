@@ -1,1 +1,1 @@
-https://api.trycloudflare.com
+https://distributors-appointment-eur-vertex.trycloudflare.com
