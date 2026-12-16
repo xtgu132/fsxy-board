@@ -1,1 +1,1 @@
-https://big-communication-distinguished-scsi.trycloudflare.com
+https://api.trycloudflare.com
