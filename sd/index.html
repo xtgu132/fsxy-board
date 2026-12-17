@@ -363,13 +363,19 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
   st.forEach(function(s){var r=T1.rows[s.name];if(!r||!r.rates)return;var fc=0,sc=0,scores=r.rates.map(function(v,i){var full=(COEF[i]!=null?COEF[i]:0),got=(v==null||v>=LINE)?full:0;if(v!=null&&v<LINE)fc++;sc+=got;return Math.round(got*100)/100;});t1.push({name:s.name,rates:r.rates,eff:r.eff,plan:r.plan,fails:fc,scores:scores,dayScore:Math.round(sc*100)/100});});
   t1.sort(function(a,b){return b.fails-a.fails;});
   if(!t1.length){if(el)el.innerHTML='<div class="hint">T-1 明细数据未生成</div>';return;}
-  var cw=66,rh=30,L=88,Tp=32,BW=176;
-  var W=L+ORD.length*cw+BW,H=Tp+t1.length*rh+8;
   var sfmt=function(x){var z=Math.round(x*100)/100;return (z%1===0)?String(z):z.toFixed(1);};
+  var t1Sel=document.getElementById('t1Site');
+  if(t1Sel){t1.forEach(function(r){var o=document.createElement('option');o.value=r.name;o.textContent=r.name;t1Sel.appendChild(o);});}
+  function t1Scope(){return t1Sel?t1Sel.value:'';}
+  function t1Rows(){var sc=t1Scope();return sc?t1.filter(function(r){return r.name===sc;}):t1;}
+  function t1Render(){
+  var rows=t1Rows();
+  var cw=66,rh=30,L=88,Tp=32,BW=176;
+  var W=L+ORD.length*cw+BW,H=Tp+rows.length*rh+8;
   var g='';
   ORD.forEach(function(k,j){g+='<text x="'+(L+j*cw+cw/2).toFixed(1)+'" y="'+(Tp-10)+'" text-anchor="middle" font-size="9.5" fill="#64747f" font-weight="600">'+SLOTS[k]+'</text>';});
   g+='<text x="'+(L+ORD.length*cw+10)+'" y="'+(Tp-10)+'" font-size="9.5" fill="#64747f" font-weight="600">当日得分 · 未达成时段</text>';
-  t1.forEach(function(r,i){
+  rows.forEach(function(r,i){
    var y=Tp+i*rh;
    g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+esc(r.name)+'</text>';
    ORD.forEach(function(k,j){
@@ -391,8 +397,9 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
   document.getElementById('hmLegend1').innerHTML=
    '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无规划（按 100% 计）</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看骑手明细</span><span style="color:#64747f">格内上行＝达成率，下行＝该时段得分（达标得该时段权重，未达成 0 分）</span>';
-  var t1Sel=document.getElementById('t1Site');
-  if(t1Sel){t1.forEach(function(r){var o=document.createElement('option');o.value=r.name;o.textContent=r.name;t1Sel.appendChild(o);});}
+  }
+  t1Render();
+  if(t1Sel)t1Sel.addEventListener('change',t1Render);
   function t1Xlsx(scope){
    var xe=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
    function colName(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
@@ -458,6 +465,7 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    return sdZip(files);
   }
   function t1Draw(){
+   var rows=t1Rows(),sc=t1Scope();
    var F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',S=2,pad=22;
    var cwf=66,rhf=30,Lx=88,Tp=32,BWf=176;
    var W=pad*2+Lx+ORD.length*cwf+BWf;
@@ -466,7 +474,7 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    var F10='400 10.5px '+F;
    var notes=['格子：上行＝该站当日该时段达成率（有效出勤 ÷ 规划出勤，封顶 100%）；下行＝该时段得分（达标得该时段权重，未达成 0 分）。','红框格＝未达成 95%；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。'];
    var footLines=[];notes.forEach(function(t){footLines=footLines.concat(wrap(t,F10,W-pad*2));});
-   var yTitle=22,ySub=yTitle+26,gridY=ySub+34,gridH=t1.length*rhf;
+   var yTitle=22,ySub=yTitle+26,gridY=ySub+34,gridH=rows.length*rhf;
    var yLegend=gridY+gridH+22;
    var LEG=[['#1f6fc4','100%（封顶）'],['#9cc7ea','95–100% 达标'],['#d68910','90–95% 未达成'],['#cf3b2f','<90% 未达成'],['#f1f4f5','无规划（按 100% 计）'],['#8e1f14','红框＝未达成']];
    var yFoot=yLegend+20;
@@ -476,13 +484,13 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
    ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
-   ctx.textAlign='left';ctx.fillStyle='#0f3c60';ctx.font='700 16px '+F;ctx.fillText('T-1 各时段达成明细',pad,yTitle+8);
-   ctx.fillStyle='#64747f';ctx.font='400 12px '+F;ctx.fillText((T1.date||'')+' 单日 · 按未达成时段数排序 ｜ 上行＝达成率，下行＝该时段得分',pad,ySub+4);
+   ctx.textAlign='left';ctx.fillStyle='#0f3c60';ctx.font='700 16px '+F;ctx.fillText('T-1 各时段达成明细'+(sc?' · '+sc:''),pad,yTitle+8);
+   ctx.fillStyle='#64747f';ctx.font='400 12px '+F;ctx.fillText((T1.date||'')+' 单日 · '+(sc?'':'按未达成时段数排序 ｜ ')+'上行＝达成率，下行＝该时段得分',pad,ySub+4);
    var gx=pad+Lx;
    ctx.textAlign='center';ctx.font='600 9.5px '+F;ctx.fillStyle='#64747f';
    ORD.forEach(function(k,j){ctx.fillText(SLOTS[k],gx+j*cwf+cwf/2,gridY-16);});
    ctx.textAlign='left';ctx.fillText('当日得分 · 未达成时段',gx+ORD.length*cwf+10,gridY-16);
-   t1.forEach(function(r,i){
+   rows.forEach(function(r,i){
     var y=gridY+i*rhf;
     ctx.textAlign='right';ctx.font='600 11.5px '+F;ctx.fillStyle='#17242d';ctx.fillText(r.name,gx-8,y+rhf/2+0.5);
     ORD.forEach(function(k,j){
