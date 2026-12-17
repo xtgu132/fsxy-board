@@ -418,7 +418,7 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
   const btn=document.getElementById('copyStarImg');
   if(!btn) return;
   btn.addEventListener('click',function(){
-   const old='复制图片';
+   const old=window.__isMobile?'下载图片':'复制图片';
    function shot(t){const s=btn.querySelector('.cpt'); if(s)s.textContent=t; else btn.textContent=t;}
    function done(t){shot(t);btn.classList.add('done');setTimeout(function(){shot(old);btn.classList.remove('done');},1800);}
    let cvs; try{cvs=starAchDraw();}catch(e){done('生成失败');return;}
@@ -532,7 +532,7 @@ function metricTblCv(){
  const b=document.getElementById('copyMetricImg');
  if(!b) return;
  b.addEventListener('click',function(){
-  const old='复制图片';
+  const old=window.__isMobile?'下载图片':'复制图片';
   function shot(t){const s=b.querySelector('.cpt'); if(s)s.textContent=t; else b.textContent=t;}
   function done(t){shot(t);b.classList.add('done');setTimeout(function(){shot(old);b.classList.remove('done');},1800);}
   let cvs; try{cvs=metricTblCv();}catch(e){done('生成失败');return;}
@@ -544,7 +544,7 @@ function metricTblCv(){
   },'image/png');
  });
 })();
-</script><script>
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
 (function(){
  var BOARD='kpi';
  var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成'};
