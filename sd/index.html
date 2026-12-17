@@ -243,7 +243,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </div>
 <div class="ltMask" id="sdMask" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sdTitle">
  <div class="ltBox">
-  <div class="ltHead"><div><div class="ltTitle" id="sdTitle">未达成明细</div><div class="ltSub" id="sdSub"></div></div><div style="display:flex;align-items:center;gap:8px;flex:none"><button class="copyimg" id="sdCopyImg" type="button" style="margin-left:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="ltX" id="sdClose" type="button" aria-label="关闭">×</button></div></div>
+  <div class="ltHead"><div><div class="ltTitle" id="sdTitle">未达成明细</div><div class="ltSub" id="sdSub"></div></div><div style="display:flex;align-items:center;gap:8px;flex:none"><button class="copyimg" id="sdXls" type="button" style="margin-left:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg><span class="cpt">下载 Excel</span></button><button class="copyimg" id="sdCopyImg" type="button" style="margin-left:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="ltX" id="sdClose" type="button" aria-label="关闭">×</button></div></div>
   <div class="ltScroll"><div class="sdRule" id="sdRule"></div><div class="sdChips" id="sdChips"></div><table class="ltTbl" id="sdTbl"></table></div>
   <div class="ltFoot" id="sdFoot"></div>
  </div>
@@ -530,7 +530,101 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    footLines.forEach(function(l,i){ctx.fillText(l,pad,footY+8+i*17);});
    return cvs;
   }
+  function sdXlsx(){
+   if(!sdCur)return null;
+   var C=sdCur;
+   var xe=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+   function colName(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+   function cl(r,c,v,st,num){var ref=colName(c)+r;if(v==null||v==='')return '<c r="'+ref+'" s="'+(st||0)+'"/>';if(num&&typeof v==='number'&&isFinite(v))return '<c r="'+ref+'" s="'+(st||0)+'"><v>'+v+'</v></c>';return '<c r="'+ref+'" t="inlineStr" s="'+(st||0)+'"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>';}
+   function row(r,cells,ht){var x='<row r="'+r+'"'+(ht?' ht="'+ht+'" customHeight="1"':'')+'>';cells.forEach(function(c){x+=cl(r,c[0],c[1],c[2],c[3]);});return x+'</row>';}
+   var rws=[];
+   rws.push(row(1,[[1,C.sname+' · '+C.slot+' 未达成骑手明细',4]],26));
+   rws.push(row(2,[[1,'日期：'+C.date+'　时段：'+WIN[C.slot]+'　达成率：'+C.pct+'（＜95% 未达成）　有效出勤：'+C.eff+' / 规划出勤：'+C.plan+'　该时段权重：'+C.coef+' 分　该时段得分：'+C.score+' 分',5]]));
+   rws.push(row(3,[[1,'达标规则：骑手需 有效在线时长 ≥ '+C.reqh+'（'+C.mn+' 分钟） 且 时段完单 ≥ '+C.od+' 单；站点时段达成率＝有效出勤人数 ÷ 规划出勤人数，≥ 95% 得该时段权重 '+C.coef+' 分，否则 0 分。'+C.ruleBad,5]]));
+   var hr=5;
+   var heads=['#','站点','时段','日期','骑手','时段完单','有效在线时长（分钟）','距达标差单（单）','距达标差时长（分钟）','判定'];
+   rws.push(row(hr,heads.map(function(h,i){return [i+1,h,1];})));
+   if(!C.fails.length){
+    rws.push(row(hr+1,[[1,C.emptyMsg||'暂无未达标骑手',5]]));
+   }else{
+    C.fails.forEach(function(f,i){
+     var r=hr+1+i;
+     rws.push(row(r,[
+      [1,i+1,3,true],
+      [2,C.sname,3],
+      [3,C.slot,3],
+      [4,C.date,3],
+      [5,f.name,2],
+      [6,f.done,3,true],
+      [7,f.onl,3,true],
+      [8,f.dg,(f.dg>0?6:3),true],
+      [9,f.tg,(f.tg>0?6:3),true],
+      [10,KLBL[f.j],3]
+     ]));
+    });
+   }
+   var cols1='<cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="4" width="13" customWidth="1"/><col min="5" max="5" width="14" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="20" customWidth="1"/><col min="8" max="8" width="15" customWidth="1"/><col min="9" max="9" width="21" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/></cols>';
+   var pane='<sheetViews><sheetView workbookViewId="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A6" sqref="A6"/></sheetView></sheetViews>';
+   var sh1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols1+'<sheetData>'+rws.join('')+'</sheetData></worksheet>';
+   var s2=[];
+   s2.push(row(1,[[1,C.sname+' · '+C.slot+' 汇总统计',4]],26));
+   s2.push(row(2,[[1,'项目',1],[2,'数值',1]]));
+   var items=[['未达标骑手（人）',C.fails.length],['未出勤（完单0，人）',C.cnt[0]],['单量未达标（人）',C.cnt[1]],['时长未达标（人）',C.cnt[2]],['单量+时长均未达标（人）',C.cnt[3]],['排班骑手（人）',C.narr],['达标骑手（人）',C.okN],['站点时段达成率',C.pct],['有效出勤（人）',C.eff],['规划出勤（人）',C.plan],['该时段权重（分）',C.coef],['该时段得分（分）',C.score],['日期',C.date],['时段',WIN[C.slot]]];
+   var rr=3;
+   items.forEach(function(it){s2.push(row(rr,[[1,it[0],2],[2,it[1],3,typeof it[1]==='number']]));rr++;});
+   s2.push(row(rr,[[1,'达标规则',2],[2,'骑手需 有效在线时长 ≥ '+C.reqh+'（'+C.mn+' 分钟） 且 时段完单 ≥ '+C.od+' 单；站点时段达成率＝有效出勤人数 ÷ 规划出勤人数，≥ 95% 得该时段权重 '+C.coef+' 分，否则 0 分。'+C.ruleBad,7]]));rr++;
+   s2.push(row(rr,[[1,'口径',2],[2,C.footTxt,7]]));rr++;
+   var cols2='<cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="95" customWidth="1"/></cols>';
+   var sh2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols2+'<sheetData>'+s2.join('')+'</sheetData></worksheet>';
+   var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="微软雅黑"/></font><font><b/><sz val="14"/><name val="微软雅黑"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4472C4"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF7FAFD"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD4DEE8"/></left><right style="thin"><color rgb="FFD4DEE8"/></right><top style="thin"><color rgb="FFD4DEE8"/></top><bottom style="thin"><color rgb="FFD4DEE8"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>';
+   var files=[
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="未达成明细" sheetId="1" r:id="rId1"/><sheet name="汇总统计" sheetId="2" r:id="rId2"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:sh1},
+    {name:'xl/worksheets/sheet2.xml',data:sh2}
+   ];
+   function crcT(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
+   var CT=null;
+   function crc32(u8){if(!CT)CT=crcT();var c=0xffffffff;for(var i=0;i<u8.length;i++)c=CT[(c^u8[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+   var enc=new TextEncoder(),parts=[],cd=[],off=0,now=new Date();
+   var dtime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+   var ddate=(((now.getFullYear()-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+   function w16(a,v){a.push(v&255,(v>>>8)&255);}
+   function w32(a,v){a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);}
+   files.forEach(function(f){
+    var nm=enc.encode(f.name),dat=typeof f.data==='string'?enc.encode(f.data):f.data,cc=crc32(dat);
+    var lh=[];w32(lh,0x04034b50);w16(lh,20);w16(lh,0x0800);w16(lh,0);w16(lh,dtime);w16(lh,ddate);w32(lh,cc);w32(lh,dat.length);w32(lh,dat.length);w16(lh,nm.length);w16(lh,0);
+    var lhb=new Uint8Array(lh);parts.push(lhb,nm,dat);
+    var ch=[];w32(ch,0x02014b50);w16(ch,20);w16(ch,20);w16(ch,0x0800);w16(ch,0);w16(ch,dtime);w16(ch,ddate);w32(ch,cc);w32(ch,dat.length);w32(ch,dat.length);w16(ch,nm.length);w16(ch,0);w16(ch,0);w16(ch,0);w16(ch,0);w32(ch,0);w32(ch,off);
+    cd.push(new Uint8Array(ch),nm);
+    off+=lhb.length+nm.length+dat.length;
+   });
+   var cds=0;cd.forEach(function(x){cds+=x.length;});
+   var eo=[];w32(eo,0x06054b50);w16(eo,0);w16(eo,0);w16(eo,files.length);w16(eo,files.length);w32(eo,cds);w32(eo,off);w16(eo,0);
+   var all=parts.concat(cd,[new Uint8Array(eo)]);
+   var total=0;all.forEach(function(x){total+=x.length;});
+   var out=new Uint8Array(total),p=0;all.forEach(function(x){out.set(x,p);p+=x.length;});
+   return out;
+  }
   window.__sdDraw=sdDraw;
+  window.__sdXlsx=sdXlsx;
+  var xlsBtn=document.getElementById('sdXls');
+  function sdXBtnLabel(t){var s=xlsBtn.querySelector('.cpt');if(s)s.textContent=t;}
+  if(xlsBtn)xlsBtn.addEventListener('click',function(){
+   var old='下载 Excel';
+   if(!sdCur)return;
+   var u8=null;try{u8=sdXlsx();}catch(e){if(window.console)console.error(e);}
+   if(!u8){sdXBtnLabel('生成失败');setTimeout(function(){sdXBtnLabel(old);},1500);return;}
+   var blob=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download=(sdCur?sdCur.sname+'_'+sdCur.slot+'_未达成骑手明细':'时段考核_T-1未达成明细')+'.xlsx';
+   document.body.appendChild(a);a.click();a.remove();
+   sdXBtnLabel('已下载');xlsBtn.classList.add('done');
+   setTimeout(function(){sdXBtnLabel(old);xlsBtn.classList.remove('done');URL.revokeObjectURL(a.href);},1800);
+  });
   var copyBtn=document.getElementById('sdCopyImg');
   function sdBtnLabel(t){var s=copyBtn.querySelector('.cpt');if(s)s.textContent=t;}
   function sdDownload(blob,old){
