@@ -381,36 +381,62 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function pbDraw(){
   var d=curDate(),dc=CITY[d]||{};
   var G0=groups(dayOf(ST[0],d));
-  var COLS=[{t:'团队名称',w:150,l:1}];
-  G0.forEach(function(g){COLS.push({t:g.name+'目标',w:50},{t:'排班',w:50},{t:'差值',w:46},{t:'占比',w:60});});
-  COLS.push({t:'班次',w:54});
+  var COLS=[{t:'团队名称',w:150,kind:'team'}];
+  G0.forEach(function(g,i){COLS.push({t:g.name+'目标',w:50,kind:'plan',gi:i},{t:'排班',w:50,kind:'act',gi:i},{t:'差值',w:46,kind:'diff',gi:i},{t:'占比',w:60,kind:'ratio',gi:i});});
+  COLS.push({t:'班次',w:54,kind:'shift'});
+  function build(gs,bad,isFoot,shift){
+   var cells=[];
+   COLS.forEach(function(c){
+    if(c.kind==='team'){cells.push({v:''});return;}
+    if(c.kind==='shift'){cells.push({v:num(shift),fg:'#1d4e89',b:1});return;}
+    var g=gs[c.gi];var r=ratio(g);var df=(g.act==null||g.plan==null)?null:(g.act-g.plan);
+    if(c.kind==='plan')cells.push({v:num(g.plan)});
+    else if(c.kind==='act')cells.push({v:num(g.act)});
+    else if(c.kind==='diff')cells.push({v:sgn(df),fg:(df!=null&&df<0)?'#c0392b':''});
+    else cells.push({v:p1(r),bg:(g.key==='day')?(bad?'#f8cecc':''):col(r,0.85,1.25),fg:(g.key==='day'&&bad)?'#b3301f':''});
+   });
+   return cells;
+  }
   var rows=[],meta=[];
-  ST.forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),r=[s.full||s.n];
-   gs.forEach(function(g){var df=(g.act==null||g.plan==null)?null:(g.act-g.plan);r.push(num(g.plan),num(g.act),sgn(df),p1(ratio(g)));});
-   r.push(num(shiftOf(dv)));rows.push(r);meta.push(overBad(dv));});
-  var cr=[dc.totalAct!=null&&dc.totalPlan!=null?null:null];
-  var cg=cityGroups(dc),fr=['全城合计'];
-  cg.forEach(function(g){var df=(g.act==null||g.plan==null)?null:(g.act-g.plan);fr.push(num(g.plan),num(g.act),sgn(df),p1(ratio(g)));});
-  fr.push(num(shiftOf(dc)));rows.push(fr);meta.push('foot');
+  ST.forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),bad=overBad(dv);
+   var cells=build(gs,bad,false,shiftOf(dv));cells[0]={v:(s.full||s.n),team:1};
+   rows.push(cells);meta.push(bad?'bad':'');});
+  var cg=cityGroups(dc);
+  var fcells=build(cg,false,true,shiftOf(dc));fcells[0]={v:'全城合计',team:1};
+  rows.push(fcells);meta.push('foot');
   var pad=16,rowH=28,headH=34,W=COLS.reduce(function(a,c){return a+c.w;},0)+pad*2,H=headH+rows.length*rowH+pad+58;
   var cvs=document.createElement('canvas'),dpr=2;cvs.width=W*dpr;cvs.height=H*dpr;var g=cvs.getContext('2d');g.scale(dpr,dpr);
   g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
   g.font='700 15px "Hiragino Sans GB","Microsoft YaHei",sans-serif';g.fillStyle='#12263f';g.textBaseline='middle';
   g.fillText('排班达成 · '+d+(KEY===0?'（今日）':'（明日）'),pad,18);
-  var y0=34;
+  var y0=34,tblH=headH+rows.length*rowH;
+  // header band
   g.fillStyle='#c9d9f2';g.fillRect(pad,y0,W-pad*2,headH);
   g.font='700 11px "Hiragino Sans GB",sans-serif';g.fillStyle='#12263f';
-  var x=pad;COLS.forEach(function(c){g.textAlign=c.l?'left':'center';g.fillText(c.t,c.l?x+5:x+c.w/2,y0+headH/2);x+=c.w;});
-  rows.forEach(function(r,ri){
-   var ry=y0+headH+ri*rowH,isFoot=meta[ri]==='foot',isBad=meta[ri]===true;
+  var x=pad;COLS.forEach(function(c){g.textAlign=c.kind==='team'?'left':'center';g.fillText(c.t,c.kind==='team'?x+5:x+c.w/2,y0+headH/2);x+=c.w;});
+  // rows
+  rows.forEach(function(cells,ri){
+   var ry=y0+headH+ri*rowH,isFoot=meta[ri]==='foot',isBad=meta[ri]==='bad';
    g.fillStyle=isFoot?'#f5f8fb':(isBad?'#fff4e6':(ri%2?'#fafcff':'#ffffff'));g.fillRect(pad,ry,W-pad*2,rowH);
-   g.strokeStyle='#dbe3ee';g.beginPath();g.moveTo(pad,ry+rowH);g.lineTo(W-pad,ry+rowH);g.stroke();
-   g.font=(isFoot?'800':'600')+' 11px "Hiragino Sans GB",sans-serif';
-   x=pad;r.forEach(function(cell,ci){g.textAlign=COLS[ci].l?'left':'center';g.fillStyle=(isBad&&ci>0)?'#9a4d00':'#152430';g.fillText(String(cell),COLS[ci].l?x+5:x+COLS[ci].w/2,ry+rowH/2);x+=COLS[ci].w;});
+   var x2=pad;
+   cells.forEach(function(cell,ci){
+    var cw=COLS[ci].w,isTeam=COLS[ci].kind==='team';
+    if(cell.bg){g.fillStyle=cell.bg;g.fillRect(x2,ry,cw,rowH);}
+    else if(cell.team){g.fillStyle=isFoot?'#f5f8fb':(isBad?'#ffe6cc':(ri%2?'#fbfdff':'#ffffff'));g.fillRect(x2,ry,cw,rowH);}
+    g.textAlign=isTeam?'left':'center';
+    g.font=((cell.b||cell.team||isFoot)?'700':'600')+' 11px "Hiragino Sans GB",sans-serif';
+    g.fillStyle=cell.fg||(cell.team?(isBad?'#9a4d00':'#12263f'):((isBad&&!cell.bg)?'#9a4d00':'#152430'));
+    g.fillText(String(cell.v),isTeam?x2+5:x2+cw/2,ry+rowH/2);
+    x2+=cw;
+   });
   });
-  g.strokeStyle='#9fb6cf';g.lineWidth=1.5;g.strokeRect(pad,y0,W-pad*2,headH+rows.length*rowH);
+  // grid lines
+  g.strokeStyle='#dbe3ee';g.lineWidth=1;
+  for(var ri=0;ri<=rows.length;ri++){var yy=y0+headH+ri*rowH;g.beginPath();g.moveTo(pad,yy);g.lineTo(W-pad,yy);g.stroke();}
+  var gx=pad;COLS.forEach(function(c,ci){if(ci>0){var strong=(c.gi!=null&&c.kind==='plan');g.strokeStyle=strong?'#93aecb':'#e6ecf3';g.lineWidth=strong?1.4:1;g.beginPath();g.moveTo(gx,y0);g.lineTo(gx,y0+tblH);g.stroke();}gx+=c.w;});
+  g.strokeStyle='#9fb6cf';g.lineWidth=1.5;g.strokeRect(pad,y0,W-pad*2,tblH);
   g.font='600 11px "Hiragino Sans GB",sans-serif';g.fillStyle='#7c8a99';g.textAlign='left';
-  g.fillText('口径：'+((PB.rule&&PB.rule.text)||'')+' 　数据截至 '+(PB.asof||''),pad,y0+headH+rows.length*rowH+18);
+  g.fillText('口径：'+((PB.rule&&PB.rule.text)||'')+' 　数据截至 '+(PB.asof||''),pad,y0+tblH+18);
   return cvs;
  }
  window.__pbDraw=pbDraw;
