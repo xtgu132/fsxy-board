@@ -30,14 +30,37 @@ jobs:
         run: |
           mkdir -p twa
           cd twa
-          printf "n\n${JAVA_HOME}\n" | bubblewrap init --manifest https://xtgu132.github.io/fsxy-board/manifest.json
+          expect <<'EOF'
+          set timeout 180
+          spawn bubblewrap init --manifest https://xtgu132.github.io/fsxy-board/manifest.json
+          expect {
+            "install the JDK" { send "n\r"; exp_continue }
+            "Path to your existing JDK" { send "$env(JAVA_HOME)\r"; exp_continue }
+            "What is the *display mode*" { send "\r"; exp_continue }
+            "What is your *application name*" { send "新盈看板\r"; exp_continue }
+            "What is your *package name*" { send "com.fsxy.board\r"; exp_continue }
+            "What is your project's *Android launch name*" { send "\r"; exp_continue }
+            "What is your project's *Android host name*" { send "\r"; exp_continue }
+            "What is your *start URL*" { send "\r"; exp_continue }
+            eof
+          }
+          EOF
         env:
           BWRUKER_IGNORE_MISSING_APK: 'true'
 
       - name: Build APK
         run: |
           cd twa
-          printf 'fsxy123\nfsxy123\nfsxy123\nfsxy123\nfsxy123\n' | bubblewrap build --skipPwaValidation --kt
+          expect <<'EOF'
+          set timeout 300
+          spawn bubblewrap build --skipPwaValidation --kt
+          expect {
+            "Key Store File Name" { send "signing.keystore\r"; exp_continue }
+            "Key Store Password" { send "fsxy123\r"; exp_continue }
+            "Key Alias" { send "fsxy\r"; exp_continue }
+            eof
+          }
+          EOF
         env:
           BWRUKER_IGNORE_MISSING_APK: 'true'
 
