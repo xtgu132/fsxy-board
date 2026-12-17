@@ -44,6 +44,10 @@ h1{margin:0;font-size:21px;letter-spacing:.4px;font-weight:800}
 .rfmsg.ok{background:rgba(24,112,68,.95)}
 .stage{flex:1;position:relative;width:100%;max-width:1280px;margin:0 auto;padding:20px 22px 12px}
 .boardview{position:relative;width:100%;display:flex;justify-content:center}
+.backbtn{display:none;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:linear-gradient(90deg,#08345f,#1f6fc4);color:#fff;font:700 13px/1.4 inherit;font-family:inherit;padding:11px 14px;border-radius:12px;margin:0 0 8px;cursor:pointer;box-shadow:0 3px 12px rgba(8,40,80,.2);position:sticky;top:6px;z-index:6}
+.backbtn:active{filter:brightness(.92)}
+body.boardmode.mobile .boardview{flex-direction:column;align-items:stretch}
+body.boardmode.mobile .backbtn{display:flex}
 iframe{border:0;width:100%;height:80vh;display:block;background:transparent;border-radius:16px}
 body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30px rgba(15,48,80,.2);border-radius:22px}
 .loading{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:40;background:rgba(255,255,255,.94);border:1px solid #dbe7f3;border-radius:14px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:13px;color:#47607a;box-shadow:0 10px 34px rgba(15,64,120,.16)}
@@ -134,6 +138,8 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
 }
 @media(max-width:760px){
  .hero{padding:12px 12px 0;border-radius:0 0 14px 14px}
+ body.boardmode .boardview{flex-direction:column;align-items:stretch}
+ body.boardmode .backbtn{display:flex}
  h1{font-size:16px}.logo{width:38px;height:38px;font-size:19px;border-radius:11px}
  .mline{font-size:10.5px;line-height:1.55}
  .chips{display:none}
@@ -198,6 +204,7 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
 <main class="stage" id="stage">
  <section class="home" id="home"></section>
  <div class="boardview" id="boardview" style="display:none">
+  <button class="backbtn" id="backbtn" type="button">‹ 返回首页</button>
   <div class="loading" id="loading"><div class="spinner"></div><div id="loadTxt">正在加载…</div></div>
   <iframe id="frame" title="看板内容"></iframe>
  </div>
@@ -210,8 +217,8 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  <button type="button" class="btab" data-v="rf"><span class="ic">↻</span>刷新</button>
 </nav>
 <script>
-var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-18 01:02", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261218012015"};
-var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "96.71%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）", "icon": "⏱️", "soft": "#e8f9f0", "tone": "#189a63"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）", "icon": "🎯", "soft": "#e8f4ff", "tone": "#1d6fb8"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励", "icon": "🏅", "soft": "#fff4e0", "tone": "#c68212"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分", "icon": "⭐", "soft": "#f3ecff", "tone": "#7a4fd0"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）", "icon": "📆", "soft": "#ffeede", "tone": "#c56a1e"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "凌晨1 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 01:15）", "icon": "📊", "soft": "#e6f7f1", "tone": "#c0392b"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "凌晨1 103.7%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 01:16）", "icon": "🚴", "soft": "#fff6e0", "tone": "#189a63"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天98.7%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-18 01:16）", "icon": "🗓️", "soft": "#eaf1ff", "tone": "#1d4e89"}];
+var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-18 01:02", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261218013136"};
+var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "96.71%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）", "icon": "⏱️", "soft": "#e8f9f0", "tone": "#189a63"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）", "icon": "🎯", "soft": "#e8f4ff", "tone": "#1d6fb8"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励", "icon": "🏅", "soft": "#fff4e0", "tone": "#c68212"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分", "icon": "⭐", "soft": "#f3ecff", "tone": "#7a4fd0"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）", "icon": "📆", "soft": "#ffeede", "tone": "#c56a1e"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "凌晨1 100.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 01:31）", "icon": "📊", "soft": "#e6f7f1", "tone": "#c0392b"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "凌晨1 103.7%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 01:16）", "icon": "🚴", "soft": "#fff6e0", "tone": "#189a63"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天98.7%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-18 01:16）", "icon": "🗓️", "soft": "#eaf1ff", "tone": "#1d4e89"}];
 var HOME=[{"label": "今日 T8 准时率", "value": "96.71", "unit": "%", "pct": 96.71, "color": "#189a63", "bg": "linear-gradient(90deg,#7fe0b4,#28c47f)", "note": "达标线 96% · 已达标", "board": "today"}, {"label": "KPI 达成", "value": "97.0", "unit": "分", "pct": 97.05, "color": "#c68212", "bg": "linear-gradient(90deg,#ffe0a6,#ffbe55)", "note": "站均得分 · MTD", "board": "kpi"}, {"label": "日指标过门槛", "value": "11", "unit": "/ 12 站", "pct": 91.7, "color": "#1d6fb8", "bg": "linear-gradient(90deg,#b7e3ff,#4aa8e8)", "note": "1 站未过门槛", "board": "daily"}, {"label": "排班达成", "value": "98.7", "unit": "%", "pct": 98.66, "color": "#1d4e89", "bg": "linear-gradient(90deg,#c5dbff,#5b8ff0)", "note": "全天 · 全城", "board": "pb"}];
 var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
 var homeEl=document.getElementById('home'),boardview=document.getElementById('boardview'),bnav=document.getElementById('bnav');
@@ -243,7 +250,7 @@ function activate(i,save){
  showView('board');
  [].forEach.call(tabs.children,function(t){t.classList.toggle('on',t.getAttribute('data-i')===String(i));});
  setBnav(b.cat==='t1'?'t1':'rt');setSide(i);
- if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.replaceState(null,'','#'+b.key);}catch(e){}}
+ if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.pushState({fsboard:b.key},'','#'+b.key);}catch(e){}}
  openlink.href=b.url;
  loading.classList.remove('hide');loadTxt.textContent='正在加载「'+b.name+'」…';
  frame.style.height='72vh';frame.src=b.url+'?v='+encodeURIComponent(META.ver||'');
@@ -352,6 +359,8 @@ function initial(){
  if(i>=0)activate(i,false);else showHome('all');
 }
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');var i=boardIdx(h);if(i>=0)activate(i,false);else showHome('all');});
+window.addEventListener('popstate',function(){var h=(location.hash||'').replace('#','');var i=boardIdx(h);if(i>=0)activate(i,false);else showHome('all');});
+(function(){var bb=document.getElementById('backbtn');if(bb)bb.addEventListener('click',function(){showHome('all');});})();
 try{var sd=localStorage.getItem('fs_dev');setDev(sd||'auto',false);}catch(e){setDev('auto',false);}
 initial();
 var rfbtn=document.getElementById('rfbtn'),rfmsg=document.getElementById('rfmsg'),rfBusy=false;
