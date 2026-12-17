@@ -155,7 +155,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card"><h3>各站考核得分（12 月 MTD） <span class="tag">按得分降序 · 颜色＝星级</span></h3><div id="chart"></div>
   <div class="hint">卡片按 MTD 得分降序排列，左上角数字为城市内得分名次（前三名以金/银/铜标识），右上角为当前星级，卡片底色光晕对应星级颜色；底部为该站所在考核组名次（名次/同组站点数）与日均接单。得分为「基础指标加权得分（满分 100）＋时段有效出勤加分（0–12 分）」，12 月满分 112。星级颜色：5★深绿 / 4★绿 / 3★蓝 / 2★橙 / 1★红。</div></div>
   <div class="card" id="starAch"><h3>星级达成 <span class="tag" id="starAchTag">—</span><button class="copyimg" id="copyStarImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
-  <div id="starAchDist" class="starnote">—</div>
+  <div id="starAchCards" class="scoreGrid">—</div>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding:10px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #d5e4f3">
   <span id="starCmpText" style="flex:1 1 auto;min-width:200px;font-size:13px;font-weight:600;color:#0f3c60;line-height:1.7;user-select:text">—</span>
   <button class="copyimg" id="copyStarTxt" type="button"><span class="cpt">复制文字</span></button></div>
@@ -245,9 +245,23 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
  const levels=[5,4,3,2,1].filter(k=>byStar[k]&&byStar[k].length);
  const distLines=levels.map(k=>k+'星('+byStar[k].length+'站)：'+byStar[k].join('、'));
  document.getElementById('starAchTag').textContent=md+' · '+names.length+'站';
- document.getElementById('starAchDist').innerHTML=
-  '<div style="font-weight:700;color:#0f3c60">'+md+'星级达成（'+names.length+'站）：</div>'
-  +levels.map(k=>'<div><span style="color:'+(STAR_COL[k]||'#333')+';font-weight:700">'+k+'星('+byStar[k].length+'站)</span>：'+byStar[k].join('、')+'</div>').join('');
+ document.getElementById('starAchCards').innerHTML=levels.map(k=>{
+  const c=STAR_COL[k]||'#333';
+  const ns=byStar[k];
+  let dl='—', dc='var(--mut)';
+  if(SA.prev&&Object.keys(yest).length){
+   const yc=order.filter(n=>yest[n]===k).length, df=ns.length-yc;
+   if(df>0){dl='+'+df+'站';dc='var(--good)';}
+   else if(df<0){dl=df+'站';dc='var(--bad)';}
+   else{dl='持平';dc='var(--mut)';}
+  }
+  return `<div class="sCard" style="--c:${c}">
+   <div class="sHead"><span class="sName" style="color:${c}">${k}星</span><span class="sStars">${'★'.repeat(k)}</span></div>
+   <div class="sVal">${ns.length}<span class="u">站</span></div>
+   <div class="sDelta" style="color:${dc}">${dl}<span class="mut">较昨日</span></div>
+   <div class="sFoot" style="white-space:normal;line-height:1.55">${ns.join('、')}</div>
+  </div>`;
+ }).join('');
  let cmp='';
  if(SA.prev&&Object.keys(yest).length){
   const up=[],down=[],same=[];
@@ -287,32 +301,45 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
  })();
  function starAchDraw(){
   const F='"PingFang SC","Microsoft YaHei",sans-serif';
-  const W=880, pad=26;
+  const W=880, pad=26, gap=8;
   const cvs=document.createElement('canvas'); const ctx=cvs.getContext('2d');
-  function wrap(text,sz,w){
-   ctx.font=w+' '+sz+'px '+F;
+  function fnt(sz,w){return w+' '+sz+'px '+F;}
+  function wrap(text,maxw){
    const out=[]; let cur='';
-   for(let i=0;i<text.length;i++){const ch=text[i]; if(ctx.measureText(cur+ch).width>W-pad*2){out.push(cur);cur=ch;}else cur+=ch;}
+   for(let i=0;i<text.length;i++){const ch=text[i]; if(ctx.measureText(cur+ch).width>maxw){out.push(cur);cur=ch;}else cur+=ch;}
    if(cur)out.push(cur);
    return out;
   }
-  const items=[];
-  items.push({t:md+'星级达成（'+names.length+'站）：',sz:20,w:'700',c:'#0f3c60'});
-  levels.forEach(k=>items.push({t:k+'星('+byStar[k].length+'站)：'+byStar[k].join('、'),sz:15,w:'600',c:STAR_COL[k]||'#333'}));
-  if(cmp){
-   items.push({t:'',sz:10,w:'400',c:'#fff'});
-   wrap(cmp,14,'500').forEach(l=>items.push({t:l,sz:14,w:'500',c:'#17364d'}));
-  }
-  let H=pad;
-  items.forEach(it=>{H+=Math.round(it.sz*1.65)+(it.t===''?6:0);});
-  H+=pad;
+  const cards=levels.map(k=>{
+   const full=byStar[k].length+'站：'+byStar[k].join('、');
+   ctx.font=fnt(14,'500');
+   const lines=wrap(full, W-pad*2-24-52);
+   return {k:k, n:byStar[k].length, lines:lines, h:Math.max(44, 12+lines.length*20+12)};
+  });
+  ctx.font=fnt(14,'500');
+  const cmpLines=cmp?wrap(cmp, W-pad*2):[];
+  let H=pad+34+cards.reduce((a,c)=>a+c.h+gap,0)+(cmpLines.length?8+cmpLines.length*22:0)+pad;
   cvs.width=W; cvs.height=H;
   ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
   let y=pad;
-  items.forEach(it=>{
-   if(it.t!==''){ctx.font=it.w+' '+it.sz+'px '+F; ctx.fillStyle=it.c; ctx.fillText(it.t,pad,y+it.sz);}
-   y+=Math.round(it.sz*1.65)+(it.t===''?6:0);
+  ctx.font=fnt(20,'700'); ctx.fillStyle='#0f3c60';
+  ctx.fillText(md+'星级达成（'+names.length+'站）：', pad, y+20);
+  y+=34;
+  cards.forEach(c=>{
+   const col=STAR_COL[c.k]||'#333';
+   ctx.fillStyle='#f7fafd'; ctx.beginPath(); ctx.roundRect(pad,y,W-2*pad,c.h,12); ctx.fill();
+   ctx.strokeStyle='#e3ecf5'; ctx.lineWidth=1; ctx.stroke();
+   ctx.fillStyle=col; ctx.beginPath(); ctx.roundRect(pad+10,y+9,44,24,7); ctx.fill();
+   ctx.fillStyle='#fff'; ctx.font=fnt(13,'700'); ctx.fillText(c.k+'星', pad+16, y+26);
+   ctx.fillStyle='#17364d'; ctx.font=fnt(14,'500');
+   c.lines.forEach((l,i)=>ctx.fillText(l, pad+62, y+26+i*20));
+   y+=c.h+gap;
   });
+  if(cmpLines.length){
+   y+=4;
+   ctx.fillStyle='#17364d'; ctx.font=fnt(14,'500');
+   cmpLines.forEach(l=>{ctx.fillText(l,pad,y+14); y+=22;});
+  }
   return cvs;
  }
  (function(){
