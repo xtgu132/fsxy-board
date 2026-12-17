@@ -293,7 +293,7 @@ function dsDrawTbl(){
  var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
  var cw=[92,72,72,92,76,76,96,88,78,80,128];
  var tw=0;cw.forEach(function(w){tw+=w;});
- var top=18,titleH=30,subH=20,stripH=28,sgap=10,hh=30,rh=30,fh=30,noteH=30;
+ var top=18,titleH=30,subH=20,stripH=28,sgap=10,hh=30,rh=30,fh=30,noteH=42;
  var W=tw+pad*2;
  var H=top+titleH+subH+2+stripH+sgap+hh+rh*rows.length+fh+noteH+12;
  var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
@@ -362,7 +362,8 @@ function dsDrawTbl(){
  cell(xs[10],y,cw[10],fh,'—','#f7fafc','#103e63','700 11.5px '+F);
  y+=fh;
  ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
- ctx.fillText('口径：「标准1–5合计」＝五档达标骑手数之和，是判定门槛的唯一口径（≥ 运力门槛值 → 门槛达标）；规模达成率＝有效出勤 ÷ 规划出勤；数据来源：风神 日指标达成（TEAM_SUMMARY），截至 '+M.asof+'（T-1），最终以月结为准。',pad,y+16);
+ ctx.fillText('口径：规模达成率＝有效出勤 ÷ 规划出勤（可超 100%）；「标准1–5合计」＝五档达标骑手数之和（判定门槛唯一口径），≥ 运力门槛值 → 门槛达标。',pad,y+14);
+ ctx.fillText('数据来源：风神 日指标达成（TEAM_SUMMARY），截至 '+M.asof+'（T-1），最终以月结为准。',pad,y+28);
  return cvs;
 }
 function dsBtnLabel(btn,t){
