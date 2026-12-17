@@ -315,9 +315,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var cg=cityGroups(dc);
   function eq100(g){return g.key!=='day'&&g.plan!=null&&g.plan>0&&Math.abs((g.act||0)-g.plan)<0.5;}
   var head='<thead><tr><th rowspan="2" class="pbTeam">团队名称</th>';
-  G0.forEach(function(g,i){var dh=(ONLY100&&g.key!=='day'&&!eq100(cg[i]))?' pbDimH':'';head+='<th colspan="4" class="pbGh gs'+dh+'">'+esc(g.name)+'</th>';});
+  G0.forEach(function(g,i){head+='<th colspan="4" class="pbGh gs">'+esc(g.name)+'</th>';});
   head+='<th rowspan="2" class="pbGh">班次</th></tr><tr>';
-  G0.forEach(function(g,i){var dh=(ONLY100&&g.key!=='day'&&!eq100(cg[i]))?' pbDimH':'';head+='<th class="gs'+dh+'">目标</th><th class="'+dh.trim()+'">排班</th><th class="'+dh.trim()+'">差值</th><th class="'+dh.trim()+'">目标占比</th>';});
+  G0.forEach(function(g,i){head+='<th class="gs">目标</th><th>排班</th><th>差值</th><th>目标占比</th>';});
   head+='</tr></thead>';
   var body='<tbody>';
   stList.forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),bad=overBad(dv);
