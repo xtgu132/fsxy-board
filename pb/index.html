@@ -235,6 +235,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 #pbTbl tfoot td.pbTeam,#pbSlot tfoot td.pbTeam{text-align:left}
 #pbTbl tbody tr:hover td,#pbSlot tbody tr:hover td{filter:brightness(.985)}
 #pbSlot td small{display:block;color:#7c8a99;font-weight:600;font-size:10.5px;line-height:1.2}
+.card h3.pbSub{margin-top:20px;padding-top:16px;border-top:1px solid #e2e9f2}
 @media(max-width:760px){#pbTbl,#pbSlot{font-size:11px;min-width:1000px}#pbTbl th,#pbTbl td,#pbSlot th,#pbSlot td{padding:4px 6px}}
 </style>
 <div class="pbar"></div>
@@ -250,10 +251,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
     <span class="mut" style="font-size:12px;color:#5a6b7d">（展示所选「当日」及其前一自然日「T-1」）</span>
     <span class="t1ctrl" style="margin-left:auto"><button class="copyimg" id="pbImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="pbCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span>
   </div>
-  <div class="card"><h3>全天排班达成 <span class="tag" id="pbDayTag">2026-12-17</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="card"><h3>排班达成 <span class="tag" id="pbDayTag">2026-12-17</span><span class="swipe">左右滑动查看</span></h3>
   <div class="scroll"><table id="pbTbl"></table></div>
-  <div class="hint" id="pbDayHint">合规判定（仅按全天去重人数）：<b>全天(去重人数)排班 ≤ 全天应排×105%；全天应排≤40 可超105%但最多+1人；仅按全天(去重)判定</b>。不满足条件的站点整行标红。</div></div>
-  <div class="card"><h3>各时段排班达成（人次） <span class="tag" id="pbSlotTag">2026-12-17</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="hint" id="pbDayHint">合规判定（仅按全天去重人数）：<b>全天(去重人数)排班 ≤ 全天应排×105%；全天应排≤40 可超105%但最多+1人；仅按全天(去重)判定</b>。不满足条件的站点整行标红。</div>
+  <h3 class="pbSub">各时段排班达成（人次） <span class="tag" id="pbSlotTag">2026-12-17</span><span class="swipe">左右滑动查看</span></h3>
   <div class="scroll"><table id="pbSlot"></table></div>
   <div class="hint">时段达成率＝该时段排班人次 ÷ 应排人次（actualNum ÷ predictNum，剔除「休息」时段；同一骑手跨时段分别计数，故时段求和＝全天人次，与全天去重人数不同）。底色为本列 12 站达成率相对高低的红-黄-绿渐变色阶。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px" id="pbNote"></div></details>
