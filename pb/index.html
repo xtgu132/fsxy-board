@@ -380,8 +380,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  // ── 复制图片（全天表 canvas） ──
  function pbDraw(){
   var d=sel.value,t1=prevDate(d),dvC=CITY[d]||{},dtC=t1?(CITY[t1]||{}):{};
-  var COLS=[{t:'站点',w:96,l:1},{t:d+' 应排',w:70},{t:d+' 排班',w:70},{t:d+' 达成率',w:78},{t:'上限',w:60},{t:'判定',w:70},{t:(t1||'T-1')+' 应排',w:66},{t:(t1||'T-1')+' 排班',w:66},{t:(t1||'T-1')+' 达成率',w:76},{t:'环比',w:58}];
-  var rows=[['站点'].concat(COLS.slice(1).map(function(c){return c.t;}))];
+  var COLS=[{t:'站点',w:92,l:1},{t:'当日应排',w:82},{t:'当日排班',w:82},{t:'当日达成',w:86},{t:'上限',w:66},{t:'判定',w:72},{t:'T-1应排',w:82},{t:'T-1排班',w:82},{t:'T-1达成',w:86},{t:'环比',w:64}];
+  var rows=[];
   var meta=[];
   ST.forEach(function(s){var dv=dayOf(s,d),dt=dayOf(s,t1);var bad=dv&&!dv.compliant&&dv.totalPlan;
    var dlt=(dv&&dt&&dv.totalAct!=null&&dt.totalAct!=null)?(dv.totalAct-dt.totalAct):'—';
