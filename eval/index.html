@@ -103,13 +103,13 @@ tfoot td{background:#f7fafc;font-weight:700}
 .sdChip.bad b{color:#b3301f}
 .sdChip.mut{color:#9aa7ab}
 .sdChip.mut b{color:#9aa7ab;font-weight:600}
-#sdMask .ltBox{width:min(880px,96vw)}
-#sdTbl{min-width:0;width:100%}
-#sdTbl td,#sdTbl th{white-space:nowrap}
-#sdTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
-#sdTbl td.sdM{color:#64747f}
-#sdTbl td.sdGap{color:#b3301f;font-weight:700}
-#sdTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
 .sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
 .sdTg.k0{background:#fde8e6;color:#b3301f}
 .sdTg.k1{background:#fdf0e0;color:#a35a00}
@@ -354,7 +354,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </script><script>
 (function(){
  var BOARD='eval';
- var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分'};
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细'};
  var root=document.createElement('div');root.id='rf';
  var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
  var btn=document.createElement('button');btn.className='bt';btn.type='button';
