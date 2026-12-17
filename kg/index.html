@@ -426,7 +426,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.beginPath();g.moveTo(x,totY+1);g.lineTo(x+TW,totY+1);g.stroke();
   g.strokeStyle='#c6d2e0';g.lineWidth=1;g.strokeRect(x+0.5,y+0.5,TW-1,(totY+32)-y-1);
   g.fillStyle='#8a97a1';g.font=ft(400,11);g.textAlign='left';g.textBaseline='alphabetic';
-  g.fillText('口径：时段应排＝排班预测应排人数；时段排班/排班在线/时段在线＝实时出勤监控；配送中单量/背单/申请状态＝当前时段骑手实时明细；负载＝配送中单量÷时段背单；时段开工占比＝时段在线÷时段排班；在线差值＝排班在线−时段排班；在线排班开工率＝排班在线÷时段排班',pad,by+20);
+  g.fillText(mode==='ratio'?'口径：时段应排＝排班预测应排人数；时段排班/排班在线/时段在线＝实时出勤监控；配送中单量/背单/申请状态＝当前时段骑手实时明细；负载＝配送中单量÷时段背单；时段开工占比＝时段在线÷时段排班':'口径：时段应排＝排班预测应排人数；时段排班/排班在线/时段在线＝实时出勤监控；配送中单量/背单/申请状态＝当前时段骑手实时明细；负载＝配送中单量÷时段背单；时段开工占比＝时段在线÷时段排班；在线差值＝排班在线−时段排班；在线排班开工率＝排班在线÷时段排班',pad,by+20);
   return cvs;
  }
  function kgBtnTxt(b,t){var s=b&&b.querySelector('.cpt');if(s)s.textContent=t;}
