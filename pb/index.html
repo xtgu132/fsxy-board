@@ -300,7 +300,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
    +'<tr><th rowspan="2">站点</th><th colspan="5" class="pbGrp">'+esc(d)+'（当日）</th><th colspan="3" class="pbGrpT1">'+esc(t1||'—')+'（T-1）</th><th rowspan="2" class="pbGrpT1">排班环比</th></tr>'
    +'<tr><th class="pbGrp">全天应排</th><th class="pbGrp">全天排班</th><th class="pbGrp">达成率</th><th class="pbGrp">上限</th><th class="pbGrp">判定</th>'
    +'<th class="pbGrpT1">应排</th><th class="pbGrpT1">排班</th><th class="pbGrpT1">达成率</th></tr></thead>';
-  function capTxt(dv){if(!dv||dv.cap==null)return '—';return '≤'+(typeof dv.cap==='number'?(Math.round(dv.cap*10)/10).replace(/\.0$/,''):dv.cap);}
+  function capTxt(dv){if(!dv||dv.cap==null)return '—';return '≤'+(typeof dv.cap==='number'?String(Math.round(dv.cap*10)/10).replace(/\.0$/,''):dv.cap);}
   var body='<tbody>';
   ST.forEach(function(s){
    var dv=dayOf(s,d),dt=dayOf(s,t1);
@@ -332,23 +332,22 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ST.forEach(function(s){
    var dv=dayOf(s,d);srows+='<tr><td class="pbTeam">'+esc(s.n)+'</td>';
    scols.forEach(function(sl){var r=slotRatio(dv,sl.code);var x=dv&&dv.slots&&dv.slots[sl.code];
-    srows+='<td title="'+esc(sl.name||'')+' 排班'+(x?x.act:0)+'/应排'+(x?Math.round(x.plan*10)/10:'—')+'">'+p1(r)+'<small>'+(x?(x.act+'/'+(Math.round(x.plan*10)/10).replace(/\.0$/,'')):'—')+'</small></td>';});
+    srows+='<td title="'+esc(sl.name||'')+' 排班'+(x?x.act:0)+'/应排'+(x?String(Math.round(x.plan*10)/10).replace(/\.0$/,''):'—')+'">'+p1(r)+'<small>'+(x?(x.act+'/'+String(Math.round(x.plan*10)/10).replace(/\.0$/,'')):'—')+'</small></td>';});
    srows+='<td>'+p1(dv&&dv.ratio)+'</td></tr>';
   });
   srows+='</tbody>';
-  // 色阶：按列对达成率着色（0.8~1.2）
-  st.innerHTML=sh+srows;
+  // 合计行（全城）
+  var cs=CITY[d]&&CITY[d].slots?CITY[d].slots:{};
+  var tfoot='<tfoot><tr><td class="pbTeam">全城合计</td>';
+  scols.forEach(function(sl){var v=cs[String(sl.code)];var r=v&&v.plan?v.act/v.plan:null;tfoot+='<td>'+p1(r)+'<small>'+(v?(v.act+'/'+String(Math.round(v.plan*10)/10).replace(/\.0$/,'')):'—')+'</small></td>';});
+  tfoot+='<td>'+p1((CITY[d]||{}).ratio)+'</td></tr></tfoot>';
+  st.innerHTML=sh+srows+tfoot;
+  // 色阶：按列对达成率着色（0.85~1.25）
   var cells=st.querySelectorAll('tbody tr');
   cells.forEach(function(tr,ri){
    var tds=tr.querySelectorAll('td');
    scols.forEach(function(sl,ci){var td=tds[1+ci];if(!td)return;var x=(dayOf(ST[ri],d)||{}).slots;var pl=x&&x[sl.code]&&x[sl.code].plan;var ac=x&&x[sl.code]&&x[sl.code].act;var r=(pl>0)?ac/pl:null;var bg=col(r,0.85,1.25);if(bg)td.style.background=bg;});
   });
-  // 合计行（全城）
-  var cs=CITY[d]&&CITY[d].slots?CITY[d].slots:{};
-  var tfoot='<tfoot><tr><td class="pbTeam">全城合计</td>';
-  scols.forEach(function(sl){var v=cs[String(sl.code)];var r=v&&v.plan?v.act/v.plan:null;tfoot+='<td>'+p1(r)+'<small>'+(v?(v.act+'/'+(Math.round(v.plan*10)/10).replace(/\.0$/,'')):'—')+'</small></td>';});
-  tfoot+='<td>'+p1((CITY[d]||{}).ratio)+'</td></tr></tfoot>';
-  st.innerHTML=sh+srows+tfoot;
   // note
   var note=document.getElementById('pbNote');
   if(note)note.innerHTML='<b>数据来源</b>：风神「骑手排班」listScheduleStatistics（predictNum 应排 / actualNum 排班），多日窗口 '+esc((PB.window&&PB.window.start)||'—')+' ~ '+esc((PB.window&&PB.window.end)||'—')+'，快照拉取 '+esc(PB.generated||'—')+'。<br>'
@@ -368,7 +367,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
    rows.push([s.n,(dv&&dv.totalPlan!=null?dv.totalPlan:''),(dv&&dv.totalAct!=null?dv.totalAct:''),p1(dv&&dv.totalRatio),capTxtStatic(dv),(dv?(dv.compliant?'达标':(bad?'★违规':'达标')):''),(dt&&dt.totalPlan!=null?dt.totalPlan:''),(dt&&dt.totalAct!=null?dt.totalAct:''),p1(dt&&dt.totalRatio),(dlt===''?'':dlt)]);});
   return rows.map(function(r){return r.join('\t');}).join('\n');
  }
- function capTxtStatic(dv){if(!dv||dv.cap==null)return '';return (typeof dv.cap==='number'?(Math.round(dv.cap*10)/10).replace(/\.0$/,''):dv.cap);}
+ function capTxtStatic(dv){if(!dv||dv.cap==null)return '';return (typeof dv.cap==='number'?String(Math.round(dv.cap*10)/10).replace(/\.0$/,''):dv.cap);}
  window.__pbTSV=dayTsv;
  var cb=document.getElementById('pbCopy');
  if(cb)cb.addEventListener('click',function(){
