@@ -27,6 +27,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .copyimg svg{flex:none;opacity:.85}
 .copyimg:hover{background:#eef6fd;border-color:#c5dcef}
 .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:12.5px;width:100%}
 th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -158,6 +163,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card"><h3>2026-12-16 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div class="scroll"><table id="tbl"></table></div>
   <div class="hint">「标准1–5合计」为五档达标骑手数之和，是判定门槛的唯一口径；电动车不合规会导致骑手不被判定为标准骑手，从而压低该值（规模达成率可能仍显示正常）。</div></div>
+  <div class="dssum"><span class="dstxt" id="dsSum">—</span><button class="copyimg" id="copySum" type="button"><span class="cpt">复制文字</span></button></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
   <b>数据来源</b>：风神「考核数据明细 · 日指标达成（TEAM_SUMMARY）」，每日更新至 T-1；本页快照拉取 2026-12-17 09:34，数据截至 2026-12-16，最终以月结为准。<br>
   <b>规模达成率</b>：＝源表「有效规模达成率」＝有效出勤骑手数 ÷ 规划出勤骑手数，可超过 100%（有效出勤大于规划时）。<br>
@@ -293,9 +299,9 @@ function dsDrawTbl(){
  var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
  var cw=[92,72,72,92,76,76,96,88,78,80,128];
  var tw=0;cw.forEach(function(w){tw+=w;});
- var top=18,titleH=30,subH=20,stripH=28,sgap=10,hh=30,rh=30,fh=30,noteH=42;
+ var top=18,titleH=30,subH=20,sgap=12,hh=30,rh=30,fh=30,noteH=42;
  var W=tw+pad*2;
- var H=top+titleH+subH+2+stripH+sgap+hh+rh*rows.length+fh+noteH+12;
+ var H=top+titleH+subH+sgap+hh+rh*rows.length+fh+noteH+12;
  var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
  var ctx=cvs.getContext('2d');ctx.scale(S,S);
  ctx.textBaseline='middle';
@@ -307,14 +313,8 @@ function dsDrawTbl(){
  ctx.fillText('按风险排序 · 未过门槛优先 · 佛山 '+rows.length+' 站',W-pad,top+titleH/2+1);
  ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
  ctx.fillText('数据截至 '+M.asof+'（T-1） · 规模达成率＝有效出勤 ÷ 规划出勤（可超 100%） · 门槛＝标准1–5达标骑手数合计 ≥ 运力门槛值',pad,top+titleH+subH/2);
- var sy=top+titleH+subH+2;
- var smTxt=dsSummaryText();
- ctx.fillStyle='#fdecea';
- (function(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();})(pad,sy,tw,stripH,7);
- ctx.fillStyle='#a12a1c';ctx.font='700 13px '+F;ctx.textAlign='left';
- ctx.fillText(smTxt,pad+12,sy+stripH/2+1);
  var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
- var y0=sy+stripH+sgap;
+ var y0=top+titleH+subH+sgap;
  var HF='600 11.5px '+F,HC='#5b6b77';
  function cell(x,y,w,h,txt,bg,color,font,align){
   if(bg){ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);}
@@ -399,6 +399,23 @@ function dsCopyTbl(btn){
 (function(){
  var b=document.getElementById('copyTbl');
  if(b)b.addEventListener('click',function(){dsCopyTbl(b);});
+ var el=document.getElementById('dsSum');
+ if(el)el.textContent=dsSummaryText();
+ var cb=document.getElementById('copySum');
+ if(cb)cb.addEventListener('click',function(){
+  var txt=dsSummaryText();
+  var old='复制文字';
+  function done(){dsBtnLabel(cb,'已复制');cb.classList.add('done');
+   setTimeout(function(){dsBtnLabel(cb,old);cb.classList.remove('done');},1800);}
+  function fb(){
+   var ta=document.createElement('textarea');ta.value=txt;
+   ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+   ta.select();try{var ok=document.execCommand('copy');ta.remove();if(ok){done();}}catch(e){ta.remove();}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(done,fb);
+  }else{fb();}
+ });
 })();
 </script><script>
 (function(){
