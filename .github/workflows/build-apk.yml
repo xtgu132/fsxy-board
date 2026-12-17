@@ -1,0 +1,62 @@
+name: Build Android APK (TWA)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Generate TWA project
+        run: |
+          mkdir -p twa
+          cd twa
+          printf "n\n${JAVA_HOME}\n" | bubblewrap init --manifest https://xtgu132.github.io/fsxy-board/manifest.json
+        env:
+          BWRUKER_IGNORE_MISSING_APK: 'true'
+
+      - name: Build APK
+        run: |
+          cd twa
+          printf 'fsxy123\nfsxy123\nfsxy123\nfsxy123\nfsxy123\n' | bubblewrap build --skipPwaValidation --kt
+        env:
+          BWRUKER_IGNORE_MISSING_APK: 'true'
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fsxy-board-twa-debug
+          path: twa/app-debug.apk
+          retention-days: 30
+
+      - name: Create / Update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: '新盈看板 APK'
+          files: twa/app-debug.apk
+          body: |
+            佛山新盈数据看板 TWA Android APK (debug build).
+            下载后传到手机安装即可。
+          make_latest: 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
