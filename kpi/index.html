@@ -68,6 +68,7 @@ tfoot td{background:#f7fafc;font-weight:700}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .starnote{font-size:12.5px;line-height:1.9}
 #tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
 #tMetric td.st{font-weight:700}
 #tMetric tbody tr:hover{background:transparent}
 .scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -160,7 +161,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card" id="starAch"><h3>星级达成 <span class="tag" id="starAchTag">—</span><button class="copyimg" id="copyStarImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div id="starAchCards" class="scoreGrid">—</div>
   <div class="hint" id="starAchHint">星级取自 KPI 月度评分（T-1）星级列，随 KPI 达成数据每日同步刷新；星级分布可复制为图片。</div></div>
-  <div class="card" id="metricTblCard"><h3>站点指标汇总 <span class="tag" id="metricTblTag">—</span></h3><div class="scroll"><table id="tMetric"></table></div>
+  <div class="card" id="metricTblCard"><h3>站点指标汇总 <span class="tag" id="metricTblTag">—</span><button class="copyimg" id="copyMetricImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3><div class="scroll"><table id="tMetric"></table></div>
   <div class="hint">与《站点指标汇总》Excel 同口径同配色：比率列为日指标累计口径（仅供参考），得分列为评分表率值得分（按天类型得分均值×权重；满分：妥投 20 / T8 30 / 超时 15 / 不满意率 20，四项合计 85）。</div></div>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #d5e4f3">
   <span id="starCmpText" style="flex:1 1 auto;min-width:200px;font-size:13px;font-weight:600;color:#0f3c60;line-height:1.7;user-select:text">—</span>
@@ -414,6 +415,69 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
  if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10); tag=mm+'月'+dd+'日';}
  if(M.days) tag+=(tag?' · ':'')+M.days+'天';
  document.getElementById('metricTblTag').textContent=tag||'—';
+})();
+/* ── 站点指标汇总：复制图片（canvas 还原 Excel 表格样式：蓝表头 + 条件配色） ── */
+function metricTblCv(){
+ if(typeof METRICTBL==='undefined'||!METRICTBL||!METRICTBL.columns||!METRICTBL.rows) return null;
+ const M=METRICTBL;
+ const F='"PingFang SC","Microsoft YaHei",sans-serif';
+ const S=2, pad=22, topPad=14;
+ const HFS='600 11px '+F, BFS='400 11px '+F;
+ const meas=document.createElement('canvas').getContext('2d');
+ meas.font=HFS;
+ const cw=M.columns.map(c=>meas.measureText(c).width);
+ M.rows.forEach(r=>{meas.font=BFS; r.v.forEach((v,i)=>{const w=meas.measureText(String(v==null?'':v)).width; if(w>cw[i]) cw[i]=w;});});
+ const cols=cw.map(w=>Math.ceil(w)+14);
+ const tw=cols.reduce((a,b)=>a+b,0);
+ const titleH=30, headH=24, rowH=22;
+ const W=tw+pad*2;
+ const H=topPad+titleH+headH+rowH*M.rows.length+34;
+ const cvs=document.createElement('canvas'); cvs.width=W*S; cvs.height=H*S;
+ const ctx=cvs.getContext('2d'); ctx.scale(S,S);
+ ctx.textBaseline='middle';
+ ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+ let tt='站点指标汇总';
+ if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10); tt=mm+'月'+dd+'日 站点指标汇总'; if(M.days) tt+='（12月1-'+dd+'日 · 共'+M.days+'天）';}
+ ctx.fillStyle='#103e63'; ctx.font='700 15px '+F; ctx.textAlign='left';
+ ctx.fillText(tt, pad, topPad+12);
+ let y=topPad+titleH;
+ const xs=[pad]; cols.forEach(w=>xs.push(xs[xs.length-1]+w));
+ ctx.fillStyle='#4472C4'; ctx.fillRect(pad,y,tw,headH);
+ ctx.font=HFS; ctx.fillStyle='#ffffff';
+ M.columns.forEach((c,i)=>{ctx.textAlign='center'; ctx.fillText(c, xs[i]+cols[i]/2, y+headH/2+0.5);});
+ y+=headH;
+ M.rows.forEach(r=>{
+  for(let i=0;i<M.columns.length;i++){
+   const x=xs[i], w=cols[i], v=(r.v[i]==null?'':String(r.v[i]));
+   const bg=(r.bg&&r.bg[i])?('#'+r.bg[i]):'';
+   if(bg){ctx.fillStyle=bg; ctx.fillRect(x,y,w,rowH);}
+   ctx.strokeStyle='#bfd0e2'; ctx.lineWidth=1; ctx.strokeRect(x+0.5,y+0.5,w-1,rowH-1);
+   ctx.font=(i===0?'600 11px '+F:BFS);
+   ctx.fillStyle=(r.fg&&r.fg[i])?('#'+r.fg[i]):'#33434c';
+   ctx.textAlign=(i===0?'left':'center');
+   ctx.fillText(v, i===0?(x+6):(x+w/2), y+rowH/2+0.5);
+  }
+  y+=rowH;
+ });
+ ctx.fillStyle='#7b8a94'; ctx.font='400 9.5px '+F; ctx.textAlign='left';
+ ctx.fillText('注：比率列=日指标全量累计口径（仅供参考）；得分列=评分表率值得分（按天类型得分均值×权重；满分 妥投20 / T8 30 / 超时15 / 不满意率20，四项合计85）。', pad, y+14);
+ return cvs;
+}
+(function(){
+ const b=document.getElementById('copyMetricImg');
+ if(!b) return;
+ b.addEventListener('click',function(){
+  const old='复制图片';
+  function shot(t){const s=b.querySelector('.cpt'); if(s)s.textContent=t; else b.textContent=t;}
+  function done(t){shot(t);b.classList.add('done');setTimeout(function(){shot(old);b.classList.remove('done');},1800);}
+  let cvs; try{cvs=metricTblCv();}catch(e){done('生成失败');return;}
+  if(!cvs){done('生成失败');return;}
+  cvs.toBlob(function(blob){
+   if(!blob){done('生成失败');return;}
+   function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='站点指标汇总_'+(METRICTBL.date||'')+'.png';document.body.appendChild(a);a.click();a.remove();done('已下载');}
+   if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){done('已复制');},dl);}else dl();
+  },'image/png');
+ });
 })();
 </script><script>
 (function(){
