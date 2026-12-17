@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><title>实时开工 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+#kgTbl{border-collapse:collapse;width:100%;min-width:1560px;font-size:12.5px;border:1px solid #c6d2e0}
+#kgTbl th,#kgTbl td{border:1px solid #d5dde8;padding:6px 8px;text-align:center;white-space:nowrap;background:#fff;font-variant-numeric:tabular-nums}
+#kgTbl thead th{background:#c9d9f2;color:#12263f;font-weight:700;font-size:12.5px;line-height:1.45}
+#kgTbl thead th.kgTeam{background:#c9d9f2}
+#kgTbl thead th.kgDiff{background:#ffe94d}
+#kgTbl thead th.kgRate{background:#fff;min-width:96px}
+#kgTbl tbody td{font-weight:600;color:#152430}
+#kgTbl tbody td.kgTeam{text-align:left;font-weight:700;min-width:200px;background:#fbfdff}
+#kgTbl tbody td.kgFlag{background:#f8cecc;color:#b3301f;font-weight:700}
+#kgTbl tfoot td{background:#f5f8fb;font-weight:800;border-top:2px solid #9fb6cf}
+#kgTbl tfoot td.kgTeam{text-align:center}
+#kgTbl tbody tr:hover td{filter:brightness(.985)}
+@media(max-width:760px){#kgTbl{font-size:11px;min-width:1450px}#kgTbl th,#kgTbl td{padding:4px 6px}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>实时开工</h2><div class="msub">当前时段 <b>下午茶2</b>（15:30–17:30） ｜ 数据截至 2026-12-17 16:05（今日实时） ｜ 口径：时段应排/排班/在线取风神实时出勤监控，配送中单量/背单/申请状态取当前时段骑手实时明细 ｜ 快照拉取 2026-12-17 16:05 ｜ 每 15 分钟更新</div></div>
+  <div><span class="chip"><span class="pulse"></span>今日实时 · 每 15 分钟更新</span></div>
+</div>
+<div class="kpis" id="kgCards"></div>
+<div class="wrap">
+  <div class="card" id="kgCard"><h3>实时开工 · 站点明细 <span class="tag" id="kgTag">下午茶2 · 当前时段</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><button class="copyimg" id="kgCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="scroll" id="kgWrap"><table id="kgTbl"></table></div>
+  <div class="hint">当前时段 <b>下午茶2</b>（15:30–17:30） 站点实时开工：<b>时段应排</b>＝排班预测应排人数，<b>时段排班</b>＝当前时段排班人数，<b>排班在线</b>＝时段排班且当前在线，<b>时段在线</b>＝当前在线（工作状态 上班 / 申请下班），<b>配送中单量</b>＝骑手当前配送中未完成单量合计，<b>时段背单</b>＝在线且背单人数，<b>小休背单 / 下线背单</b>＝小休 / 下班且背单人数，<b>申请小休 / 申请下线</b>＝工作状态为申请小休 / 申请下班人数（含背单人数），<b>负载</b>＝配送中单量 ÷ 时段背单，<b>时段开工占比</b>＝时段在线 ÷ 时段排班，<b>在线差值</b>＝排班在线 − 时段排班，<b>在线排班开工率</b>＝排班在线 ÷ 时段排班；底色为本列 12 站数值相对高低的红-黄-绿渐变色阶（配送中单量、负载越高越红，开工占比、开工率越高越绿），背单/申请类 &gt;0 标红；点击右上「复制表格」可复制为可直接粘贴到 Excel 的文本。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>数据来源</b>：风神「实时出勤监控」（realTimeAttendance）当前时段实时快照 + 「骑手排班」（listScheduleStatistics 时段应排），拉取 2026-12-17 16:05，数据截至 2026-12-17 16:05（今日实时），每 15 分钟自动更新。<br>
+  <b>字段口径</b>：时段应排＝listScheduleStatistics 的时段预测应排人数 predictNum（时段规划出勤）；时段排班＝当前时段排班人数 scheduledNum；排班在线＝时段排班且当前在线的骑手数 scheduledOnlineNum；时段在线＝当前在线骑手数 onlineNum（workStatus∈{上班 1、申请下班 5}）；配送中单量＝该站全部骑手当前配送中未完成单量 deliveryOrder 之和；时段背单＝在线且 deliveryOrder&gt;0 的骑手数；小休背单 / 下线背单＝工作状态为小休(2) / 下班(3) 且背单的骑手数；申请小休＝工作状态为申请小休(4) 的骑手数，申请下线＝工作状态为申请下班(5) 的骑手数；申请小休背单 / 申请下线背单＝对应状态且背单的骑手数；负载＝配送中单量 ÷ 时段背单（保留 1 位小数）；时段开工占比＝时段在线 ÷ 时段排班；在线差值＝排班在线 − 时段排班（负数＝排班中尚未在线人数）；在线排班开工率＝排班在线 ÷ 时段排班。<br>
+  <b>合计行</b>：时段应排/时段排班/排班在线/时段在线/配送中单量/背单/申请各列为 12 站求和；负载、时段开工占比、在线排班开工率按合计值重新计算；在线差值为 12 站求和。<br>
+  <b>当前时段</b>：下午茶2（15:30–17:30），由风神时段配置（listCustomTime）的当前时段（current）确定；换时段后本页自动切到新时段。<br>
+  <b>说明</b>：本页为今日实时过程监控（骑手实时明细每 15 分钟快照），数值随时间动态变化，最终以平台月结口径为准。
+  </div></details>
+</div>
+<script>const KG={"date":"2026-12-17","asof":"2026-12-17 16:05","asofTime":"16:05","fetchedAt":"2026-12-17T08:05:10.000Z","currentSlot":"下午茶2","timeCode":131,"win":"15:30–17:30","stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":917576402,"plan":7,"sn":12,"dlv":3,"schedOnline":12,"online":13,"carry":3,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.0,"workRatio":1.0833,"diff":0,"onlineRate":1.0},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":917582978,"plan":8,"sn":13,"dlv":4,"schedOnline":13,"online":13,"carry":3,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.3,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":917576909,"plan":61,"sn":65,"dlv":40,"schedOnline":65,"online":66,"carry":26,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.5,"workRatio":1.0154,"diff":0,"onlineRate":1.0},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":917581376,"plan":20,"sn":22,"dlv":18,"schedOnline":22,"online":24,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":2,"applyRestCarry":0,"applyOffCarry":1,"load":1.6,"workRatio":1.0909,"diff":0,"onlineRate":1.0},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":917581142,"plan":11,"sn":13,"dlv":8,"schedOnline":12,"online":12,"carry":7,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.1,"workRatio":0.9231,"diff":-1,"onlineRate":0.9231},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":917583212,"plan":14,"sn":16,"dlv":4,"schedOnline":16,"online":16,"carry":3,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":0,"load":1.3,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":917583083,"plan":18,"sn":19,"dlv":11,"schedOnline":19,"online":19,"carry":10,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.1,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":917576363,"plan":13,"sn":14,"dlv":6,"schedOnline":14,"online":14,"carry":4,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.5,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":917581643,"plan":7,"sn":10,"dlv":6,"schedOnline":10,"online":10,"carry":5,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.2,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":917578316,"plan":32,"sn":36,"dlv":19,"schedOnline":35,"online":37,"carry":13,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.5,"workRatio":1.0278,"diff":-1,"onlineRate":0.9722},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":917582927,"plan":28,"sn":30,"dlv":18,"schedOnline":30,"online":30,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":1.6,"workRatio":1.0,"diff":0,"onlineRate":1.0},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":917577410,"plan":12,"sn":15,"dlv":13,"schedOnline":15,"online":18,"carry":7,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":0,"load":1.9,"workRatio":1.2,"diff":0,"onlineRate":1.0}],"totals":{"plan":231,"sn":265,"dlv":150,"schedOnline":263,"online":272,"carry":103,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":4,"applyRestCarry":0,"applyOffCarry":1,"load":1.5,"workRatio":1.0264,"diff":-2,"onlineRate":0.9925},"source":"风神 实时出勤监控（realTimeAttendance：queryAttendanceStatistics + listKnightAttendance）× 骑手排班（listScheduleStatistics）"};
+
+(function(){
+ var el=document.getElementById('kgTbl'),cards=document.getElementById('kgCards');
+ if(typeof KG==='undefined'||!KG||!KG.stations||!KG.stations.length){
+  if(cards)cards.innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">实时开工数据未拉取</div></div>';
+  if(el)el.innerHTML='<tbody><tr><td style="padding:24px;color:#64747f">实时开工数据未生成</td></tr></tbody>';
+  return;
+ }
+ var ST=KG.stations,TT=KG.totals||{};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var MIX=function(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];};
+ var CG=[147,205,144],CY=[255,233,125],CR=[255,106,106];
+ var col=function(v,mn,mx,hi){
+  if(v==null||!isFinite(v)||mn==null||mx==null||mx<=mn)return '';
+  var t=(v-mn)/(mx-mn);if(t<0)t=0;if(t>1)t=1;if(!hi)t=1-t;
+  var c=t>=0.5?MIX(CY,CG,(t-0.5)*2):MIX(CR,CY,t*2);
+  return 'rgb('+c[0]+','+c[1]+','+c[2]+')';
+ };
+ var num=function(v){return v==null?'—':String(v);};
+ var p0=function(v){return v==null?'—':Math.round(v*100)+'%';};
+ var p1=function(v){return v==null?'—':(v*100).toFixed(1)+'%';};
+ var p2=function(v){return v==null?'—':(v*100).toFixed(2)+'%';};
+ var ld=function(v){return v==null?'—':Number(v).toFixed(1);};
+ var MID=[
+  {k:'plan',t:'时段应排',f:num},
+  {k:'sn',t:'时段排班',f:num},
+  {k:'dlv',t:'配送中单量',f:num,scale:1},
+  {k:'schedOnline',t:'排班在线',f:num},
+  {k:'online',t:'时段在线',f:num},
+  {k:'carry',t:'时段背单',f:num},
+  {k:'restCarry',t:'小休背单',f:num,flag:1},
+  {k:'offCarry',t:'下线背单',f:num,flag:1},
+  {k:'applyRest',t:'申请小休',f:num,flag:1},
+  {k:'applyOff',t:'申请下线',f:num,flag:1},
+  {k:'applyRestCarry',t:'申请小休背单',f:num,flag:1},
+  {k:'applyOffCarry',t:'申请下线背单',f:num,flag:1},
+  {k:'load',t:'负载',f:ld,scale:1},
+  {k:'workRatio',t:'时段开工占比',f:p0,scale:1,hi:1},
+  {k:'diff',t:'在线差值',f:num}
+ ];
+ var RATE={k:'onlineRate',t:'在线排班开工率',f:p2,scale:1,hi:1};
+ var RANGE={};
+ MID.concat([RATE]).forEach(function(c){
+  if(!c.scale)return;
+  var mn=null,mx=null;
+  ST.forEach(function(r){var v=r[c.k];if(v==null||!isFinite(v))return;if(mn==null||v<mn)mn=v;if(mx==null||v>mx)mx=v;});
+  RANGE[c.k]=[mn,mx];
+ });
+ var h='<thead><tr><th rowspan="2" class="kgTeam">团队名称</th><th colspan="'+MID.length+'">'+esc(KG.currentSlot||'当前时段')+'</th><th rowspan="2" class="kgRate">在线排班<br>开工率</th></tr><tr>';
+ MID.forEach(function(c){h+='<th'+(c.k==='diff'?' class="kgDiff"':'')+'>'+esc(c.t)+'</th>';});
+ h+='</tr></thead><tbody>';
+ ST.forEach(function(r){
+  h+='<tr><td class="kgTeam">'+esc(r.full||r.n)+'</td>';
+  MID.forEach(function(c){
+   var v=r[c.k],cls='',st='';
+   if(c.flag&&v>0){cls=' class="kgFlag"';}
+   else if(c.scale){var bg=col(v,RANGE[c.k][0],RANGE[c.k][1],!!c.hi);if(bg)st=' style="background:'+bg+'"';}
+   h+='<td'+cls+st+'>'+esc(c.f(v))+'</td>';
+  });
+  var bgR=col(r.onlineRate,RANGE.onlineRate[0],RANGE.onlineRate[1],true);
+  h+='<td'+(bgR?' style="background:'+bgR+'"':'')+'>'+esc(p2(r.onlineRate))+'</td></tr>';
+ });
+ h+='</tbody><tfoot><tr><td class="kgTeam">合计</td>';
+ MID.forEach(function(c){
+  var v=TT[c.k],cls='',st='';
+  if(c.flag&&v>0){cls=' class="kgFlag"';}
+  else if(c.scale){var bg=col(v,RANGE[c.k][0],RANGE[c.k][1],!!c.hi);if(bg)st=' style="background:'+bg+'"';}
+  var tx=(c.k==='workRatio')?p1(v):c.f(v);
+  h+='<td'+cls+st+'>'+esc(tx)+'</td>';
+ });
+ var bgT=col(TT.onlineRate,RANGE.onlineRate[0],RANGE.onlineRate[1],true);
+ h+='<td'+(bgT?' style="background:'+bgT+'"':'')+'>'+esc(p2(TT.onlineRate))+'</td></tr></tfoot>';
+ el.innerHTML=h;
+ function kpi(v,unit,l,sub){return '<div class="kpi"><div class="kv">'+v+(unit?'<span class="unit">'+unit+'</span>':'')+'</div><div class="kl">'+l+'</div>'+(sub?'<div class="sub" style="color:#64747f;font-weight:600">'+sub+'</div>':'')+'</div>';}
+ if(cards){
+  cards.innerHTML=
+   kpi(esc(num(TT.plan)),'人','时段应排','当前时段 '+esc(KG.currentSlot||'—'))+
+   kpi(esc(num(TT.sn)),'人','时段排班','排班在线 '+esc(num(TT.schedOnline))+' 人')+
+   kpi(esc(num(TT.online)),'人','时段在线','在线差值 '+(TT.diff==null?'—':(TT.diff>0?'+':'')+TT.diff)+' 人')+
+   kpi(esc(p1(TT.workRatio)),'','时段开工占比','时段在线 ÷ 时段排班')+
+   kpi(esc(p2(TT.onlineRate)),'','在线排班开工率','排班在线 ÷ 时段排班')+
+   kpi(esc(num(TT.dlv)),'单','配送中单量','时段背单 '+esc(num(TT.carry))+' 人 · 负载 '+esc(ld(TT.load)));
+ }
+ function tsv(){
+  var head=['团队名称'].concat(MID.map(function(c){return c.t;})).concat([RATE.t]);
+  var lines=[head.join('\t')];
+  function row(r,isTot){
+   var cs=[isTot?'合计':(r.full||r.n)];
+   MID.forEach(function(c){cs.push(c.k==='workRatio'&&isTot?p1(r[c.k]):c.f(r[c.k]));});
+   cs.push(RATE.f(r.onlineRate));
+   lines.push(cs.join('\t'));
+  }
+  ST.forEach(function(r){row(r,false);});
+  row(TT,true);
+  return lines.join('\n');
+ }
+ window.__kgTSV=tsv;
+ var btn=document.getElementById('kgCopyTbl');
+ if(btn)btn.addEventListener('click',function(){
+  var cpt=btn.querySelector('.cpt'),old=cpt.textContent;
+  function done(ok){cpt.textContent=ok?'已复制':'复制失败';if(ok)btn.classList.add('done');setTimeout(function(){cpt.textContent=old;btn.classList.remove('done');},1600);}
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=tsv();ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+  var txt=tsv();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fallback);}else fallback();
+ });
+})();
+</script><script>
+(function(){
+ var BOARD='kg';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg){
+   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
+   return req(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:BOARD})}).then(function(res){
+     if(res.s===409&&res.j&&res.j.job){
+      var jb=res.j.job.board;
+      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+      say('已有刷新任务，等待完成…');
+      poll(cfg,res.j.job.id);return;
+     }
+     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+     poll(cfg,res.j.id);
+    });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script></body></html>
