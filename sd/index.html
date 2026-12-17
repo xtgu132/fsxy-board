@@ -226,7 +226,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card"><h3>T-1 各时段达成明细 <span class="tag">2026-12-16 单日 · 按未达成时段数排序</span><span class="swipe">左右滑动查看</span></h3>
   <div class="legend" id="hmLegend1"></div>
   <div class="scroll" id="heatT1"></div>
-  <div class="hint">格子＝该站 2026-12-16 当日该时段达成率（有效出勤 ÷ 规划出勤，封顶 100%）；<b style="color:#8e1f14">红框格＝未达成 95%</b>，点击弹出该时段未达标骑手明细（几人未达标、达标规则、每人时段完单 / 有效在线时长 / 距达标差单 / 距达标差时长 / 判定）；「—」＝当日无规划出勤（按 100% 计）。</div></div>
+  <div class="hint">格子＝该站 2026-12-16 当日该时段达成率（上行，有效出勤 ÷ 规划出勤，封顶 100%）与<b>该时段得分</b>（下行，达标得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>，点击弹出该时段未达标骑手明细（几人未达标、达标规则、每人时段完单 / 有效在线时长 / 距达标差单 / 距达标差时长 / 判定）；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。</div></div>
   <div class="card"><h3>各站每日得分明细（12/01–12/16）</h3><div class="scroll"><table id="tbl"></table></div>
   <div class="hint">天得分＝Σ当日达标时段权重（满分 12）；MTD＝各天得分均值（÷已运营天数）；「主要失分」为累计失分最多的时段及分值（最多列 2 项）。</div></div>
   <div class="card"><h3>时段权重、达成与失分（12 站汇总）<span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="slotTbl"></table></div>
@@ -355,19 +355,22 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
   var tc=function(r){return r==null?'#b3bdc1':(r>=0.95&&r<0.999?'#0e3a46':'#fff');};
   var rtxt=function(r){if(r==null)return '—';var v=Math.round(r*1000)/10;return (v%1===0)?String(v):v.toFixed(1);};
   var t1=[];
-  st.forEach(function(s){var r=T1.rows[s.name];if(!r||!r.rates)return;var fc=0;r.rates.forEach(function(v){if(v!=null&&v<LINE)fc++;});t1.push({name:s.name,rates:r.rates,eff:r.eff,plan:r.plan,fails:fc});});
+  var COEF=M.coef||[];
+  st.forEach(function(s){var r=T1.rows[s.name];if(!r||!r.rates)return;var fc=0,sc=0,scores=r.rates.map(function(v,i){var full=(COEF[i]!=null?COEF[i]:0),got=(v==null||v>=LINE)?full:0;if(v!=null&&v<LINE)fc++;sc+=got;return Math.round(got*100)/100;});t1.push({name:s.name,rates:r.rates,eff:r.eff,plan:r.plan,fails:fc,scores:scores,dayScore:Math.round(sc*100)/100});});
   t1.sort(function(a,b){return b.fails-a.fails;});
   if(!t1.length){if(el)el.innerHTML='<div class="hint">T-1 明细数据未生成</div>';return;}
-  var cw=64,rh=26,L=88,Tp=32,BW=78;
+  var cw=66,rh=30,L=88,Tp=32,BW=176;
   var W=L+ORD.length*cw+BW,H=Tp+t1.length*rh+8;
+  var sfmt=function(x){var z=Math.round(x*100)/100;return (z%1===0)?String(z):z.toFixed(1);};
   var g='';
   ORD.forEach(function(k,j){g+='<text x="'+(L+j*cw+cw/2).toFixed(1)+'" y="'+(Tp-10)+'" text-anchor="middle" font-size="9.5" fill="#64747f" font-weight="600">'+SLOTS[k]+'</text>';});
+  g+='<text x="'+(L+ORD.length*cw+10)+'" y="'+(Tp-10)+'" font-size="9.5" fill="#64747f" font-weight="600">当日得分 · 未达成时段</text>';
   t1.forEach(function(r,i){
    var y=Tp+i*rh;
    g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+esc(r.name)+'</text>';
    ORD.forEach(function(k,j){
-    var slot=SLOTS[k],x=L+j*cw,raw=r.rates[k],v=(raw==null)?null:Math.min(1,raw),fail=(raw!=null&&raw<LINE);
-    var tt=esc(r.name)+' '+slot+'｜达成率 '+(raw==null?'无规划（按 100% 计）':(raw*100).toFixed(1)+'%')+'｜有效出勤 '+r.eff[k]+' / 规划 '+r.plan[k];
+    var slot=SLOTS[k],x=L+j*cw,raw=r.rates[k],v=(raw==null)?null:Math.min(1,raw),fail=(raw!=null&&raw<LINE),sco=r.scores[k];
+    var tt=esc(r.name)+' '+slot+'｜达成率 '+(raw==null?'无规划（按 100% 计）':(raw*100).toFixed(1)+'%')+'｜有效出勤 '+r.eff[k]+' / 规划 '+r.plan[k]+'｜该时段得分 '+sfmt(sco)+' 分（权重 '+(COEF[k]!=null?COEF[k]:0)+' 分）';
     if(fail){
      var arr=(RVS[r.name]&&RVS[r.name][slot])||[],th=THR[slot]||[0,0],nf=0;
      arr.forEach(function(a){if(judge(a[1],a[2],th[0],th[1])>=0)nf++;});
@@ -376,13 +379,14 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
     }else{
      g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(v)+'"><title>'+tt+'</title></rect>';
     }
-    g+='<text pointer-events="none" x="'+(x+cw/2)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.2" fill="'+tc(v)+'">'+rtxt(v)+'</text>';
+    g+='<text pointer-events="none" x="'+(x+cw/2)+'" y="'+(y+11.8)+'" text-anchor="middle" font-size="9.2" font-weight="600" fill="'+tc(v)+'">'+rtxt(v)+'</text>';
+    g+='<text pointer-events="none" x="'+(x+cw/2)+'" y="'+(y+23.4)+'" text-anchor="middle" font-size="7.6" fill="'+tc(v)+'" fill-opacity="0.92">'+sfmt(sco)+'分</text>';
    });
-   g+=r.fails>0?('<text x="'+(L+ORD.length*cw+10)+'" y="'+(y+rh/2+3.5)+'" font-size="10.5" font-weight="700" fill="#cf3b2f">未达成 '+r.fails+'</text>'):('<text x="'+(L+ORD.length*cw+10)+'" y="'+(y+rh/2+3.5)+'" font-size="10.5" fill="#9aa7ab">—</text>');
+   g+='<text x="'+(L+ORD.length*cw+10)+'" y="'+(y+rh/2+3.6)+'" font-size="10.5"><tspan font-weight="700" fill="'+(r.fails>0?'#17242d':'#1f6fc4')+'">得分 '+sfmt(r.dayScore)+'</tspan><tspan fill="'+(r.fails>0?'#cf3b2f':'#9aa7ab')+'" font-weight="'+(r.fails>0?'700':'400')+'"> · 未达成 '+r.fails+'</tspan></text>';
   });
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
   document.getElementById('hmLegend1').innerHTML=
-   '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无规划（按 100% 计）</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看骑手明细</span>';
+   '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无规划（按 100% 计）</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看骑手明细</span><span style="color:#64747f">格内上行＝达成率，下行＝该时段得分（达标得该时段权重，未达成 0 分）</span>';
   var mask=document.getElementById('sdMask');
   var sdCur=null;
   function sdOpen(sname,k){
@@ -392,13 +396,15 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    var fails=[],cnt=[0,0,0,0],okN=0;
    arr.forEach(function(a){var j=judge(a[1],a[2],mn,od);if(j<0){okN++;return;}cnt[j]++;fails.push({name:a[0],done:a[1],onl:a[2],j:j,dg:Math.max(0,od-a[1]),tg:Math.max(0,Math.round((mn-a[2])*10)/10)});});
    var pct=(rt==null?'—':(rt*100).toFixed(1)+'%');
+   var score=(rt!=null&&rt>=LINE)?coef:0;
    var reqh=(REQ[slot]||'').split('/')[0];
    var ruleMain='该时段达标规则：骑手需 有效在线时长 ≥ '+reqh+'（'+mn+' 分钟） 且 时段完单 ≥ '+od+' 单；站点时段达成率＝有效出勤人数 ÷ 规划出勤人数，≥ 95% 得该时段权重 '+coef+' 分，否则 0 分。';
-   var ruleBad='本格 '+pct+' 未达成。';
-   var subTxt=(T1.date||'')+' ｜ 时段 '+WIN[slot]+' ｜ 达成率 '+pct+'（＜95% 未达成） ｜ 有效出勤 '+eff+' / 规划出勤 '+plan+' ｜ 该时段权重 '+coef+' 分';
+   var ruleBad='本格 '+pct+' 未达成，该时段得分 '+score+' 分（权重 '+coef+' 分）。';
+   var subBase=(T1.date||'')+' ｜ 时段 '+WIN[slot]+' ｜ 达成率 '+pct+'（＜95% 未达成） ｜ 有效出勤 '+eff+' / 规划出勤 '+plan;
+   var subTxt=subBase+' ｜ 该时段权重 '+coef+' 分 · 得分 '+score+' 分';
    var footTxt='口径：骑手明细来自风神「骑手时段明细（QSSDMX）」'+(T1.date||'')+'，仅统计 排班=是 的骑手，按「有效在线时长 / 时段完单」双阈值逐人判定；未出勤＝该时段完单为 0。站点达成率与计分以「日指标达成（TEAM_SUMMARY）」为准（本格 '+eff+'/'+plan+'＝'+pct+'）；规划出勤取运力规划，与排班人数不同源，凌晨 1/2/3 无完单且物流责任 0、商圈大网预测单量达成率 <95% 等特殊规则按平台口径执行。';
    document.getElementById('sdTitle').textContent=sname+' · '+slot+' 未达成骑手明细';
-   document.getElementById('sdSub').innerHTML=esc(subTxt);
+   document.getElementById('sdSub').innerHTML=esc(subBase)+' ｜ 该时段权重 '+coef+' 分 · <b style="color:#b3301f">该时段得分 '+score+' 分</b>';
    document.getElementById('sdRule').innerHTML='<b>该时段达标规则</b>：骑手需 <b>有效在线时长 ≥ '+reqh+'（'+mn+' 分钟）</b> 且 <b>时段完单 ≥ '+od+' 单</b>；站点时段达成率＝有效出勤人数 ÷ 规划出勤人数，≥ 95% 得该时段权重 '+coef+' 分，否则 0 分。<span class="no">'+ruleBad+'</span>';
    document.getElementById('sdChips').innerHTML=
     '<span class="sdChip bad">未达标骑手 <b>'+fails.length+'</b> 人</span>'
@@ -423,7 +429,7 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    h+='</tbody>';
    document.getElementById('sdTbl').innerHTML=h;
    document.getElementById('sdFoot').innerHTML='<b>口径</b>：'+esc(footTxt.slice(3));
-   sdCur={title:sname+' · '+slot+' 未达成骑手明细',sname:sname,slot:slot,date:T1.date||'',pct:pct,eff:eff,plan:plan,coef:coef,mn:mn,od:od,reqh:reqh,fails:fails,cnt:cnt,okN:okN,narr:arr.length,ruleMain:ruleMain,ruleBad:ruleBad,subTxt:subTxt,footTxt:footTxt,emptyMsg:emptyMsg};
+   sdCur={title:sname+' · '+slot+' 未达成骑手明细',sname:sname,slot:slot,date:T1.date||'',pct:pct,score:score,eff:eff,plan:plan,coef:coef,mn:mn,od:od,reqh:reqh,fails:fails,cnt:cnt,okN:okN,narr:arr.length,ruleMain:ruleMain,ruleBad:ruleBad,subTxt:subTxt,footTxt:footTxt,emptyMsg:emptyMsg};
    mask.classList.add('on');mask.setAttribute('aria-hidden','false');
   }
   function sdClose(){mask.classList.remove('on');mask.setAttribute('aria-hidden','true');}
