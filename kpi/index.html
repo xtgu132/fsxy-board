@@ -154,11 +154,16 @@ details.card[open] summary:before{transform:rotate(90deg)}
 <div class="wrap">
   <div class="card"><h3>各站考核得分（12 月 MTD） <span class="tag">按得分降序 · 颜色＝星级</span></h3><div id="chart"></div>
   <div class="hint">卡片按 MTD 得分降序排列，左上角数字为城市内得分名次（前三名以金/银/铜标识），右上角为当前星级，卡片底色光晕对应星级颜色；底部为该站所在考核组名次（名次/同组站点数）与日均接单。得分为「基础指标加权得分（满分 100）＋时段有效出勤加分（0–12 分）」，12 月满分 112。星级颜色：5★深绿 / 4★绿 / 3★蓝 / 2★橙 / 1★红。</div></div>
+  <div class="card" id="starAch"><h3>星级达成 <span class="tag" id="starAchTag">—</span><button class="copyimg" id="copyStarImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
+  <div id="starAchDist" class="starnote">—</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding:10px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #d5e4f3">
+  <span id="starCmpText" style="flex:1 1 auto;min-width:200px;font-size:13px;font-weight:600;color:#0f3c60;line-height:1.7;user-select:text">—</span>
+  <button class="copyimg" id="copyStarTxt" type="button"><span class="cpt">复制文字</span></button></div>
+  <div class="hint" id="starAchHint">星级取自 KPI 月度评分（T-1）星级列，随 KPI 达成数据每日同步刷新；下方为与昨日星级的对比总结（可复制文字），上方分布可复制为图片。</div></div>
   <div class="card"><h3>站点考核明细（MTD 得分 / 排名 / 星级）</h3><div class="scroll"><table id="tMain"></table></div>
   <div class="hint">排名为所在考核组内名次：10 个站点属 32 站组，新城/洲村属 12 站组，官窑属 4 站组，因此名次与得分不完全同序；「较初始星级」对比星级初始与当前星级，降级站点标红。</div></div>
   <div class="card"><h3>关键分项指标（正常天口径）</h3><div class="scroll"><table id="tSub"></table></div>
   <div class="hint">完全T8准时率为 KPI 考核口径（完全T8，仅正常天）；12 月 MTD 尚无周末考核日，周末列 0% 为空值口径、非实际达成；服务不满意率数值极低，按 3 位小数展示；拜访率 0% 表示当月无拜访达成。</div></div>
-  <div class="card"><h3>星级分布</h3><div id="starNote" class="starnote"></div></div>
   <div class="card"><h3>激励构成 <span class="tag">月累计 · 元</span><span class="swipe">左右滑动查看</span></h3>
   <div class="legend" id="amtLegend"></div>
   <div id="chart2"></div>
@@ -169,6 +174,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   </div></details>
 </div>
 <script>const K={"title":"2026年12月-新专送月累计得分","date":"2026-12-16","period":"2026-12-01 ~ 2027-01-01","remain":"15/31","avg":97.05,"amount":147435.23,"n":12,"city":"佛山","agency":"海南新盈科技有限公司","agencyId":"31031532","planId":"202611273242507","incentivePlanId":"202611273242506","fetchedAt":"2026-12-17 09:34","st":[{"n":"祥瑞","tid":"917581643","score":112.0,"rank":1,"pool":32,"net":7795,"door":0,"avgOrd":488.0,"t8wd":0.987668,"t8we":0.984491,"tpwd":1.0,"tpwe":1.0,"nsatwd":0.0,"nsatwe":0.0,"overtime":2.346,"call":0.875323,"im":0.943662,"visit":0.0,"star0":5,"star1":5,"star":5,"amt":6227.2786,"base":2523.3,"svc":2394.4185,"extra":1309.5601,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"勒流","tid":"917583212","score":93.7845,"rank":21,"pool":32,"net":12337,"door":1683,"avgOrd":879.2,"t8wd":0.977573,"t8we":0.969325,"tpwd":0.999862,"tpwe":1.0,"nsatwd":0.000823,"nsatwe":0.0,"overtime":5.009,"call":0.888552,"im":0.931937,"visit":1.0,"star0":3,"star1":3,"star":3,"amt":8218.2708,"base":4100.265,"svc":2659.2463,"extra":1458.7595,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"洲村","tid":"917577410","score":71.9115,"rank":12,"pool":12,"net":9095,"door":0,"avgOrd":569.9,"t8wd":0.965363,"t8we":0.950083,"tpwd":1.0,"tpwe":0.999167,"nsatwd":0.000557,"nsatwe":0.002489,"overtime":10.323,"call":0.844864,"im":0.883117,"visit":0.0,"star0":1,"star1":1,"star":1,"amt":1017.1064,"base":928.56,"svc":0.0,"extra":88.5464,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"新城","tid":"917578316","score":90.6562,"rank":3,"pool":12,"net":25666,"door":5935,"avgOrd":1978.9,"t8wd":0.978634,"t8we":0.968523,"tpwd":0.999705,"tpwe":0.999697,"nsatwd":0.000513,"nsatwe":0.000151,"overtime":7.739,"call":0.883938,"im":0.928649,"visit":0.0,"star0":4,"star1":4,"star":4,"amt":25900.8311,"base":11960.37,"svc":9584.6282,"extra":4355.8329,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"嘉州","tid":"917581376","score":108.8659,"rank":4,"pool":32,"net":19846,"door":0,"avgOrd":1247.4,"t8wd":0.982618,"t8we":0.976657,"tpwd":0.999914,"tpwe":1.0,"nsatwd":8.6e-05,"nsatwe":0.000187,"overtime":3.711,"call":0.89612,"im":0.953634,"visit":0.8,"star0":5,"star1":5,"star":5,"amt":14941.0118,"base":6643.65,"svc":6297.5748,"extra":1999.787,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"黄岐","tid":"917576909","score":86.0813,"rank":23,"pool":32,"net":63331,"door":546,"avgOrd":3999.8,"t8wd":0.979644,"t8we":0.973412,"tpwd":0.999815,"tpwe":0.999887,"nsatwd":0.000554,"nsatwe":0.000505,"overtime":6.482,"call":0.832688,"im":0.887522,"visit":0.823529,"star0":2,"star1":2,"star":2,"amt":25302.0284,"base":13875.42,"svc":6947.5203,"extra":4479.0881,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"罗村","tid":"917576363","score":102.0775,"rank":13,"pool":32,"net":12868,"door":0,"avgOrd":805.6,"t8wd":0.983059,"t8we":0.976287,"tpwd":0.999847,"tpwe":0.99973,"nsatwd":0.000152,"nsatwe":0.000269,"overtime":6.312,"call":0.848154,"im":0.899123,"visit":1.0,"star0":3,"star1":3,"star":3,"amt":8864.6403,"base":4453.02,"svc":2917.8341,"extra":1493.7862,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"官窑","tid":"917576402","score":97.4005,"rank":2,"pool":4,"net":8481,"door":0,"avgOrd":531.2,"t8wd":0.987483,"t8we":0.971711,"tpwd":0.999545,"tpwe":1.0,"nsatwd":0.000227,"nsatwe":0.000446,"overtime":7.357,"call":0.877015,"im":0.879699,"visit":0.0,"star0":4,"star1":4,"star":4,"amt":4754.7555,"base":2196.99,"svc":1721.3498,"extra":836.4157,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"和顺","tid":"917582978","score":82.1945,"rank":25,"pool":32,"net":9214,"door":45,"avgOrd":580.1,"t8wd":0.97673,"t8we":0.971142,"tpwd":0.999591,"tpwe":0.999164,"nsatwd":0.000407,"nsatwe":0.002078,"overtime":9.988,"call":0.900522,"im":0.939481,"visit":1.0,"star0":1,"star1":1,"star":1,"amt":4521.056,"base":3084.51,"svc":0.0,"extra":1436.546,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"龙江","tid":"917583083","score":103.9691,"rank":8,"pool":32,"net":17916,"door":1861,"avgOrd":1238.7,"t8wd":0.98148,"t8we":0.976014,"tpwd":0.999903,"tpwe":0.999429,"nsatwd":0.000192,"nsatwe":0.000284,"overtime":5.133,"call":0.914235,"im":0.94462,"visit":1.0,"star0":4,"star1":4,"star":4,"amt":14659.4809,"base":6573.84,"svc":5162.7457,"extra":2922.8952,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"杏坛","tid":"917582927","score":111.8125,"rank":2,"pool":32,"net":32118,"door":0,"avgOrd":2019.9,"t8wd":0.989446,"t8we":0.981242,"tpwd":1.0,"tpwe":1.0,"nsatwd":5.5e-05,"nsatwe":0.000142,"overtime":2.828,"call":0.899722,"im":0.976723,"visit":1.0,"star0":5,"star1":5,"star":5,"amt":24930.7099,"base":10420.41,"svc":9886.8057,"extra":4623.4942,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1},{"n":"九江","tid":"917581142","score":103.8257,"rank":9,"pool":32,"net":9923,"door":1683,"avgOrd":727.0,"t8wd":0.984291,"t8we":0.975473,"tpwd":0.999662,"tpwe":1.0,"nsatwd":0.000168,"nsatwe":0.0,"overtime":3.927,"call":0.906891,"im":0.898917,"visit":1.0,"star0":4,"star1":4,"star":4,"amt":8098.0554,"base":3623.1,"svc":2851.6254,"extra":1623.33,"retain":0.0,"newb":0.0,"retRate":0.0,"active":1}]};
+const STARACH={"date":"2026-12-16","prev":"2026-12-15","order":["官窑","和顺","黄岐","嘉州","九江","勒流","龙江","罗村","祥瑞","新城","杏坛","洲村"],"today":{"祥瑞":5,"勒流":3,"洲村":1,"新城":4,"嘉州":5,"黄岐":2,"罗村":3,"官窑":4,"和顺":1,"龙江":4,"杏坛":5,"九江":4},"yesterday":{"洲村":1,"杏坛":5,"新城":4,"嘉州":4,"黄岐":2,"勒流":3,"罗村":3,"官窑":4,"龙江":4,"九江":3,"和顺":2,"祥瑞":5}};
 
 const STAR_COL={5:'#1e7a46',4:'#1f8a55',3:'#2f6db5',2:'#d68910',1:'#cf3b2f'};
 const AMT_COL={base:'#5b8a96',svc:'#1f8a55',extra:'#f27b1c',retain:'#2f6db5',newb:'#8e6bb3'};
@@ -227,11 +233,105 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
  });
  u+='</tbody>';document.getElementById('tSub').innerHTML=u;
 })();
+/* ── 星级达成：当前星级分布 + 与昨日对比（可复制图片 / 文字） ── */
 (function(){
- const byStar={};arr.forEach(s=>{(byStar[s.star]=byStar[s.star]||[]).push(s.n);});
- const gline=[5,4,3,2,1].filter(k=>byStar[k]).map(k=>`<span style="color:${STAR_COL[k]};font-weight:700">${k}★</span>：${byStar[k].join('、')}（${byStar[k].length}站）`).join(' ｜ ');
- const demoted=arr.filter(s=>s.star0>s.star).map(s=>`${s.n}（${s.star0}★→${s.star}★）`);
- document.getElementById('starNote').innerHTML=`星级分布（当前星级）：${gline}<br>${demoted.length?'降级：<span class="no">'+demoted.join('、')+'</span>':'当前无降级（12 站当前星级均与初始星级一致）。'}`;
+ if(typeof STARACH==='undefined'||!STARACH||!STARACH.date) return;
+ const SA=STARACH, order=SA.order||[], today=SA.today||{}, yest=SA.yesterday||{};
+ const names=order.filter(n=>today[n]!=null);
+ if(!names.length) return;
+ const mm=parseInt(SA.date.slice(5,7),10), dd=parseInt(SA.date.slice(8,10),10), md=mm+'月'+dd+'日';
+ const byStar={};
+ names.forEach(n=>{const k=today[n];(byStar[k]=byStar[k]||[]).push(n);});
+ const levels=[5,4,3,2,1].filter(k=>byStar[k]&&byStar[k].length);
+ const distLines=levels.map(k=>k+'星('+byStar[k].length+'站)：'+byStar[k].join('、'));
+ document.getElementById('starAchTag').textContent=md+' · '+names.length+'站';
+ document.getElementById('starAchDist').innerHTML=
+  '<div style="font-weight:700;color:#0f3c60">'+md+'星级达成（'+names.length+'站）：</div>'
+  +levels.map(k=>'<div><span style="color:'+(STAR_COL[k]||'#333')+';font-weight:700">'+k+'星('+byStar[k].length+'站)</span>：'+byStar[k].join('、')+'</div>').join('');
+ let cmp='';
+ if(SA.prev&&Object.keys(yest).length){
+  const up=[],down=[],same=[];
+  order.forEach(n=>{
+   if(today[n]==null||yest[n]==null) return;
+   if(today[n]>yest[n]) up.push(n+'('+yest[n]+'→'+today[n]+')');
+   else if(today[n]<yest[n]) down.push(n+'('+yest[n]+'→'+today[n]+')');
+   else same.push(n+'('+today[n]+')');
+  });
+  const pdd=parseInt(SA.prev.slice(8,10),10);
+  cmp=pdd+'→'+dd+'日对比：';
+  if(up.length) cmp+=up.length+'站星级提升：'+up.join('、')+'。';
+  if(down.length) cmp+=down.length+'站星级下降：'+down.join('、')+'。';
+  if(same.length) cmp+=same.length+'站星级持平：'+same.join('、')+'。';
+ }
+ document.getElementById('starCmpText').textContent=cmp||'（昨日星级快照缺失，暂无对比）';
+ const dem=K.st.filter(s=>s.star0>s.star).map(s=>s.n+'（'+s.star0+'★→'+s.star+'★）');
+ if(dem.length){
+  document.getElementById('starAchHint').innerHTML='星级取自 KPI 月度评分（T-1）星级列，随 KPI 达成数据每日同步刷新；降级：<span style="color:#cf3b2f;font-weight:600">'+dem.join('、')+'</span>';
+ }
+ function starAchText(){
+  const out=[md+'星级达成（'+names.length+'站）：'].concat(distLines);
+  if(cmp) out.push('',cmp);
+  return out.join('\n');
+ }
+ window.__starAchText=starAchText;
+ (function(){
+  const cb=document.getElementById('copyStarTxt');
+  if(!cb) return;
+  cb.addEventListener('click',function(){
+   const txt=starAchText(); const old='复制文字';
+   function shot(t){const s=cb.querySelector('.cpt'); if(s)s.textContent=t; else cb.textContent=t;}
+   function done(){shot('已复制');cb.classList.add('done');setTimeout(function(){shot(old);cb.classList.remove('done');},1800);}
+   function fb(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{const ok=document.execCommand('copy');ta.remove();if(ok)done();}catch(e){ta.remove();}}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb);}else fb();
+  });
+ })();
+ function starAchDraw(){
+  const F='"PingFang SC","Microsoft YaHei",sans-serif';
+  const W=880, pad=26;
+  const cvs=document.createElement('canvas'); const ctx=cvs.getContext('2d');
+  function wrap(text,sz,w){
+   ctx.font=w+' '+sz+'px '+F;
+   const out=[]; let cur='';
+   for(let i=0;i<text.length;i++){const ch=text[i]; if(ctx.measureText(cur+ch).width>W-pad*2){out.push(cur);cur=ch;}else cur+=ch;}
+   if(cur)out.push(cur);
+   return out;
+  }
+  const items=[];
+  items.push({t:md+'星级达成（'+names.length+'站）：',sz:20,w:'700',c:'#0f3c60'});
+  levels.forEach(k=>items.push({t:k+'星('+byStar[k].length+'站)：'+byStar[k].join('、'),sz:15,w:'600',c:STAR_COL[k]||'#333'}));
+  if(cmp){
+   items.push({t:'',sz:10,w:'400',c:'#fff'});
+   wrap(cmp,14,'500').forEach(l=>items.push({t:l,sz:14,w:'500',c:'#17364d'}));
+  }
+  let H=pad;
+  items.forEach(it=>{H+=Math.round(it.sz*1.65)+(it.t===''?6:0);});
+  H+=pad;
+  cvs.width=W; cvs.height=H;
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+  let y=pad;
+  items.forEach(it=>{
+   if(it.t!==''){ctx.font=it.w+' '+it.sz+'px '+F; ctx.fillStyle=it.c; ctx.fillText(it.t,pad,y+it.sz);}
+   y+=Math.round(it.sz*1.65)+(it.t===''?6:0);
+  });
+  return cvs;
+ }
+ (function(){
+  const btn=document.getElementById('copyStarImg');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+   const old='复制图片';
+   function shot(t){const s=btn.querySelector('.cpt'); if(s)s.textContent=t; else btn.textContent=t;}
+   function done(t){shot(t);btn.classList.add('done');setTimeout(function(){shot(old);btn.classList.remove('done');},1800);}
+   let cvs; try{cvs=starAchDraw();}catch(e){done('生成失败');return;}
+   cvs.toBlob(function(blob){
+    if(!blob){done('生成失败');return;}
+    function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='星级达成_'+SA.date+'.png';document.body.appendChild(a);a.click();a.remove();done('已下载');}
+    if(navigator.clipboard&&window.ClipboardItem){
+     navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){done('已复制');},dl);
+    }else dl();
+   },'image/png');
+  });
+ })();
 })();
 (function(){
  const a=arr.slice().sort((x,y)=>y.amt-x.amt);
