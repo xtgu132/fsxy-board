@@ -88,6 +88,31 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
 .bnav .btab .ic{font-size:19px;line-height:1}
 .bnav .btab.on{color:#2f6feb}
 .bnav .btab.on .ic{filter:drop-shadow(0 3px 6px rgba(47,111,235,.35))}
+/* ── desktop left sidebar ── */
+.side{display:none}
+@media(min-width:761px){
+ body{padding-left:236px}
+ .side{display:flex;position:fixed;left:0;top:0;bottom:0;width:236px;z-index:55;flex-direction:column;background:linear-gradient(180deg,#08345f,#124a86 58%,#1f6fc4);color:#fff;padding:16px 12px 14px;box-shadow:2px 0 18px rgba(8,40,80,.18)}
+ .sbrand{display:flex;align-items:center;gap:11px;padding:2px 8px 15px}
+ .slogo{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+ .sbt{font-size:15.5px;font-weight:800;letter-spacing:.3px;line-height:1.2}
+ .ssub{font-size:10.5px;color:rgba(255,255,255,.72);margin-top:3px}
+ .snav{flex:1;overflow-y:auto;margin:2px 0;padding:0 2px}
+ .sgl{font-size:11px;color:rgba(255,255,255,.55);font-weight:700;letter-spacing:.6px;margin:13px 10px 6px}
+ .si{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:rgba(255,255,255,.9);font-size:13px;padding:9px 11px;border-radius:10px;cursor:pointer;margin-bottom:3px;text-align:left;font-family:inherit;font-weight:600;transition:.13s}
+ .si:hover{background:rgba(255,255,255,.12)}
+ .si .sic{font-size:16px;width:20px;text-align:center;flex:none}
+ .si .sin{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .si .sib{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
+ .si.on{background:#fff;color:#0b4a86;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+ .si.on .sib{background:#e4effb;color:#0b4a86}
+ .sfoot{padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+ .srf{width:100%;border:0;border-radius:11px;padding:11px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700}
+ .srf:hover{background:rgba(255,255,255,.28)}
+ .srf:disabled{opacity:.7;cursor:default}
+ .srf.busy .ic{display:inline-block;animation:rfspin 1s linear infinite}
+ .tabsbar{display:none}
+}
 @media(max-width:760px){
  .hero{padding:12px 12px 0;border-radius:0 0 14px 14px}
  h1{font-size:16px}.logo{width:38px;height:38px;font-size:19px;border-radius:11px}
@@ -116,6 +141,11 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  .bnav{display:flex}
 }
 </style></head><body>
+<aside class="side" id="side">
+ <div class="sbrand"><div class="slogo">🐝</div><div><div class="sbt">佛山新盈</div><div class="ssub">数据看板中心</div></div></div>
+ <nav class="snav" id="snav"></nav>
+ <div class="sfoot"><button class="srf" id="srf" type="button"><span class="ic">↻</span> 刷新当前板块</button></div>
+</aside>
 <header class="hero">
  <div class="hi">
   <div class="row">
@@ -159,7 +189,7 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  <button type="button" class="btab" data-v="rf"><span class="ic">↻</span>刷新</button>
 </nav>
 <script>
-var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 23:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217232352"};
+var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 23:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217233034"};
 var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "97.44%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）", "icon": "⏱️", "soft": "#e8f9f0", "tone": "#189a63"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）", "icon": "🎯", "soft": "#e8f4ff", "tone": "#1d6fb8"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励", "icon": "🏅", "soft": "#fff4e0", "tone": "#c68212"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分", "icon": "⭐", "soft": "#f3ecff", "tone": "#7a4fd0"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）", "icon": "📆", "soft": "#ffeede", "tone": "#c56a1e"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "夜宵2 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 23:23）", "icon": "📊", "soft": "#e6f7f1", "tone": "#c0392b"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "夜宵2 93.7%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 23:23）", "icon": "🚴", "soft": "#fff6e0", "tone": "#189a63"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天102.8%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-17 23:23）", "icon": "🗓️", "soft": "#eaf1ff", "tone": "#1d4e89"}];
 var HOME=[{"label": "今日 T8 准时率", "value": "97.44", "unit": "%", "pct": 97.44, "color": "#189a63", "bg": "linear-gradient(90deg,#7fe0b4,#28c47f)", "note": "达标线 96% · 已达标", "board": "today"}, {"label": "KPI 达成", "value": "97.0", "unit": "分", "pct": 97.05, "color": "#c68212", "bg": "linear-gradient(90deg,#ffe0a6,#ffbe55)", "note": "站均得分 · MTD", "board": "kpi"}, {"label": "日指标过门槛", "value": "11", "unit": "/ 12 站", "pct": 91.7, "color": "#1d6fb8", "bg": "linear-gradient(90deg,#b7e3ff,#4aa8e8)", "note": "1 站未过门槛", "board": "daily"}, {"label": "排班达成", "value": "102.8", "unit": "%", "pct": 100, "color": "#1d4e89", "bg": "linear-gradient(90deg,#c5dbff,#5b8ff0)", "note": "全天 · 全城", "board": "pb"}];
 var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
@@ -191,7 +221,7 @@ function activate(i,save){
  if(i<0||i>=BOARDS.length)return;cur=i;var b=BOARDS[i];
  showView('board');
  [].forEach.call(tabs.children,function(t){t.classList.toggle('on',t.getAttribute('data-i')===String(i));});
- setBnav(b.cat==='t1'?'t1':'rt');
+ setBnav(b.cat==='t1'?'t1':'rt');setSide(i);
  if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.replaceState(null,'','#'+b.key);}catch(e){}}
  openlink.href=b.url;
  loading.classList.remove('hide');loadTxt.textContent='正在加载「'+b.name+'」…';
@@ -229,7 +259,7 @@ function renderHome(filter){
 }
 function showHome(filter){
  filter=filter||'all';cur=-1;renderHome(filter);showView('home');setTabHome();
- setBnav((filter==='rt'||filter==='t1')?filter:'home');
+ setBnav((filter==='rt'||filter==='t1')?filter:'home');setSide(-1);
  try{localStorage.setItem('fs_tab','');}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  if(window.scrollTo)window.scrollTo(0,0);
@@ -248,6 +278,35 @@ homeEl.addEventListener('click',function(e){
   tabs.appendChild(btn);
  });
 })();
+function renderSide(){
+ var s=document.getElementById('snav');if(!s)return;
+ var g='<button class="si on" data-home="1"><span class="sic">🏠</span><span class="sin">首页</span></button>';
+ [['rt','实时看板'],['t1','T-1 数据']].forEach(function(gr){
+  var items=[];BOARDS.forEach(function(b,i){if(b.cat===gr[0])items.push([b,i]);});
+  if(!items.length)return;
+  g+='<div class="sgl">'+gr[1]+'</div>';
+  items.forEach(function(p){var b=p[0],i=p[1];
+   g+='<button class="si" data-i="'+i+'"><span class="sic">'+esc(b.icon||'📊')+'</span><span class="sin">'+esc(b.name)+'</span>'+(b.badge?'<span class="sib">'+esc(b.badge)+'</span>':'')+'</button>';
+  });
+ });
+ s.innerHTML=g;
+}
+function setSide(i){
+ var s=document.getElementById('snav');if(!s)return;
+ [].forEach.call(s.querySelectorAll('.si'),function(el){
+  if(el.hasAttribute('data-home'))el.classList.toggle('on',i<0);
+  else el.classList.toggle('on',el.getAttribute('data-i')===String(i));
+ });
+}
+renderSide();
+var snav=document.getElementById('snav');
+if(snav)snav.addEventListener('click',function(e){
+ var b=e.target.closest('.si');if(!b)return;
+ if(b.hasAttribute('data-home'))showHome('all');
+ else{var i=parseInt(b.getAttribute('data-i'),10);if(!isNaN(i))openBoard(i);}
+});
+var srf=document.getElementById('srf');
+if(srf)srf.addEventListener('click',function(){document.getElementById('rfbtn').click();});
 if(bnav)bnav.addEventListener('click',function(e){
  var b=e.target.closest('.btab');if(!b)return;var v=b.getAttribute('data-v');
  if(v==='home')showHome('all');
@@ -257,7 +316,6 @@ if(bnav)bnav.addEventListener('click',function(e){
 });
 function initial(){
  var h=(location.hash||'').replace('#',''),i=boardIdx(h);
- if(i<0){try{var s=localStorage.getItem('fs_tab');if(s)i=boardIdx(s);}catch(e){}}
  if(i>=0)activate(i,false);else showHome('all');
 }
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');var i=boardIdx(h);if(i>=0)activate(i,false);else showHome('all');});
@@ -265,7 +323,7 @@ try{var sd=localStorage.getItem('fs_dev');setDev(sd||'auto',false);}catch(e){set
 initial();
 var rfbtn=document.getElementById('rfbtn'),rfmsg=document.getElementById('rfmsg'),rfBusy=false;
 function rfSay(t,cls){rfmsg.textContent=t;rfmsg.className='rfmsg'+(cls?' '+cls:'');rfmsg.style.display='block';}
-function rfSet(txt,dis,busy){rfbtn.innerHTML='<span class="ic">\u21bb</span> '+txt;rfbtn.disabled=!!dis;rfbtn.classList.toggle('busy',!!busy);}
+function rfSet(txt,dis,busy){var h='<span class="ic">\u21bb</span> '+txt;rfbtn.innerHTML=h;rfbtn.disabled=!!dis;rfbtn.classList.toggle('busy',!!busy);var s=document.getElementById('srf');if(s){s.innerHTML=h;s.disabled=!!dis;s.classList.toggle('busy',!!busy);}}
 function rfBase(u){return String(u||'').replace(/\/+$/,'');}
 function rfReq(cfg,path,opt){
  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
