@@ -251,12 +251,12 @@ details.card[open] summary:before{transform:rotate(90deg)}
 <div class="kpis" id="pbCards"></div>
 <div class="wrap">
   <div id="pbCtl">
-    <div class="pbSeg" id="pbSeg"><button type="button" data-k="0" class="on">今日 2026-12-17</button><button type="button" data-k="1">明日 2026-12-18</button></div>
+    <div class="pbSeg" id="pbSeg"><button type="button" data-k="1" class="on">明日 2026-12-18</button><button type="button" data-k="0">今日 2026-12-17</button></div>
     <label class="pbChk"><input type="checkbox" id="pbUnder">只看缺编</label>
     <label class="pbChk"><input type="checkbox" id="pbOnly100">时段排班只排100%</label>
     <span class="t1ctrl" style="margin-left:auto"><button class="copyimg" id="pbImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="pbCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span>
   </div>
-  <div class="card"><h3>排班达成明细 <span class="tag" id="pbDayTag">2026-12-17</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="card"><h3>排班达成明细 <span class="tag" id="pbDayTag">2026-12-18</span><span class="swipe">左右滑动查看</span></h3>
   <div class="scroll"><table id="pbTbl"></table></div>
   <div class="hint" id="pbHint">合规判定（仅按全天去重人数）：<b>全天(去重人数)排班 ≤ 全天应排×105%；全天应排≤40 可超105%但最多+1人；仅按全天(去重)判定</b>；整行浅橙＝全天超编违规。<b>只看缺编</b>＝仅显示全天排班＜全天应排的站点。<b>时段排班只排100%</b>＝仅高亮「排班率＝排班÷目标＝100%」的时段（排班正好等于应排），其余时段淡化显示。<br>口径说明：官方页「100%目标」为编制目标，未在当前可访问接口（listScheduleStatistics）中提供，本页「目标」一律取全天／各时段的<b>应排(predictNum)</b>，「排班」取<b>实排(actualNum)</b>。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px" id="pbNote"></div></details>
@@ -279,7 +279,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var NAME={};(PB.slots||[]).forEach(function(s){if(s.name)NAME[s.code]=s.name;});
  function slotName(c){return NAME[c]||KN[c]||('时段'+c);}
  function dayOf(st,d){return (st.days&&st.days[d])||null;}
- var KEY=0;function curDate(){return KEY===0?TODAY:TMR;}
+ var KEY=1;function curDate(){return KEY===0?TODAY:TMR;}
  // 每站分组：全天(去重) + 各时段(人次)
  function groups(dv){
    var g=[{key:'day',name:'全天',plan:dv&&dv.totalPlan,act:dv&&dv.totalAct}];
