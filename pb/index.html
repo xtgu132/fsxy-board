@@ -227,7 +227,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
 #pbTbl thead th{background:#c9d9f2;color:#12263f;font-weight:700;font-size:11.5px;line-height:1.35}
 #pbTbl thead th.pbGh{background:#b7cdec}
 #pbTbl tbody td{font-weight:600;color:#152430}
-#pbTbl tbody td.pbTeam,#pbTbl tbody th.pbTeam,#pbTbl tfoot th.pbTeam{text-align:left;font-weight:700;min-width:150px;background:#fbfdff}
+#pbTbl tbody td.pbTeam,#pbTbl thead th.pbTeam,#pbTbl tfoot th.pbTeam{text-align:left;font-weight:700;min-width:150px;background:#fbfdff;position:sticky;left:0;z-index:3;box-shadow:2px 0 0 #c6d2e0}
+#pbTbl thead th.pbTeam{background:#c9d9f2;z-index:5}
+#pbTbl tfoot th.pbTeam{background:#f5f8fb;z-index:3}
 #pbTbl .gs{border-left:2px solid #93aecb}
 #pbTbl td.pbNeg{color:#c0392b;font-weight:700}
 #pbTbl td.pbRat.bad{background:#f8cecc;color:#b3301f;font-weight:800}
