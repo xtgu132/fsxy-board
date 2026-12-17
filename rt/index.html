@@ -292,7 +292,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function rtFails(name,slot){var arr=(RT.riders&&RT.riders[name]&&RT.riders[name][slot])||[];var n=0;arr.forEach(function(a){if(a[5]>=0)n++;});return {arr:arr,n:n};}
  function rtRender(){
   var rows=rtRows();
-  var cw=66,rh=30,L=88,Tp=44,BW=176;
+  var rh=30,L=88,Tp=44,BW=176;
+  var avail=(el.clientWidth||(el.parentNode&&el.parentNode.clientWidth)||0);
+  if(avail<200)avail=990;
+  var cw=Math.max(66,Math.min(140,Math.floor((avail-L-BW)/ORD.length)));
   var W=L+ORD.length*cw+BW,H=Tp+rows.length*rh+8;
   var g='';
   ORD.forEach(function(k,j){
@@ -341,6 +344,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  }
  rtRender();
  if(rtSel)rtSel.addEventListener('change',rtRender);
+ var _rz;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTimeout(rtRender,160);});
  var mask=document.getElementById('rtMask');
  var rtCur=null;
  function rtOpen(sname,k){
