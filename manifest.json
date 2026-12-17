@@ -1,0 +1,16 @@
+{
+  "name": "佛山新盈 · 数据看板",
+  "short_name": "新盈看板",
+  "description": "KPI/T8/排班/时段/实时/质控 数据看板中心",
+  "start_url": "/fsxy-board/",
+  "scope": "/fsxy-board/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#f0f4f8",
+  "theme_color": "#2f6feb",
+  "icons": [
+    {"src": "/fsxy-board/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/fsxy-board/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/fsxy-board/icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
