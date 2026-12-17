@@ -51,16 +51,27 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  .rt{display:flex;align-items:center;gap:8px}
  .clock{font-size:11px}
  .dev{margin-top:0}.dev button{padding:4px 9px;font-size:11px}
- .tabsbar{display:block;margin-top:10px}
- .tabs{flex-wrap:wrap;overflow:visible;gap:6px;padding:2px 0 8px}
- .tab{font-size:12px;padding:6px 11px}
- .stage{padding:10px 8px 4px}
+ .tabsbar{display:none}
+ .stage{padding:10px 8px 80px}
  .acts{gap:6px;margin-bottom:10px}
  .rfbtn{font-size:11px;padding:5px 10px}
  .openlink{display:none}
- .rfmsg{right:10px;bottom:68px;font-size:11.5px}
- .foot{font-size:10px;padding:2px 10px 12px}
+ .rfmsg{right:10px;bottom:130px;font-size:11.5px}
+ .foot{display:none}
+ .bnav{display:flex;flex-direction:column}
 }
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:linear-gradient(135deg,#08345f 0%,#1f6fc4 100%);border-top:1px solid rgba(255,255,255,.18);padding:0;box-shadow:0 -4px 20px rgba(8,52,95,.35);padding-bottom:env(safe-area-inset-bottom,0)}
+.bnav .cats{display:flex;border-bottom:1px solid rgba(255,255,255,.12)}
+.bnav .cats button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.7);font:700 13px/1 inherit;padding:11px 0;cursor:pointer;position:relative}
+.bnav .cats button.on{color:#fff}
+.bnav .cats button.on::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:3px;border-radius:3px;background:#57e0a0}
+.bnav .pills{display:flex;gap:7px;padding:9px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bnav .pills::-webkit-scrollbar{display:none}
+.bnav .pills button{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 12px/1.1 inherit;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.bnav .pills button .dot{width:6px;height:6px;border-radius:50%;flex:none}
+.bnav .pills button .bd{font-size:10px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 6px}
+.bnav .pills button.on{background:#fff;color:#0b4a86;border-color:#fff;font-weight:700}
+.bnav .pills button.on .bd{background:#e4effb;color:#0b4a86}
 </style></head><body>
 <header class="hero">
  <div class="hi">
@@ -91,9 +102,13 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  <iframe id="frame" title="看板内容"></iframe>
 </main>
 <footer class="foot">数据来源：蜂鸟风神（登录态实时快照） ｜ 今日 T8 每 30 分钟自动更新 ｜ 点击「刷新当前板块」实时拉取最新数据 ｜ 页面在每小时 :05 / :35 自动重载</footer>
+<nav class="bnav" id="bnav">
+ <div class="cats" id="bnavCats"><button type="button" data-c="rt" class="on">实时</button><button type="button" data-c="t1">T-1</button></div>
+ <div class="pills" id="bnavPills"></div>
+</nav>
 <script>
-var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 21:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217210522"};
-var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "badge": "97.30%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "badge": "夜宵1 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 21:02）"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "badge": "夜宵1 103.2%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 21:03）"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "badge": "全天102.8%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-17 21:03）"}];
+var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 21:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217211434"};
+var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "97.30%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "夜宵1 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 21:02）"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "夜宵1 103.2%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 21:03）"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天102.8%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-17 21:03）"}];
 var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
 document.getElementById('mPeriod').textContent=META.period;
 document.getElementById('mRemain').textContent=String(META.remain).startsWith('0/')?'已结算 '+META.remain:'剩余 '+META.remain+' 天';
@@ -113,6 +128,8 @@ var cur=-1;
 function activate(i,save){
  if(i===cur)return;cur=i;var b=BOARDS[i];
  [].forEach.call(tabs.children,function(t,j){t.classList.toggle('on',j===i);});
+ if(b.cat&&b.cat!==bnavCat){bnavCat=b.cat;if(bnavCats)[].forEach.call(bnavCats.children,function(x){x.classList.toggle('on',x.getAttribute('data-c')===bnavCat);});}
+ if(typeof buildPills==='function')buildPills();
  if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.replaceState(null,'','#'+b.key);}catch(e){}}
  openlink.href=b.url;
  loading.classList.remove('hide');loadTxt.textContent='正在加载「'+b.name+'」…';
@@ -127,6 +144,21 @@ BOARDS.forEach(function(b,i){
  btn.title=b.desc||'';btn.onclick=function(){activate(i,true);};
  tabs.appendChild(btn);
 });
+var bnavCats=document.getElementById('bnavCats'),bnavPills=document.getElementById('bnavPills');
+var bnavCat='rt';
+function buildPills(){
+ bnavPills.innerHTML='';
+ BOARDS.forEach(function(b,i){
+  if(b.cat!==bnavCat)return;
+  var btn=document.createElement('button');
+  if(i===cur)btn.className='on';
+  btn.innerHTML='<span class="dot" style="background:'+(b.dot||'#57e0a0')+'"></span>'+b.name+(b.badge?'<span class="bd">'+b.badge+'</span>':'');
+  btn.onclick=function(){activate(i,true);};
+  bnavPills.appendChild(btn);
+ });
+}
+if(bnavCats)bnavCats.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bnavCat=b.getAttribute('data-c');[].forEach.call(bnavCats.children,function(x){x.classList.toggle('on',x===b);});buildPills();});
+buildPills();
 function initial(){
  var h=(location.hash||'').replace('#',''),i=-1,j;
  for(j=0;j<BOARDS.length;j++)if(BOARDS[j].key===h)i=j;
