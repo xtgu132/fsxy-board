@@ -3,20 +3,25 @@
 *{box-sizing:border-box}
 html,body{min-height:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
-.hero{background:linear-gradient(135deg,#08345f 0%,#1f6fc4 55%,#3f9df0 100%);color:#fff;padding:16px 22px 0;box-shadow:0 6px 22px rgba(15,64,120,.25);position:sticky;top:0;z-index:50;border-radius:0 0 18px 18px}
-.hi{max-width:1680px;margin:0 auto}
+.hero{background:linear-gradient(120deg,#08345f 0%,#1f6fc4 55%,#3f9df0 100%);color:#fff;padding:16px 22px 0;box-shadow:0 6px 22px rgba(15,64,120,.25);position:sticky;top:0;z-index:50;border-radius:0 0 18px 18px}
+.hi{max-width:1280px;margin:0 auto}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.brand{display:flex;gap:11px;align-items:center;min-width:0}
-.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
-h1{margin:0;font-size:20px;letter-spacing:.5px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+h1{margin:0;font-size:21px;letter-spacing:.4px;font-weight:800}
 .mline{font-size:12px;color:#d7e9fb;margin-top:5px;line-height:1.6}
 .mline b{color:#fff;font-weight:600}
-.rt{text-align:right}
-.clock{font-size:13px;color:#eaf5ff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dev{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;margin-top:8px}
+.rt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:7px 12px;font-size:12px;color:rgba(255,255,255,.9);white-space:nowrap}
+.chip b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.clockbox{text-align:right;flex:none}
+.clock{font-size:20px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.cdate{font-size:11px;color:rgba(255,255,255,.82);margin-top:1px}
+.dev{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px}
 .dev button{border:0;background:transparent;color:rgba(255,255,255,.85);font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit}
 .dev button.on{background:#fff;color:#0b4a86;font-weight:700}
-.tabsbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tabsbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 14px;overflow:visible}
 .tab{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
 .tab:hover{background:rgba(255,255,255,.22)}
@@ -24,10 +29,10 @@ h1{margin:0;font-size:20px;letter-spacing:.5px}
 .tab .bd{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px}
 .tab.on{background:#fff;color:#0b4a86;font-weight:700;border-color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .tab.on .bd{background:#e4effb;color:#0b4a86}
-.openlink{font-size:12px;color:#eaf5ff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;margin-bottom:14px;white-space:nowrap}
+.tab.home-tab .dot{background:#fff}
+.openlink{font-size:12px;color:#eaf5ff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .openlink:hover{background:rgba(255,255,255,.15)}
 .acts{display:flex;gap:8px;align-items:center;margin-bottom:14px}
-.acts .openlink{margin-bottom:0}
 .rfbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 13px;white-space:nowrap;cursor:pointer;font-family:inherit;font-weight:600}
 .rfbtn:hover{background:rgba(255,255,255,.28)}
 .rfbtn:disabled{opacity:.75;cursor:default}
@@ -36,41 +41,79 @@ h1{margin:0;font-size:20px;letter-spacing:.5px}
 .rfmsg{position:fixed;right:16px;bottom:76px;z-index:60;max-width:min(80vw,360px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none}
 .rfmsg.err{background:rgba(160,35,24,.95)}
 .rfmsg.ok{background:rgba(24,112,68,.95)}
-.stage{flex:1;position:relative;width:100%;max-width:1680px;margin:0 auto;padding:14px 22px 6px;display:flex;justify-content:center;align-items:flex-start}
+.stage{flex:1;position:relative;width:100%;max-width:1280px;margin:0 auto;padding:20px 22px 12px}
+.boardview{position:relative;width:100%;display:flex;justify-content:center}
 iframe{border:0;width:100%;height:80vh;display:block;background:transparent;border-radius:16px}
 body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30px rgba(15,48,80,.2);border-radius:22px}
 .loading{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:40;background:rgba(255,255,255,.94);border:1px solid #dbe7f3;border-radius:14px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:13px;color:#47607a;box-shadow:0 10px 34px rgba(15,64,120,.16)}
 .loading.hide{display:none}
 .spinner{width:20px;height:20px;border-radius:50%;border:3px solid #cfe0f5;border-top-color:#2b6bd8;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.foot{max-width:1680px;margin:0 auto;padding:4px 22px 16px;font-size:11px;color:#7b8b98;text-align:center;line-height:1.7}
-.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:linear-gradient(135deg,#08345f 0%,#1f6fc4 100%);border-top:1px solid rgba(255,255,255,.18);padding:0;box-shadow:0 -4px 20px rgba(8,52,95,.35);padding-bottom:env(safe-area-inset-bottom,0)}
-.bnav .cats{display:flex;border-bottom:1px solid rgba(255,255,255,.12)}
-.bnav .cats button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.7);font:700 13px/1 inherit;padding:11px 0;cursor:pointer;position:relative}
-.bnav .cats button.on{color:#fff}
-.bnav .cats button.on::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:3px;border-radius:3px;background:#57e0a0}
-.bnav .pills{display:flex;gap:7px;padding:9px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.bnav .pills::-webkit-scrollbar{display:none}
-.bnav .pills button{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 12px/1.1 inherit;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-.bnav .pills button .dot{width:6px;height:6px;border-radius:50%;flex:none}
-.bnav .pills button .bd{font-size:10px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 6px}
-.bnav .pills button.on{background:#fff;color:#0b4a86;border-color:#fff;font-weight:700}
-.bnav .pills button.on .bd{background:#e4effb;color:#0b4a86}
+.foot{max-width:1280px;margin:0 auto;padding:8px 22px 18px;font-size:11px;color:#7b8b98;text-align:center;line-height:1.7}
+/* ── home screen ── */
+.home{max-width:1240px;margin:0 auto}
+.hsec{margin-top:22px}
+.hsec:first-child{margin-top:2px}
+.hsech{display:flex;align-items:center;gap:9px;margin:0 2px 13px}
+.hsech .b2{width:5px;height:17px;border-radius:3px;background:#2f6feb}
+.hsech .b2.t1{background:#8fd3ff}
+.hsech .st{font-size:16px;font-weight:800;color:#26405f}
+.hsech .cn{font-size:12px;color:#93a2b6;font-weight:600}
+.hsech .rt2{margin-left:auto;font-size:12px;color:#93a2b6}
+.ovgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.scard{background:#fff;border-radius:16px;padding:17px 18px;box-shadow:0 6px 18px rgba(31,60,100,.07);border:1px solid #edf1f7}
+.scard.clk{cursor:pointer;transition:.15s}
+.scard.clk:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,60,100,.12);border-color:#d6e4f7}
+.scard .k{font-size:12.5px;color:#7c8ba1;font-weight:600;display:flex;align-items:center;gap:6px}
+.scard .k i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+.scard .v{font-size:31px;font-weight:800;margin:9px 0 3px;font-variant-numeric:tabular-nums;line-height:1.1}
+.scard .v small{font-size:14px;font-weight:700;color:#9aa9bd;margin-left:3px}
+.scard .bar{height:7px;border-radius:7px;background:#eef2f8;overflow:hidden;margin-top:11px}
+.scard .bar>span{display:block;height:100%;border-radius:7px}
+.scard .note{font-size:11.5px;color:#93a2b6;margin-top:9px}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bcard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 5px 16px rgba(31,60,100,.06);border:1px solid #edf1f7;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.bcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,60,100,.12);border-color:#d6e4f7}
+.btop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.cdot{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.badge{font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bname{font-size:15px;font-weight:800;color:#22374f}
+.bdesc{font-size:12px;color:#93a2b6;margin-top:5px;line-height:1.5;flex:1;min-height:36px}
+.bfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px dashed #eef2f8}
+.bfoot .go{font-size:12px;font-weight:700;color:#2f6feb}
+.bfoot .tm{font-size:11px;color:#b3c0d0}
+/* ── mobile bottom nav ── */
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid #e7edf5;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0));box-shadow:0 -4px 18px rgba(8,52,95,.12)}
+.bnav .btab{flex:1;border:0;background:transparent;color:#93a2b6;font:700 10.5px/1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px 0;font-family:inherit}
+.bnav .btab .ic{font-size:19px;line-height:1}
+.bnav .btab.on{color:#2f6feb}
+.bnav .btab.on .ic{filter:drop-shadow(0 3px 6px rgba(47,111,235,.35))}
 @media(max-width:760px){
  .hero{padding:12px 12px 0;border-radius:0 0 14px 14px}
- h1{font-size:16px}.logo{width:36px;height:36px;font-size:18px;border-radius:10px}
- .mline{font-size:10px;line-height:1.55}
- .rt{display:flex;align-items:center;gap:8px}
- .clock{font-size:11px}
- .dev{margin-top:0}.dev button{padding:4px 9px;font-size:11px}
+ h1{font-size:16px}.logo{width:38px;height:38px;font-size:19px;border-radius:11px}
+ .mline{font-size:10.5px;line-height:1.55}
+ .chips{display:none}
+ .clock{font-size:16px}
+ .dev{padding:2px}.dev button{padding:4px 9px;font-size:11px}
  .tabsbar{display:none}
- .stage{padding:10px 8px 80px}
- .acts{gap:6px;margin-bottom:10px}
+ .stage{padding:14px 12px 84px}
  .rfbtn{font-size:11px;padding:5px 10px}
  .openlink{display:none}
- .rfmsg{right:10px;bottom:130px;font-size:11.5px}
+ .rfmsg{right:10px;bottom:80px;font-size:11.5px}
  .foot{display:none}
- .bnav{display:flex;flex-direction:column}
+ .ovgrid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .scard{padding:13px 14px 12px}
+ .scard .v{font-size:25px}
+ .bgrid{grid-template-columns:1fr;gap:10px}
+ .bcard{flex-direction:row;align-items:center;gap:11px;flex-wrap:wrap;padding:12px}
+ .btop{display:contents}
+ .cdot{order:1;width:38px;height:38px;font-size:18px}
+ .bmid{order:2;flex:1;min-width:0}
+ .btop .badge{order:3}
+ .bname{font-size:13.5px}
+ .bdesc{min-height:0;font-size:11px;margin-top:3px}
+ .bfoot{display:none}
+ .bnav{display:flex}
 }
 </style></head><body>
 <header class="hero">
@@ -79,11 +122,15 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
    <div class="brand"><div class="logo">🐝</div>
     <div class="bt">
      <h1>佛山新盈 · 数据看板中心</h1>
-     <div class="mline">城市：佛山 ｜ 代理商：海南新盈科技有限公司（31031532） ｜ KPI 周期 <b id="mPeriod"></b>（<b id="mRemain"></b>） ｜ 数据日期 <b id="mDate"></b>（T-1） ｜ 今日 T8 截至 <b id="mAsOf"></b></div>
+     <div class="mline">代理商：海南新盈科技有限公司（31031532） ｜ 城市：佛山 ｜ 覆盖 <b>12</b> 站 ｜ KPI 周期 <b id="mPeriod"></b>（<b id="mRemain"></b>）</div>
     </div>
    </div>
    <div class="rt">
-    <div class="clock"><span id="clock">--:--:--</span></div>
+    <div class="chips">
+     <span class="chip">数据日期 <b id="mDate"></b>（T-1）</span>
+     <span class="chip">今日 T8 截至 <b id="mAsOf"></b></span>
+    </div>
+    <div class="clockbox"><div class="clock" id="clock">--:--:--</div><div class="cdate" id="cdate"></div></div>
     <div class="dev" id="dev"><button data-d="auto" class="on">自动</button><button data-d="mobile">手机</button><button data-d="desktop">桌面</button></div>
    </div>
   </div>
@@ -98,23 +145,32 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
 </header>
 <div class="rfmsg" id="rfmsg"></div>
 <main class="stage" id="stage">
- <div class="loading" id="loading"><div class="spinner"></div><div id="loadTxt">正在加载…</div></div>
- <iframe id="frame" title="看板内容"></iframe>
+ <section class="home" id="home"></section>
+ <div class="boardview" id="boardview" style="display:none">
+  <div class="loading" id="loading"><div class="spinner"></div><div id="loadTxt">正在加载…</div></div>
+  <iframe id="frame" title="看板内容"></iframe>
+ </div>
 </main>
 <footer class="foot">数据来源：蜂鸟风神（登录态实时快照） ｜ 今日 T8 每 30 分钟自动更新 ｜ 点击「刷新当前板块」实时拉取最新数据 ｜ 页面在每小时 :05 / :35 自动重载</footer>
 <nav class="bnav" id="bnav">
- <div class="cats" id="bnavCats"><button type="button" data-c="rt" class="on">实时</button><button type="button" data-c="t1">T-1</button></div>
- <div class="pills" id="bnavPills"></div>
+ <button type="button" class="btab on" data-v="home"><span class="ic">🏠</span>首页</button>
+ <button type="button" class="btab" data-v="rt"><span class="ic">📡</span>实时</button>
+ <button type="button" class="btab" data-v="t1"><span class="ic">📈</span>T-1</button>
+ <button type="button" class="btab" data-v="rf"><span class="ic">↻</span>刷新</button>
 </nav>
 <script>
-var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 23:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217230805"};
-var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "97.44%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "夜宵2 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 23:07）"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "夜宵2 96.1%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 23:07）"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天102.8%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-17 23:08）"}];
+var META={"date": "2026-12-16", "period": "2026-12-01 ~ 2027-01-01", "remain": "15/31", "asof": "2026-12-17 23:04", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261217232103"};
+var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "97.44%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）", "icon": "⏱️", "soft": "#e8f9f0", "tone": "#189a63"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "11/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-16）", "icon": "🎯", "soft": "#e8f4ff", "tone": "#1d6fb8"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "97.0分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励", "icon": "🏅", "soft": "#fff4e0", "tone": "#c68212"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 76.94", "desc": "子商季度评级与站点组月度评分", "icon": "⭐", "soft": "#f3ecff", "tone": "#7a4fd0"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.29分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-16）", "icon": "📆", "soft": "#ffeede", "tone": "#c56a1e"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "夜宵2 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 23:07）", "icon": "📊", "soft": "#e6f7f1", "tone": "#c0392b"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "夜宵2 96.1%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 23:07）", "icon": "🚴", "soft": "#fff6e0", "tone": "#189a63"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天102.8%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-17 23:08）", "icon": "🗓️", "soft": "#eaf1ff", "tone": "#1d4e89"}];
+var HOME=[{"label": "今日 T8 准时率", "value": "97.44", "unit": "%", "pct": 97.44, "color": "#189a63", "bg": "linear-gradient(90deg,#7fe0b4,#28c47f)", "note": "达标线 96% · 已达标", "board": "today"}, {"label": "KPI 达成", "value": "97.0", "unit": "分", "pct": 97.05, "color": "#c68212", "bg": "linear-gradient(90deg,#ffe0a6,#ffbe55)", "note": "站均得分 · MTD", "board": "kpi"}, {"label": "日指标过门槛", "value": "11", "unit": "/ 12 站", "pct": 91.7, "color": "#1d6fb8", "bg": "linear-gradient(90deg,#b7e3ff,#4aa8e8)", "note": "1 站未过门槛", "board": "daily"}, {"label": "排班达成", "value": "102.8", "unit": "%", "pct": 100, "color": "#1d4e89", "bg": "linear-gradient(90deg,#c5dbff,#5b8ff0)", "note": "全天 · 全城", "board": "pb"}];
 var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
+var homeEl=document.getElementById('home'),boardview=document.getElementById('boardview'),bnav=document.getElementById('bnav');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function boardIdx(key){for(var i=0;i<BOARDS.length;i++)if(BOARDS[i].key===key)return i;return -1;}
 document.getElementById('mPeriod').textContent=META.period;
 document.getElementById('mRemain').textContent=String(META.remain).startsWith('0/')?'已结算 '+META.remain:'剩余 '+META.remain+' 天';
 document.getElementById('mDate').textContent=META.date;
 document.getElementById('mAsOf').textContent=META.asof;
-function clock(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};document.getElementById('clock').textContent=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());}
+function clock(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');},wk=['日','一','二','三','四','五','六'][n.getDay()];document.getElementById('clock').textContent=p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());var cd=document.getElementById('cdate');if(cd)cd.textContent=(n.getMonth()+1)+'月'+n.getDate()+'日 周'+wk;}
 clock();setInterval(clock,1000);
 function isMobileUA(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<500;}
 function setDev(d,save){
@@ -125,11 +181,17 @@ function setDev(d,save){
 }
 document.getElementById('dev').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setDev(b.getAttribute('data-d'));});
 var cur=-1;
+function showView(v){
+ if(v==='board'){homeEl.style.display='none';boardview.style.display='flex';}
+ else{boardview.style.display='none';homeEl.style.display='block';}
+}
+function setBnav(v){[].forEach.call(bnav.querySelectorAll('.btab'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});}
+function setTabHome(){[].forEach.call(tabs.children,function(t){t.classList.toggle('on',t.hasAttribute('data-home'));});}
 function activate(i,save){
- if(i===cur)return;cur=i;var b=BOARDS[i];
- [].forEach.call(tabs.children,function(t,j){t.classList.toggle('on',j===i);});
- if(b.cat&&b.cat!==bnavCat){bnavCat=b.cat;if(bnavCats)[].forEach.call(bnavCats.children,function(x){x.classList.toggle('on',x.getAttribute('data-c')===bnavCat);});}
- if(typeof buildPills==='function')buildPills();
+ if(i<0||i>=BOARDS.length)return;cur=i;var b=BOARDS[i];
+ showView('board');
+ [].forEach.call(tabs.children,function(t){t.classList.toggle('on',t.getAttribute('data-i')===String(i));});
+ setBnav(b.cat==='t1'?'t1':'rt');
  if(save){try{localStorage.setItem('fs_tab',b.key);}catch(e){}try{history.replaceState(null,'','#'+b.key);}catch(e){}}
  openlink.href=b.url;
  loading.classList.remove('hide');loadTxt.textContent='正在加载「'+b.name+'」…';
@@ -138,34 +200,67 @@ function activate(i,save){
 function fit(){try{var d=frame.contentDocument;if(!d||!d.documentElement)return;var h=Math.max(d.documentElement.scrollHeight,(d.body&&d.body.scrollHeight)||0);if(h>200)frame.style.height=(h+4)+'px';}catch(e){}}
 frame.addEventListener('load',function(){loading.classList.add('hide');fit();setTimeout(fit,400);setTimeout(fit,1500);});
 setInterval(fit,4000);window.addEventListener('resize',fit);
-BOARDS.forEach(function(b,i){
- var btn=document.createElement('button');btn.className='tab';
- btn.innerHTML='<span class="dot" style="background:'+(b.dot||'#57e0a0')+'"></span>'+b.name+(b.badge?'<span class="bd">'+b.badge+'</span>':'');
- btn.title=b.desc||'';btn.onclick=function(){activate(i,true);};
- tabs.appendChild(btn);
-});
-var bnavCats=document.getElementById('bnavCats'),bnavPills=document.getElementById('bnavPills');
-var bnavCat='rt';
-function buildPills(){
- bnavPills.innerHTML='';
- BOARDS.forEach(function(b,i){
-  if(b.cat!==bnavCat)return;
-  var btn=document.createElement('button');
-  if(i===cur)btn.className='on';
-  btn.innerHTML='<span class="dot" style="background:'+(b.dot||'#57e0a0')+'"></span>'+b.name+(b.badge?'<span class="bd">'+b.badge+'</span>':'');
-  btn.onclick=function(){activate(i,true);};
-  bnavPills.appendChild(btn);
+function openBoard(i){activate(i,true);}
+function renderHome(filter){
+ var g='<section class="hsec"><div class="hsech"><span class="b2"></span><span class="st">今日概览</span><span class="rt2">截至 '+esc(META.asof)+' · 全城 12 站</span></div><div class="ovgrid">';
+ HOME.forEach(function(c){
+  g+='<div class="scard clk" data-b="'+esc(c.board)+'"><div class="k"><i style="background:'+esc(c.color)+'"></i>'+esc(c.label)+'</div>'
+   +'<div class="v" style="color:'+esc(c.color)+'">'+esc(c.value)+'<small>'+esc(c.unit)+'</small></div>'
+   +'<div class="bar"><span style="width:'+(c.pct||0)+'%;background:'+esc(c.bg)+'"></span></div>'
+   +'<div class="note">'+esc(c.note)+'</div></div>';
  });
+ g+='</div></section>';
+ [['rt','实时看板','b2','实时'],['t1','T-1 数据','b2 t1','T-1']].forEach(function(grp){
+  if(filter&&filter!=='all'&&filter!==grp[0])return;
+  var items=[];BOARDS.forEach(function(b,i){if(b.cat===grp[0])items.push([b,i]);});
+  if(!items.length)return;
+  g+='<section class="hsec"><div class="hsech"><span class="'+grp[2]+'"></span><span class="st">'+grp[1]+'</span><span class="cn">'+items.length+' 个板块</span></div><div class="bgrid">';
+  items.forEach(function(pair){
+   var b=pair[0],i=pair[1];
+   g+='<div class="bcard" data-i="'+i+'"><div class="btop">'
+    +'<span class="cdot" style="background:'+esc(b.soft)+'">'+esc(b.icon||'📊')+'</span>'
+    +'<span class="badge" style="background:'+esc(b.soft)+';color:'+esc(b.tone)+'">'+esc(b.badge||'—')+'</span></div>'
+    +'<div class="bmid"><div class="bname">'+esc(b.name)+'</div><div class="bdesc">'+esc(b.desc||'')+'</div></div>'
+    +'<div class="bfoot"><span class="go">进入 →</span><span class="tm">'+grp[3]+'</span></div></div>';
+  });
+  g+='</div></section>';
+ });
+ homeEl.innerHTML=g;
 }
-if(bnavCats)bnavCats.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bnavCat=b.getAttribute('data-c');[].forEach.call(bnavCats.children,function(x){x.classList.toggle('on',x===b);});buildPills();});
-buildPills();
+function showHome(filter){
+ filter=filter||'all';cur=-1;renderHome(filter);showView('home');setTabHome();
+ setBnav((filter==='rt'||filter==='t1')?filter:'home');
+ try{localStorage.setItem('fs_tab','');}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+ if(window.scrollTo)window.scrollTo(0,0);
+}
+homeEl.addEventListener('click',function(e){
+ var s=e.target.closest('.scard');if(s){var i=boardIdx(s.getAttribute('data-b'));if(i>=0)openBoard(i);return;}
+ var c=e.target.closest('.bcard');if(c){var j=parseInt(c.getAttribute('data-i'),10);if(!isNaN(j))openBoard(j);}
+});
+(function(){
+ var h=document.createElement('button');h.className='tab on';h.setAttribute('data-home','1');h.innerHTML='🏠 首页';h.onclick=function(){showHome('all');};
+ tabs.appendChild(h);
+ BOARDS.forEach(function(b,i){
+  var btn=document.createElement('button');btn.className='tab';btn.setAttribute('data-i',String(i));
+  btn.innerHTML='<span class="dot" style="background:'+(b.dot||'#57e0a0')+'"></span>'+b.name+(b.badge?'<span class="bd">'+b.badge+'</span>':'');
+  btn.title=b.desc||'';btn.onclick=function(){openBoard(i);};
+  tabs.appendChild(btn);
+ });
+})();
+if(bnav)bnav.addEventListener('click',function(e){
+ var b=e.target.closest('.btab');if(!b)return;var v=b.getAttribute('data-v');
+ if(v==='home')showHome('all');
+ else if(v==='rt')showHome('rt');
+ else if(v==='t1')showHome('t1');
+ else if(v==='rf')document.getElementById('rfbtn').click();
+});
 function initial(){
- var h=(location.hash||'').replace('#',''),i=-1,j;
- for(j=0;j<BOARDS.length;j++)if(BOARDS[j].key===h)i=j;
- if(i<0){try{var s=localStorage.getItem('fs_tab');for(j=0;j<BOARDS.length;j++)if(BOARDS[j].key===s)i=j;}catch(e){}}
- if(i<0)i=0;activate(i,true);
+ var h=(location.hash||'').replace('#',''),i=boardIdx(h);
+ if(i<0){try{var s=localStorage.getItem('fs_tab');if(s)i=boardIdx(s);}catch(e){}}
+ if(i>=0)activate(i,false);else showHome('all');
 }
-window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');for(var j=0;j<BOARDS.length;j++)if(BOARDS[j].key===h)activate(j,false);});
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');var i=boardIdx(h);if(i>=0)activate(i,false);else showHome('all');});
 try{var sd=localStorage.getItem('fs_dev');setDev(sd||'auto',false);}catch(e){setDev('auto',false);}
 initial();
 var rfbtn=document.getElementById('rfbtn'),rfmsg=document.getElementById('rfmsg'),rfBusy=false;
@@ -208,7 +303,7 @@ function rfPoll(cfg,id){
 }
 rfbtn.addEventListener('click',function(){
  if(rfBusy)return;
- var b=BOARDS[cur];if(!b)return;
+ var b=BOARDS[cur];if(!b){var _d=boardIdx('today');b=BOARDS[_d>=0?_d:0];}
  rfBusy=true;rfSet('刷新中…',true,true);rfSay('正在连接采集服务…');
  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
   if(!r.ok)throw new Error('endpoint '+r.status);
