@@ -155,7 +155,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="legend" id="hmLegend"></div>
   <div class="scroll" id="heat"></div>
   <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；站名旁 ×n＝该站期间未过门槛的天数（标准1–5达标骑手数合计 &lt; 运力门槛值）。</div></div>
-  <div class="card"><h3>2026-12-16 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="card"><h3>2026-12-16 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div class="scroll"><table id="tbl"></table></div>
   <div class="hint">「标准1–5合计」为五档达标骑手数之和，是判定门槛的唯一口径；电动车不合规会导致骑手不被判定为标准骑手，从而压低该值（规模达成率可能仍显示正常）。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
@@ -266,6 +266,138 @@ details.card[open] summary:before{transform:rotate(90deg)}
   t+='</tbody><tfoot><tr><td class="st">12 站合计</td><td class="c">'+sumP+'</td><td class="c">'+sumE+'</td><td class="c">'+ratePct(CITY.asofRate)+'</td><td class="c">'+(delta==null?'—':(delta>=0?'+':'')+delta.toFixed(1)+'pp')+'</td><td class="c">'+CITY.okN+'/'+N+' 站</td><td class="c">'+sumS+'</td><td class="c">—</td><td class="c">—</td><td class="c">'+CITY.thrN+'/'+N+' 站</td><td class="c">—</td></tr></tfoot>';
   document.getElementById('tbl').innerHTML=t;
  })();
+})();
+function dsSummaryText(){
+ var A=DS.stations||[],low=[],fail=[];
+ A.forEach(function(s){var c=s.days&&s.days[s.days.length-1];if(!c)return;
+  if(c.rate!=null&&c.rate<1)low.push(s.name);
+  if(!c.okThr)fail.push(s.name);});
+ var t1=low.length?(low.length+'个规模未达100%（'+low.join('、')+'）'):'规模全部达100%';
+ var t2=fail.length?(fail.length+'个未达门槛值（'+fail.join('、')+'）'):'全部过门槛';
+ return t1+'，'+t2;
+}
+function dsTableRows(){
+ var lc=function(s){return s.days[s.days.length-1];};
+ var out=DS.stations.map(function(s){return {s:s,c:lc(s),p:s.days.length>1?s.days[s.days.length-2]:null};});
+ out.sort(function(a,b){
+  var ta=a.c.okThr?1:0,tb=b.c.okThr?1:0;
+  if(ta!==tb)return ta-tb;
+  if(!ta){var ga=(a.c.s15||0)-(a.c.thr||0),gb=(b.c.s15||0)-(b.c.thr||0);if(ga!==gb)return ga-gb;}
+  return (a.c.rate||0)-(b.c.rate||0);
+ });
+ return out;
+}
+function dsDrawTbl(){
+ var M=DS.meta,CITY=DS.city,rows=dsTableRows();
+ if(!rows.length)return null;
+ var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+ var cw=[92,72,72,92,76,76,96,88,78,80,128];
+ var tw=0;cw.forEach(function(w){tw+=w;});
+ var top=18,titleH=30,subH=20,stripH=28,sgap=10,hh=30,rh=30,fh=30,noteH=30;
+ var W=tw+pad*2;
+ var H=top+titleH+subH+2+stripH+sgap+hh+rh*rows.length+fh+noteH+12;
+ var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+ var ctx=cvs.getContext('2d');ctx.scale(S,S);
+ ctx.textBaseline='middle';
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+ ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
+ ctx.fillText(M.asof+' 站点明细',pad,top+titleH/2);
+ ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
+ ctx.fillText('按风险排序 · 未过门槛优先 · 佛山 '+rows.length+' 站',W-pad,top+titleH/2+1);
+ ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
+ ctx.fillText('数据截至 '+M.asof+'（T-1） · 规模达成率＝有效出勤 ÷ 规划出勤（可超 100%） · 门槛＝标准1–5达标骑手数合计 ≥ 运力门槛值',pad,top+titleH+subH/2);
+ var sy=top+titleH+subH+2;
+ var smTxt=dsSummaryText();
+ ctx.fillStyle='#fdecea';
+ (function(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();})(pad,sy,tw,stripH,7);
+ ctx.fillStyle='#a12a1c';ctx.font='700 13px '+F;ctx.textAlign='left';
+ ctx.fillText(smTxt,pad+12,sy+stripH/2+1);
+ var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
+ var y0=sy+stripH+sgap;
+ var HF='600 11.5px '+F,HC='#5b6b77';
+ function cell(x,y,w,h,txt,bg,color,font,align){
+  if(bg){ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);}
+  ctx.strokeStyle='#dfe6ec';ctx.lineWidth=1;ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  if(txt!=null){ctx.fillStyle=color||'#33434c';ctx.font=font||('400 11.5px '+F);ctx.textAlign=align||'center';
+   ctx.fillText(txt,align==='left'?x+10:x+w/2,y+h/2+0.5);}
+ }
+ ctx.fillStyle='#f2f6fa';ctx.fillRect(xs[0],y0,tw,hh);
+ ['站点','规划出勤','有效出勤','规模达成率','较前日','规模达标','标准1–5合计','运力门槛值','门槛缺口','门槛达标','标准1/2/3/4/5'].forEach(function(h,i){
+  cell(xs[i],y0,cw[i],hh,h,'#f2f6fa',HC,HF,i===0?'left':'center');
+ });
+ var y=y0+hh;
+ rows.forEach(function(r){
+  var c=r.c,s=r.s;
+  var dd=(r.p&&r.p.rate!=null&&c.rate!=null)?(c.rate-r.p.rate)*100:null;
+  var gap=(c.s15!=null&&c.thr!=null)?c.s15-c.thr:null;
+  cell(xs[0],y,cw[0],rh,s.name,null,'#33434c','700 11.5px '+F,'left');
+  cell(xs[1],y,cw[1],rh,c.plan==null?'—':String(c.plan));
+  cell(xs[2],y,cw[2],rh,c.eff==null?'—':String(c.eff));
+  cell(xs[3],y,cw[3],rh,c.rate==null?'—':((c.rate*100).toFixed(1)+'%'),null,(c.rate!=null&&c.rate>=1)?'#1f8a55':'#cf3b2f','700 11.5px '+F);
+  cell(xs[4],y,cw[4],rh,dd==null?'—':((dd>=0?'+':'')+dd.toFixed(1)+'pp'),null,dd==null?'#9aa7ab':(dd>=0?'#1f8a55':'#cf3b2f'),'400 11.5px '+F);
+  cell(xs[5],y,cw[5],rh,c.okRate?'达标':'未达',null,c.okRate?'#1f8a55':'#cf3b2f','700 11.5px '+F);
+  cell(xs[6],y,cw[6],rh,c.s15==null?'—':String(c.s15),null,'#33434c','700 11.5px '+F);
+  cell(xs[7],y,cw[7],rh,c.thr==null?'—':String(c.thr));
+  cell(xs[8],y,cw[8],rh,gap==null?'—':(gap>=0?'+'+gap:String(gap)),null,gap==null?'#9aa7ab':(gap>=0?'#1f8a55':'#cf3b2f'),'700 11.5px '+F);
+  cell(xs[9],y,cw[9],rh,c.okThr?'达标':'未达标',null,c.okThr?'#1f8a55':'#cf3b2f','700 11.5px '+F);
+  cell(xs[10],y,cw[10],rh,(c.s||[]).map(function(v){return v==null?'—':v;}).join(' / '),null,'#64747f','400 11px '+F);
+  y+=rh;
+ });
+ var sumP=0,sumE=0,sumS=0;rows.forEach(function(r){sumP+=r.c.plan||0;sumE+=r.c.eff||0;sumS+=r.c.s15||0;});
+ var N=CITY.n,prev=(CITY.days&&CITY.days.length>1)?CITY.days[CITY.days.length-2]:null;
+ var delta=(prev&&prev.rate&&CITY.asofRate!=null)?(CITY.asofRate-prev.rate)*100:null;
+ var ratePct=function(v){return v==null?'—':(v*100).toFixed(1)+'%';};
+ ctx.fillStyle='#f7fafc';ctx.fillRect(xs[0],y,tw,fh);
+ cell(xs[0],y,cw[0],fh,rows.length+' 站合计','#f7fafc','#103e63','700 11.5px '+F,'left');
+ cell(xs[1],y,cw[1],fh,String(sumP),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[2],y,cw[2],fh,String(sumE),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[3],y,cw[3],fh,ratePct(CITY.asofRate),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[4],y,cw[4],fh,delta==null?'—':(delta>=0?'+':'')+delta.toFixed(1)+'pp','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[5],y,cw[5],fh,CITY.okN+'/'+N+' 站','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[6],y,cw[6],fh,String(sumS),'#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[7],y,cw[7],fh,'—','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[8],y,cw[8],fh,'—','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[9],y,cw[9],fh,CITY.thrN+'/'+N+' 站','#f7fafc','#103e63','700 11.5px '+F);
+ cell(xs[10],y,cw[10],fh,'—','#f7fafc','#103e63','700 11.5px '+F);
+ y+=fh;
+ ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
+ ctx.fillText('口径：「标准1–5合计」＝五档达标骑手数之和，是判定门槛的唯一口径（≥ 运力门槛值 → 门槛达标）；规模达成率＝有效出勤 ÷ 规划出勤；数据来源：风神 日指标达成（TEAM_SUMMARY），截至 '+M.asof+'（T-1），最终以月结为准。',pad,y+16);
+ return cvs;
+}
+function dsBtnLabel(btn,t){
+ var s=btn.querySelector('.cpt');
+ if(s)s.textContent=t;else btn.textContent=t;
+}
+function dsDownloadImg(blob,btn,old){
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=(DS.meta&&DS.meta.asof?DS.meta.asof:'')+'_站点明细.png';
+ document.body.appendChild(a);a.click();a.remove();
+ dsBtnLabel(btn,'已下载');btn.classList.add('done');
+ setTimeout(function(){dsBtnLabel(btn,old);btn.classList.remove('done');URL.revokeObjectURL(a.href);},1800);
+}
+function dsCopyTbl(btn){
+ var lab=btn.querySelector('.cpt');
+ var old=lab?lab.textContent:btn.textContent;
+ var cvs=null;
+ try{cvs=dsDrawTbl();}catch(e){}
+ if(!cvs){dsBtnLabel(btn,'生成失败');setTimeout(function(){dsBtnLabel(btn,old);},1500);return;}
+ cvs.toBlob(function(blob){
+  if(!blob){dsBtnLabel(btn,'生成失败');setTimeout(function(){dsBtnLabel(btn,old);},1500);return;}
+  if(navigator.clipboard&&window.ClipboardItem){
+   navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+    dsBtnLabel(btn,'已复制');btn.classList.add('done');
+    setTimeout(function(){dsBtnLabel(btn,old);btn.classList.remove('done');},1800);
+   },function(){dsDownloadImg(blob,btn,old);});
+  }else{
+   dsDownloadImg(blob,btn,old);
+  }
+ },'image/png');
+}
+(function(){
+ var b=document.getElementById('copyTbl');
+ if(b)b.addEventListener('click',function(){dsCopyTbl(b);});
 })();
 </script><script>
 (function(){
