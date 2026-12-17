@@ -216,7 +216,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </style></head><body>
 <div class="pbar"></div>
 <div class="phead">
-  <div><h2>各时段达成明细（实时）</h2><div class="msub">数据截至 2026-12-17 15:21（今日实时） ｜ 口径：风神 实时出勤监控 · 时段排班出勤率（时段排班出勤骑手数 ÷ 时段排班人数） ｜ 计分沿用时段考核12分（权重 / 95% 达标线） ｜ 快照拉取 2026-12-17 15:21 ｜ 过程参考，最终以 T-1 日指标达成为准</div></div>
+  <div><h2>各时段达成明细（实时）</h2><div class="msub">数据截至 2026-12-17 15:28（今日实时） ｜ 口径：12月KPI 时段有效出勤（时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数，封顶 100%） ｜ 计分沿用时段考核12分（权重 / 95% 达标线） ｜ 快照拉取 2026-12-17 15:28 ｜ 过程参考，最终以 T-1 日指标达成为准</div></div>
   <div><span class="chip"><span class="pulse"></span>今日实时 · 每 15 分钟更新</span></div>
 </div>
 <div class="kpis" id="rtCards"></div>
@@ -224,15 +224,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card" id="rtCard"><h3>今日实时 · 站点 × 时段 达成明细 <span class="tag" id="rtTag">2026-12-17 · 按未达成时段数排序</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="rtSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="rtCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="rtXls" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg><span class="cpt">下载不达标明细</span></button></span></h3>
   <div class="legend" id="hmLegendRt"></div>
   <div class="scroll" id="heatRt"></div>
-  <div class="hint">格子＝该站今日该时段<b>时段排班出勤率</b>（上行，时段排班出勤骑手数 ÷ 时段排班人数，封顶 100%）与<b>该时段得分</b>（下行，≥95% 得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>（点击看未出勤骑手），<b style="color:#1f6fc4">蓝色虚线框＝当前进行中时段</b>（点击看骑手明细），灰色「未开始」＝时段尚未开始（不计分），「—」＝无排班（按 100% 计、得该时段权重分）；右侧＝该站今日已得 / 已考满分与未达成格数。已结束时段出勤＝时段排班且时段完单≥1；进行中时段出勤＝时段排班有效出勤 ∪ 排班且在线（并集）。</div></div>
+  <div class="hint">格子＝该站今日该时段<b>时段有效出勤达成率</b>（上行，时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（时段应排），封顶 100%）与<b>该时段得分</b>（下行，≥95% 得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>（点击看未达标骑手），<b style="color:#1f6fc4">蓝色虚线框＝当前进行中时段</b>（点击看骑手明细），灰色「未开始」＝时段尚未开始（不计分），「—」＝规划出勤未配置 / 为 0（按 100% 计、得该时段权重分）；右侧＝该站今日已得 / 已考满分与未达成格数。有效出勤＝该时段排班 且 有效在线时长≥时段要求 且 时段完单≥时段要求；已结束时段取平台口径，进行中时段实时暂计。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
-  <b>数据来源</b>：风神「实时出勤监控」（realTimeAttendance）实时快照，拉取 2026-12-17 15:21，数据截至 2026-12-17 15:21（今日实时），每 15 分钟自动更新。<br>
-  <b>时段排班出勤率</b>：＝时段排班出勤骑手数 ÷ 时段排班人数，上限 100%。已结束时段：时段排班且该时段完单≥1 计为出勤；进行中时段：时段排班骑手中「有效出勤 ∪ 排班且在线」并集计为出勤（实时过程值，时段结束后按完单口径重算）；未开始时段不计分、不判未达成；无排班（排班人数 0）按 100% 计、得该时段权重分。<br>
-  <b>计分</b>：沿用时段考核12分权重与 95% 达标线——时段出勤率 ≥95% 得该时段权重分（凌晨1/2/3、早餐2、下午茶1/2 各 0.5 分，早餐1 1 分，午高峰 3 分，晚高峰 2 分，夜宵1/2 各 1.5 分，合计 12 分），否则该时段 0 分；今日已得＝已开始时段得分合计，已考满分＝已开始时段权重合计（未开始时段不计入）。<br>
-  <b>与 T-1 的差异</b>：T-1「日指标达成」的时段达成率分母为<b>规划出勤</b>（运力规划），本页为「实时出勤监控」的<b>时段排班人数</b>，两者口径不同源、数值不可直接对比；本页用于今日过程监控，最终以 T-1 日指标达成（及月结）为准。<br>
+  <b>数据来源</b>：风神「实时出勤监控」（realTimeAttendance）实时快照，拉取 2026-12-17 15:28，数据截至 2026-12-17 15:28（今日实时），每 15 分钟自动更新。<br>
+  <b>时段有效出勤达成率</b>：＝时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（＝时段应排），封顶 100%。有效出勤骑手＝该时段有排班 且 有效在线时长 ≥ 时段要求 且 时段完单 ≥ 时段要求（各时段阈值见弹窗/导出）；已结束时段取实时出勤监控的「时段排班有效出勤骑手数」，进行中时段按骑手明细双阈值实时暂计（时段结束后以平台口径为准）；未开始时段不计分、不判未达成；规划出勤为 0 / 未配置按 100% 计、得该时段权重分。<br>
+  <b>计分</b>：沿用时段考核12分权重与 95% 达标线——时段有效出勤达成率 ≥95% 得该时段权重分（凌晨1/2/3、早餐2、下午茶1/2 各 0.5 分，早餐1 1 分，午高峰 3 分，晚高峰 2 分，夜宵1/2 各 1.5 分，合计 12 分），否则该时段 0 分；今日已得＝已开始时段得分合计，已考满分＝已开始时段权重合计（未开始时段不计入）。<br>
+  <b>与 T-1 的差异</b>：本页为今日实时过程口径（有效出勤骑手数按实时数据暂计），与 T-1「日指标达成 / 时段考核12分」同口径但不同源、数值可能有尾差；凌晨1/2/3 无完单且物流责任 0、商圈大网预测单量达成率 &lt;95% 等特殊规则按平台月结口径执行；本页用于今日过程监控，最终以 T-1 日指标达成（及月结）为准。<br>
   <b>当前时段</b>：下午茶1（13:30–15:30，进行中）——早于当前时段的为已结束，晚于当前时段的为未开始。<br>
-  <b>时段应排人数</b>：来自风神「骑手排班-排班」（listScheduleStatistics 的 predictNum，当日该站该时段配置的应排人数），仅在弹窗/导出中展示、作参考，<b>不参与达成率与计分</b>（达成率分母仍为时段排班人数）；该时段未配置时显示「—」。<br>
-  <b>骑手明细</b>：来自实时出勤监控 listKnightAttendance，仅统计该时段排班=是 的骑手。已结束时段未出勤＝时段完单为 0；进行中时段「在线·0单」＝排班且在线但时段完单为 0（当前计入出勤并集，若时段结束仍无完单则不计入出勤）。
+  <b>时段应排人数（规划出勤）</b>：来自风神「骑手排班-排班」（listScheduleStatistics 的 predictNum，当日该站该时段配置的应排人数），即 12 月 KPI 时段有效出勤的「时段规划出勤骑手数」，为达成率的分母；未配置或为 0 时显示「—」，按 100% 计。<br>
+  <b>骑手明细</b>：来自实时出勤监控 listKnightAttendance，仅统计该时段排班=是 的骑手，按「有效在线时长 ≥ 时段要求 且 时段完单 ≥ 时段要求」逐人判定：未出勤（完单0）/ 单量未达标 / 时长未达标 / 单量+时长均未达标。
   </div></details>
 </div>
 <div class="ltMask" id="rtMask" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rtTitle">
@@ -242,12 +242,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="ltFoot" id="rtFoot"></div>
  </div>
 </div>
-<script>const RT={"date":"2026-12-17","asof":"2026-12-17 15:21","asofTime":"15:21","fetchedAt":"2026-12-17T07:21:28.000Z","currentSlot":"下午茶1","curIdx":5,"slots":["凌晨1","凌晨2","凌晨3","早餐1","早餐2","下午茶1","下午茶2","午高峰","晚高峰","夜宵1","夜宵2"],"codes":[100,102,103,111,112,130,131,120,140,150,151],"coef":[0.5,0.5,0.5,1,0.5,0.5,0.5,3,2,1.5,1.5],"line":0.95,"win":{"凌晨1":"00:00–02:00","凌晨2":"02:00–04:00","凌晨3":"04:00–06:00","早餐1":"06:00–08:00","早餐2":"08:00–10:30","下午茶1":"13:30–15:30","下午茶2":"15:30–17:30","午高峰":"10:30–13:30","晚高峰":"17:30–20:00","夜宵1":"20:00–22:00","夜宵2":"22:00–24:00"},"states":["done","done","done","done","done","cur","future","done","future","future","future"],"stations":{"罗村":{"sn":[3,0,0,3,9,15,14,24,25,17,9],"eff":[3,0,0,3,9,15,null,24,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[2,null,null,3,7,13,13,22,24,13,8]},"官窑":{"sn":[4,0,0,3,4,12,12,13,13,10,6],"eff":[4,0,0,3,4,12,null,13,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[2,null,null,2,4,7,7,10,12,7,5]},"黄岐":{"sn":[19,10,9,14,26,64,65,100,101,65,52],"eff":[17,10,9,14,23,64,null,96,null,null,null],"rate":[0.8947,1.0,1.0,1.0,0.8846,1.0,null,0.96,null,null,null],"plan":[9,9,9,15,24,59,61,99,99,62,44]},"洲村":{"sn":[3,0,0,4,6,14,15,20,20,12,8],"eff":[3,0,0,4,6,14,null,20,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[2,null,null,4,6,11,12,18,19,10,8]},"新城":{"sn":[11,10,10,14,25,33,36,49,49,32,25],"eff":[11,10,10,14,25,33,null,48,null,null,null],"rate":[1.0,1.0,1.0,1.0,1.0,1.0,null,0.9796,null,null,null],"plan":[5,5,5,11,16,30,32,49,49,32,24]},"九江":{"sn":[2,0,0,4,8,17,13,17,19,15,10],"eff":[2,0,0,4,8,17,null,16,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,0.9412,null,null,null],"plan":[2,null,null,4,5,10,11,16,17,11,8]},"嘉州":{"sn":[8,0,0,0,12,23,22,35,35,28,25],"eff":[8,0,0,0,12,23,null,35,null,null,null],"rate":[1.0,null,null,null,1.0,1.0,null,1.0,null,null,null],"plan":[3,null,null,null,10,19,20,31,33,20,16]},"祥瑞":{"sn":[0,0,0,0,6,11,10,12,12,10,5],"eff":[0,0,0,0,6,11,null,12,null,null,null],"rate":[null,null,null,null,1.0,1.0,null,1.0,null,null,null],"plan":[null,null,null,null,3,6,7,11,11,6,5]},"杏坛":{"sn":[9,0,0,8,21,43,30,47,46,38,26],"eff":[9,0,0,8,21,43,null,47,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[4,null,null,8,14,25,28,42,44,28,22]},"和顺":{"sn":[3,0,0,3,6,13,13,14,14,8,6],"eff":[3,0,0,3,6,13,null,14,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[2,null,null,2,4,7,8,12,14,9,7]},"龙江":{"sn":[11,7,5,6,12,21,19,29,30,26,23],"eff":[10,7,5,6,12,21,null,29,null,null,null],"rate":[0.9091,1.0,1.0,1.0,1.0,1.0,null,1.0,null,null,null],"plan":[3,3,3,5,9,17,18,28,29,19,14]},"勒流":{"sn":[3,2,0,6,12,17,16,24,24,17,12],"eff":[3,2,0,6,11,17,null,24,null,null,null],"rate":[1.0,1.0,null,1.0,0.9167,1.0,null,1.0,null,null,null],"plan":[2,1,null,5,7,13,14,22,23,14,11]}},"riders":{"黄岐":{"凌晨1":[["田單",0,0.0,0.0,null,0],["陆李龙",0,62.2,62.2,null,0],["唐佳豪",17,116.2,116.2,null,1],["张金浩",17,106.3,106.3,null,1],["杨祺",17,117.2,117.2,null,1],["吴小凯",16,114.5,114.5,null,1],["曾毅",14,120.0,120.0,null,1],["潘嘉成",14,104.5,104.5,null,1],["肖金宝",14,103.1,103.1,null,1],["黄广海",14,120.0,120.0,null,1],["李智融",10,113.0,113.0,null,1],["邓尧中",10,106.0,106.0,null,1],["李军良",8,91.4,91.4,null,1],["梁豪新",8,116.9,116.9,null,1],["农海球",7,92.0,94.0,null,1],["刘林",7,95.3,95.3,null,1],["戴俊杰",7,119.3,119.3,null,1],["王建",5,120.0,120.0,null,1],["粟宇铭",5,91.0,91.0,null,1]],"早餐2":[["罗榆",0,0.0,0.0,null,0],["谢明瀚",0,0.0,0.0,null,0],["麦嘉峰",0,0.0,0.0,null,0],["蒋铠键",13,135.0,136.0,null,1],["钟甲泉",13,132.6,132.6,null,1],["钟星福",12,147.4,147.4,null,1],["梁铭德",11,147.4,147.4,null,1],["潘华杰",11,144.2,146.2,null,1],["林祥妹",10,145.9,145.9,null,1],["粟登源",10,137.6,139.6,null,1],["覃石权",10,148.2,148.2,null,1],["庞慧杰",9,127.0,127.0,null,1],["蔡恩愉",9,149.8,149.8,null,1],["张庆林",8,144.1,148.1,null,1],["张鹤怀",8,145.2,145.2,null,1],["凌桂海",7,124.5,135.4,null,1],["卿宰云",7,137.5,137.5,null,1],["周梦熙",7,149.1,149.1,null,1],["梁庆途",7,144.0,150.0,null,1],["梅鑫业",7,149.4,149.4,null,1],["陈太勇",7,144.2,144.2,null,1],["李海龙",6,144.0,150.0,null,1],["杜泉",6,148.8,149.8,null,1],["李炜清",4,139.1,145.1,null,1],["熊紫文",4,138.3,138.3,null,1],["肖金宝",3,123.0,139.0,null,1]],"下午茶1":[["黄广海",13,111.3,111.3,1,1],["覃石权",12,111.3,111.3,1,1],["苏振优",11,111.3,111.3,1,1],["周旋",8,102.8,102.8,3,1],["康佳伟",8,96.2,96.2,3,1],["易顺利",8,111.3,111.3,5,1],["李北",8,108.5,108.5,1,1],["李炜清",8,111.3,111.3,1,1],["邓益省",8,94.6,94.6,3,1],["黄永红",8,110.2,110.2,1,1],["孔志佳",7,111.3,111.3,1,1],["湛武林",7,91.8,91.8,3,1],["王建",7,111.3,111.3,1,1],["粟登源",7,111.0,111.0,1,1],["蒋旭",7,92.2,92.2,3,1],["邓益演",7,95.0,95.0,1,1],["黄程英",7,91.8,91.8,1,1],["张鼎",6,88.9,88.9,1,1],["李阳",6,111.3,111.3,1,1],["杜泉",6,111.3,111.3,1,1],["林冲",6,92.9,92.9,3,1],["罗新柏",6,110.2,110.2,3,1],["蔡恩愉",6,111.3,111.3,1,1],["邓嘉宝",6,89.3,89.3,1,1],["邱忠海",6,110.1,110.1,1,1],["霍志浩",6,94.4,94.4,1,1],["麦嘉峰",6,109.5,109.5,1,1],["黄大弟",6,109.1,109.1,3,1],["孙宇栋",5,108.7,108.7,1,1],["庞慧杰",5,92.5,92.5,3,1],["邓益驹",5,100.1,100.1,3,1],["陆锦源",5,89.3,89.3,1,1],["丁梓琪",4,104.3,111.3,1,1],["刘宇宏",4,108.3,111.3,1,1],["周梦熙",4,104.8,104.8,3,1],["方卓焕",4,108.3,108.3,1,1],["曾毅",4,101.6,101.6,3,1],["李文锋",4,99.2,99.2,5,1],["李海龙",4,94.5,94.5,3,1],["欧腹霖",4,111.3,111.3,1,1],["熊紫文",4,90.7,90.7,1,1],["苏桂强",4,111.3,111.3,5,1],["苏泽萍",4,96.5,96.5,3,1],["吕果良",3,111.3,111.3,1,1],["吴世杰",3,108.4,108.4,1,1],["吴莫双",3,90.2,94.2,3,1],["梁铭德",3,111.3,111.3,1,1],["汪利东",3,111.3,111.3,1,1],["田單",3,104.7,104.7,1,1],["粟宇铭",3,111.3,111.3,1,1],["罗俊杰",3,106.6,106.6,1,1],["莫有权",3,96.6,96.6,3,1],["谢志豪",3,107.6,107.6,1,1],["郑伟镇",3,107.0,107.0,1,1],["韩华星",3,109.9,109.9,1,1],["黄世明",3,89.0,89.0,1,1],["唐忠诚",2,110.2,110.2,1,1],["彭世健",2,88.5,88.5,1,1],["李康胜",2,104.2,104.2,1,1],["梅鑫业",2,95.7,95.7,3,1],["肖翔",2,91.9,96.9,3,1],["阮英杰",2,108.5,108.5,1,1],["王明浩",1,110.5,110.5,1,1],["覃海洋",1,93.6,98.6,1,1]]},"龙江":{"凌晨1":[["杜京生",0,0.0,0.0,null,0],["陶小四",14,120.0,120.0,null,1],["李兴旺",12,117.3,117.3,null,1],["王泽胜",11,120.0,120.0,null,1],["孟忠平",10,120.0,120.0,null,1],["卢宏豪",9,120.0,120.0,null,1],["麦朗明",9,102.8,102.8,null,1],["巫林峰",7,93.4,93.4,null,1],["麦源明",7,95.4,95.4,null,1],["叶文亮",5,120.0,120.0,null,1],["黄泰贤",5,120.0,120.0,null,1]],"下午茶1":[["尚海良",6,111.4,111.4,5,1],["胡大圣",6,110.4,111.4,5,1],["何家聪",5,111.4,111.4,1,1],["唐伟毅",5,111.4,111.4,1,1],["巫林峰",5,109.0,109.0,3,1],["李兴旺",5,92.7,92.7,3,1],["杜京生",4,111.4,111.4,4,1],["覃国航",4,111.4,111.4,1,1],["覃达勇",4,111.4,111.4,1,1],["张梓轩",3,92.0,92.0,3,1],["王世铎",3,101.2,101.2,3,1],["莫志耿",3,92.1,92.1,3,1],["麦朗明",3,111.4,111.4,1,1],["周雄",2,111.4,111.4,1,1],["廖士豪",2,111.4,111.4,1,1],["秦友",2,111.4,111.4,1,1],["覃有积",2,111.4,111.4,1,1],["麦健明",2,111.4,111.4,1,1],["余耀辉",1,85.0,85.0,1,1],["陈继程",1,96.2,96.2,3,1],["麦源明",1,107.4,111.4,1,1]]},"勒流":{"早餐2":[["康健东",0,122.6,122.6,null,0],["沈承薇",10,150.0,150.0,null,1],["胡海锋",7,150.0,150.0,null,1],["伍嘉定",6,140.0,150.0,null,1],["董梓明",6,149.0,150.0,null,1],["阮波",6,127.8,128.8,null,1],["杨阿荣",5,150.0,150.0,null,1],["莫少贤",5,150.0,150.0,null,1],["陈水德",5,150.0,150.0,null,1],["王志文",4,149.6,149.6,null,1],["刘灯娣",3,150.0,150.0,null,1],["刘志富",2,138.4,138.4,null,1]],"下午茶1":[["谢焕炎",8,111.4,111.4,1,1],["朱新宇",7,100.8,100.8,3,1],["梁炳佳",6,111.4,111.4,1,1],["卢稳涛",4,110.4,111.4,1,1],["卢顺意",4,111.4,111.4,1,1],["沈承薇",4,99.2,99.2,1,1],["王志文",4,109.1,109.1,1,1],["莫少贤",4,111.4,111.4,1,1],["袁名井",4,111.4,111.4,1,1],["庄天宇",3,102.1,102.1,3,1],["林贤华",3,92.2,92.2,3,1],["任仕喜",2,97.6,97.6,3,1],["刘志富",2,96.0,102.0,1,1],["康健东",2,111.4,111.4,1,1],["张裕福",2,111.4,111.4,1,1],["甘志贤",2,99.1,99.1,1,1],["阮波",2,102.0,102.0,1,1]]},"罗村":{"下午茶1":[["彭悦",7,92.3,92.3,2,1],["莫炜斌",7,111.2,111.2,1,1],["林建伟",6,97.3,97.3,3,1],["全泳",5,82.9,82.9,1,1],["莫坚平",5,111.2,111.2,1,1],["邓叙龙",5,111.2,111.2,1,1],["邓家欢",4,111.2,111.2,1,1],["黄庆楼",4,90.6,90.6,1,1],["黄汉熠",4,86.8,86.8,1,1],["廖伟杰",3,83.0,83.0,1,1],["江润辉",3,95.3,95.3,3,1],["卢智聪",2,91.2,91.2,3,1],["吴志锋",2,90.2,90.2,1,1],["庞传健",2,85.9,85.9,1,1],["胡标强",2,110.4,110.4,1,1]]},"官窑":{"下午茶1":[["李孔石",5,111.2,111.2,5,1],["詹绍",5,111.2,111.2,1,1],["冯学科",4,111.2,111.2,1,1],["劳士陸",4,110.2,111.2,1,1],["张家铭",4,111.2,111.2,1,1],["张建军",3,111.2,111.2,1,1],["潘林志",3,92.4,92.4,1,1],["刘宇航",2,97.0,97.0,1,1],["潘家辉",2,91.6,91.6,1,1],["蔡青冬",2,111.2,111.2,1,1],["陈舟",2,111.2,111.2,1,1],["徐海",1,94.3,94.3,2,1]]},"洲村":{"下午茶1":[["吴正辉",6,111.3,111.3,1,1],["方伟群",6,96.0,96.0,3,1],["肖自国",6,103.6,103.6,2,1],["余小龙",4,111.3,111.3,1,1],["刘涛",4,110.9,110.9,3,1],["方杰涛",4,107.1,107.1,1,1],["曹和星",4,93.1,93.1,1,1],["钟永益",4,105.9,105.9,1,1],["刘水洋",3,111.3,111.3,1,1],["吴培浩",3,111.1,111.1,1,1],["麦剑聪",3,110.3,111.3,1,1],["王达权",2,103.9,103.9,1,1],["邓嵘年",2,111.3,111.3,1,1],["陈作佑",2,100.7,100.7,1,1]]},"新城":{"下午茶1":[["刘朝昀",0,86.8,86.8,1,2],["蒋嘉欣",8,111.3,111.3,1,1],["陈灿明",7,111.3,111.3,1,1],["吴立业",6,111.3,111.3,1,1],["陶东文",6,111.3,111.3,1,1],["卢海明",5,111.3,111.3,1,1],["叶贻靓",5,98.3,98.3,1,1],["林创斌",5,111.3,111.3,1,1],["雷龙涛",5,110.4,110.4,3,1],["韩翟洁",5,111.3,111.3,1,1],["周思熠",4,111.3,111.3,1,1],["唐宇铭",4,111.3,111.3,1,1],["戴添书",4,111.3,111.3,1,1],["洪志发",4,102.3,111.3,1,1],["赵振希",4,111.3,111.3,1,1],["邢钧权",4,111.3,111.3,1,1],["陈考艺",4,111.3,111.3,1,1],["周冠群",3,110.4,110.4,1,1],["廖贵炬",3,110.2,110.2,1,1],["张海荣",3,111.3,111.3,1,1],["蓝浩栩",3,94.3,94.3,1,1],["谭杰享",3,111.3,111.3,1,1],["谭锦大",3,111.3,111.3,1,1],["刘康",2,111.3,111.3,1,1],["刘永骄",2,111.3,111.3,1,1],["李金城",2,111.3,111.3,1,1],["梁才苗",2,99.9,99.9,3,1],["王伟林",2,106.1,106.1,1,1],["胡永恒",2,111.3,111.3,1,1],["谭明辉",2,111.3,111.3,1,1],["黄文康",2,111.3,111.3,1,1],["孙锴",1,90.2,90.2,1,1],["甘定浩",1,80.9,80.9,1,1]]},"九江":{"下午茶1":[["李芊芊",0,82.7,82.7,1,2],["梁柏明",0,82.6,82.6,1,2],["唐少华",9,111.3,111.3,1,1],["李钟源",9,109.9,109.9,1,1],["梁自林",7,111.3,111.3,1,1],["陈家安",6,109.6,109.6,3,1],["黄洛丰",6,111.3,111.3,1,1],["黄伟明",5,111.3,111.3,1,1],["严伟君",4,111.3,111.3,1,1],["何轩",4,93.4,93.4,3,1],["朱继亲",3,97.9,97.9,1,1],["李清华",3,90.8,90.8,3,1],["潘鸿基",3,111.3,111.3,1,1],["丁崇良",2,94.3,94.3,1,1],["周俊维",2,80.5,80.5,4,1],["邹伟",2,109.2,109.2,5,1],["谭绍元",1,111.3,111.3,1,1]],"午高峰":[["梁自林",0,62.4,62.4,null,0],["唐少华",25,180.0,180.0,null,1],["黄伟明",21,172.4,172.4,null,1],["陈家安",14,168.9,173.9,null,1],["何轩",12,174.3,174.3,null,1],["严伟君",11,180.0,180.0,null,1],["朱继亲",11,153.3,153.3,null,1],["李清华",11,174.1,174.1,null,1],["陶勇",11,180.0,180.0,null,1],["谭绍元",10,180.0,180.0,null,1],["邹伟",10,180.0,180.0,null,1],["黄洛丰",10,180.0,180.0,null,1],["周俊维",8,180.0,180.0,null,1],["李钟源",8,164.0,164.0,null,1],["丁崇良",7,180.0,180.0,null,1],["伍彬",6,151.9,151.9,null,1],["潘鸿基",6,179.6,179.6,null,1]]},"嘉州":{"下午茶1":[["黄嘉星",9,100.8,100.8,3,1],["李圣",6,109.4,109.4,1,1],["鲁广博",6,111.2,111.2,1,1],["黄振浩",6,111.3,111.3,1,1],["容士斌",5,109.6,109.6,3,1],["曾坤凡",5,110.2,110.2,3,1],["吴俊",4,95.3,111.3,1,1],["王铭宽",4,111.3,111.3,1,1],["胡峰源",4,111.3,111.3,1,1],["陈光耀",4,102.2,102.2,3,1],["冯健富",3,94.7,95.7,3,1],["莫志远",3,108.0,108.0,1,1],["詹光信",3,111.3,111.3,1,1],["谢振伟",3,105.3,111.3,1,1],["贺燚标",3,109.6,109.6,1,1],["黄梓聪",3,91.5,91.5,3,1],["全敏林",2,111.3,111.3,1,1],["孙玉翔",2,111.3,111.3,1,1],["文忠",2,97.8,97.8,3,1],["梁华添",2,102.2,102.2,1,1],["贾奎",2,111.3,111.3,1,1],["邹辉",2,97.9,97.9,3,1],["顾爽",2,111.3,111.3,3,1]]},"祥瑞":{"下午茶1":[["邱振鑫",9,110.4,111.4,1,1],["罗嘉诚",8,111.4,111.4,1,1],["陈岽铖",8,111.4,111.4,1,1],["黄科皓",7,111.4,111.4,1,1],["杨世胜",6,98.4,98.4,1,1],["闫子阳",6,110.4,111.4,1,1],["韦昌华",5,95.9,95.9,1,1],["梁龙",4,107.4,107.4,1,1],["唐颂钧",3,102.4,103.4,3,1],["左锦辉",3,111.4,111.4,1,1],["郭姿华",3,107.5,107.5,1,1]]},"杏坛":{"下午茶1":[["莫炳荣",8,110.6,110.6,3,1],["陈满迪",7,94.0,94.0,3,1],["万嘉驹",6,111.4,111.4,1,1],["何相君",6,111.4,111.4,1,1],["罗德富",6,111.4,111.4,1,1],["罗胜文",6,111.4,111.4,1,1],["莫兴翔",6,95.2,95.2,1,1],["冯文键",5,101.8,101.8,3,1],["卢树华",5,105.9,105.9,3,1],["叶羽外",5,92.8,92.8,3,1],["李成成",5,111.4,111.4,5,1],["潘献民",5,100.6,100.6,3,1],["潘石斌",5,108.3,108.3,5,1],["王龙",5,98.1,98.1,1,1],["蔡蒋先",5,107.1,107.1,3,1],["赖杰银",5,96.2,96.2,3,1],["唐文杰",4,111.4,111.4,1,1],["岑吉奎",4,95.2,95.2,3,1],["梁加信",4,111.4,111.4,1,1],["王德前",4,106.3,106.3,3,1],["苏冠伦",4,111.4,111.4,1,1],["赖德金",4,93.6,93.6,3,1],["郭嘉乐",4,94.9,94.9,3,1],["农灿祥",3,111.4,111.4,1,1],["林仕俊",3,111.4,111.4,1,1],["王创辉",3,111.4,111.4,1,1],["立克君花",3,100.2,100.2,3,1],["罗泽超",3,111.4,111.4,1,1],["罗浩",3,95.4,95.4,3,1],["莫庚其",3,98.2,98.2,3,1],["黄晓科",3,111.4,111.4,1,1],["黄盘生",3,105.1,105.1,1,1],["黄自华",3,111.4,111.4,1,1],["黄自桧",3,98.2,98.2,1,1],["刘明全",2,93.9,93.9,3,1],["张华成",2,111.4,111.4,5,1],["梁德强",2,111.4,111.4,1,1],["段刚",2,97.9,97.9,3,1],["苏紫碧",2,92.0,92.0,3,1],["莫党权",2,94.9,94.9,3,1],["蒋福龙",2,111.0,111.0,1,1],["黄裕鸣",2,96.0,96.0,3,1],["关炳华",1,111.4,111.4,3,1]]},"和顺":{"下午茶1":[["向兴庭",7,111.4,111.4,1,1],["李锦杰",7,111.4,111.4,1,1],["邓雪东",6,111.4,111.4,1,1],["封月",5,111.4,111.4,1,1],["张晏",4,111.4,111.4,1,1],["练石军",4,87.8,87.8,1,1],["邓先樟",4,109.6,109.6,1,1],["李钊",3,111.4,111.4,1,1],["李锦聪",2,95.8,95.8,1,1],["杨常雄",2,111.4,111.4,1,1],["王世平",2,82.5,82.5,1,1],["林兴翔",1,95.5,95.5,1,1],["黄韦思",1,94.8,94.8,1,1]]}},"city":{"curRate":1.0,"curEff":283,"curSn":283,"failN":5,"avgScore":6.08,"fullScore":6.5,"doneN":7},"source":"风神 实时出勤监控（realTimeAttendance）"};
+<script>const RT={"date":"2026-12-17","asof":"2026-12-17 15:28","asofTime":"15:28","fetchedAt":"2026-12-17T07:28:22.000Z","currentSlot":"下午茶1","curIdx":5,"slots":["凌晨1","凌晨2","凌晨3","早餐1","早餐2","下午茶1","下午茶2","午高峰","晚高峰","夜宵1","夜宵2"],"codes":[100,102,103,111,112,130,131,120,140,150,151],"coef":[0.5,0.5,0.5,1,0.5,0.5,0.5,3,2,1.5,1.5],"line":0.95,"win":{"凌晨1":"00:00–02:00","凌晨2":"02:00–04:00","凌晨3":"04:00–06:00","早餐1":"06:00–08:00","早餐2":"08:00–10:30","下午茶1":"13:30–15:30","下午茶2":"15:30–17:30","午高峰":"10:30–13:30","晚高峰":"17:30–20:00","夜宵1":"20:00–22:00","夜宵2":"22:00–24:00"},"thr":{"凌晨1":[90,1],"凌晨2":[78,1],"凌晨3":[72,1],"早餐1":[90,1],"早餐2":[120,1],"下午茶1":[90,2],"下午茶2":[90,2],"午高峰":[150,5],"晚高峰":[120,3],"夜宵1":[90,2],"夜宵2":[90,2]},"states":["done","done","done","done","done","cur","future","done","future","future","future"],"stations":{"罗村":{"sn":[3,0,0,3,9,15,14,24,25,17,9],"plan":[2,null,null,3,7,13,13,22,24,13,8],"valid":[3,0,0,3,8,13,null,24,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null]},"官窑":{"sn":[4,0,0,3,4,12,12,13,13,10,6],"plan":[2,null,null,2,4,7,7,10,12,7,5],"valid":[3,0,0,1,4,11,null,11,null,null,null],"rate":[1.0,null,null,0.5,1.0,1.0,null,1.0,null,null,null]},"黄岐":{"sn":[19,10,9,14,26,64,65,100,101,65,52],"plan":[9,9,9,15,24,59,61,99,99,62,44],"valid":[17,10,9,14,23,62,null,96,null,null,null],"rate":[1.0,1.0,1.0,0.9333,0.9583,1.0,null,0.9697,null,null,null]},"洲村":{"sn":[3,0,0,4,6,14,15,20,20,12,8],"plan":[2,null,null,4,6,11,12,18,19,10,8],"valid":[2,0,0,4,6,14,null,17,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,0.9444,null,null,null]},"新城":{"sn":[11,10,10,14,25,33,36,49,49,32,25],"plan":[5,5,5,11,16,30,32,49,49,32,24],"valid":[11,10,10,14,24,31,null,48,null,null,null],"rate":[1.0,1.0,1.0,1.0,1.0,1.0,null,0.9796,null,null,null]},"九江":{"sn":[2,0,0,4,8,17,13,17,19,15,10],"plan":[2,null,null,4,5,10,11,16,17,11,8],"valid":[2,0,0,4,8,14,null,16,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null]},"嘉州":{"sn":[8,0,0,0,12,23,22,35,35,28,25],"plan":[3,null,null,null,10,19,20,31,33,20,16],"valid":[8,0,0,0,12,23,null,34,null,null,null],"rate":[1.0,null,null,null,1.0,1.0,null,1.0,null,null,null]},"祥瑞":{"sn":[0,0,0,0,6,11,10,12,12,10,5],"plan":[null,null,null,null,3,6,7,11,11,6,5],"valid":[0,0,0,0,6,11,null,11,null,null,null],"rate":[null,null,null,null,1.0,1.0,null,1.0,null,null,null]},"杏坛":{"sn":[9,0,0,8,21,43,30,47,46,38,26],"plan":[4,null,null,8,14,25,28,42,44,28,22],"valid":[9,0,0,7,21,43,null,47,null,null,null],"rate":[1.0,null,null,0.875,1.0,1.0,null,1.0,null,null,null]},"和顺":{"sn":[3,0,0,3,6,13,13,14,14,8,6],"plan":[2,null,null,2,4,7,8,12,14,9,7],"valid":[3,0,0,2,5,12,null,13,null,null,null],"rate":[1.0,null,null,1.0,1.0,1.0,null,1.0,null,null,null]},"龙江":{"sn":[11,7,5,6,12,21,19,29,30,26,23],"plan":[3,3,3,5,9,17,18,28,29,19,14],"valid":[10,7,5,6,12,19,null,28,null,null,null],"rate":[1.0,1.0,1.0,1.0,1.0,1.0,null,1.0,null,null,null]},"勒流":{"sn":[3,2,0,6,12,17,16,24,24,17,12],"plan":[2,1,null,5,7,13,14,22,23,14,11],"valid":[3,2,0,5,11,17,null,24,null,null,null],"rate":[1.0,1.0,null,1.0,1.0,1.0,null,1.0,null,null,null]}},"riders":{"官窑":{"早餐1":[["徐海",3,62.7,62.7,null,2],["张建军",3,87.2,87.2,null,2]],"下午茶1":[["徐海",1,100.3,100.3,1,1]]},"黄岐":{"早餐1":[],"下午茶1":[["覃海洋",1,100.5,105.5,1,1],["王明浩",1,117.4,117.4,1,1]]},"杏坛":{"早餐1":[["郑锦雨",5,89.9,90.9,null,2]],"下午茶1":[]},"罗村":{"下午茶1":[["全泳",6,89.8,89.8,1,2],["廖伟杰",4,89.9,89.9,1,2]]},"洲村":{"下午茶1":[],"午高峰":[["方杰涛",9,145.2,165.2,null,2],["王达权",8,70.0,84.0,null,2],["钟永益",3,8.6,155.6,null,3]]},"新城":{"下午茶1":[["刘朝昀",0,93.7,93.7,1,0],["甘定浩",1,87.8,87.8,1,3]]},"九江":{"下午茶1":[["李芊芊",0,89.6,89.6,1,0],["梁柏明",0,89.6,89.6,1,0],["周俊维",2,83.9,83.9,2,2]]},"嘉州":{"下午茶1":[]},"祥瑞":{"下午茶1":[]},"和顺":{"下午茶1":[["王世平",2,89.4,89.4,1,2]]},"龙江":{"下午茶1":[["余耀辉",1,92.0,92.0,1,1],["陈继程",1,96.2,96.2,3,1]]},"勒流":{"下午茶1":[]}},"city":{"curRate":1.0,"curValid":270,"curPlan":217,"curSn":283,"failN":4,"avgScore":6.0,"fullScore":6.5,"doneN":7},"source":"风神 实时出勤监控（realTimeAttendance）× 骑手排班（listScheduleStatistics）· 12月KPI 时段有效出勤口径"};
 
 (function(){
  var el=document.getElementById('heatRt');
  if(typeof RT==='undefined'||!RT||!RT.stations||!Object.keys(RT.stations).length){document.getElementById('rtCards').innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">实时各时段达成数据未拉取</div></div>';if(el)el.innerHTML='<div class="hint">实时各时段达成明细数据未生成</div>';return;}
  var SL=RT.slots||[],ORD=[0,1,2,3,4,7,5,6,8,9,10],LINE=RT.line||0.95,COEF=RT.coef||[],STATES=RT.states||[],WIN=RT.win||{},CUR=RT.currentSlot||'';
+ var THR=RT.thr||{'凌晨1':[90,1],'凌晨2':[78,1],'凌晨3':[72,1],'早餐1':[90,1],'早餐2':[120,1],'下午茶1':[90,2],'下午茶2':[90,2],'午高峰':[150,5],'晚高峰':[120,3],'夜宵1':[90,2],'夜宵2':[90,2]};
+ var REQ={'凌晨1':'1.5h/1单','凌晨2':'1.3h/1单','凌晨3':'1.2h/1单','早餐1':'1.5h/1单','早餐2':'2h/1单','下午茶1':'1.5h/2单','下午茶2':'1.5h/2单','午高峰':'2.5h/5单','晚高峰':'2h/3单','夜宵1':'1.5h/2单','夜宵2':'1.5h/2单'};
+ var KLBL=['未出勤','单量未达标','时长未达标','单量时长均未达标'];
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
  var fmtMins=function(v){if(v==null)return '—';var r=Math.round(v*10)/10;return (r%1===0?String(r):r.toFixed(1))+' 分钟';};
  var rc=function(r){return r==null?'#f1f4f5':(r>=0.999?'#1f6fc4':(r>=0.95?'#9cc7ea':(r>=0.9?'#d68910':'#cf3b2f')));};
@@ -257,14 +260,14 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var stNames=Object.keys(RT.stations);
  var rt=[];
  stNames.forEach(function(nm){
-  var s=RT.stations[nm]||{},sn=s.sn||[],eff=s.eff||[],rates=s.rate||[],plan=s.plan||[],fails=0,score=0;
+  var s=RT.stations[nm]||{},sn=s.sn||[],valid=s.valid||[],rates=s.rate||[],plan=s.plan||[],fails=0,score=0;
   for(var k=0;k<SL.length;k++){
    var stt=STATES[k]||'done',r=rates[k];
    if(stt==='future')continue;
    if(r!=null&&r<LINE){fails++;continue;}
    score+=COEF[k]||0;
   }
-  rt.push({name:nm,sn:sn,eff:eff,rates:rates,plan:plan,fails:fails,score:Math.round(score*100)/100});
+  rt.push({name:nm,sn:sn,valid:valid,rates:rates,plan:plan,fails:fails,score:Math.round(score*100)/100});
  });
  rt.sort(function(a,b){return (b.fails-a.fails)||(a.score-b.score)||(a.name<b.name?-1:(a.name>b.name?1:0));});
  var FULL=(RT.city&&RT.city.fullScore!=null)?RT.city.fullScore:0;
@@ -277,7 +280,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var doneN=C.doneN||0,totN=SL.length||11;
   document.getElementById('rtCards').innerHTML=
    '<div class="kpi"><div class="kv" style="font-size:22px">'+esc(CUR||'—')+'</div><div class="kl">当前时段（'+esc(WIN[CUR]||'—')+' · 进行中）</div></div>'
-   +'<div class="kpi '+rateCls+'"><div class="kv">'+curTxt+'</div><div class="kl">当前时段 12 站时段排班出勤率（'+(C.curEff||0)+' / '+(C.curSn||0)+' 人）</div></div>'
+   +'<div class="kpi '+rateCls+'"><div class="kv">'+curTxt+'</div><div class="kl">当前时段 12 站时段有效出勤达成率（有效 '+(C.curValid||0)+' / 规划 '+(C.curPlan||0)+' 人）</div></div>'
    +'<div class="kpi '+((C.failN||0)>0?'bad':'good')+'"><div class="kv">'+(C.failN||0)+'<span class="unit">格</span></div><div class="kl">已考 '+doneN+' 时段中未达成（&lt;95%）</div></div>'
    +'<div class="kpi pur"><div class="kv">'+avgTxt+'<span class="unit">/'+sfmt(FULL)+'</span></div><div class="kl">12 站平均 今日已得 / 已考满分（'+doneN+'/'+totN+' 时段）</div></div>'
    +'<div class="kpi mut"><div class="kv" style="font-size:17px">'+esc(RT.asofTime||'—')+'</div><div class="kl">数据截至（今日实时）· 每 15 分钟更新</div></div>';
@@ -286,7 +289,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  if(rtSel){rt.forEach(function(r){var o=document.createElement('option');o.value=r.name;o.textContent=r.name;rtSel.appendChild(o);});}
  function rtScope(){return rtSel?rtSel.value:'';}
  function rtRows(){var sc=rtScope();return sc?rt.filter(function(r){return r.name===sc;}):rt;}
- function rtFails(name,slot){var arr=(RT.riders&&RT.riders[name]&&RT.riders[name][slot])||[];var n=0;arr.forEach(function(a){if(a[5]===0)n++;});return {arr:arr,n:n};}
+ function rtFails(name,slot){var arr=(RT.riders&&RT.riders[name]&&RT.riders[name][slot])||[];var n=0;arr.forEach(function(a){if(a[5]>=0)n++;});return {arr:arr,n:n};}
  function rtRender(){
   var rows=rtRows();
   var cw=66,rh=30,L=88,Tp=44,BW=176;
@@ -307,7 +310,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
    var y=Tp+i*rh;
    g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+esc(r.name)+'</text>';
    ORD.forEach(function(k,j){
-    var slot=SL[k]||'',x=L+j*cw,stt=STATES[k]||'done',raw=r.rates[k],sn=r.sn[k]||0,eff=r.eff[k],coef=COEF[k]||0;
+    var slot=SL[k]||'',x=L+j*cw,stt=STATES[k]||'done',raw=r.rates[k],sn=r.sn[k]||0,valid=r.valid[k],plan=r.plan[k],coef=COEF[k]||0;
     if(stt==='future'){
      g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="#f1f4f5"><title>'+esc(r.name)+' '+esc(slot)+'｜未开始（'+esc(WIN[slot]||'')+'）｜时段排班 '+sn+' 人｜未开始时段不计分</title></rect>';
      g+='<text pointer-events="none" x="'+(x+cw/2)+'" y="'+(y+12.2)+'" text-anchor="middle" font-size="9.2" font-weight="600" fill="#b3bdc1">—</text>';
@@ -315,10 +318,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
      return;
     }
     var v=(raw==null)?null:Math.min(1,raw),fail=(raw!=null&&raw<LINE),sco=fail?0:coef;
-    var tt=esc(r.name)+' '+esc(slot)+'｜'+(stt==='cur'?'进行中':'已结束')+'｜达成率 '+(raw==null?'无排班（按 100% 计）':(raw*100).toFixed(1)+'%')+'｜出勤 '+eff+' / 排班 '+sn+'｜该时段得分 '+sfmt(sco)+' 分（权重 '+coef+' 分）';
+    var tt=esc(r.name)+' '+esc(slot)+'｜'+(stt==='cur'?'进行中':'已结束')+'｜达成率 '+(raw==null?'无规划出勤（按 100% 计）':(raw*100).toFixed(1)+'%')+'｜有效出勤 '+(valid==null?'—':valid)+' / 规划出勤 '+(plan==null?'—':plan)+'（排班 '+sn+' 人）｜该时段得分 '+sfmt(sco)+' 分（权重 '+coef+' 分）';
     if(fail){
      var fd=rtFails(r.name,slot);
-     tt+='｜未达成 · 未出勤 '+fd.n+' 人（点击查看）';
+     tt+='｜未达成 · 未达标 '+fd.n+' 人（点击查看）';
      g+='<rect class="rtc" data-s="'+esc(r.name)+'" data-k="'+k+'" x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="3" fill="'+rc(v)+'" stroke="#8e1f14" stroke-width="2" style="cursor:pointer"><title>'+tt+'</title></rect>';
     }else if(stt==='cur'){
      tt+='｜进行中（点击查看骑手明细）';
@@ -334,60 +337,65 @@ details.card[open] summary:before{transform:rotate(90deg)}
   });
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
   document.getElementById('hmLegendRt').innerHTML=
-   '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>未开始 / 无排班</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看未出勤骑手</span><span><i style="background:#fff;border:1.5px dashed #1f6fc4"></i>虚线框＝当前时段（点击看骑手明细）</span><span style="color:#64747f">格内上行＝达成率，下行＝该时段得分</span>';
+   '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>未开始 / 无规划</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看未达标骑手</span><span><i style="background:#fff;border:1.5px dashed #1f6fc4"></i>虚线框＝当前时段（点击看骑手明细）</span><span style="color:#64747f">格内上行＝达成率，下行＝该时段得分</span>';
  }
  rtRender();
  if(rtSel)rtSel.addEventListener('change',rtRender);
  var mask=document.getElementById('rtMask');
  var rtCur=null;
  function rtOpen(sname,k){
-  var slot=SL[k]||'',stt=STATES[k]||'done',s=RT.stations[sname]||{},rtk=(s.rate||[])[k],eff=(s.eff||[])[k],sn=(s.sn||[])[k]||0,coef=COEF[k]||0;
+  var slot=SL[k]||'',stt=STATES[k]||'done',s=RT.stations[sname]||{},rtk=(s.rate||[])[k],valid=(s.valid||[])[k],sn=(s.sn||[])[k]||0,coef=COEF[k]||0;
   var planRaw=(s.plan||[])[k],plan=(planRaw==null?null:planRaw),planTxt=(plan==null?'—':String(plan));
+  var th=THR[slot]||[0,0],mn=th[0],od=th[1],reqh=(REQ[slot]||'').split('/')[0];
   var arr=((RT.riders&&RT.riders[sname]&&RT.riders[sname][slot])||[]).slice();
-  var fails=[],zeros=[],one=0;
+  var fails=[],cnt=[0,0,0,0];
   arr.forEach(function(a){
-   var o={name:a[0],done:a[1],vmin:a[2],omin:a[3],ws:a[4],j:a[5]};
-   if(o.j===0)fails.push(o);else if(o.j===2)zeros.push(o);else one++;
+   var j=a[5];
+   if(j>=0&&j<=3){cnt[j]++;fails.push({name:a[0],done:a[1],vmin:a[2],omin:a[3],ws:a[4],j:j,dg:Math.max(0,od-a[1]),tg:Math.max(0,Math.round((mn-a[2])*10)/10)});}
   });
-  fails.sort(function(a,b){return (a.done-b.done)||(a.vmin-b.vmin)||(a.name<b.name?-1:1);});
-  zeros.sort(function(a,b){return (b.omin-a.omin)||(a.name<b.name?-1:1);});
-  var rows=fails.concat(zeros);
-  var pct=(rtk==null?'无排班':(rtk*100).toFixed(1)+'%');
+  fails.sort(function(a,b){return (a.j-b.j)||(a.done-b.done)||(a.vmin-b.vmin)||(a.name<b.name?-1:1);});
+  var okN=(valid==null?Math.max(0,sn-fails.length):valid);
+  var pct=(rtk==null?'—':(rtk*100).toFixed(1)+'%');
+  var noPlan=(plan==null||plan<=0);
   var fail=(rtk!=null&&rtk<LINE);
   var sco=fail?0:coef;
-  var attend=one+zeros.length;
   var statLbl=(stt==='cur'?'进行中':'已结束');
   var ruleMain=(stt==='cur'
-   ?'该时段进行中：时段排班出勤率＝时段排班骑手中「有效出勤 ∪ 排班且在线」并集人数 ÷ 时段排班人数（实时过程值，时段结束后以「排班且完单≥1」重算）；≥ 95% 得该时段权重 '+coef+' 分，否则 0 分（实时暂计）。'
-   :'该时段已结束：时段排班出勤率＝时段排班且时段完单≥1 的骑手数 ÷ 时段排班人数；≥ 95% 得该时段权重 '+coef+' 分，否则 0 分。');
-  var ruleBad=(rtk==null?'本格无排班，按 100% 计，得该时段权重 '+coef+' 分。':(fail?'本格 '+pct+' 未达成（＜95%）：未出勤 '+fails.length+' 人，该时段得分 0 分（权重 '+coef+' 分）。':'本格 '+pct+' 达标（≥95%）：已得该时段权重 '+coef+' 分'+(stt==='cur'?'（实时暂计）':'')+'。'));
-  var subBase=(RT.date||'')+' '+(RT.asofTime||'')+' 实时 ｜ 时段 '+(WIN[slot]||'')+'（'+statLbl+'） ｜ 达成率 '+pct+' ｜ 出勤 '+eff+' / 排班 '+sn+' ｜ 时段应排 '+(plan==null?'—':plan+' 人');
+   ?'该时段进行中：骑手需 有效在线时长 ≥ '+reqh+'（'+mn+' 分钟） 且 时段完单 ≥ '+od+' 单 才计为有效出勤；站点时段有效出勤达成率＝时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（时段应排），封顶 100%；≥ 95% 得该时段权重 '+coef+' 分，否则 0 分（实时暂计，时段结束后以平台口径为准）。'
+   :'该时段已结束：骑手需 有效在线时长 ≥ '+reqh+'（'+mn+' 分钟） 且 时段完单 ≥ '+od+' 单 才计为有效出勤；站点时段有效出勤达成率＝时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（时段应排），封顶 100%；≥ 95% 得该时段权重 '+coef+' 分，否则 0 分。');
+  var ruleBad=(noPlan?'本格时段应排（规划出勤）为 0 / 未配置，达成率按 100% 计，得该时段权重 '+coef+' 分。':(fail?'本格 '+pct+' 未达成（＜95%）：有效出勤 '+valid+' 人 ÷ 规划出勤 '+plan+' 人，该时段得分 0 分（权重 '+coef+' 分）。':'本格 '+pct+' 达标（≥95%）：有效出勤 '+valid+' 人 ÷ 规划出勤 '+plan+' 人，已得该时段权重 '+coef+' 分'+(stt==='cur'?'（实时暂计）':'')+'。'));
+  var subBase=(RT.date||'')+' '+(RT.asofTime||'')+' 实时 ｜ 时段 '+(WIN[slot]||'')+'（'+statLbl+'） ｜ 达成率 '+pct+' ｜ 有效出勤 '+(valid==null?'—':valid)+' / 时段应排（规划出勤） '+planTxt+' 人 ｜ 排班 '+sn+' 人';
   var subTxt=subBase+' ｜ 该时段权重 '+coef+' 分 · 得分 '+sfmt(sco)+' 分';
-  var footTxt='风神「实时出勤监控」（realTimeAttendance）'+(RT.asof||'')+' 实时快照，仅统计该时段排班=是 的骑手；已结束时段出勤＝时段完单≥1；进行中时段出勤＝排班有效出勤 ∪ 排班且在线（在线·0单 当前计入出勤，若时段结束仍无完单则不计入）；未开始时段不计分。时段应排人数来自风神「骑手排班-排班」（listScheduleStatistics.predictNum，当日该站该时段），仅作参考、不计分，未配置时段显示 —。本页为实时过程参考，与 T-1「日指标达成」（规划出勤为分母）不同源，最终以 T-1 日指标达成为准。';
+  var footTxt='风神「实时出勤监控」（realTimeAttendance）'+(RT.asof||'')+' 实时快照，骑手明细来自 listKnightAttendance（仅统计该时段排班=是 的骑手）；按 12月KPI 时段有效出勤口径：有效骑手＝时段排班 且 有效在线时长 ≥ 时段要求 且 时段完单 ≥ 时段要求，站点达成率＝时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（时段应排＝骑手排班-排班 predictNum），封顶 100%，规划出勤为 0 / 未配置按 100% 计；已结束时段有效出勤取平台 scheduledEffectiveAttendNum，进行中时段按骑手明细双阈值实时暂计；未开始时段不计分。凌晨1/2/3 无完单且物流责任 0、商圈大网预测单量达成率 <95% 等特殊规则按平台口径执行；本页为实时过程参考，最终以 T-1 日指标达成及月结为准。';
   document.getElementById('rtTitle').textContent=sname+' · '+slot+' 实时骑手明细';
   document.getElementById('rtSub').innerHTML=esc(subBase)+' ｜ 该时段权重 '+coef+' 分 · <b style="color:'+(fail?'#b3301f':'#1f8a55')+'">该时段得分 '+sfmt(sco)+' 分</b>';
   document.getElementById('rtRule').innerHTML='<b>时段口径</b>：'+ruleMain+'<span class="'+(fail?'no':'ok')+'">'+ruleBad+'</span>';
-  var ch='<span class="sdChip'+(fails.length?' bad':' mut')+'">未出勤 <b>'+fails.length+'</b> 人</span>';
-  if(stt==='cur')ch+='<span class="sdChip'+(zeros.length?'':' mut')+'">在线·0单 <b>'+zeros.length+'</b> 人</span>';
-  ch+='<span class="sdChip'+(one?'':' mut')+'">完单≥1 <b>'+one+'</b> 人</span>';
-  ch+='<span class="sdChip">排班骑手 <b>'+arr.length+'</b> 人 · 出勤 <b>'+attend+'</b> 人</span>';
-  ch+='<span class="sdChip'+(plan==null?' mut':'')+'">时段应排 <b>'+esc(planTxt)+'</b> 人</span>';
+  var ch='<span class="sdChip'+(fails.length?' bad':' mut')+'">未达标骑手 <b>'+fails.length+'</b> 人</span>';
+  ch+='<span class="sdChip'+(cnt[0]?'':' mut')+'">未出勤（完单0） <b>'+cnt[0]+'</b> 人</span>';
+  ch+='<span class="sdChip'+(cnt[1]?'':' mut')+'">单量未达标 <b>'+cnt[1]+'</b> 人</span>';
+  ch+='<span class="sdChip'+(cnt[2]?'':' mut')+'">时长未达标 <b>'+cnt[2]+'</b> 人</span>';
+  ch+='<span class="sdChip'+(cnt[3]?'':' mut')+'">单量+时长均未达标 <b>'+cnt[3]+'</b> 人</span>';
+  ch+='<span class="sdChip">排班骑手 <b>'+sn+'</b> 人 · 有效出勤 <b>'+okN+'</b> 人</span>';
+  ch+='<span class="sdChip'+(noPlan?' mut':'')+'">时段应排 <b>'+esc(planTxt)+'</b> 人</span>';
   document.getElementById('rtChips').innerHTML=ch;
-  var h='<thead><tr><th>#</th><th>骑手</th><th>时段完单</th><th>时段有效在线</th><th>时段在线</th><th>判定</th></tr></thead><tbody>';
+  var h='<thead><tr><th>#</th><th>骑手</th><th>时段完单</th><th>有效在线时长</th><th>距达标差单</th><th>距达标差时长</th><th>判定</th></tr></thead><tbody>';
   var emptyMsg='';
-  if(!rows.length){
-   emptyMsg=!arr.length?'暂无该站该时段排班骑手明细数据':('排班 '+arr.length+' 名骑手全部出勤（时段完单 ≥1）'+(stt==='cur'?'，在线·0单 0 人':'')+'。');
-   h+='<tr><td colspan="6" class="sdEmpty">'+esc(emptyMsg)+'</td></tr>';
+  if(!fails.length){
+   if(!sn)emptyMsg=(fail?'该站该时段无排班骑手（排班 0 人）：有效出勤 0 / 规划出勤 '+plan+' 人，达成率 '+pct+' 未达成。':'暂无该站该时段排班骑手明细数据');
+   else emptyMsg=('排班 '+sn+' 名骑手全部达到该时段要求（有效在线 ≥ '+mn+' 分钟 且 完单 ≥ '+od+' 单）'+(fail?'；未达成原因是规划出勤 '+plan+' 人高于有效出勤 '+valid+' 人。':'。'));
+   h+='<tr><td colspan="7" class="sdEmpty">'+esc(emptyMsg)+'</td></tr>';
   }else{
-   rows.forEach(function(o,i){
-    var tg=(o.j===0?'<span class="sdTg k0">未出勤</span>':'<span class="sdTg k2">在线·0单</span>');
-    h+='<tr><td class="sdM">'+(i+1)+'</td><td class="sdNm">'+esc(o.name)+'</td><td class="c">'+o.done+' 单</td><td class="c">'+fmtMins(o.vmin)+'</td><td class="c">'+fmtMins(o.omin)+'</td><td>'+tg+'</td></tr>';
+   fails.forEach(function(f,i){
+    h+='<tr><td class="sdM">'+(i+1)+'</td><td class="sdNm">'+esc(f.name)+'</td><td class="c">'+f.done+' 单</td><td class="c">'+fmtMins(f.vmin)+'</td>'
+     +'<td class="'+(f.dg>0?'sdGap':'sdM')+'">'+(f.dg>0?'缺 '+f.dg+' 单':'0')+'</td>'
+     +'<td class="'+(f.tg>0?'sdGap':'sdM')+'">'+(f.tg>0?'缺 '+fmtMins(f.tg):'0')+'</td>'
+     +'<td><span class="sdTg k'+f.j+'">'+KLBL[f.j]+'</span></td></tr>';
    });
   }
   h+='</tbody>';
   document.getElementById('rtTbl').innerHTML=h;
   document.getElementById('rtFoot').innerHTML='<b>口径</b>：'+esc(footTxt);
-  rtCur={sname:sname,slot:slot,st:stt,coef:coef,sco:sco,pct:pct,fail:fail,eff:eff,sn:sn,plan:plan,arr:arr,fails:fails,zeros:zeros,one:one,attend:attend,rows:rows,ruleMain:ruleMain,ruleBad:ruleBad,subTxt:subTxt,footTxt:footTxt,emptyMsg:emptyMsg,asof:RT.asof||'',asofTime:RT.asofTime||'',date:RT.date||'',win:WIN[slot]||''};
+  rtCur={sname:sname,slot:slot,st:stt,coef:coef,sco:sco,pct:pct,fail:fail,noPlan:noPlan,valid:valid,sn:sn,narr:sn,plan:plan,planTxt:planTxt,mn:mn,od:od,reqh:reqh,arr:arr.length,fails:fails,cnt:cnt,okN:okN,rows:fails,ruleMain:ruleMain,ruleBad:ruleBad,subTxt:subTxt,footTxt:footTxt,emptyMsg:emptyMsg,asof:RT.asof||'',asofTime:RT.asofTime||'',date:RT.date||'',win:WIN[slot]||''};
   mask.classList.add('on');mask.setAttribute('aria-hidden','false');
  }
  function rtClose(){mask.classList.remove('on');mask.setAttribute('aria-hidden','true');}
@@ -402,11 +410,13 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var ruleLines=wrap(C.ruleMain,F12,cw-24);
   var chipRows=[];var cx=0;
   function addChip(t,cls){meas.font='600 11.5px '+F;var w=Math.ceil(meas.measureText(t).width)+22;if(cx>0&&cx+w>cw){chipRows.push([]);cx=0;}if(!chipRows.length)chipRows.push([]);chipRows[chipRows.length-1].push({t:t,cls:cls||'',w:w,x:cx});cx+=w+6;}
-  addChip('未出勤 '+C.fails.length+' 人',C.fails.length?'bad':'mut');
-  if(C.st==='cur')addChip('在线·0单 '+C.zeros.length+' 人',C.zeros.length?'':'mut');
-  addChip('完单≥1 '+C.one+' 人',C.one?'':'mut');
-  addChip('排班骑手 '+C.arr.length+' 人 · 出勤 '+C.attend+' 人','');
-  addChip('时段应排 '+(C.plan==null?'—':C.plan)+' 人',C.plan==null?'mut':'');
+  addChip('未达标骑手 '+C.fails.length+' 人',C.fails.length?'bad':'mut');
+  addChip('未出勤（完单0） '+C.cnt[0]+' 人',C.cnt[0]?'':'mut');
+  addChip('单量未达标 '+C.cnt[1]+' 人',C.cnt[1]?'':'mut');
+  addChip('时长未达标 '+C.cnt[2]+' 人',C.cnt[2]?'':'mut');
+  addChip('单量+时长均未达标 '+C.cnt[3]+' 人',C.cnt[3]?'':'mut');
+  addChip('排班骑手 '+C.narr+' 人 · 有效出勤 '+C.okN+' 人','');
+  addChip('时段应排 '+(C.plan==null?'—':C.plan)+' 人',C.noPlan?'mut':'');
   var chipH=chipRows.length*26;
   var footLines=wrap(C.footTxt,F10,cw);
   var hh=30,rh=30;
@@ -441,15 +451,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
     ctx.fillStyle=st[2];ctx.font='600 11.5px '+F;ctx.fillText(ch.t,x+10,yy+11.5);
    });
   });
-  var cols=[36,200,100,140,130,210];
+  var cols=[36,180,92,120,108,120,160];
   var xs=[pad];cols.forEach(function(w){xs.push(xs[xs.length-1]+w);});
   function tcell(x,y,w,h,txt,bg,color,font,align){
    if(bg){ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);}
    ctx.strokeStyle='#e3eaf0';ctx.lineWidth=1;ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
    if(txt!=null){ctx.fillStyle=color||'#33434c';ctx.font=font||('400 12px '+F);ctx.textAlign=align||'center';ctx.fillText(txt,align==='left'?x+10:x+w/2,y+h/2+0.5);ctx.textAlign='left';}
   }
-  var heads=['#','骑手','时段完单','时段有效在线','时段在线','判定'];
-  for(var i=0;i<6;i++)tcell(xs[i],tblY,cols[i],hh,heads[i],'#f2f6fa','#5b6b77',HEAD,i===1?'left':'center');
+  var heads=['#','骑手','时段完单','有效在线时长','距达标差单','距达标差时长','判定'];
+  for(var i=0;i<7;i++)tcell(xs[i],tblY,cols[i],hh,heads[i],'#f2f6fa','#5b6b77',HEAD,i===1?'left':'center');
   if(!C.rows.length){
    ctx.fillStyle='#fbfdff';ctx.fillRect(pad,tblY+hh,cw,emptyH);
    ctx.strokeStyle='#e3eaf0';ctx.lineWidth=1;ctx.strokeRect(pad+0.5,tblY+hh+0.5,cw-1,emptyH-1);
@@ -457,19 +467,20 @@ details.card[open] summary:before{transform:rotate(90deg)}
    emptyLines.forEach(function(l,i){ctx.fillText(l,W/2,tblY+hh+emptyH/2-(emptyLines.length-1)*9+i*18);});
    ctx.textAlign='left';
   }else{
-   var KCOL=[['#fde8e6','#b3301f'],['#eaf2fb','#1b5e9e']];
+   var KCOL=[['#fde8e6','#b3301f'],['#fdf0e0','#a35a00'],['#eaf2fb','#1b5e9e'],['#f1e8fb','#5b3a8e']];
    C.rows.forEach(function(o,i){
     var yy=tblY+hh+i*rh;
     if(i%2===1){ctx.fillStyle='#fbfdff';ctx.fillRect(pad,yy,cw,rh);}
-    for(var c2=0;c2<6;c2++){ctx.strokeStyle='#e3eaf0';ctx.lineWidth=1;ctx.strokeRect(xs[c2]+0.5,yy+0.5,cols[c2]-1,rh-1);}
+    for(var c2=0;c2<7;c2++){ctx.strokeStyle='#e3eaf0';ctx.lineWidth=1;ctx.strokeRect(xs[c2]+0.5,yy+0.5,cols[c2]-1,rh-1);}
     var fc='400 12px '+F;
     tcell(xs[0],yy,cols[0],rh,String(i+1),null,'#64747f',fc,'center');
     tcell(xs[1],yy,cols[1],rh,o.name,null,'#17242d','700 12px '+F,'left');
     tcell(xs[2],yy,cols[2],rh,o.done+' 单',null,'#33434c',fc,'center');
     tcell(xs[3],yy,cols[3],rh,fmtMins(o.vmin),null,'#33434c',fc,'center');
-    tcell(xs[4],yy,cols[4],rh,fmtMins(o.omin),null,'#33434c',fc,'center');
-    var kc=(o.j===0?KCOL[0]:KCOL[1]),lbl=(o.j===0?'未出勤':'在线·0单');ctx.font='700 11.5px '+F;
-    var pw=Math.ceil(ctx.measureText(lbl).width)+20,px=xs[5]+(cols[5]-pw)/2;
+    tcell(xs[4],yy,cols[4],rh,o.dg>0?'缺 '+o.dg+' 单':'0',null,o.dg>0?'#b3301f':'#64747f',(o.dg>0?'700 12px ':'400 12px ')+F,'center');
+    tcell(xs[5],yy,cols[5],rh,o.tg>0?'缺 '+fmtMins(o.tg):'0',null,o.tg>0?'#b3301f':'#64747f',(o.tg>0?'700 12px ':'400 12px ')+F,'center');
+    var kc=KCOL[o.j],lbl=KLBL[o.j];ctx.font='700 11.5px '+F;
+    var pw=Math.ceil(ctx.measureText(lbl).width)+20,px=xs[6]+(cols[6]-pw)/2;
     ctx.fillStyle=kc[0];rr(px,yy+(rh-20)/2,pw,20,10);ctx.fill();
     ctx.fillStyle=kc[1];ctx.textAlign='center';ctx.fillText(lbl,px+pw/2,yy+rh/2+0.5);ctx.textAlign='left';
    });
@@ -488,14 +499,14 @@ details.card[open] summary:before{transform:rotate(90deg)}
   function wrap(txt,font,maxw){meas.font=font;var out=[],cur='';for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(cur&&meas.measureText(cur+ch).width>maxw){out.push(cur);cur=ch;}else{cur+=ch;}}if(cur)out.push(cur);return out;}
   var F10='400 10.5px '+F;
   var notes=[
-   '格子：上行＝该站该时段时段排班出勤率（时段排班出勤骑手数 ÷ 时段排班人数，封顶 100%）；下行＝该时段得分（≥95% 得该时段权重，未达成 0 分）；灰色「未开始」时段不计分，无排班「—」按 100% 计。',
-   '红框格＝未达成 95%（点击看未出勤骑手）；蓝色虚线框＝当前进行中时段（点击看骑手明细）；右侧＝该站今日已得 / 已考满分与未达成格数。',
-   '已结束时段出勤＝排班且时段完单≥1；进行中时段出勤＝排班有效出勤 ∪ 排班且在线（并集）。实时过程口径（风神 实时出勤监控），与 T-1 日指标达成（规划出勤分母）不同源，最终以 T-1 为准；数据截至 '+(RT.asof||'')+'。'
+   '格子：上行＝该站该时段时段有效出勤达成率（时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数＝时段应排，封顶 100%）；下行＝该时段得分（≥95% 得该时段权重，未达成 0 分）；灰色「未开始」时段不计分，规划出勤未配置「—」按 100% 计。',
+   '红框格＝未达成 95%（点击看未达标骑手）；蓝色虚线框＝当前进行中时段（点击看骑手明细）；右侧＝该站今日已得 / 已考满分与未达成格数。',
+   '有效出勤＝该时段排班 且 有效在线时长≥时段要求 且 时段完单≥时段要求；已结束时段取平台 scheduledEffectiveAttendNum，进行中时段按骑手明细双阈值实时暂计（12月KPI 时段有效出勤口径）。数据截至 '+(RT.asof||'')+'，最终以 T-1 日指标达成及月结为准。'
   ];
   var footLines=[];notes.forEach(function(t){footLines=footLines.concat(wrap(t,F10,W-pad*2));});
   var yTitle=22,ySub=yTitle+26,gridY=ySub+34,gridH=rows.length*rhf;
   var yLegend=gridY+gridH+22;
-  var LEG=[['fill','#1f6fc4','100%（封顶）'],['fill','#9cc7ea','95–100% 达标'],['fill','#d68910','90–95% 未达成'],['fill','#cf3b2f','<90% 未达成'],['fill','#f1f4f5','未开始 / 无排班'],['red','','红框＝未达成'],['dash','','虚线框＝当前时段']];
+  var LEG=[['fill','#1f6fc4','100%（封顶）'],['fill','#9cc7ea','95–100% 达标'],['fill','#d68910','90–95% 未达成'],['fill','#cf3b2f','<90% 未达成'],['fill','#f1f4f5','未开始 / 无规划'],['red','','红框＝未达成'],['dash','','虚线框＝当前时段']];
   var yFoot=yLegend+20;
   var H=yFoot+footLines.length*17+14;
   var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
@@ -590,54 +601,56 @@ details.card[open] summary:before{transform:rotate(90deg)}
    ORD.forEach(function(k){
     var stt=STATES[k]||'done';if(stt==='future')return;
     var raw=r.rates[k];if(!(raw!=null&&raw<LINE))return;
-    var slot=SL[k]||'',coef=COEF[k]||0,sn=r.sn[k]||0,eff=r.eff[k],stat=(stt==='cur'?'进行中':'已结束');
+    var slot=SL[k]||'',coef=COEF[k]||0,sn=r.sn[k]||0,valid=r.valid[k],plan=(r.plan?r.plan[k]:null),stat=(stt==='cur'?'进行中':'已结束');
     var arr=((RT.riders&&RT.riders[r.name]&&RT.riders[r.name][slot])||[]).slice();
-    var fails=[],zeros=[],one=0;
-    arr.forEach(function(a){if(a[5]===0)fails.push(a);else if(a[5]===2)zeros.push(a);else one++;});
-    sum.push({name:r.name,slot:slot,st:stat,coef:coef,pct:(raw*100).toFixed(1)+'%',eff:eff,sn:sn,plan:(r.plan?r.plan[k]:null),nf:fails.length,arr:arr.length,att:one+zeros.length,score:0});
-    if(!arr.length){det.push({note:r.name+' · '+slot+'（'+stat+'）暂无排班骑手明细（出勤 '+eff+' / 排班 '+sn+'）'});}
-    else if(!fails.length&&!zeros.length){det.push({note:r.name+' · '+slot+'（'+stat+'）排班 '+arr.length+' 名骑手均已出勤（时段完单≥1），排班出勤率 '+(raw*100).toFixed(1)+'% 未达成'});}
-    else{
-     fails.forEach(function(a){det.push({name:r.name,slot:slot,st:stat,rider:a[0],done:a[1],vmin:a[2],omin:a[3],judge:'未出勤'});});
-     if(stt==='cur')zeros.forEach(function(a){det.push({name:r.name,slot:slot,st:stat,rider:a[0],done:a[1],vmin:a[2],omin:a[3],judge:'在线·0单'});});
+    var th=THR[slot]||[0,0],mn=th[0],od=th[1];
+    var fails=[],cnt=[0,0,0,0];
+    arr.forEach(function(a){var j=a[5];if(j>=0&&j<=3){cnt[j]++;fails.push(a);}});
+    var okN=(valid==null?Math.max(0,sn-fails.length):valid);
+    sum.push({name:r.name,slot:slot,st:stat,coef:coef,pct:(raw*100).toFixed(1)+'%',valid:valid,plan:plan,sn:sn,nf:fails.length,cnt:cnt,okN:okN,score:0});
+    if(!fails.length){
+     det.push({note:r.name+' · '+slot+'（'+stat+'）'+(!sn?('无排班骑手：有效出勤 '+(valid==null?'—':valid)+' / 规划出勤 '+(plan==null?'—':plan)+'，达成率 '+(raw*100).toFixed(1)+'% 未达成'):('排班 '+sn+' 名骑手全部达到该时段要求（有效在线 ≥ '+mn+' 分钟 且 完单 ≥ '+od+' 单），有效出勤 '+valid+' / 规划出勤 '+plan+'，达成率 '+(raw*100).toFixed(1)+'% 未达成'))});
+    }else{
+     fails.forEach(function(a){det.push({name:r.name,slot:slot,st:stat,rider:a[0],done:a[1],vmin:a[2],dg:Math.max(0,od-a[1]),tg:Math.max(0,Math.round((mn-a[2])*10)/10),judge:KLBL[a[5]]});});
     }
    });
   });
-  var hd1=['站点','时段','状态','日期','骑手','时段完单','时段有效在线（分钟）','时段在线（分钟）','判定'];
+  var hd1=['站点','时段','状态','日期','骑手','时段完单','有效在线时长（分钟）','距达标差单（单）','距达标差时长（分钟）','判定'];
   var rws1=[rtRow(1,hd1.map(function(h,i){return [i+1,h,1];}))];
   if(!det.length){
-   rws1.push(rtRow(2,[[1,(scope?('「'+scope+'」'):'全部站点')+' '+DATE+' '+ASOF+' 实时：已考时段均 ≥ 95%，无不达标骑手。',5]]));
+   rws1.push(rtRow(2,[[1,(scope?('「'+scope+'」'):'全部站点')+' '+DATE+' '+ASOF+' 实时：已考时段均 ≥ 95%，无未达标骑手。',5]]));
   }else{
    det.forEach(function(d,i){
     var rr=2+i;
     if(d.note){rws1.push(rtRow(rr,[[1,d.note,5]]));return;}
-    rws1.push(rtRow(rr,[[1,d.name,3],[2,d.slot,3],[3,d.st,3],[4,DATE,3],[5,d.rider,2],[6,d.done,3,true],[7,d.vmin,3,true],[8,d.omin,3,true],[9,d.judge,3]]));
+    rws1.push(rtRow(rr,[[1,d.name,3],[2,d.slot,3],[3,d.st,3],[4,DATE,3],[5,d.rider,2],[6,d.done,3,true],[7,d.vmin,3,true],[8,d.dg,(d.dg>0?6:3),true],[9,d.tg,(d.tg>0?6:3),true],[10,d.judge,3]]));
    });
   }
-  var cols1='<cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="12" customWidth="1"/><col min="5" max="5" width="14" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="20" customWidth="1"/><col min="8" max="8" width="18" customWidth="1"/><col min="9" max="9" width="13" customWidth="1"/></cols>';
+  var cols1='<cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="12" customWidth="1"/><col min="5" max="5" width="14" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="7" max="7" width="20" customWidth="1"/><col min="8" max="8" width="15" customWidth="1"/><col min="9" max="9" width="21" customWidth="1"/><col min="10" max="10" width="20" customWidth="1"/></cols>';
   var pane='<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>';
   var sh1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols1+'<sheetData>'+rws1.join('')+'</sheetData></worksheet>';
-  var hd2=['站点','时段','状态','时段权重（分）','达成率','出勤（人）','排班（人）','时段应排（人）','未出勤骑手（人）','排班骑手（人）','出勤骑手（人）','该时段得分（分）'];
+  var hd2=['站点','时段','状态','时段权重（分）','达成率','有效出勤（人）','规划出勤（人）','未达标骑手（人）','未出勤（人）','单量未达标（人）','时长未达标（人）','单量+时长均未达标（人）','排班骑手（人）','有效出勤骑手（人）','该时段得分（分）'];
   var rws2=[rtRow(1,hd2.map(function(h,i){return [i+1,h,1];}))];
   if(!sum.length){
    rws2.push(rtRow(2,[[1,(scope?('「'+scope+'」'):'全部站点')+' '+DATE+' '+ASOF+' 实时：已考时段均 ≥ 95%，无未达成时段。',5]]));
   }else{
    sum.forEach(function(d,i){
     var rr=2+i;
-    rws2.push(rtRow(rr,[[1,d.name,3],[2,d.slot,3],[3,d.st,3],[4,d.coef,3,true],[5,d.pct,3],[6,d.eff,3,true],[7,d.sn,3,true],[8,(d.plan==null?'—':d.plan),3,d.plan!=null],[9,d.nf,3,true],[10,d.arr,3,true],[11,d.att,3,true],[12,d.score,3,true]]));
+    rws2.push(rtRow(rr,[[1,d.name,3],[2,d.slot,3],[3,d.st,3],[4,d.coef,3,true],[5,d.pct,3],[6,(d.valid==null?'—':d.valid),3,d.valid!=null],[7,(d.plan==null?'—':d.plan),3,d.plan!=null],[8,d.nf,3,true],[9,d.cnt[0],3,true],[10,d.cnt[1],3,true],[11,d.cnt[2],3,true],[12,d.cnt[3],3,true],[13,d.sn,3,true],[14,d.okN,3,true],[15,d.score,3,true]]));
    });
   }
-  var cols2='<cols><col min="1" max="2" width="12" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="12" width="16" customWidth="1"/></cols>';
+  var cols2='<cols><col min="1" max="2" width="12" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="15" width="18" customWidth="1"/></cols>';
   var sh2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols2+'<sheetData>'+rws2.join('')+'</sheetData></worksheet>';
-  var info=[['数据日期',DATE],['数据截至',ASOF+'（今日实时）'],['当前时段',(CUR||'—')+'（'+(WIN[CUR]||'')+'，进行中）'],['站点范围',scope||'全部站点'],['达标线','站点时段排班出勤率 ≥ 95%（时段排班出勤骑手数 ÷ 时段排班人数，封顶 100%；无排班按 100% 计）'],['得分规则','站点时段达成率 ≥ 95% 得该时段权重分，否则该时段 0 分；未开始时段不计分；今日已得 / 已考满分按已开始时段实时统计']];
-  ORD.forEach(function(k){var slot=SL[k],stt=STATES[k]||'done';info.push(['时段：'+slot,(WIN[slot]||'')+'；权重 '+(COEF[k]||0)+' 分；'+(stt==='cur'?'进行中':(stt==='future'?'未开始（不计分）':'已结束'))]);});
-  info.push(['已结束时段口径','时段排班出勤率＝时段排班且时段完单≥1 的骑手数 ÷ 时段排班人数；≥95% 得该时段权重分，否则 0 分']);
-  info.push(['进行中时段口径','时段排班出勤率＝时段排班骑手中「有效出勤 ∪ 排班且在线」并集人数 ÷ 时段排班人数（实时过程值，时段结束后按完单口径重算）']);
+  var info=[['数据日期',DATE],['数据截至',ASOF+'（今日实时）'],['当前时段',(CUR||'—')+'（'+(WIN[CUR]||'')+'，进行中）'],['站点范围',scope||'全部站点'],['达标线','站点时段排班有效出勤达成率 ≥ 95%（时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（时段应排），封顶 100%；规划出勤为 0 / 未配置按 100% 计）'],['得分规则','站点时段达成率 ≥ 95% 得该时段权重分，否则该时段 0 分；未开始时段不计分；今日已得 / 已考满分按已开始时段实时统计']];
+  ORD.forEach(function(k){var slot=SL[k],stt=STATES[k]||'done',th=THR[slot]||[0,0],rq=(REQ[slot]||'');info.push(['时段：'+slot,(WIN[slot]||'')+'；权重 '+(COEF[k]||0)+' 分；有效出勤要求：有效在线 ≥ '+rq+'（'+th[0]+' 分钟） 且 时段完单 ≥ '+th[1]+' 单；'+(stt==='cur'?'进行中':(stt==='future'?'未开始（不计分）':'已结束'))]);});
+  info.push(['已结束时段口径','时段排班有效出勤骑手数取平台 scheduledEffectiveAttendNum（＝时段排班 且 有效在线时长≥要求 且 时段完单≥要求）；达成率＝有效出勤 ÷ 规划出勤，≥95% 得该时段权重分，否则 0 分']);
+  info.push(['进行中时段口径','按骑手明细（listKnightAttendance）双阈值实时暂计有效出勤骑手数；达成率＝有效出勤 ÷ 规划出勤（实时暂计，时段结束后以平台口径为准）']);
   info.push(['未开始时段口径','不判未达成、不计分；今日已考满分＝已开始时段权重合计']);
-  info.push(['时段应排人数','来自风神「骑手排班-排班」（listScheduleStatistics.predictNum，当日该站该时段配置的应排人数）；仅作参考、不计分（达成率分母仍为时段排班人数）；该时段未配置时显示 —']);
-  info.push(['骑手明细口径','来自实时出勤监控 listKnightAttendance，仅统计该时段排班=是 的骑手；已结束时段未出勤＝时段完单为 0；进行中时段「在线·0单」＝排班且在线但时段完单为 0（当前计入出勤并集，若时段结束仍无完单则不计入出勤）']);
-  info.push(['数据来源','风神 实时出勤监控（realTimeAttendance）实时快照，每 15 分钟更新']);
-  info.push(['说明','实时过程口径，与 T-1「日指标达成」（规划出勤为分母）不同源、数值不可直接对比；最终以 T-1 日指标达成及月结为准。']);
+  info.push(['时段应排人数（规划出勤）','来自风神「骑手排班-排班」（listScheduleStatistics.predictNum，当日该站该时段配置的应排人数），即 12 月 KPI 时段有效出勤的「时段规划出勤骑手数」，为达成率的分母；为 0 或未配置时显示 —，按 100% 计']);
+  info.push(['骑手明细口径','来自实时出勤监控 listKnightAttendance，仅统计该时段排班=是 的骑手；按「有效在线时长 ≥ 时段要求 且 时段完单 ≥ 时段要求」逐人判定：未出勤（完单0）/ 单量未达标 / 时长未达标 / 单量时长均未达标']);
+  info.push(['特殊规则','凌晨1/2/3 无完单且物流责任 0、商圈大网预测单量达成率 <95% 等特殊规则按平台月结口径执行']);
+  info.push(['数据来源','风神 实时出勤监控（realTimeAttendance）× 骑手排班（listScheduleStatistics）实时快照，每 15 分钟更新']);
+  info.push(['说明','实时过程口径（有效出勤骑手数按实时数据暂计），与 T-1「日指标达成 / 时段考核12分」同口径但不同源、数值可能有尾差；最终以 T-1 日指标达成及月结为准。']);
   var rws3=[rtRow(1,[[1,'项目',1],[2,'内容',1]])];
   info.forEach(function(it,i){rws3.push(rtRow(2+i,[[1,it[0],2],[2,it[1],7]]));});
   var cols3='<cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="95" customWidth="1"/></cols>';
@@ -645,7 +658,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var files=[
    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-   {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="不达标骑手明细" sheetId="1" r:id="rId1"/><sheet name="未达标时段汇总" sheetId="2" r:id="rId2"/><sheet name="时段口径与说明" sheetId="3" r:id="rId3"/></sheets></workbook>'},
+   {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="未达标骑手明细" sheetId="1" r:id="rId1"/><sheet name="未达标时段汇总" sheetId="2" r:id="rId2"/><sheet name="时段口径与说明" sheetId="3" r:id="rId3"/></sheets></workbook>'},
    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
    {name:'xl/styles.xml',data:RTSTYLES},
    {name:'xl/worksheets/sheet1.xml',data:sh1},
@@ -659,26 +672,26 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var C=rtCur;
   var rws=[];
   rws.push(rtRow(1,[[1,C.sname+' · '+C.slot+' 实时骑手明细',4]],26));
-  rws.push(rtRow(2,[[1,'日期：'+C.date+'　数据截至：'+C.asofTime+' 实时　时段：'+C.win+'（'+(C.st==='cur'?'进行中':'已结束')+'）　达成率：'+C.pct+(C.fail?'（＜95% 未达成）':'（≥95% 达标）')+'　出勤：'+C.eff+' / 排班：'+C.sn+'　时段应排：'+(C.plan==null?'—':C.plan+' 人')+'　该时段权重：'+C.coef+' 分　该时段得分：'+C.sco+' 分',5]]));
-  rws.push(rtRow(3,[[1,'时段口径：'+C.ruleMain+C.ruleBad,5]]));
+  rws.push(rtRow(2,[[1,'日期：'+C.date+'　数据截至：'+C.asofTime+' 实时　时段：'+C.win+'（'+(C.st==='cur'?'进行中':'已结束')+'）　达成率：'+C.pct+(C.fail?'（＜95% 未达成）':(C.noPlan?'（按 100% 计）':'（≥95% 达标）'))+'　有效出勤：'+(C.valid==null?'—':C.valid)+' / 规划出勤：'+C.planTxt+'　排班：'+C.sn+' 人　该时段权重：'+C.coef+' 分　该时段得分：'+C.sco+' 分',5]]));
+  rws.push(rtRow(3,[[1,'达标规则：骑手需 有效在线时长 ≥ '+C.reqh+'（'+C.mn+' 分钟） 且 时段完单 ≥ '+C.od+' 单；站点时段达成率＝有效出勤人数 ÷ 规划出勤人数，≥ 95% 得该时段权重 '+C.coef+' 分，否则 0 分。'+C.ruleBad,5]]));
   var hr=5;
-  var heads=['#','站点','时段','状态','日期','骑手','时段完单','时段有效在线（分钟）','时段在线（分钟）','判定'];
+  var heads=['#','站点','时段','状态','日期','骑手','时段完单','有效在线时长（分钟）','距达标差单（单）','距达标差时长（分钟）','判定'];
   rws.push(rtRow(hr,heads.map(function(h,i){return [i+1,h,1];})));
   if(!C.rows.length){
-   rws.push(rtRow(hr+1,[[1,C.emptyMsg||'暂无未出勤骑手',5]]));
+   rws.push(rtRow(hr+1,[[1,C.emptyMsg||'暂无未达标骑手',5]]));
   }else{
    C.rows.forEach(function(o,i){
     var r=hr+1+i;
-    rws.push(rtRow(r,[[1,i+1,3,true],[2,C.sname,3],[3,C.slot,3],[4,(C.st==='cur'?'进行中':'已结束'),3],[5,C.date,3],[6,o.name,2],[7,o.done,3,true],[8,o.vmin,3,true],[9,o.omin,3,true],[10,(o.j===0?'未出勤':'在线·0单'),3]]));
+    rws.push(rtRow(r,[[1,i+1,3,true],[2,C.sname,3],[3,C.slot,3],[4,(C.st==='cur'?'进行中':'已结束'),3],[5,C.date,3],[6,o.name,2],[7,o.done,3,true],[8,o.vmin,3,true],[9,o.dg,(o.dg>0?6:3),true],[10,o.tg,(o.tg>0?6:3),true],[11,KLBL[o.j],3]]));
    });
   }
-  var cols1='<cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="5" width="12" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/><col min="7" max="7" width="10" customWidth="1"/><col min="8" max="8" width="20" customWidth="1"/><col min="9" max="9" width="18" customWidth="1"/><col min="10" max="10" width="14" customWidth="1"/></cols>';
+  var cols1='<cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="5" width="12" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/><col min="7" max="7" width="10" customWidth="1"/><col min="8" max="8" width="20" customWidth="1"/><col min="9" max="9" width="15" customWidth="1"/><col min="10" max="10" width="21" customWidth="1"/><col min="11" max="11" width="20" customWidth="1"/></cols>';
   var pane='<sheetViews><sheetView workbookViewId="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A6" sqref="A6"/></sheetView></sheetViews>';
   var sh1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols1+'<sheetData>'+rws.join('')+'</sheetData></worksheet>';
   var s2=[];
   s2.push(rtRow(1,[[1,C.sname+' · '+C.slot+' 汇总统计',4]],26));
   s2.push(rtRow(2,[[1,'项目',1],[2,'数值',1]]));
-  var items=[['未出勤（人）',C.fails.length],['在线·0单（人）',C.zeros.length],['完单≥1（人）',C.one],['排班骑手（人）',C.arr.length],['出勤骑手（人）',C.attend],['站点时段出勤率',C.pct],['出勤（人）',C.eff],['排班（人）',C.sn],['时段应排（人）',(C.plan==null?'—':C.plan)],['该时段权重（分）',C.coef],['该时段得分（分）',C.sco],['状态',(C.st==='cur'?'进行中':'已结束')],['日期',C.date],['数据截至',C.asofTime],['时段',C.win]];
+  var items=[['未达标骑手（人）',C.fails.length],['未出勤（完单0，人）',C.cnt[0]],['单量未达标（人）',C.cnt[1]],['时长未达标（人）',C.cnt[2]],['单量+时长均未达标（人）',C.cnt[3]],['排班骑手（人）',C.narr],['有效出勤（人）',(C.valid==null?'—':C.valid)],['站点时段达成率',C.pct],['规划出勤（人）',(C.plan==null?'—':C.plan)],['时段应排（人）',(C.plan==null?'—':C.plan)],['该时段权重（分）',C.coef],['该时段得分（分）',C.sco],['状态',(C.st==='cur'?'进行中':'已结束')],['日期',C.date],['数据截至',C.asofTime],['时段',C.win]];
   var rr=3;
   items.forEach(function(it){s2.push(rtRow(rr,[[1,it[0],2],[2,it[1],3,typeof it[1]==='number']]));rr++;});
   s2.push(rtRow(rr,[[1,'时段口径',2],[2,C.ruleMain+C.ruleBad,7]]));rr++;
@@ -688,7 +701,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var files=[
    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-   {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="未出勤骑手明细" sheetId="1" r:id="rId1"/><sheet name="汇总统计" sheetId="2" r:id="rId2"/></sheets></workbook>'},
+   {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="未达标骑手明细" sheetId="1" r:id="rId1"/><sheet name="汇总统计" sheetId="2" r:id="rId2"/></sheets></workbook>'},
    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
    {name:'xl/styles.xml',data:RTSTYLES},
    {name:'xl/worksheets/sheet1.xml',data:sh1},
