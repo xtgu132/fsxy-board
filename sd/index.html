@@ -37,6 +37,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .copyimg svg{flex:none;opacity:.85}
 .copyimg:hover{background:#eef6fd;border-color:#c5dcef}
 .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
 .dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
 .dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
 .dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
@@ -185,6 +188,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
  .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
  .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
@@ -223,7 +227,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="legend" id="hmLegend"></div>
   <div class="scroll" id="heat"></div>
   <div class="hint">数值为该站该时段 12/01–12/16 累计达成率（有效出勤 ÷ 规划出勤，超 100% 按 100% 计）；右上角 ×n 表示期间有 n 天低于 95% 达标线（这些天该时段失分）。空白＝当月无规划出勤（按 100% 计、恒达标）。</div></div>
-  <div class="card"><h3>T-1 各时段达成明细 <span class="tag">2026-12-16 单日 · 按未达成时段数排序</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="card" id="t1Card"><h3>T-1 各时段达成明细 <span class="tag">2026-12-16 单日 · 按未达成时段数排序</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="t1Site" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="t1CopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="t1Xls" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg><span class="cpt">下载不达标明细</span></button></span></h3>
   <div class="legend" id="hmLegend1"></div>
   <div class="scroll" id="heatT1"></div>
   <div class="hint">格子＝该站 2026-12-16 当日该时段达成率（上行，有效出勤 ÷ 规划出勤，封顶 100%）与<b>该时段得分</b>（下行，达标得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>，点击弹出该时段未达标骑手明细（几人未达标、达标规则、每人时段完单 / 有效在线时长 / 距达标差单 / 距达标差时长 / 判定）；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。</div></div>
@@ -387,6 +391,161 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
   document.getElementById('hmLegend1').innerHTML=
    '<span><i style="background:#1f6fc4"></i>100%（封顶）</span><span><i style="background:#9cc7ea"></i>95–100% 达标</span><span><i style="background:#d68910"></i>90–95% 未达成</span><span><i style="background:#cf3b2f"></i>&lt;90% 未达成</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无规划（按 100% 计）</span><span><i style="background:#fff;border:2px solid #8e1f14"></i>红框＝未达成，点击看骑手明细</span><span style="color:#64747f">格内上行＝达成率，下行＝该时段得分（达标得该时段权重，未达成 0 分）</span>';
+  var t1Sel=document.getElementById('t1Site');
+  if(t1Sel){t1.forEach(function(r){var o=document.createElement('option');o.value=r.name;o.textContent=r.name;t1Sel.appendChild(o);});}
+  function t1Xlsx(scope){
+   var xe=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+   function colName(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+   function cl(r,c,v,st,num){var ref=colName(c)+r;if(v==null||v==='')return '<c r="'+ref+'" s="'+(st||0)+'"/>';if(num&&typeof v==='number'&&isFinite(v))return '<c r="'+ref+'" s="'+(st||0)+'"><v>'+v+'</v></c>';return '<c r="'+ref+'" t="inlineStr" s="'+(st||0)+'"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>';}
+   function row(r,cells,ht){var x='<row r="'+r+'"'+(ht?' ht="'+ht+'" customHeight="1"':'')+'>';cells.forEach(function(c){x+=cl(r,c[0],c[1],c[2],c[3]);});return x+'</row>';}
+   var DATE=T1.date||'';
+   var sites=t1.filter(function(r){return !scope||r.name===scope;});
+   var det=[],sum=[];
+   sites.forEach(function(r){
+    ORD.forEach(function(k){
+     var raw=r.rates[k];if(!(raw!=null&&raw<LINE))return;
+     var slot=SLOTS[k],th=THR[slot]||[0,0],mn=th[0],od=th[1],coef=(M.coef||[])[k]||0;
+     var arr=(RVS[r.name]&&RVS[r.name][slot])||[];
+     var fails=[],cnt=[0,0,0,0],okN=0;
+     arr.forEach(function(a){var j=judge(a[1],a[2],mn,od);if(j<0){okN++;return;}cnt[j]++;fails.push({name:a[0],done:a[1],onl:a[2],j:j,dg:Math.max(0,od-a[1]),tg:Math.max(0,Math.round((mn-a[2])*10)/10)});});
+     sum.push([r.name,slot,coef,(raw*100).toFixed(1)+'%',r.eff[k],r.plan[k],fails.length,cnt[0],cnt[1],cnt[2],cnt[3],arr.length,okN]);
+     if(!fails.length){det.push([r.name,slot,DATE,'—','','','','','排班骑手全部达标·规划出勤>有效出勤']);}
+     else fails.forEach(function(f){det.push([r.name,slot,DATE,f.name,f.done,f.onl,f.dg,f.tg,KLBL[f.j]]);});
+    });
+   });
+   var hd1=['站点','时段','日期','骑手','时段完单','有效在线时长（分钟）','距达标差单（单）','距达标差时长（分钟）','判定'];
+   var rws1=[row(1,hd1.map(function(h,i){return [i+1,h,1];}))];
+   if(!det.length){
+    rws1.push(row(2,[[1,(scope?('「'+scope+'」'):'全部站点')+' '+DATE+' 全部时段达成率均 ≥ 95%，无不达标骑手。',5]]));
+   }else{
+    det.forEach(function(d,i){
+     var rr=2+i;
+     rws1.push(row(rr,[[1,d[0],3],[2,d[1],3],[3,d[2],3],[4,d[3],2],[5,d[4],3,true],[6,d[5],3,true],[7,d[6],(typeof d[6]==='number'&&d[6]>0?6:3),true],[8,d[7],(typeof d[7]==='number'&&d[7]>0?6:3),true],[9,d[8],3]]));
+    });
+   }
+   var cols1='<cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="11" customWidth="1"/><col min="3" max="3" width="12" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="6" width="20" customWidth="1"/><col min="7" max="7" width="15" customWidth="1"/><col min="8" max="8" width="21" customWidth="1"/><col min="9" max="9" width="26" customWidth="1"/></cols>';
+   var pane='<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>';
+   var sh1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols1+'<sheetData>'+rws1.join('')+'</sheetData></worksheet>';
+   var hd2=['站点','时段','时段权重（分）','达成率','有效出勤（人）','规划出勤（人）','未达标骑手（人）','未出勤（人）','单量未达标（人）','时长未达标（人）','单量+时长均未达标（人）','排班骑手（人）','达标骑手（人）','该时段得分（分）'];
+   var rws2=[row(1,hd2.map(function(h,i){return [i+1,h,1];}))];
+   if(!sum.length){
+    rws2.push(row(2,[[1,(scope?('「'+scope+'」'):'全部站点')+' '+DATE+' 全部时段达成率均 ≥ 95%，无未达成时段。',5]]));
+   }else{
+    sum.forEach(function(d,i){
+     var rr=2+i;
+     rws2.push(row(rr,[[1,d[0],3],[2,d[1],3],[3,d[2],3,true],[4,d[3],3],[5,d[4],3,true],[6,d[5],3,true],[7,d[6],3,true],[8,d[7],3,true],[9,d[8],3,true],[10,d[9],3,true],[11,d[10],3,true],[12,d[11],3,true],[13,d[12],3,true],[14,0,3,true]]));
+    });
+   }
+   var cols2='<cols><col min="1" max="2" width="12" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="10" customWidth="1"/><col min="5" max="14" width="16" customWidth="1"/></cols>';
+   var sh2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+pane+cols2+'<sheetData>'+rws2.join('')+'</sheetData></worksheet>';
+   var rws3=[row(1,[[1,'项目',1],[2,'内容',1]])];
+   var info=[['日期',DATE],['站点范围',scope||'全部站点'],['达标线','站点时段达成率 ≥ 95%（有效出勤人数 ÷ 规划出勤人数，封顶 100%；无规划出勤按 100% 计）'],['得分规则','站点时段达成率 ≥ 95% 得该时段权重分，否则该时段 0 分；当日满分 12 分'],['骑手达标规则','排班=是 的骑手需 有效在线时长 ≥ 时段阈值（分钟） 且 时段完单 ≥ 阈值单数；该时段完单为 0 记未出勤']];
+   ORD.forEach(function(k){var slot=SLOTS[k],th=THR[slot]||[0,0];info.push(['时段阈值：'+slot,'权重 '+(M.coef||[])[k]+' 分；有效在线 ≥ '+th[0]+' 分钟 且 时段完单 ≥ '+th[1]+' 单（'+WIN[slot]+'）']);});
+   info.push(['口径','站点达成率与计分以「日指标达成（TEAM_SUMMARY）」为准；骑手明细来自风神「骑手时段明细（QSSDMX）」当日，仅统计 排班=是 的骑手，按「有效在线时长 / 时段完单」双阈值逐人判定；规划出勤取运力规划，与排班人数不同源，凌晨 1/2/3 无完单且物流责任 0、商圈大网预测单量达成率 <95% 等特殊规则按平台口径执行。']);
+   info.forEach(function(it,i){rws3.push(row(2+i,[[1,it[0],2],[2,it[1],7]]));});
+   var cols3='<cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="95" customWidth="1"/></cols>';
+   var sh3='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols3+'<sheetData>'+rws3.join('')+'</sheetData></worksheet>';
+   var files=[
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="不达标骑手明细" sheetId="1" r:id="rId1"/><sheet name="未达标时段汇总" sheetId="2" r:id="rId2"/><sheet name="时段阈值与口径" sheetId="3" r:id="rId3"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:SDSTYLES},
+    {name:'xl/worksheets/sheet1.xml',data:sh1},
+    {name:'xl/worksheets/sheet2.xml',data:sh2},
+    {name:'xl/worksheets/sheet3.xml',data:sh3}
+   ];
+   return sdZip(files);
+  }
+  function t1Draw(){
+   var F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',S=2,pad=22;
+   var cwf=66,rhf=30,Lx=88,Tp=32,BWf=176;
+   var W=pad*2+Lx+ORD.length*cwf+BWf;
+   var meas=document.createElement('canvas').getContext('2d');
+   function wrap(txt,font,maxw){meas.font=font;var out=[],cur='';for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(cur&&meas.measureText(cur+ch).width>maxw){out.push(cur);cur=ch;}else{cur+=ch;}}if(cur)out.push(cur);return out;}
+   var F10='400 10.5px '+F;
+   var notes=['格子：上行＝该站当日该时段达成率（有效出勤 ÷ 规划出勤，封顶 100%）；下行＝该时段得分（达标得该时段权重，未达成 0 分）。','红框格＝未达成 95%；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。'];
+   var footLines=[];notes.forEach(function(t){footLines=footLines.concat(wrap(t,F10,W-pad*2));});
+   var yTitle=22,ySub=yTitle+26,gridY=ySub+34,gridH=t1.length*rhf;
+   var yLegend=gridY+gridH+22;
+   var LEG=[['#1f6fc4','100%（封顶）'],['#9cc7ea','95–100% 达标'],['#d68910','90–95% 未达成'],['#cf3b2f','<90% 未达成'],['#f1f4f5','无规划（按 100% 计）'],['#8e1f14','红框＝未达成']];
+   var yFoot=yLegend+20;
+   var H=yFoot+footLines.length*17+14;
+   var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+   var ctx=cvs.getContext('2d');ctx.scale(S,S);ctx.textBaseline='middle';
+   function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+   ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+   ctx.textAlign='left';ctx.fillStyle='#0f3c60';ctx.font='700 16px '+F;ctx.fillText('T-1 各时段达成明细',pad,yTitle+8);
+   ctx.fillStyle='#64747f';ctx.font='400 12px '+F;ctx.fillText((T1.date||'')+' 单日 · 按未达成时段数排序 ｜ 上行＝达成率，下行＝该时段得分',pad,ySub+4);
+   var gx=pad+Lx;
+   ctx.textAlign='center';ctx.font='600 9.5px '+F;ctx.fillStyle='#64747f';
+   ORD.forEach(function(k,j){ctx.fillText(SLOTS[k],gx+j*cwf+cwf/2,gridY-16);});
+   ctx.textAlign='left';ctx.fillText('当日得分 · 未达成时段',gx+ORD.length*cwf+10,gridY-16);
+   t1.forEach(function(r,i){
+    var y=gridY+i*rhf;
+    ctx.textAlign='right';ctx.font='600 11.5px '+F;ctx.fillStyle='#17242d';ctx.fillText(r.name,gx-8,y+rhf/2+0.5);
+    ORD.forEach(function(k,j){
+     var x=gx+j*cwf,raw=r.rates[k],v=(raw==null)?null:Math.min(1,raw),fail=(raw!=null&&raw<LINE),sco=r.scores[k];
+     ctx.fillStyle=rc(v);rr(x+1,y+1,cwf-2,rhf-2,3);ctx.fill();
+     if(fail){ctx.strokeStyle='#8e1f14';ctx.lineWidth=2;rr(x+2,y+2,cwf-4,rhf-4,2);ctx.stroke();}
+     ctx.textAlign='center';ctx.fillStyle=tc(v);
+     ctx.font='600 9.2px '+F;ctx.fillText(rtxt(v),x+cwf/2,y+11.5);
+     ctx.font='400 7.6px '+F;ctx.fillText(sfmt(sco)+'分',x+cwf/2,y+22.8);
+    });
+    var txt='得分 '+sfmt(r.dayScore),sx=gx+ORD.length*cwf+10;
+    ctx.textAlign='left';ctx.font='700 10.5px '+F;ctx.fillStyle=(r.fails>0?'#17242d':'#1f6fc4');ctx.fillText(txt,sx,y+rhf/2+0.5);
+    var w1=ctx.measureText(txt).width;
+    ctx.font=(r.fails>0?'700 ':'400 ')+'10.5px '+F;ctx.fillStyle=(r.fails>0?'#cf3b2f':'#9aa7ab');ctx.fillText(' · 未达成 '+r.fails,sx+w1,y+rhf/2+0.5);
+   });
+   var lx=pad;
+   LEG.forEach(function(it){
+    ctx.font='400 10px '+F;var lw=ctx.measureText(it[1]).width;
+    if(it[0]==='#8e1f14'){ctx.fillStyle='#fff';rr(lx,yLegend-5,11,11,2);ctx.fill();ctx.strokeStyle='#8e1f14';ctx.lineWidth=2;rr(lx+1.5,yLegend-3.5,8,8,1.5);ctx.stroke();}
+    else{ctx.fillStyle=it[0];rr(lx,yLegend-5,11,11,2);ctx.fill();if(it[0]==='#f1f4f5'){ctx.strokeStyle='#d9e1e5';ctx.lineWidth=1;ctx.strokeRect(lx+0.5,yLegend-4.5,10,10);}}
+    ctx.fillStyle='#47607a';ctx.textAlign='left';ctx.fillText(it[1],lx+16,yLegend+1);
+    lx+=16+lw+14;
+   });
+   ctx.fillStyle='#7b8a94';ctx.font=F10;ctx.textAlign='left';
+   footLines.forEach(function(l,i){ctx.fillText(l,pad,yFoot+8+i*17);});
+   return cvs;
+  }
+  window.__t1Draw=t1Draw;
+  window.__t1Xlsx=t1Xlsx;
+  var t1CopyBtn=document.getElementById('t1CopyImg'),t1XlsBtn=document.getElementById('t1Xls');
+  function t1BtnSet(btn,t){var s=btn&&btn.querySelector('.cpt');if(s)s.textContent=t;}
+  function t1DlPng(blob,old){
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='T1各时段达成明细_'+(T1.date||'')+'.png';
+   document.body.appendChild(a);a.click();a.remove();
+   t1BtnSet(t1CopyBtn,'已下载');t1CopyBtn.classList.add('done');
+   setTimeout(function(){t1BtnSet(t1CopyBtn,old);t1CopyBtn.classList.remove('done');URL.revokeObjectURL(a.href);},1800);
+  }
+  if(t1CopyBtn)t1CopyBtn.addEventListener('click',function(){
+   var old='复制图片';if(!t1.length)return;
+   var cvs=null;try{cvs=t1Draw();}catch(e){if(window.console)console.error(e);}
+   if(!cvs){t1BtnSet(t1CopyBtn,'生成失败');setTimeout(function(){t1BtnSet(t1CopyBtn,old);},1500);return;}
+   cvs.toBlob(function(blob){
+    if(!blob){t1BtnSet(t1CopyBtn,'生成失败');setTimeout(function(){t1BtnSet(t1CopyBtn,old);},1500);return;}
+    if(navigator.clipboard&&window.ClipboardItem){
+     navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+      t1BtnSet(t1CopyBtn,'已复制');t1CopyBtn.classList.add('done');
+      setTimeout(function(){t1BtnSet(t1CopyBtn,old);t1CopyBtn.classList.remove('done');},1800);
+     },function(){t1DlPng(blob,old);});
+    }else{t1DlPng(blob,old);}
+   },'image/png');
+  });
+  if(t1XlsBtn)t1XlsBtn.addEventListener('click',function(){
+   var old='下载不达标明细',scope=t1Sel?t1Sel.value:'';
+   var u8=null;try{u8=t1Xlsx(scope);}catch(e){if(window.console)console.error(e);}
+   if(!u8){t1BtnSet(t1XlsBtn,'生成失败');setTimeout(function(){t1BtnSet(t1XlsBtn,old);},1500);return;}
+   var blob=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download=(scope||'全部站点')+'_T1各时段不达标骑手明细_'+(T1.date||'')+'.xlsx';
+   document.body.appendChild(a);a.click();a.remove();
+   t1BtnSet(t1XlsBtn,'已下载');t1XlsBtn.classList.add('done');
+   setTimeout(function(){t1BtnSet(t1XlsBtn,old);t1XlsBtn.classList.remove('done');URL.revokeObjectURL(a.href);},1800);
+  });
   var mask=document.getElementById('sdMask');
   var sdCur=null;
   function sdOpen(sname,k){
@@ -530,6 +689,31 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    footLines.forEach(function(l,i){ctx.fillText(l,pad,footY+8+i*17);});
    return cvs;
   }
+  var SDSTYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="微软雅黑"/></font><font><b/><sz val="14"/><name val="微软雅黑"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4472C4"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF7FAFD"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD4DEE8"/></left><right style="thin"><color rgb="FFD4DEE8"/></right><top style="thin"><color rgb="FFD4DEE8"/></top><bottom style="thin"><color rgb="FFD4DEE8"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
+  function sdZip(files){
+   function crcT(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
+   var CT=null;
+   function crc32(u8){if(!CT)CT=crcT();var c=0xffffffff;for(var i=0;i<u8.length;i++)c=CT[(c^u8[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+   var enc=new TextEncoder(),parts=[],cd=[],off=0,now=new Date();
+   var dtime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+   var ddate=(((now.getFullYear()-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+   function w16(a,v){a.push(v&255,(v>>>8)&255);}
+   function w32(a,v){a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);}
+   files.forEach(function(f){
+    var nm=enc.encode(f.name),dat=typeof f.data==='string'?enc.encode(f.data):f.data,cc=crc32(dat);
+    var lh=[];w32(lh,0x04034b50);w16(lh,20);w16(lh,0x0800);w16(lh,0);w16(lh,dtime);w16(lh,ddate);w32(lh,cc);w32(lh,dat.length);w32(lh,dat.length);w16(lh,nm.length);w16(lh,0);
+    var lhb=new Uint8Array(lh);parts.push(lhb,nm,dat);
+    var ch=[];w32(ch,0x02014b50);w16(ch,20);w16(ch,20);w16(ch,0x0800);w16(ch,0);w16(ch,dtime);w16(ch,ddate);w32(ch,cc);w32(ch,dat.length);w32(ch,dat.length);w16(ch,nm.length);w16(ch,0);w16(ch,0);w16(ch,0);w16(ch,0);w32(ch,0);w32(ch,off);
+    cd.push(new Uint8Array(ch),nm);
+    off+=lhb.length+nm.length+dat.length;
+   });
+   var cds=0;cd.forEach(function(x){cds+=x.length;});
+   var eo=[];w32(eo,0x06054b50);w16(eo,0);w16(eo,0);w16(eo,files.length);w16(eo,files.length);w32(eo,cds);w32(eo,off);w16(eo,0);
+   var all=parts.concat(cd,[new Uint8Array(eo)]);
+   var total=0;all.forEach(function(x){total+=x.length;});
+   var out=new Uint8Array(total),p=0;all.forEach(function(x){out.set(x,p);p+=x.length;});
+   return out;
+  }
   function sdXlsx(){
    if(!sdCur)return null;
    var C=sdCur;
@@ -576,7 +760,7 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
    s2.push(row(rr,[[1,'口径',2],[2,C.footTxt,7]]));rr++;
    var cols2='<cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="95" customWidth="1"/></cols>';
    var sh2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols2+'<sheetData>'+s2.join('')+'</sheetData></worksheet>';
-   var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="微软雅黑"/></font><font><b/><sz val="14"/><name val="微软雅黑"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4472C4"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF7FAFD"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD4DEE8"/></left><right style="thin"><color rgb="FFD4DEE8"/></right><top style="thin"><color rgb="FFD4DEE8"/></top><bottom style="thin"><color rgb="FFD4DEE8"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
+   var styles=SDSTYLES;
    var files=[
     {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
     {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
@@ -586,28 +770,7 @@ const RV={"date":"20261216","asof":"2026-12-16","stations":{"洲村":{"下午茶
     {name:'xl/worksheets/sheet1.xml',data:sh1},
     {name:'xl/worksheets/sheet2.xml',data:sh2}
    ];
-   function crcT(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
-   var CT=null;
-   function crc32(u8){if(!CT)CT=crcT();var c=0xffffffff;for(var i=0;i<u8.length;i++)c=CT[(c^u8[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
-   var enc=new TextEncoder(),parts=[],cd=[],off=0,now=new Date();
-   var dtime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
-   var ddate=(((now.getFullYear()-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
-   function w16(a,v){a.push(v&255,(v>>>8)&255);}
-   function w32(a,v){a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);}
-   files.forEach(function(f){
-    var nm=enc.encode(f.name),dat=typeof f.data==='string'?enc.encode(f.data):f.data,cc=crc32(dat);
-    var lh=[];w32(lh,0x04034b50);w16(lh,20);w16(lh,0x0800);w16(lh,0);w16(lh,dtime);w16(lh,ddate);w32(lh,cc);w32(lh,dat.length);w32(lh,dat.length);w16(lh,nm.length);w16(lh,0);
-    var lhb=new Uint8Array(lh);parts.push(lhb,nm,dat);
-    var ch=[];w32(ch,0x02014b50);w16(ch,20);w16(ch,20);w16(ch,0x0800);w16(ch,0);w16(ch,dtime);w16(ch,ddate);w32(ch,cc);w32(ch,dat.length);w32(ch,dat.length);w16(ch,nm.length);w16(ch,0);w16(ch,0);w16(ch,0);w16(ch,0);w32(ch,0);w32(ch,off);
-    cd.push(new Uint8Array(ch),nm);
-    off+=lhb.length+nm.length+dat.length;
-   });
-   var cds=0;cd.forEach(function(x){cds+=x.length;});
-   var eo=[];w32(eo,0x06054b50);w16(eo,0);w16(eo,0);w16(eo,files.length);w16(eo,files.length);w32(eo,cds);w32(eo,off);w16(eo,0);
-   var all=parts.concat(cd,[new Uint8Array(eo)]);
-   var total=0;all.forEach(function(x){total+=x.length;});
-   var out=new Uint8Array(total),p=0;all.forEach(function(x){out.set(x,p);p+=x.length;});
-   return out;
+   return sdZip(files);
   }
   window.__sdDraw=sdDraw;
   window.__sdXlsx=sdXlsx;
