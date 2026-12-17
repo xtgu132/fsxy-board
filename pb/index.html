@@ -387,7 +387,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
    var dlt=(dv&&dt&&dv.totalAct!=null&&dt.totalAct!=null)?(dv.totalAct-dt.totalAct):'—';
    rows.push([s.n,num(dv&&dv.totalPlan),num(dv&&dv.totalAct),p1(dv&&dv.totalRatio),capTxtStatic(dv)||'—',(dv?(dv.compliant?'达标':'★违规'):'—'),num(dt&&dt.totalPlan),num(dt&&dt.totalAct),p1(dt&&dt.totalRatio),(dlt==='—'?'—':(typeof dlt==='number'&&dlt>0?('+'+dlt):(''+dlt)))]);meta.push(bad);});
   rows.push(['全城合计',num(dvC.totalPlan),num(dvC.totalAct),p1(dvC.totalRatio),'—',violLabel(dvC),num(dtC.totalPlan),num(dtC.totalAct),p1(dtC.totalRatio),((dvC.totalAct!=null&&dtC.totalAct!=null)?((dvC.totalAct-dtC.totalAct>0?'+':'')+(dvC.totalAct-dtC.totalAct)):'—')]);meta.push('foot');
-  var pad=16,rowH=30,headH=40,W=COLS.reduce(function(a,c){return a+c.w;},0)+pad*2,H=headH+rows.length*rowH+pad+40;
+  var pad=16,rowH=30,headH=40,W=COLS.reduce(function(a,c){return a+c.w;},0)+pad*2,H=headH+rows.length*rowH+pad+58;
   var cvs=document.createElement('canvas'),dpr=2;cvs.width=W*dpr;cvs.height=H*dpr;var g=cvs.getContext('2d');g.scale(dpr,dpr);
   g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
   g.font='700 15px "Hiragino Sans GB","Microsoft YaHei",sans-serif';g.fillStyle='#12263f';g.textBaseline='middle';
