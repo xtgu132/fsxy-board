@@ -291,8 +291,12 @@ details.card[open] summary:before{transform:rotate(90deg)}
   document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+g+'</svg>';
   document.getElementById('trLegend').innerHTML='<span><i style="background:#1f6fc4"></i>规模达成率≥100% 站数（左轴）</span><span><i style="background:#e29b2c"></i>过门槛站数（左轴）</span><span><i style="background:#0d4a80"></i>城市规模达成率（右轴）</span><span><i style="background:#cf3b2f"></i>100% 基准线</span>';
  })();
- (function(){
-  var cw=74,rh=26,L=86,Tp=32;
+ function dsHeat(){
+  var _he=document.getElementById('heat');
+  var _avail=(_he&&(_he.clientWidth||(_he.parentNode&&_he.parentNode.clientWidth)))||0;
+  if(_avail<200)_avail=990;
+  var cw=Math.max(58,Math.min(100,Math.floor((_avail-86-12)/D.length)));
+  var rh=26,L=86,Tp=32;
   var W=L+D.length*cw+12,H=Tp+st.length*rh+6;
   var rc=function(r){return r==null?'#f1f4f5':(r>=1?'#1f8a55':(r>=0.95?'#d68910':'#cf3b2f'));};
   var rtxt=function(r){if(r==null)return '—';var v=Math.round(r*1000)/10;return (v%1===0)?String(v):v.toFixed(1);};
@@ -310,7 +314,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   });
   document.getElementById('heat').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
   document.getElementById('hmLegend').innerHTML='<span><i style="background:#1f8a55"></i>≥100%</span><span><i style="background:#d68910"></i>95–100%</span><span><i style="background:#cf3b2f"></i>&lt;95%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span><span>×n＝未过门槛天数</span>';
- })();
+ }
+ dsHeat();
+ var _dsrz;window.addEventListener('resize',function(){clearTimeout(_dsrz);_dsrz=setTimeout(dsHeat,160);});
  (function(){
   var rows=st.map(function(s){var c=lc(s);return {s:s,c:c,p:pc(s)};});
   rows.sort(function(a,b){
