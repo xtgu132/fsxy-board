@@ -23,6 +23,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
 .copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
 .copyimg svg{flex:none;opacity:.85}
 .copyimg:hover{background:#eef6fd;border-color:#c5dcef}
@@ -153,6 +163,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
  .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
