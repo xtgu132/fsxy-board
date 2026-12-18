@@ -549,7 +549,7 @@ function metricTblCv(){
   if(!cvs){done('生成失败');return;}
   cvs.toBlob(function(blob){
    if(!blob){done('生成失败');return;}
-   function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='站点指标汇总_'+(METRICTBL.date||'')+'.png';document.body.appendChild(a);a.click();a.remove();done('已下载');}
+   function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);const _d=(METRICTBL.date||'').slice(0,8)+((METRICTBL.days&&METRICTBL.days<parseInt((METRICTBL.date||'').slice(8,10),10))?String(METRICTBL.days).padStart(2,'0'):(METRICTBL.date||'').slice(8,10));a.download='站点指标汇总_'+_d+'.png';document.body.appendChild(a);a.click();a.remove();done('已下载');}
    if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){done('已复制');},dl);}else dl();
   },'image/png');
  });
