@@ -115,6 +115,16 @@ tfoot td{background:#f7fafc;font-weight:700}
 .sdTg.k1{background:#fdf0e0;color:#a35a00}
 .sdTg.k2{background:#eaf2fb;color:#1b5e9e}
 .sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+#srTbl th.srL{text-align:left}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
 @media(max-width:720px){
  .ltMask{padding:8px}
  .ltBox{max-height:92vh;width:100%}
@@ -231,6 +241,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="legend" id="hmLegend1"></div>
   <div class="scroll" id="heatT1"></div>
   <div class="hint">格子＝该站 2026-12-17 当日该时段达成率（上行，有效出勤 ÷ 规划出勤，封顶 100%）与<b>该时段得分</b>（下行，达标得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>，点击弹出该时段未达标骑手明细（几人未达标、达标规则、每人时段完单 / 有效在线时长 / 距达标差单 / 距达标差时长 / 判定）；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。</div></div>
+  <div class="card" id="srCard"><h3>未达标骑手明细 <span class="tag" id="srTag">2026-12-17 · T-1</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="srSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="srSlot" class="tselect" aria-label="选择时段"><option value="">全部时段</option></select><button class="copyimg" id="srCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="srCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="sdChips" id="srChips"></div>
+  <div class="scroll" id="srWrap"><table id="srTbl"></table></div>
+  <div class="hint">列出 2026-12-17（T-1）<b>站点时段达成率 &lt;95%（未达成）</b>的站点×时段格内未达标骑手（仅统计该时段 排班=是 的骑手）：<b>时段要求</b>＝有效在线时长 ≥ 阈值 且 时段完单 ≥ 阈值单数；<b>时段完单</b>＝该骑手该时段完单量，<b>有效在线时长</b>＝该时段有效在线分钟数；<b>距达标差单</b>＝阈值单数 − 时段完单，<b>距达标差时长</b>＝阈值分钟 − 有效在线时长（不足 0 按 0 计）；<b>判定</b>＝未出勤（完单 0）/ 单量未达标 / 时长未达标 / 单量时长均未达标。若某未达成格排班骑手全部达标（规划出勤 &gt; 有效出勤），以说明行列出。<b>选择站点 / 时段</b>＝只看所选范围，复制的图片、表格同步只含所选范围；选具体站点或时段时不显示汇总统计。点击上方热力图红框格可看单格明细；整表 Excel 见上方「T-1 各时段达成明细」右上角「下载不达标明细」。</div></div>
   <div class="card"><h3>各站每日得分明细（12/01–12/17）</h3><div class="scroll"><table id="tbl"></table></div>
   <div class="hint">天得分＝Σ当日达标时段权重（满分 12）；MTD＝各天得分均值（÷已运营天数）；「主要失分」为累计失分最多的时段及分值（最多列 2 项）。</div></div>
   <div class="card"><h3>时段权重、达成与失分（12 站汇总）<span class="swipe">左右滑动查看</span></h3><div class="scroll"><table id="slotTbl"></table></div>
@@ -834,6 +848,234 @@ const RV={"date":"20261217","asof":"2026-12-17","stations":{"洲村":{"下午茶
   mask.addEventListener('click',function(e){if(e.target===mask)sdClose();});
   document.getElementById('sdClose').addEventListener('click',sdClose);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)sdClose();});
+  // ── 未达标骑手明细卡片（T-1 未达成站点×时段内的未达标骑手，明细来自 QSSDMX） ──
+  var SR=[];
+  t1.forEach(function(r){
+   ORD.forEach(function(k){
+    var raw=r.rates[k];if(!(raw!=null&&raw<LINE))return;
+    var slot=SLOTS[k],th=THR[slot]||[0,0],mn=th[0],od=th[1],req='≥'+mn+'分钟 · ≥'+od+'单';
+    var arr=(RVS[r.name]&&RVS[r.name][slot])||[];
+    var fails=[];
+    arr.forEach(function(a){var j=judge(a[1],a[2],mn,od);if(j<0)return;fails.push({name:a[0],done:a[1],onl:a[2],j:j,dg:Math.max(0,od-a[1]),tg:Math.max(0,Math.round((mn-a[2])*10)/10)});});
+    if(!fails.length){
+     var msg=arr.length?('排班 '+arr.length+' 名骑手全部达到该时段要求（有效在线 ≥ '+mn+' 分钟 且 完单 ≥ '+od+' 单）；未达成原因是规划出勤 '+r.plan[k]+' 人高于有效出勤 '+r.eff[k]+' 人'):'暂无该站该时段排班骑手明细数据';
+     SR.push({type:'note',site:r.name,slot:slot,k:k,req:req,msg:msg});
+    }else{
+     fails.forEach(function(f){SR.push({type:'rider',site:r.name,slot:slot,k:k,req:req,name:f.name,done:f.done,onl:f.onl,j:f.j,dg:f.dg,tg:f.tg});});
+    }
+   });
+  });
+  var srTbl=document.getElementById('srTbl'),srChips=document.getElementById('srChips'),srTag=document.getElementById('srTag');
+  var srSiteSel=document.getElementById('srSite'),srSlotSel=document.getElementById('srSlot');
+  if(srSiteSel)t1.forEach(function(r){var o=document.createElement('option');o.value=r.name;o.textContent=r.name;srSiteSel.appendChild(o);});
+  if(srSlotSel)ORD.forEach(function(k){var o=document.createElement('option');o.value=SLOTS[k];o.textContent=SLOTS[k];srSlotSel.appendChild(o);});
+  function srScope(){return {site:srSiteSel?srSiteSel.value:'',slot:srSlotSel?srSlotSel.value:''};}
+  function srFiltered(){var s=srScope();return SR.filter(function(x){return (!s.site||x.site===s.site)&&(!s.slot||x.slot===s.slot);});}
+  var SRH=['站点','时段','时段要求','骑手','时段完单','有效在线时长','距达标差单','距达标差时长','判定'];
+  function srEmptyTxt(){
+   var s=srScope();
+   if(s.site&&s.slot)return s.site+' · '+s.slot+' '+(T1.date||'')+' 无未达标骑手（该时段未达成或骑手全部达标）';
+   if(s.site)return s.site+' '+(T1.date||'')+' 无未达标骑手（未达成时段内骑手全部达标）';
+   if(s.slot)return s.slot+' '+(T1.date||'')+' 全部站点无未达标骑手（未达成或无未达成时段）';
+   return (T1.date||'')+' 全部站点未达成时段内无未达标骑手';
+  }
+  function srCounts(rows){
+   var cnt=[0,0,0,0],grid={},notes=0;
+   rows.forEach(function(x){
+    if(x.type==='note'){notes++;grid[x.site+'|'+x.slot]=1;}
+    else{cnt[x.j]++;grid[x.site+'|'+x.slot]=1;}
+   });
+   return {cnt:cnt,grid:Object.keys(grid).length,notes:notes};
+  }
+  function srRender(){
+   var rows=srFiltered(),s=srScope(),c=srCounts(SR),cr=srCounts(rows);
+   if(srTag){
+    var t=(T1.date||'')+' · T-1';
+    if(s.site)t+=' · '+s.site;
+    if(s.slot)t+=' · '+s.slot;
+    t+=' · 未达标 '+(cr.cnt[0]+cr.cnt[1]+cr.cnt[2]+cr.cnt[3])+' 人';
+    srTag.textContent=t;
+   }
+   if(srChips){
+    if(s.site||s.slot){srChips.style.display='none';srChips.innerHTML='';}
+    else{
+     srChips.style.display='';
+     srChips.innerHTML=
+      '<span class="sdChip bad">未达标骑手 <b>'+(c.cnt[0]+c.cnt[1]+c.cnt[2]+c.cnt[3])+'</b> 人</span>'
+      +'<span class="sdChip'+(c.cnt[0]?'':' mut')+'">未出勤（完单0） <b>'+c.cnt[0]+'</b> 人</span>'
+      +'<span class="sdChip'+(c.cnt[1]?'':' mut')+'">单量未达标 <b>'+c.cnt[1]+'</b> 人</span>'
+      +'<span class="sdChip'+(c.cnt[2]?'':' mut')+'">时长未达标 <b>'+c.cnt[2]+'</b> 人</span>'
+      +'<span class="sdChip'+(c.cnt[3]?'':' mut')+'">单量+时长均未达标 <b>'+c.cnt[3]+'</b> 人</span>'
+      +'<span class="sdChip">涉及未达成站点×时段 <b>'+c.grid+'</b> 格</span>'
+      +(c.notes?'<span class="sdChip">其中 <b>'+c.notes+'</b> 格排班骑手全部达标（规划出勤 &gt; 有效出勤）</span>':'');
+    }
+   }
+   if(!srTbl)return;
+   var h='<thead><tr>'+SRH.map(function(t,i){return '<th'+(i===0||i===3?' class="srL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead><tbody>';
+   if(!rows.length){
+    h+='<tr><td colspan="'+SRH.length+'" class="srEmpty">'+esc(srEmptyTxt())+'</td></tr>';
+   }else{
+    var pk='',pi=0;
+    rows.forEach(function(x){
+     var key=x.site+'|'+x.slot,grp=(pi>0&&key!==pk)?' class="srGrp"':'';pk=key;pi++;
+     if(x.type==='note'){
+      h+='<tr'+grp+'><td class="srSite">'+esc(x.site)+'</td><td>'+esc(x.slot)+'</td><td class="srReq">'+esc(x.req)+'</td><td colspan="6" class="srNote">'+esc(x.msg)+'</td></tr>';
+     }else{
+      h+='<tr'+grp+'><td class="srSite">'+esc(x.site)+'</td><td>'+esc(x.slot)+'</td><td class="srReq">'+esc(x.req)+'</td><td class="srNm">'+esc(x.name)+'</td><td class="c">'+x.done+' 单</td><td class="c">'+fmtMins(x.onl)+'</td>'
+       +'<td class="'+(x.dg>0?'srGap':'srM')+'">'+(x.dg>0?'缺 '+x.dg+' 单':'0')+'</td>'
+       +'<td class="'+(x.tg>0?'srGap':'srM')+'">'+(x.tg>0?'缺 '+fmtMins(x.tg):'0')+'</td>'
+       +'<td><span class="sdTg k'+x.j+'">'+KLBL[x.j]+'</span></td></tr>';
+     }
+    });
+   }
+   h+='</tbody>';
+   srTbl.innerHTML=h;
+  }
+  function srTSV(){
+   var rows=srFiltered();
+   var lines=[SRH.join('\t')];
+   if(!rows.length){lines.push(srEmptyTxt());return lines.join('\n');}
+   rows.forEach(function(x){
+    if(x.type==='note')lines.push([x.site,x.slot,x.req,x.msg,'','','','',''].join('\t'));
+    else lines.push([x.site,x.slot,x.req,x.name,x.done+' 单',fmtMins(x.onl),x.dg>0?'缺 '+x.dg+' 单':'0',x.tg>0?'缺 '+fmtMins(x.tg):'0',KLBL[x.j]].join('\t'));
+   });
+   return lines.join('\n');
+  }
+  function srDraw(){
+   var rows=srFiltered(),s=srScope();
+   var F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',S=2,pad=18,rowH=30,hh=36;
+   var ft=function(w,sz){return w+' '+sz+'px '+F;};
+   var LEFT={0:1,3:1};
+   var meas=document.createElement('canvas').getContext('2d');
+   function wrap(txt,font,maxw){meas.font=font;var out=[],cur='';for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(cur&&meas.measureText(cur+ch).width>maxw){out.push(cur);cur=ch;}else{cur+=ch;}}if(cur)out.push(cur);return out;}
+   function cell(x,c){
+    if(c===0)return x.site; if(c===1)return x.slot; if(c===2)return x.req;
+    if(x.type==='note')return '';
+    if(c===3)return x.name; if(c===4)return x.done+' 单'; if(c===5)return fmtMins(x.onl);
+    if(c===6)return x.dg>0?'缺 '+x.dg+' 单':'0'; if(c===7)return x.tg>0?'缺 '+fmtMins(x.tg):'0'; if(c===8)return KLBL[x.j];
+    return '';
+   }
+   var ws=[];
+   SRH.forEach(function(t,i){
+    meas.font=ft(700,13);var w=meas.measureText(t).width;
+    meas.font=ft(600,13);
+    rows.forEach(function(x){if(x.type==='note'&&i>=3)return;w=Math.max(w,meas.measureText(cell(x,i)).width);});
+    ws.push(Math.max(56,Math.ceil(w)+(i===8?30:22)));
+   });
+   var TW=0;ws.forEach(function(w){TW+=w;});
+   var W=TW+pad*2;
+   var F10='400 10.5px '+F,F12='400 12px '+F;
+   var nR=0;rows.forEach(function(x){if(x.type==='rider')nR++;});
+   var title='未达标骑手明细 · '+(T1.date||'')+(s.site?' · '+s.site:'')+(s.slot?' · '+s.slot:'')+'（未达标 '+nR+' 人）';
+   var sub='仅列站点时段达成率 <95%（未达成）时段内的未达标骑手 ｜ 来源：风神 骑手时段明细（QSSDMX）· 数据截至 '+(T1.date||'')+'（T-1）';
+   var mergedW=0;for(var mi=3;mi<9;mi++)mergedW+=ws[mi];
+   var lays=[],y0=pad+58,by=y0+hh;
+   if(!rows.length){
+    lays.push({empty:true,h:rowH});
+   }else{
+    rows.forEach(function(x){
+     if(x.type==='note'){var ls=wrap(x.msg,F12,mergedW-24);lays.push({x:x,h:Math.max(rowH,ls.length*18+12),lines:ls});}
+     else lays.push({x:x,h:rowH});
+    });
+   }
+   var bodyH=0;lays.forEach(function(L){bodyH+=L.h;});
+   var footLines=wrap('口径：骑手明细来自风神「骑手时段明细（QSSDMX）」'+(T1.date||'')+'，仅统计 排班=是 的骑手，按「有效在线时长 / 时段完单」双阈值逐人判定；未出勤＝该时段完单为 0；距达标差单＝阈值单数−时段完单，距达标差时长＝阈值分钟−有效在线时长（不足 0 按 0 计）。站点达成率与计分以「日指标达成（TEAM_SUMMARY）」为准；点击热力图红框格可看单格明细。',F10,W-pad*2);
+   var H=y0+hh+bodyH+10+footLines.length*16+14;
+   var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+   var g=cvs.getContext('2d');g.scale(S,S);g.textBaseline='middle';g.textAlign='left';
+   g.fillStyle='#fff';g.fillRect(0,0,W,H);
+   g.fillStyle='#0f3c60';g.font=ft(700,16);g.fillText(title,pad,pad+12);
+   g.fillStyle='#64747f';g.font=F12;g.fillText(sub,pad,pad+34);
+   var x0=pad;
+   function bd(x,y,w,h){g.strokeStyle='#d5dde8';g.lineWidth=1;g.strokeRect(Math.round(x)+0.5,Math.round(y)+0.5,Math.round(w)-1,Math.round(h)-1);}
+   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+   g.fillStyle='#c9d9f2';g.fillRect(x0,y0,TW,hh);
+   var cx=x0;
+   SRH.forEach(function(t,i){g.fillStyle='#12263f';g.font=ft(700,12);g.textAlign=LEFT[i]?'left':'center';g.fillText(t,LEFT[i]?cx+10:cx+ws[i]/2,y0+hh/2+0.5);bd(cx,y0,ws[i],hh);cx+=ws[i];});
+   var KCOL=[['#fde8e6','#b3301f'],['#fdf0e0','#a35a00'],['#eaf2fb','#1b5e9e'],['#f1e8fb','#5b3a8e']];
+   if(!rows.length){
+    g.fillStyle='#64747f';g.font=ft(600,13);g.textAlign='center';g.fillText(srEmptyTxt(),x0+TW/2,by+rowH/2+0.5);
+    bd(x0,by,TW,rowH);by+=rowH;
+   }else{
+    lays.forEach(function(L){
+     var x=L.x;
+     if(L.lines){
+      var cxx=x0;
+      [0,1,2].forEach(function(c){
+       g.fillStyle=c===0?'#fbfdff':'#fff';g.fillRect(cxx,by,ws[c],L.h);
+       g.fillStyle=c===0?'#17242d':'#5b6b77';g.font=ft(c===0?700:600,12.5);g.textAlign=LEFT[c]?'left':'center';
+       g.fillText(cell(x,c),LEFT[c]?cxx+10:cxx+ws[c]/2,by+L.h/2+0.5);
+       bd(cxx,by,ws[c],L.h);cxx+=ws[c];
+      });
+      g.fillStyle='#fff';g.fillRect(cxx,by,mergedW,L.h);
+      g.fillStyle='#64747f';g.font=F12;g.textAlign='left';
+      L.lines.forEach(function(t,i){g.fillText(t,cxx+12,by+L.h/2-(L.lines.length-1)*9+i*18+0.5);});
+      bd(cxx,by,mergedW,L.h);
+      by+=L.h;return;
+     }
+     var cxx2=x0;
+     for(var c=0;c<9;c++){
+      var w=ws[c];
+      if(c===8){
+       var lbl=KLBL[x.j],kc=KCOL[x.j];g.font=ft(700,11.5);
+       var pw=Math.ceil(g.measureText(lbl).width)+20,px=cxx2+(w-pw)/2;
+       g.fillStyle=kc[0];rr(px,by+(rowH-20)/2,pw,20,10);g.fill();
+       g.fillStyle=kc[1];g.textAlign='center';g.fillText(lbl,cxx2+w/2,by+rowH/2+0.5);
+       bd(cxx2,by,w,rowH);cxx2+=w;continue;
+      }
+      var bg='#fff',tc='#33434c',wt=600,al=LEFT[c]?'left':'center',fs=12.5;
+      if(c===0){bg='#fbfdff';tc='#17242d';wt=700;}
+      if(c===2){tc='#64747f';fs=11.5;}
+      if(c===3){tc='#17242d';wt=700;}
+      if(c===6){if(x.dg>0){tc='#b3301f';wt=700;}else{tc='#9aa7ab';wt=400;}}
+      if(c===7){if(x.tg>0){tc='#b3301f';wt=700;}else{tc='#9aa7ab';wt=400;}}
+      g.fillStyle=bg;g.fillRect(cxx2,by,w,rowH);
+      g.fillStyle=tc;g.font=ft(wt,fs);g.textAlign=al;
+      g.fillText(cell(x,c),al==='left'?cxx2+10:cxx2+w/2,by+rowH/2+0.5);
+      bd(cxx2,by,w,rowH);cxx2+=w;
+     }
+     by+=rowH;
+    });
+   }
+   g.strokeStyle='#c6d2e0';g.lineWidth=1;g.strokeRect(x0+0.5,y0+0.5,TW-1,by-y0-1);
+   g.fillStyle='#7b8a94';g.font=F10;g.textAlign='left';
+   footLines.forEach(function(l,i){g.fillText(l,pad,by+18+i*16);});
+   return cvs;
+  }
+  window.__srTSV=function(){return srTSV();};
+  window.__srRows=function(){return srFiltered();};
+  window.__srDraw=srDraw;
+  window.__srRender=srRender;
+  srRender();
+  if(srSiteSel)srSiteSel.addEventListener('change',srRender);
+  if(srSlotSel)srSlotSel.addEventListener('change',srRender);
+  var srImgBtn=document.getElementById('srCopyImg'),srTblBtn=document.getElementById('srCopyTbl');
+  function srBtnSet(btn,t){var s=btn&&btn.querySelector('.cpt');if(s)s.textContent=t;}
+  function srSaveBlob(blob,nm){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+  if(srImgBtn)srImgBtn.addEventListener('click',function(){
+   var old='复制图片';
+   if(!srFiltered().length){srBtnSet(srImgBtn,'无数据');setTimeout(function(){srBtnSet(srImgBtn,old);},1500);return;}
+   var cvs=null;try{cvs=srDraw();}catch(e){if(window.console)console.error(e);}
+   if(!cvs){srBtnSet(srImgBtn,'生成失败');setTimeout(function(){srBtnSet(srImgBtn,old);},1600);return;}
+   var s=srScope(),nm='未达标骑手明细_'+(s.site?s.site+'_':'')+(s.slot?s.slot+'_':'')+(T1.date||'')+'.png';
+   cvs.toBlob(function(blob){
+    if(!blob){srBtnSet(srImgBtn,'生成失败');setTimeout(function(){srBtnSet(srImgBtn,old);},1600);return;}
+    if(navigator.clipboard&&window.ClipboardItem){
+     navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+      srBtnSet(srImgBtn,'已复制');srImgBtn.classList.add('done');
+      setTimeout(function(){srBtnSet(srImgBtn,old);srImgBtn.classList.remove('done');},1800);
+     },function(){srSaveBlob(blob,nm);srBtnSet(srImgBtn,'已下载');setTimeout(function(){srBtnSet(srImgBtn,old);},1800);});
+    }else{srSaveBlob(blob,nm);srBtnSet(srImgBtn,'已下载');setTimeout(function(){srBtnSet(srImgBtn,old);},1800);}
+   },'image/png');
+  });
+  if(srTblBtn)srTblBtn.addEventListener('click',function(){
+   var old='复制表格';
+   function done(ok){srBtnSet(srTblBtn,ok?'已复制':'复制失败');if(ok)srTblBtn.classList.add('done');setTimeout(function(){srBtnSet(srTblBtn,old);srTblBtn.classList.remove('done');},1600);}
+   function fb(){try{var ta=document.createElement('textarea');ta.value=srTSV();ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+   if(!srFiltered().length){done(false);return;}
+   var txt=srTSV();
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fb);}else fb();
+  });
  })();
 })();
 </script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
