@@ -227,7 +227,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div id="starAchCards" class="scoreGrid">—</div>
   <div class="hint" id="starAchHint">星级取自 KPI 月度评分（T-1）星级列，随 KPI 达成数据每日同步刷新；星级分布可复制为图片。</div></div>
   <div class="card" id="metricTblCard"><h3>站点指标汇总 <span class="tag" id="metricTblTag">—</span><button class="copyimg" id="copyMetricImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3><div class="scroll"><table id="tMetric"></table></div>
-  <div class="hint">与《站点指标汇总》Excel 同口径同配色：比率列为日指标累计口径（仅供参考），得分列为评分表率值得分（按天类型得分均值×权重；满分：妥投 20 / T8 30 / 超时 15 / 不满意率 20，四项合计 85）。</div></div>
+  <div class="hint" id="metricHint">与《站点指标汇总》Excel 同口径同配色：比率列为日指标累计口径（仅供参考），得分列为评分表率值得分（按天类型得分均值×权重；满分：妥投 20 / T8 30 / 超时 15 / 不满意率 20，四项合计 85）。</div></div>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #d5e4f3">
   <span id="starCmpText" style="flex:1 1 auto;min-width:200px;font-size:13px;font-weight:600;color:#0f3c60;line-height:1.7;user-select:text">—</span>
   <button class="copyimg" id="copyStarTxt" type="button"><span class="cpt">复制文字</span></button></div>
@@ -477,9 +477,19 @@ const arr=K.st.slice().sort((a,b)=>b.score-a.score);
  h+='</tbody>';
  document.getElementById('tMetric').innerHTML=h;
  let tag='';
- if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10); tag=mm+'月'+dd+'日';}
- if(M.days) tag+=(tag?' · ':'')+M.days+'天';
+ if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10);
+  if(M.days&&M.days<dd){ // Excel 快照尚未刷新到 KPI 日期：按实际覆盖期显示，避免「12月17日 · 16天」错标
+   tag='12月1-'+M.days+'日 · '+M.days+'天';
+   tag+=' · 快照截至 '+mm+'月'+M.days+'日（滞后 '+(dd-M.days)+' 天）';
+  } else {
+   tag=mm+'月'+dd+'日'+(M.days?' · '+M.days+'天':'');
+  }
+ }
  document.getElementById('metricTblTag').textContent=tag||'—';
+ if(M.date&&M.days){const _m=parseInt(M.date.slice(5,7),10), _d=parseInt(M.date.slice(8,10),10);
+  if(M.days<_d){const _h=document.getElementById('metricHint');
+   if(_h) _h.insertAdjacentHTML('afterbegin','<b style="color:#b26a00">本表为《站点指标汇总》Excel 快照，数据截至 '+_m+'月'+M.days+'日；星级列为该快照日期的星级。'+_m+'月'+_d+'日 最新星级见上方「星级达成」（星级差异系快照日期不同）。</b> ');}
+ }
 })();
 /* ── 站点指标汇总：复制图片（canvas 还原 Excel 表格样式：蓝表头 + 条件配色） ── */
 function metricTblCv(){
@@ -502,7 +512,7 @@ function metricTblCv(){
  ctx.textBaseline='middle';
  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
  let tt='站点指标汇总';
- if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10); tt=mm+'月'+dd+'日 站点指标汇总'; if(M.days) tt+='（12月1-'+dd+'日 · 共'+M.days+'天）';}
+ if(M.date){const mm=parseInt(M.date.slice(5,7),10), dd=parseInt(M.date.slice(8,10),10); const ed=(M.days&&M.days<dd)?M.days:dd; tt=mm+'月'+ed+'日 站点指标汇总'; if(M.days) tt+='（12月1-'+ed+'日 · 共'+M.days+'天）'; if(M.days&&M.days<dd) tt+=' · 快照滞后'+(dd-M.days)+'天';}
  ctx.fillStyle='#103e63'; ctx.font='700 15px '+F; ctx.textAlign='left';
  ctx.fillText(tt, pad, topPad+12);
  let y=topPad+titleH;
