@@ -1011,7 +1011,14 @@ const RVM={"asof":"","from":"","to":"","cells":{}};
    }
    var bodyH=0;lays.forEach(function(L){bodyH+=L.h;});
    var footLines=wrap('口径：整月累计（'+srPer()+'）所有站点时段达成率 <95%（未达成）的站点×时段格内、排班=是 的未达标骑手；一行＝一名骑手在某天某站某时段的未达标记录（同一骑手多天/多时段未达标按多行计，人次）；按「有效在线时长 / 时段完单」双阈值逐人判定：未出勤＝该时段完单为 0；距达标差单＝阈值单数−时段完单，距达标差时长＝阈值分钟−有效在线时长（不足 0 按 0 计）。站点达成率与计分以「日指标达成（TEAM_SUMMARY）」为准；骑手明细来自风神「骑手时段明细（QSSDMX）」。',F10,W-pad*2);
-   var H=y0+hh+bodyH+10+footLines.length*16+14;
+   // 整月未筛选时行数可达上千行：2 倍图画布高度上限 32760（Chrome 画布边长上限 32767），超出则截断并注明
+   var MAXH=16380,shown=lays.length,trunc=false,TRUNCH=36;
+   if(y0+hh+bodyH+10+footLines.length*16+14>MAXH){
+    var lim=MAXH-(y0+hh+10+footLines.length*16+14+TRUNCH),acc=0,keep=0;
+    lays.forEach(function(L){if(acc+L.h<=lim){acc+=L.h;keep++;}});
+    shown=keep;lays=lays.slice(0,keep);bodyH=acc;trunc=true;
+   }
+   var H=y0+hh+bodyH+10+footLines.length*16+14+(trunc?TRUNCH:0);
    var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
    var g=cvs.getContext('2d');g.scale(S,S);g.textBaseline='middle';g.textAlign='left';
    g.fillStyle='#fff';g.fillRect(0,0,W,H);
@@ -1070,8 +1077,15 @@ const RVM={"asof":"","from":"","to":"","cells":{}};
     });
    }
    g.strokeStyle='#c6d2e0';g.lineWidth=1;g.strokeRect(x0+0.5,y0+0.5,TW-1,by-y0-1);
+   var fyo=0;
+   if(trunc){
+    var tls=wrap('注：共 '+rows.length+' 行，图片仅展示前 '+shown+' 行（画布高度上限）；可用上方日期 / 站点 / 时段筛选后再生成图片，或点「复制表格」获取全部 '+rows.length+' 行。',ft(700,12),W-pad*2);
+    g.fillStyle='#b3301f';g.font=ft(700,12);g.textAlign='left';
+    tls.forEach(function(t,i){g.fillText(t,pad,by+18+i*16);});
+    fyo=TRUNCH;
+   }
    g.fillStyle='#7b8a94';g.font=F10;g.textAlign='left';
-   footLines.forEach(function(l,i){g.fillText(l,pad,by+18+i*16);});
+   footLines.forEach(function(l,i){g.fillText(l,pad,by+18+fyo+i*16);});
    return cvs;
   }
   window.__srTSV=function(){return srTSV();};
