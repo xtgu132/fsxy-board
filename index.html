@@ -218,7 +218,7 @@ body.mobile iframe{width:430px;max-width:100%;margin:0 auto;box-shadow:0 8px 30p
  <button type="button" class="btab" data-v="rf"><span class="ic">↻</span>刷新</button>
 </nav>
 <script>
-var META={"date": "2026-12-18", "period": "2026-12-01 ~ 2027-01-01", "remain": "13/31", "asof": "2026-12-19 09:32", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261219094336"};
+var META={"date": "2026-12-18", "period": "2026-12-01 ~ 2027-01-01", "remain": "13/31", "asof": "2026-12-19 09:32", "fetch": "2026-11-28T09:24:53.020Z", "ver": "20261219095156"};
 var BOARDS=[{"key": "today", "name": "今日 T8 实时", "url": "./today/", "dot": "#57e0a0", "cat": "rt", "badge": "94.01%", "desc": "今日实时 T8 准时率与站点明细（每 30 分钟更新）", "icon": "⏱️", "soft": "#e8f9f0", "tone": "#189a63"}, {"key": "daily", "name": "日指标达成", "url": "./daily/", "dot": "#8fd3ff", "cat": "t1", "badge": "9/12过门槛", "desc": "12 月每日规模达成与规模化门槛（12/01 起至 2026-12-18）", "icon": "🎯", "soft": "#e8f4ff", "tone": "#1d6fb8"}, {"key": "kpi", "name": "KPI 达成", "url": "./kpi/", "dot": "#ffd08a", "cat": "t1", "badge": "96.6分", "desc": "12 月 KPI 考核得分（MTD，含时段考核12分）与激励", "icon": "🏅", "soft": "#fff4e0", "tone": "#c68212"}, {"key": "eval", "name": "合作商评价", "url": "./eval/", "dot": "#c9a9ff", "cat": "t1", "badge": "A 75.21", "desc": "子商季度评级与站点组月度评分", "icon": "⭐", "soft": "#f3ecff", "tone": "#7a4fd0"}, {"key": "sd", "name": "时段考核12分", "url": "./sd/", "dot": "#ffb27a", "cat": "t1", "badge": "10.31分", "desc": "2026 年 12 月时段有效出勤 12 分（MTD，数据截至 2026-12-18）", "icon": "📆", "soft": "#ffeede", "tone": "#c56a1e"}, {"key": "rt", "name": "实时各时段达成明细", "url": "./rt/", "dot": "#7fe0c8", "cat": "rt", "badge": "早餐2 0.0%", "desc": "今日实时各时段达成明细（12月KPI 时段有效出勤口径：有效出勤 ÷ 时段应排，每 15 分钟更新，数据截至 09:39）", "icon": "📊", "soft": "#e6f7f1", "tone": "#c0392b"}, {"key": "kg", "name": "实时开工", "url": "./kg/", "dot": "#ffd166", "cat": "rt", "badge": "早餐2 96.8%", "desc": "当前时段实时开工（时段应排/排班/在线/背单/申请/负载/开工率，每 15 分钟更新，数据截至 09:39）", "icon": "🚴", "soft": "#fff6e0", "tone": "#189a63"}, {"key": "pb", "name": "排班达成", "url": "./pb/", "dot": "#9ec5ff", "cat": "rt", "badge": "全天99.1%", "desc": "当日与 T-1 排班达成（全天按去重人数判定 105% / ≤40 可+1人，含各时段人次达成，可选日期，每 15 分钟更新，数据截至 2026-12-19 09:38）", "icon": "🗓️", "soft": "#eaf1ff", "tone": "#1d4e89"}];
 var HOME=[{"label": "今日 T8 准时率", "value": "94.01", "unit": "%", "pct": 94.01, "color": "#c0392b", "bg": "linear-gradient(90deg,#f3b3ac,#d9534f)", "note": "达标线 96% · 未达标", "board": "today"}, {"label": "KPI 达成", "value": "96.6", "unit": "分", "pct": 96.58, "color": "#c68212", "bg": "linear-gradient(90deg,#ffe0a6,#ffbe55)", "note": "站均得分 · MTD", "board": "kpi"}, {"label": "日指标过门槛", "value": "9", "unit": "/ 12 站", "pct": 75.0, "color": "#1d6fb8", "bg": "linear-gradient(90deg,#b7e3ff,#4aa8e8)", "note": "3 站未过门槛", "board": "daily"}, {"label": "排班达成", "value": "99.1", "unit": "%", "pct": 99.11, "color": "#1d4e89", "bg": "linear-gradient(90deg,#c5dbff,#5b8ff0)", "note": "全天 · 全城", "board": "pb"}];
 var tabs=document.getElementById('tabs'),frame=document.getElementById('frame'),loading=document.getElementById('loading'),loadTxt=document.getElementById('loadTxt'),openlink=document.getElementById('openlink');
@@ -368,8 +368,8 @@ var rfbtn=document.getElementById('rfbtn'),rfmsg=document.getElementById('rfmsg'
 function rfSay(t,cls){rfmsg.textContent=t;rfmsg.className='rfmsg'+(cls?' '+cls:'');rfmsg.style.display='block';}
 function rfSet(txt,dis,busy){var h='<span class="ic">\u21bb</span><span class="tx"> '+txt+'</span>';rfbtn.innerHTML=h;rfbtn.disabled=!!dis;rfbtn.classList.toggle('busy',!!busy);var s=document.getElementById('srf');if(s){s.innerHTML=h;s.disabled=!!dis;s.classList.toggle('busy',!!busy);}}
 function rfBase(u){return String(u||'').replace(/\/+$/,'');}
-function rfReq(cfg,path,opt){
- var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+function rfReq(cfg,path,opt,toMs){
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
  return fetch(rfBase(cfg.base)+path,opt).then(function(r){
@@ -377,6 +377,34 @@ function rfReq(cfg,path,opt){
   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
  },function(e){clearTimeout(to);throw e;});
 }
+// 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+function rfCands(cfg){
+ var out=[];
+ function add(u){u=rfBase(u);if(u&&out.indexOf(u)<0)out.push(u);}
+ try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+ if(cfg.local)add(cfg.local);
+ if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+ add(cfg.base);
+ return out;
+}
+function rfPick(cfg){
+ var list=rfCands(cfg);
+ return new Promise(function(res,rej){
+  if(!list.length){rej(new Error('no base'));return;}
+  var left=list.length,done=false;
+  list.forEach(function(u){
+   var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},3500);
+   fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+    clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+   }).then(function(x){
+    if(done)return;
+    if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+    if(--left<=0){done=true;rej(new Error('no live base'));}
+   },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+  });
+ });
+}
+try{window.__rfCands=rfCands;window.__rfPick=rfPick;}catch(e){}
 function rfPoll(cfg,id){
  var t0=Date.now();
  function tick(){
@@ -409,22 +437,25 @@ rfbtn.addEventListener('click',function(){
  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
   if(!r.ok)throw new Error('endpoint '+r.status);
   return r.json();
- }).then(function(cfg){
-  if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
-  return rfReq(cfg,'/api/refresh',{method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({board:b.key})}).then(function(res){
-   if(res.s===409&&res.j&&res.j.job){
-    var jb=res.j.job.board;
-    if(jb&&jb!==b.key){
-     var nm='';BOARDS.forEach(function(x){if(x.key===jb)nm=x.name;});
-     rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('「'+(nm||jb)+'」正在刷新，请稍后重试','err');return;
+ }).then(function(cfg0){
+  if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+  return rfPick(cfg0).then(function(u){
+   var cfg={base:u,key:cfg0.key};
+   return rfReq(cfg,'/api/refresh',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({board:b.key})}).then(function(res){
+    if(res.s===409&&res.j&&res.j.job){
+     var jb=res.j.job.board;
+     if(jb&&jb!==b.key){
+      var nm='';BOARDS.forEach(function(x){if(x.key===jb)nm=x.name;});
+      rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('「'+(nm||jb)+'」正在刷新，请稍后重试','err');return;
+     }
+     rfSay('已有刷新任务，等待完成…');rfPoll(cfg,res.j.job.id);return;
     }
-    rfSay('已有刷新任务，等待完成…');rfPoll(cfg,res.j.job.id);return;
-   }
-   if(res.s===429){rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试','err');return;}
-   if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
-   rfPoll(cfg,res.j.id);
+    if(res.s===429){rfBusy=false;rfSet('刷新当前板块',false,false);rfSay('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试','err');return;}
+    if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+    rfPoll(cfg,res.j.id);
+   });
   });
  }).catch(function(){
   rfBusy=false;rfSet('刷新当前板块',false,false);

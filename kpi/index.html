@@ -581,8 +581,8 @@ function metricTblCv(){
  function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
  function fail(t){reset();say(t,'err');}
  function base(u){return String(u||'').replace(/\/+$/,'');}
- function req(cfg,path,opt){
-  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},12000);
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
   opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
   opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
   return fetch(base(cfg.base)+path,opt).then(function(r){
@@ -590,6 +590,34 @@ function metricTblCv(){
    return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
   },function(e){clearTimeout(to);throw e;});
  }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},3500);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
  function poll(cfg,id){
   var t0=Date.now();
   function tick(){
@@ -621,21 +649,24 @@ function metricTblCv(){
   fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
    if(!r.ok)throw new Error('endpoint '+r.status);
    return r.json();
-  }).then(function(cfg){
-   if(!cfg||!cfg.base||!cfg.key)throw new Error('endpoint incomplete');
-   return req(cfg,'/api/refresh',{method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({board:BOARD})}).then(function(res){
-     if(res.s===409&&res.j&&res.j.job){
-      var jb=res.j.job.board;
-      if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
-      say('已有刷新任务，等待完成…');
-      poll(cfg,res.j.job.id);return;
-     }
-     if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
-     if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
-     poll(cfg,res.j.id);
-    });
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
   }).catch(function(){
    fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
   });
