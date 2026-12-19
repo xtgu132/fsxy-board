@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>送达电联率 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+#srTbl th.srL{text-align:left}
+#srWrap{max-height:620px;overflow:auto}
+#srTbl thead th{position:sticky;top:0;z-index:2}
+#srTbl td.srDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#17242d;font-weight:700;white-space:nowrap}
+#srTbl td.srTop .srPC{font-weight:600;color:#64747f;font-size:11.5px;margin-left:5px}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+a.copyimg{text-decoration:none}
+#dlRank{display:flex;flex-direction:column;gap:1px}
+.dlRk{display:grid;grid-template-columns:26px 46px 1fr 68px 58px 150px;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}
+.dlRk .no{width:20px;height:20px;border-radius:50%;background:#eef3f8;color:#5b6b77;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.dlRk .no.top{background:#e4effb;color:#0d4a80}
+.dlRk .nm{font-weight:700;color:#17242d;white-space:nowrap}
+.dlRk .bar{position:relative;height:16px;border-radius:5px;background:#f3f6fa;overflow:hidden}
+.dlRk .bar i{display:block;height:100%;border-radius:5px}
+.dlRk .bar b{position:absolute;top:0;bottom:0;width:2px;background:#cf3b2f;opacity:.8}
+.dlRk .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.dlRk .val.ok{color:#1f8a55}.dlRk .val.bad{color:#cf3b2f}
+.dlRk .tg{text-align:center;font-size:11px;font-weight:700;border-radius:999px;padding:2px 0;line-height:1.5}
+.dlRk .tg.ok{background:#e9f7ef;color:#1c7a4a}.dlRk .tg.bad{background:#fdecea;color:#b3301f}
+.dlRk .sub{font-size:11px;color:#8a99a6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dlRkAxis{display:grid;grid-template-columns:26px 46px 1fr 68px 58px 150px;gap:8px;font-size:10.5px;color:#9aa7ab;margin-bottom:2px}
+.dlRkAxis .ax{position:relative;height:14px}
+.dlRkAxis .ax span{position:absolute;transform:translateX(-50%)}
+.dlRkAxis .ax span:first-child{transform:none}
+.dlRkAxis .ax span:last-child{transform:translateX(-100%)}
+.dlTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.65}
+.dlTg.g{background:#e9f7ef;color:#1c7a4a}.dlTg.r{background:#fdecea;color:#b3301f}.dlTg.m{background:#f1f4f6;color:#7c8b98}
+#dlTailTbl th.stk,#dlTailTbl td.stk{position:sticky;left:0;z-index:2;background:#fff;width:46px;min-width:46px;max-width:46px;padding-left:4px;padding-right:4px;box-shadow:1px 0 0 #eef3f7}
+#dlTailTbl thead th.stk{background:#f2f6fa;z-index:3}
+#dlTailTbl tbody tr:hover td.stk{background:#f8fbfe}
+.dlRkN{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#eef3f8;color:#5b6b77;font-size:10.5px;font-weight:800;align-items:center;justify-content:center}
+#dlTailTbl td.dlRate,#dlTail2Tbl td.dlRate{font-weight:700}
+#dlTailTbl td.dlOk,#dlTail2Tbl td.dlOk{color:#1f8a55;font-weight:700}
+#dlTailTbl td.dlBad,#dlTail2Tbl td.dlBad{color:#cf3b2f;font-weight:700}
+#dlTailTbl td.dlMut,#dlTail2Tbl td.dlMut{color:#9aa7ab}
+#dlTailTbl th.dlG,#dlTailTbl td.dlG,#dlTail2Tbl th.dlG,#dlTail2Tbl td.dlG{border-left:2px solid #e2ebf3}
+#dlTailTbl td.ag,#dlTail2Tbl td.ag{max-width:168px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.dlRk,.dlRkAxis{grid-template-columns:22px 40px 1fr 58px 46px}.dlRk .sub,.dlRkAxis .sub{display:none}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>送达电联率</h2><div class="msub">数据截至 2026-12-18（T-1） ｜ 周期 12/01–12/18（已运营 18 天） ｜ 口径：送达电联率＝剔除后有效电联单量 ÷ 剔除后接单量，目标 ≥ 85% ｜ 数据拉取 2026-12-19 14:28 ｜ 每日跟随 KPI 节奏自动更新（08:30 / 12:30）</div></div>
+  <div><span class="chip"><span class="pulse"></span>电联数据 · 每日更新</span></div>
+</div>
+<div class="kpis" id="dlCards"></div>
+<div class="wrap">
+  <div class="card"><h3>每日送达电联率 &amp; 接单量 <span class="tag">12/01–12/18</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="legend" id="dlChartLg"></div>
+  <div id="dlChart"></div>
+  <div class="hint">柱＝当日剔除后接单量（左轴）；线＝当日送达电联率（右轴，Σ有效电联 ÷ Σ接单）；红色虚线＝85% 达标线。鼠标悬停柱子 / 数据点可看当日接单量、有效电联单量及较前日变化。</div></div>
+  <div class="card"><h3>站点 MTD 送达电联率排行 <span class="tag">12/01–12/18 累计</span></h3>
+  <div id="dlRank"></div>
+  <div class="hint" id="dlRankHint"></div></div>
+  <div class="card"><h3>站点 × 日期 送达电联率热力 <span class="tag">% · 截至 2026-12-18</span><span class="swipe">左右滑动查看</span></h3>
+  <div class="legend" id="dlHeatLg"></div>
+  <div class="scroll" id="dlHeat"></div>
+  <div class="hint">首列为 MTD 累计送达电联率（同上方站点排行），其后为各日送达电联率（当日有效电联 ÷ 当日接单）。深绿 ≥88%，浅绿 85–88%（达标），橙 80–85%（未达标），红 ＜80%。</div></div>
+  <div class="card"><h3>尾部骑手 · MTD 最低 <span class="tag">数据截止 T-2（12/17）· 67 人</span><span class="swipe">左右滑动查看</span>
+   <span class="t1ctrl"><select id="dlTailSt" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select>
+   <a class="copyimg" href="tail_riders.xlsx" download="尾部骑手_2026-12-18.xlsx"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path></svg><span class="cpt">下载 Excel</span></a>
+   <a class="copyimg" href="tail_riders.csv" download="尾部骑手_2026-12-18.csv"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path></svg><span class="cpt">下载 CSV</span></a></span></h3>
+  <div class="tailSum" id="dlTailSum"></div>
+  <div class="scroll"><table id="dlTailTbl"></table></div>
+  <div class="hint">绿色＝达标（≥85%）／改善，红色＝未达标／恶化；「近3天较前期(pp)」绿色＝近3天电联率高于之前累计，红色＝低于之前累计；「近3天趋势」按近3天每日电联率斜率判定。点击右上角按钮可下载完整表格（Excel / CSV）。</div></div>
+  <div class="card"><h3>尾部骑手 · T-2 当日 <span class="tag">12/17 单日最低 · 83 人</span><span class="swipe">左右滑动查看</span>
+   <span class="t1ctrl"><select id="dlTail2St" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select>
+   <a class="copyimg" href="tail_riders_t2.xlsx" download="尾部骑手-T-2当日_2026-12-18.xlsx"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path></svg><span class="cpt">下载 Excel</span></a>
+   <a class="copyimg" href="tail_riders_t2.csv" download="尾部骑手-T-2当日_2026-12-18.csv"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path></svg><span class="cpt">下载 CSV</span></a></span></h3>
+  <div class="tailSum" id="dlTail2Sum"></div>
+  <div class="scroll"><table id="dlTail2Tbl"></table></div>
+  <div class="hint">「T-2当日达标」＝ T-2 当日送达电联率 ≥ 85%；尾部骑手T-2当日名单仅含 T-2 当日 &lt; 90% 的骑手，按 T-2 单日电联率从低到高取站点后 10 名；MTD / 近3天列同上一张表。点击右上角按钮可下载完整表格（Excel / CSV）。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>数据来源</b>：风神「站点考核临时数据看板（送达电联&amp;IM及时回复率）」导出；累计增量合并（同一日期以最新导出文件为准），剔除大润发·淘鲜达店配系列站点，仅统计最新月份（12/01–12/18）。<br>
+  <b>送达电联率</b>：＝ 剔除后有效电联单量 ÷ 剔除后接单量（剔除口径由风神导出直接提供）；站点 MTD、整体 MTD 均以 ≥ 85% 判定达标。<br>
+  <b>整体 / 每日</b>：整体 MTD＝Σ有效电联 ÷ Σ接单（加权，不是站点简单平均）；每日送达电联率同口径，「较前日」＝当日率 − 前一日率（pp＝百分点）。<br>
+  <b>尾部骑手 · MTD 最低</b>：数据截止 T-2（12/17，T-1 / 当日数据尚未完全准确，故不纳入尾部名单）。参评口径＝截止 T-2 累计接单量 ≥ 50 且 12/15–12/17 每日均有有效电联单量；分站点按 MTD 电联率从低到高取后 10 名，且 T-2 当日达成 ≥ 90% 的视为已改善、不列入（不补位）。<br>
+  <b>尾部骑手 · T-2 当日</b>：同一参评口径下，先筛 T-2 当日送达电联率 ＜ 90%，再分站点按 T-2 单日电联率从低到高取后 10 名。<br>
+  <b>近 3 天</b>：12/15–12/17 三天。近3天接单量 / 有效电联单量 / 电联率＝三天合计；「近3天较前期(pp)」＝近3天电联率 −（(累计有效电联 − 近3天有效电联) ÷ (累计接单 − 近3天接单)）；「近3天趋势」＝对近3天每日电联率做线性斜率，＞+0.2pp/天「↑改善」、＜−0.2pp/天「↓恶化」、其余「→持平」；「近3天出勤」＝三天每日接单量均 ≥ 10 单。<br>
+  <b>表格下载</b>：尾部骑手两张表均可直接下载 Excel（.xlsx，带条件格式配色）或 CSV（UTF-8 BOM，可直接用 Excel 打开）；文件名带数据日期，随数据每日更新，内容与页面表格一致。<br>
+  <b>更新节奏</b>：与 KPI 达成数据同一拉取节奏——每日 08:30、12:30 自动拉取（未取到则每 10 分钟重试直至 12:30）；页面右下角「刷新数据」可手动触发即时拉取。
+  </div></details>
+</div>
+<script>const DL={"meta":{"asof":"2026-12-18","fetched":"2026-12-19 14:28","month":"2026-12","mon":12,"days":18,"dates":["2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"range":"12/01–12/18","target":0.85,"min_orders":50,"ex90":0.9,"th":0.002,"cut":"2026-12-17","t2":"2026-12-17","win":["2026-12-15","2026-12-16","2026-12-17"],"nfiles":165,"files":[1784097913568,1784098056834,1784098403773,1784183745923,1784258870629,1784339669243,1784426784590,1784535332166,1784536711509,1784602889930,1784688960057,1784777649463,1784859876617,1785034233904,1785034484221,1785128718927,1785212122780,1785295664750,1785403545193,1785468061926,1785592054697,1785645135224,1785730688658,1785817571923,1785899569447,1785986000804,1786070743660,1786156658632,1786243487607,1786331674010,1786415693586,1786501167903,1786599368912,1786688917570,1786767837090,1786848154633,1786955884309,1787047974358,1787048539179,1787115928769,1787204249366,1787291861962,1787361970281,1787362538256,1787362728370,1787452420457,1787546356752,1787629584811,1787713195390,1787800444211,1787896976009,1787970939082,1788055891166,1788143333073,1788243408960,1788324270829,1788406990977,1788511649140,1788567506112,1788660120687,1788741330139,1788826904897,1788918419426,1789009354683,1789090549308,1789183991549,1789270595176,1789352826334,1789443772988,1789542723055,1789608269643,1789805926143,1789893045184,1789962099228,1790048931250,1790137681420,1790220879648,1790315491124,1790474095490,1790560403721,1790819829172,1791168593241,1791254029615,1791341124263,1791425980888,1791511363682,1791686294314,1791777317548,1791860032221,1791944830159,1792032413744,1792112671656,1792203304672,1792285471629,1792465275121,1792555836075,1792632040406,1792744492746,1792744982478,1792807966923,1792893960304,1792981124630,1793074493649,1793153994401,1793251460855,1793331646707,1793415722399,1793506700430,1793602560009,1793676182475,1793776958325,1793942002529,1793944512404,1794015777333,1794105304931,1794199285243,1794287351962,1794457317428,1794463116390,1794634514969,1794794573750,1794798522624,1794890054843,1794968228012,1795009118637,1795057719161,1795099058742,1795143330226,1795154885511,1795227260158,1795255790120,1795312407334,1795345919518,1795394545092,1795436797508,1795513326430,1795526828520,1795566932407,1795580661922,1795667291792,1795744614108,1795830017563,1795919769256,1796002461952,1796097011600,1796359200936,1796443161174,1796523231768,1796612736657,1796638875353,1796699941305,1796776472458,1796788904728,1796791540416,1796866633453,1796878578576,1796955984438,1797042236825,1797129073628,1797211817638,1797305108522,1797391789890,1797471852867,1797572402975,1797660906070],"source":"风神-站点考核临时数据看板（送达电联&IM及时回复率）"},"city":{"jd":240153,"yx":210729,"n":12,"okN":11,"rate":0.877478,"ok":true},"stations":[{"n":"龙江","rank":1,"jd":19038,"yx":17438,"rate":0.915958,"ok":true},{"n":"九江","rank":2,"jd":10592,"yx":9595,"rate":0.905872,"ok":true},{"n":"杏坛","rank":3,"jd":33669,"yx":30369,"rate":0.901987,"ok":true},{"n":"和顺","rank":4,"jd":9907,"yx":8929,"rate":0.901282,"ok":true},{"n":"嘉州","rank":5,"jd":21023,"yx":18938,"rate":0.900823,"ok":true},{"n":"勒流","rank":6,"jd":12887,"yx":11536,"rate":0.895166,"ok":true},{"n":"祥瑞","rank":7,"jd":6536,"yx":5800,"rate":0.887393,"ok":true},{"n":"新城","rank":8,"jd":27213,"yx":24123,"rate":0.886451,"ok":true},{"n":"官窑","rank":9,"jd":9219,"yx":8115,"rate":0.880247,"ok":true},{"n":"罗村","rank":10,"jd":13674,"yx":11676,"rate":0.853883,"ok":true},{"n":"洲村","rank":11,"jd":9732,"yx":8305,"rate":0.85337,"ok":true},{"n":"黄岐","rank":12,"jd":66663,"yx":55905,"rate":0.838621,"ok":false}],"daily":[{"d":"12/01","date":"2026-12-01","jd":11850,"yx":10453,"rate":0.88211,"delta":null},{"d":"12/02","date":"2026-12-02","jd":12005,"yx":10568,"rate":0.8803,"delta":-0.18},{"d":"12/03","date":"2026-12-03","jd":11694,"yx":10318,"rate":0.882333,"delta":0.2},{"d":"12/04","date":"2026-12-04","jd":13097,"yx":11528,"rate":0.880202,"delta":-0.21},{"d":"12/05","date":"2026-12-05","jd":13988,"yx":12263,"rate":0.87668,"delta":-0.35},{"d":"12/06","date":"2026-12-06","jd":14183,"yx":12437,"rate":0.876895,"delta":0.02},{"d":"12/07","date":"2026-12-07","jd":11491,"yx":10058,"rate":0.875294,"delta":-0.16},{"d":"12/08","date":"2026-12-08","jd":12450,"yx":10866,"rate":0.872771,"delta":-0.25},{"d":"12/09","date":"2026-12-09","jd":12938,"yx":11385,"rate":0.879966,"delta":0.72},{"d":"12/10","date":"2026-12-10","jd":13378,"yx":11812,"rate":0.882942,"delta":0.3},{"d":"12/11","date":"2026-12-11","jd":15448,"yx":13571,"rate":0.878496,"delta":-0.44},{"d":"12/12","date":"2026-12-12","jd":15075,"yx":13174,"rate":0.873897,"delta":-0.46},{"d":"12/13","date":"2026-12-13","jd":14952,"yx":13088,"rate":0.875334,"delta":0.14},{"d":"12/14","date":"2026-12-14","jd":11965,"yx":10513,"rate":0.878646,"delta":0.33},{"d":"12/15","date":"2026-12-15","jd":12323,"yx":10867,"rate":0.881847,"delta":0.32},{"d":"12/16","date":"2026-12-16","jd":14895,"yx":13174,"rate":0.884458,"delta":0.26},{"d":"12/17","date":"2026-12-17","jd":13386,"yx":11979,"rate":0.89489,"delta":1.04},{"d":"12/18","date":"2026-12-18","jd":15035,"yx":12675,"rate":0.843033,"delta":-5.19}],"matrix":{"days":["12/01","12/02","12/03","12/04","12/05","12/06","12/07","12/08","12/09","12/10","12/11","12/12","12/13","12/14","12/15","12/16","12/17","12/18"],"rows":[{"n":"龙江","mtd":0.915958,"v":[0.920442,0.90099,0.929425,0.918033,0.926667,0.935849,0.927195,0.925769,0.896654,0.922587,0.918745,0.899769,0.932444,0.926566,0.922311,0.913751,0.926457,0.858075]},{"n":"九江","mtd":0.905872,"v":[0.903592,0.919021,0.931174,0.9024,0.890145,0.904088,0.903955,0.919614,0.909396,0.922636,0.908696,0.893846,0.909244,0.922917,0.922929,0.909556,0.900181,0.845313]},{"n":"杏坛","mtd":0.901987,"v":[0.915155,0.905188,0.895796,0.903647,0.901632,0.899502,0.905204,0.910683,0.89805,0.914695,0.894878,0.905248,0.889136,0.899244,0.904294,0.896605,0.920663,0.885221]},{"n":"和顺","mtd":0.901282,"v":[0.917184,0.923868,0.898678,0.900885,0.881119,0.875465,0.902913,0.869718,0.881081,0.904762,0.910543,0.900344,0.936426,0.918864,0.910603,0.907285,0.924354,0.868463]},{"n":"嘉州","mtd":0.900823,"v":[0.902135,0.900274,0.90746,0.902581,0.904423,0.907563,0.873494,0.883833,0.908837,0.90985,0.902928,0.894653,0.896525,0.890725,0.906134,0.915165,0.913082,0.88974]},{"n":"勒流","mtd":0.895166,"v":[0.888235,0.885587,0.908243,0.885201,0.894217,0.892907,0.868778,0.872671,0.865152,0.88,0.87822,0.914573,0.899015,0.898462,0.912857,0.916456,0.949202,0.898283]},{"n":"祥瑞","mtd":0.887393,"v":[0.920863,0.92429,0.904459,0.885057,0.883838,0.894057,0.894366,0.913793,0.858726,0.868526,0.876652,0.875862,0.883978,0.875758,0.86039,0.902367,0.928367,0.854118]},{"n":"新城","mtd":0.886451,"v":[0.896652,0.896526,0.881241,0.884696,0.883737,0.887162,0.890649,0.886618,0.907083,0.898976,0.892665,0.879653,0.890714,0.885694,0.889825,0.889751,0.881643,0.841718]},{"n":"官窑","mtd":0.880247,"v":[0.862745,0.875278,0.834515,0.895966,0.863366,0.886538,0.908642,0.895062,0.883227,0.885099,0.891269,0.882456,0.901163,0.889381,0.881818,0.871756,0.888676,0.855337]},{"n":"罗村","mtd":0.853883,"v":[0.84193,0.846386,0.864407,0.844532,0.872861,0.847458,0.842835,0.854257,0.865385,0.83634,0.872,0.855339,0.834437,0.848665,0.874074,0.890378,0.873698,0.807425]},{"n":"洲村","mtd":0.85337,"v":[0.847917,0.84803,0.837113,0.852941,0.8083,0.846847,0.857442,0.838362,0.875984,0.87473,0.844884,0.848586,0.810193,0.876426,0.900685,0.862745,0.895765,0.830609]},{"n":"黄岐","mtd":0.838621,"v":[0.842627,0.843675,0.853749,0.848786,0.842616,0.836663,0.833387,0.822755,0.849202,0.839374,0.840159,0.833608,0.837652,0.838087,0.832807,0.84781,0.861178,0.795326]}]},"tail":{"t2":"2026-12-17","win":["2026-12-15","2026-12-16","2026-12-17"],"rows":[{"rk":1,"st":"龙江","rid":1093302910,"name":"叶文亮","agency":"海南新盈科技有限公司","jd":214,"yx":181,"rate":0.845794,"attend":"是","jd3":60,"yx3":52,"rate3":0.866667,"d3":2.9,"trend":"↑改善","slope":0.003947,"days":[{"day":15,"d":"12/15","jd":19,"yx":16,"rate":0.842105},{"day":16,"d":"12/16","jd":21,"yx":19,"rate":0.904762},{"day":17,"d":"12/17","jd":20,"yx":17,"rate":0.85}]},{"rk":2,"st":"龙江","rid":1051069106,"name":"陶小四","agency":"海南新盈科技有限公司","jd":618,"yx":541,"rate":0.875405,"attend":"是","jd3":150,"yx3":127,"rate3":0.846667,"d3":-3.79,"trend":"↓恶化","slope":-0.036221,"days":[{"day":15,"d":"12/15","jd":42,"yx":37,"rate":0.880952},{"day":16,"d":"12/16","jd":61,"yx":52,"rate":0.852459},{"day":17,"d":"12/17","jd":47,"yx":38,"rate":0.808511}]},{"rk":3,"st":"龙江","rid":1092909613,"name":"卢宏豪","agency":"海南新盈科技有限公司","jd":596,"yx":532,"rate":0.892617,"attend":"是","jd3":126,"yx3":107,"rate3":0.849206,"d3":-5.5,"trend":"↑改善","slope":0.032738,"days":[{"day":15,"d":"12/15","jd":42,"yx":34,"rate":0.809524},{"day":16,"d":"12/16","jd":44,"yx":38,"rate":0.863636},{"day":17,"d":"12/17","jd":40,"yx":35,"rate":0.875}]},{"rk":4,"st":"龙江","rid":1110922451,"name":"王狄龙","agency":"海南新盈科技有限公司","jd":493,"yx":443,"rate":0.89858,"attend":"是","jd3":109,"yx3":97,"rate3":0.889908,"d3":-1.11,"trend":"↓恶化","slope":-0.003268,"days":[{"day":15,"d":"12/15","jd":36,"yx":32,"rate":0.888889},{"day":16,"d":"12/16","jd":39,"yx":35,"rate":0.897436},{"day":17,"d":"12/17","jd":34,"yx":30,"rate":0.882353}]},{"rk":5,"st":"龙江","rid":166213763,"name":"钟海涛","agency":"海南新盈科技有限公司","jd":471,"yx":425,"rate":0.902335,"attend":"是","jd3":98,"yx3":87,"rate3":0.887755,"d3":-1.84,"trend":"↑改善","slope":0.008075,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":40,"yx":36,"rate":0.9},{"day":17,"d":"12/17","jd":35,"yx":31,"rate":0.885714}]},{"rk":6,"st":"龙江","rid":1153581334,"name":"麦源明","agency":"海南新盈科技有限公司","jd":571,"yx":528,"rate":0.924694,"attend":"是","jd3":169,"yx3":154,"rate3":0.911243,"d3":-1.91,"trend":"↓恶化","slope":-0.017984,"days":[{"day":15,"d":"12/15","jd":55,"yx":51,"rate":0.927273},{"day":16,"d":"12/16","jd":68,"yx":62,"rate":0.911765},{"day":17,"d":"12/17","jd":46,"yx":41,"rate":0.891304}]},{"rk":1,"st":"九江","rid":1170485050,"name":"梁自林","agency":"海南新盈科技有限公司","jd":392,"yx":294,"rate":0.75,"attend":"是","jd3":99,"yx3":73,"rate3":0.737374,"d3":-1.69,"trend":"↓恶化","slope":-0.063564,"days":[{"day":15,"d":"12/15","jd":37,"yx":28,"rate":0.756757},{"day":16,"d":"12/16","jd":35,"yx":28,"rate":0.8},{"day":17,"d":"12/17","jd":27,"yx":17,"rate":0.62963}]},{"rk":2,"st":"九江","rid":1100595050,"name":"黄伟明","agency":"海南新盈科技有限公司","jd":844,"yx":718,"rate":0.850711,"attend":"是","jd3":203,"yx3":168,"rate3":0.827586,"d3":-3.04,"trend":"↓恶化","slope":-0.056112,"days":[{"day":15,"d":"12/15","jd":59,"yx":54,"rate":0.915254},{"day":16,"d":"12/16","jd":78,"yx":61,"rate":0.782051},{"day":17,"d":"12/17","jd":66,"yx":53,"rate":0.80303}]},{"rk":3,"st":"九江","rid":1179465014,"name":"周俊维","agency":"海南新盈科技有限公司","jd":99,"yx":87,"rate":0.878788,"attend":"是","jd3":59,"yx3":53,"rate3":0.898305,"d3":4.83,"trend":"↓恶化","slope":-0.02924,"days":[{"day":15,"d":"12/15","jd":19,"yx":18,"rate":0.947368},{"day":16,"d":"12/16","jd":22,"yx":19,"rate":0.863636},{"day":17,"d":"12/17","jd":18,"yx":16,"rate":0.888889}]},{"rk":4,"st":"九江","rid":271608028,"name":"邹伟","agency":"海南新盈科技有限公司","jd":332,"yx":299,"rate":0.900602,"attend":"是","jd3":56,"yx3":53,"rate3":0.946429,"d3":5.51,"trend":"↓恶化","slope":-0.030556,"days":[{"day":15,"d":"12/15","jd":20,"yx":19,"rate":0.95},{"day":16,"d":"12/16","jd":18,"yx":18,"rate":1.0},{"day":17,"d":"12/17","jd":18,"yx":16,"rate":0.888889}]},{"rk":5,"st":"九江","rid":1025825062,"name":"梁柏明","agency":"海南新盈科技有限公司","jd":502,"yx":462,"rate":0.920319,"attend":"是","jd3":102,"yx3":89,"rate3":0.872549,"d3":-6.0,"trend":"↓恶化","slope":-0.005556,"days":[{"day":15,"d":"12/15","jd":20,"yx":18,"rate":0.9},{"day":16,"d":"12/16","jd":37,"yx":31,"rate":0.837838},{"day":17,"d":"12/17","jd":45,"yx":40,"rate":0.888889}]},{"rk":6,"st":"九江","rid":1078710463,"name":"李芊芊","agency":"海南新盈科技有限公司","jd":511,"yx":476,"rate":0.931507,"attend":"是","jd3":84,"yx3":80,"rate3":0.952381,"d3":2.5,"trend":"↓恶化","slope":-0.055556,"days":[{"day":15,"d":"12/15","jd":22,"yx":22,"rate":1.0},{"day":16,"d":"12/16","jd":35,"yx":34,"rate":0.971429},{"day":17,"d":"12/17","jd":27,"yx":24,"rate":0.888889}]},{"rk":7,"st":"九江","rid":1107331610,"name":"陶勇","agency":"海南新盈科技有限公司","jd":428,"yx":407,"rate":0.950935,"attend":"是","jd3":91,"yx3":87,"rate3":0.956044,"d3":0.65,"trend":"↓恶化","slope":-0.037926,"days":[{"day":15,"d":"12/15","jd":34,"yx":33,"rate":0.970588},{"day":16,"d":"12/16","jd":38,"yx":37,"rate":0.973684},{"day":17,"d":"12/17","jd":19,"yx":17,"rate":0.894737}]},{"rk":1,"st":"杏坛","rid":1034185495,"name":"赖杰银","agency":"海南新盈科技有限公司","jd":821,"yx":674,"rate":0.82095,"attend":"是","jd3":165,"yx3":137,"rate3":0.830303,"d3":1.17,"trend":"↑改善","slope":0.010989,"days":[{"day":15,"d":"12/15","jd":56,"yx":44,"rate":0.785714},{"day":16,"d":"12/16","jd":57,"yx":51,"rate":0.894737},{"day":17,"d":"12/17","jd":52,"yx":42,"rate":0.807692}]},{"rk":2,"st":"杏坛","rid":1180250003,"name":"郑锦雨","agency":"海南新盈科技有限公司","jd":199,"yx":169,"rate":0.849246,"attend":"是","jd3":77,"yx3":64,"rate3":0.831169,"d3":-2.95,"trend":"↑改善","slope":0.030936,"days":[{"day":15,"d":"12/15","jd":26,"yx":21,"rate":0.807692},{"day":16,"d":"12/16","jd":28,"yx":23,"rate":0.821429},{"day":17,"d":"12/17","jd":23,"yx":20,"rate":0.869565}]},{"rk":3,"st":"杏坛","rid":1020290142,"name":"王德前","agency":"海南新盈科技有限公司","jd":661,"yx":565,"rate":0.854766,"attend":"是","jd3":136,"yx3":118,"rate3":0.867647,"d3":1.62,"trend":"↓恶化","slope":-0.010466,"days":[{"day":15,"d":"12/15","jd":49,"yx":45,"rate":0.918367},{"day":16,"d":"12/16","jd":48,"yx":38,"rate":0.791667},{"day":17,"d":"12/17","jd":39,"yx":35,"rate":0.897436}]},{"rk":4,"st":"杏坛","rid":1037566925,"name":"王创辉","agency":"海南新盈科技有限公司","jd":714,"yx":611,"rate":0.855742,"attend":"是","jd3":111,"yx3":95,"rate3":0.855856,"d3":0.01,"trend":"↓恶化","slope":-0.02726,"days":[{"day":15,"d":"12/15","jd":41,"yx":36,"rate":0.878049},{"day":16,"d":"12/16","jd":36,"yx":31,"rate":0.861111},{"day":17,"d":"12/17","jd":34,"yx":28,"rate":0.823529}]},{"rk":5,"st":"杏坛","rid":1074479438,"name":"莫庚其","agency":"海南新盈科技有限公司","jd":508,"yx":441,"rate":0.86811,"attend":"是","jd3":96,"yx3":84,"rate3":0.875,"d3":0.85,"trend":"↓恶化","slope":-0.014286,"days":[{"day":15,"d":"12/15","jd":35,"yx":31,"rate":0.885714},{"day":16,"d":"12/16","jd":33,"yx":29,"rate":0.878788},{"day":17,"d":"12/17","jd":28,"yx":24,"rate":0.857143}]},{"rk":6,"st":"杏坛","rid":1091186527,"name":"罗泽超","agency":"海南新盈科技有限公司","jd":875,"yx":764,"rate":0.873143,"attend":"是","jd3":112,"yx3":92,"rate3":0.821429,"d3":-5.93,"trend":"→持平","slope":-0.000255,"days":[{"day":15,"d":"12/15","jd":53,"yx":43,"rate":0.811321},{"day":16,"d":"12/16","jd":22,"yx":19,"rate":0.863636},{"day":17,"d":"12/17","jd":37,"yx":30,"rate":0.810811}]},{"rk":1,"st":"和顺","rid":1150766447,"name":"林兴翔","agency":"海南新盈科技有限公司","jd":674,"yx":534,"rate":0.792285,"attend":"是","jd3":110,"yx3":85,"rate3":0.772727,"d3":-2.34,"trend":"↓恶化","slope":-0.050498,"days":[{"day":15,"d":"12/15","jd":37,"yx":31,"rate":0.837838},{"day":16,"d":"12/16","jd":35,"yx":26,"rate":0.742857},{"day":17,"d":"12/17","jd":38,"yx":28,"rate":0.736842}]},{"rk":2,"st":"和顺","rid":1151170920,"name":"邓先樟","agency":"海南新盈科技有限公司","jd":613,"yx":509,"rate":0.830343,"attend":"是","jd3":101,"yx3":79,"rate3":0.782178,"d3":-5.77,"trend":"↓恶化","slope":-0.054762,"days":[{"day":15,"d":"12/15","jd":30,"yx":24,"rate":0.8},{"day":16,"d":"12/16","jd":29,"yx":26,"rate":0.896552},{"day":17,"d":"12/17","jd":42,"yx":29,"rate":0.690476}]},{"rk":1,"st":"嘉州","rid":90000337251596,"name":"陆旭毅","agency":"海南新盈科技有限公司","jd":261,"yx":200,"rate":0.766284,"attend":"是","jd3":65,"yx3":47,"rate3":0.723077,"d3":-5.75,"trend":"↓恶化","slope":-0.10352,"days":[{"day":15,"d":"12/15","jd":23,"yx":19,"rate":0.826087},{"day":16,"d":"12/16","jd":21,"yx":15,"rate":0.714286},{"day":17,"d":"12/17","jd":21,"yx":13,"rate":0.619048}]},{"rk":2,"st":"嘉州","rid":1166475067,"name":"何熙胜","agency":"海南新盈科技有限公司","jd":351,"yx":274,"rate":0.780627,"attend":"是","jd3":72,"yx3":55,"rate3":0.763889,"d3":-2.11,"trend":"↑改善","slope":0.026364,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":25,"yx":20,"rate":0.8},{"day":17,"d":"12/17","jd":22,"yx":17,"rate":0.772727}]},{"rk":3,"st":"嘉州","rid":90000337251524,"name":"李家杰","agency":"海南新盈科技有限公司","jd":107,"yx":84,"rate":0.785047,"attend":"是","jd3":67,"yx3":50,"rate3":0.746269,"d3":-10.37,"trend":"↑改善","slope":0.049091,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":20,"yx":14,"rate":0.7},{"day":17,"d":"12/17","jd":22,"yx":18,"rate":0.818182}]},{"rk":4,"st":"嘉州","rid":1151198039,"name":"贾奎","agency":"海南新盈科技有限公司","jd":856,"yx":694,"rate":0.810748,"attend":"是","jd3":139,"yx3":121,"rate3":0.870504,"d3":7.13,"trend":"↑改善","slope":0.004372,"days":[{"day":15,"d":"12/15","jd":41,"yx":36,"rate":0.878049},{"day":16,"d":"12/16","jd":45,"yx":38,"rate":0.844444},{"day":17,"d":"12/17","jd":53,"yx":47,"rate":0.886792}]},{"rk":5,"st":"嘉州","rid":1100240209,"name":"王铭宽","agency":"海南新盈科技有限公司","jd":860,"yx":719,"rate":0.836047,"attend":"是","jd3":165,"yx3":138,"rate3":0.836364,"d3":0.04,"trend":"↓恶化","slope":-0.047373,"days":[{"day":15,"d":"12/15","jd":41,"yx":37,"rate":0.902439},{"day":16,"d":"12/16","jd":72,"yx":59,"rate":0.819444},{"day":17,"d":"12/17","jd":52,"yx":42,"rate":0.807692}]},{"rk":6,"st":"嘉州","rid":1049150034,"name":"詹光信","agency":"海南新盈科技有限公司","jd":912,"yx":800,"rate":0.877193,"attend":"是","jd3":180,"yx3":160,"rate3":0.888889,"d3":1.46,"trend":"↓恶化","slope":-0.009314,"days":[{"day":15,"d":"12/15","jd":51,"yx":46,"rate":0.901961},{"day":16,"d":"12/16","jd":69,"yx":61,"rate":0.884058},{"day":17,"d":"12/17","jd":60,"yx":53,"rate":0.883333}]},{"rk":1,"st":"勒流","rid":1163085858,"name":"杨阿荣","agency":"海南新盈科技有限公司","jd":454,"yx":389,"rate":0.856828,"attend":"是","jd3":86,"yx3":77,"rate3":0.895349,"d3":4.75,"trend":"↓恶化","slope":-0.09697,"days":[{"day":15,"d":"12/15","jd":30,"yx":29,"rate":0.966667},{"day":16,"d":"12/16","jd":34,"yx":31,"rate":0.911765},{"day":17,"d":"12/17","jd":22,"yx":17,"rate":0.772727}]},{"rk":2,"st":"勒流","rid":1176245015,"name":"韦青洹","agency":"海南新盈科技有限公司","jd":373,"yx":336,"rate":0.900804,"attend":"否","jd3":48,"yx3":41,"rate3":0.854167,"d3":-5.35,"trend":"↓恶化","slope":-0.038947,"days":[{"day":15,"d":"12/15","jd":25,"yx":23,"rate":0.92},{"day":16,"d":"12/16","jd":4,"yx":2,"rate":0.5},{"day":17,"d":"12/17","jd":19,"yx":16,"rate":0.842105}]},{"rk":1,"st":"祥瑞","rid":308733036,"name":"郭姿华","agency":"海南新盈科技有限公司","jd":230,"yx":156,"rate":0.678261,"attend":"是","jd3":43,"yx3":25,"rate3":0.581395,"d3":-11.91,"trend":"↑改善","slope":0.144231,"days":[{"day":15,"d":"12/15","jd":13,"yx":6,"rate":0.461538},{"day":16,"d":"12/16","jd":18,"yx":10,"rate":0.555556},{"day":17,"d":"12/17","jd":12,"yx":9,"rate":0.75}]},{"rk":2,"st":"祥瑞","rid":1156370061,"name":"唐颂钧","agency":"海南新盈科技有限公司","jd":323,"yx":284,"rate":0.879257,"attend":"是","jd3":73,"yx3":65,"rate3":0.890411,"d3":1.44,"trend":"↓恶化","slope":-0.007525,"days":[{"day":15,"d":"12/15","jd":26,"yx":23,"rate":0.884615},{"day":16,"d":"12/16","jd":24,"yx":22,"rate":0.916667},{"day":17,"d":"12/17","jd":23,"yx":20,"rate":0.869565}]},{"rk":3,"st":"祥瑞","rid":1129742555,"name":"闫子阳","agency":"海南新盈科技有限公司","jd":581,"yx":531,"rate":0.913941,"attend":"是","jd3":103,"yx3":94,"rate3":0.912621,"d3":-0.16,"trend":"↓恶化","slope":-0.034774,"days":[{"day":15,"d":"12/15","jd":28,"yx":27,"rate":0.964286},{"day":16,"d":"12/16","jd":37,"yx":33,"rate":0.891892},{"day":17,"d":"12/17","jd":38,"yx":34,"rate":0.894737}]},{"rk":4,"st":"祥瑞","rid":1145328144,"name":"黄科皓","agency":"海南新盈科技有限公司","jd":577,"yx":537,"rate":0.930676,"attend":"是","jd3":109,"yx3":101,"rate3":0.926606,"d3":-0.5,"trend":"↓恶化","slope":-0.054054,"days":[{"day":15,"d":"12/15","jd":42,"yx":42,"rate":1.0},{"day":16,"d":"12/16","jd":30,"yx":26,"rate":0.866667},{"day":17,"d":"12/17","jd":37,"yx":33,"rate":0.891892}]},{"rk":1,"st":"新城","rid":1082155119,"name":"甘定浩","agency":"海南新盈科技有限公司","jd":100,"yx":73,"rate":0.73,"attend":"是","jd3":73,"yx3":54,"rate3":0.739726,"d3":3.6,"trend":"↑改善","slope":0.031304,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":25,"yx":18,"rate":0.72},{"day":17,"d":"12/17","jd":23,"yx":18,"rate":0.782609}]},{"rk":2,"st":"新城","rid":331318628,"name":"蒋泽文","agency":"海南新盈科技有限公司","jd":415,"yx":321,"rate":0.773494,"attend":"是","jd3":65,"yx3":50,"rate3":0.769231,"d3":-0.51,"trend":"↓恶化","slope":-0.003788,"days":[{"day":15,"d":"12/15","jd":33,"yx":25,"rate":0.757576},{"day":16,"d":"12/16","jd":12,"yx":10,"rate":0.833333},{"day":17,"d":"12/17","jd":20,"yx":15,"rate":0.75}]},{"rk":3,"st":"新城","rid":331214308,"name":"戴学松","agency":"海南新盈科技有限公司","jd":264,"yx":205,"rate":0.776515,"attend":"否","jd3":33,"yx3":30,"rate3":0.909091,"d3":15.15,"trend":"↓恶化","slope":-0.028571,"days":[{"day":15,"d":"12/15","jd":14,"yx":12,"rate":0.857143},{"day":16,"d":"12/16","jd":14,"yx":14,"rate":1.0},{"day":17,"d":"12/17","jd":5,"yx":4,"rate":0.8}]},{"rk":4,"st":"新城","rid":319114788,"name":"何学森","agency":"海南新盈科技有限公司","jd":521,"yx":414,"rate":0.794626,"attend":"是","jd3":86,"yx3":64,"rate3":0.744186,"d3":-6.04,"trend":"↑改善","slope":0.010436,"days":[{"day":15,"d":"12/15","jd":29,"yx":20,"rate":0.689655},{"day":16,"d":"12/16","jd":19,"yx":17,"rate":0.894737},{"day":17,"d":"12/17","jd":38,"yx":27,"rate":0.710526}]},{"rk":5,"st":"新城","rid":322249532,"name":"龙钢南","agency":"海南新盈科技有限公司","jd":503,"yx":412,"rate":0.819085,"attend":"是","jd3":103,"yx3":88,"rate3":0.854369,"d3":4.44,"trend":"↑改善","slope":0.024554,"days":[{"day":15,"d":"12/15","jd":32,"yx":27,"rate":0.84375},{"day":16,"d":"12/16","jd":43,"yx":36,"rate":0.837209},{"day":17,"d":"12/17","jd":28,"yx":25,"rate":0.892857}]},{"rk":6,"st":"新城","rid":1080615497,"name":"李汉康","agency":"海南新盈科技有限公司","jd":431,"yx":356,"rate":0.825986,"attend":"是","jd3":86,"yx3":70,"rate3":0.813953,"d3":-1.5,"trend":"↓恶化","slope":-0.002964,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":41,"yx":31,"rate":0.756098},{"day":17,"d":"12/17","jd":22,"yx":19,"rate":0.863636}]},{"rk":7,"st":"新城","rid":1052415491,"name":"张幸芬","agency":"海南新盈科技有限公司","jd":426,"yx":357,"rate":0.838028,"attend":"是","jd3":88,"yx3":73,"rate3":0.829545,"d3":-1.07,"trend":"↑改善","slope":0.009653,"days":[{"day":15,"d":"12/15","jd":37,"yx":31,"rate":0.837838},{"day":16,"d":"12/16","jd":23,"yx":18,"rate":0.782609},{"day":17,"d":"12/17","jd":28,"yx":24,"rate":0.857143}]},{"rk":8,"st":"新城","rid":1161165999,"name":"黄健星","agency":"海南新盈科技有限公司","jd":483,"yx":409,"rate":0.846791,"attend":"是","jd3":108,"yx3":91,"rate3":0.842593,"d3":-0.54,"trend":"↑改善","slope":0.02605,"days":[{"day":15,"d":"12/15","jd":35,"yx":27,"rate":0.771429},{"day":16,"d":"12/16","jd":39,"yx":36,"rate":0.923077},{"day":17,"d":"12/17","jd":34,"yx":28,"rate":0.823529}]},{"rk":1,"st":"官窑","rid":1180280075,"name":"潘林志","agency":"海南新盈科技有限公司","jd":147,"yx":122,"rate":0.829932,"attend":"是","jd3":59,"yx3":51,"rate3":0.864407,"d3":5.76,"trend":"→持平","slope":0.0,"days":[{"day":15,"d":"12/15","jd":20,"yx":17,"rate":0.85},{"day":16,"d":"12/16","jd":19,"yx":17,"rate":0.894737},{"day":17,"d":"12/17","jd":20,"yx":17,"rate":0.85}]},{"rk":2,"st":"官窑","rid":1094723156,"name":"劳士陸","agency":"海南新盈科技有限公司","jd":898,"yx":751,"rate":0.836303,"attend":"是","jd3":180,"yx3":147,"rate3":0.816667,"d3":-2.46,"trend":"→持平","slope":-0.001852,"days":[{"day":15,"d":"12/15","jd":45,"yx":36,"rate":0.8},{"day":16,"d":"12/16","jd":81,"yx":68,"rate":0.839506},{"day":17,"d":"12/17","jd":54,"yx":43,"rate":0.796296}]},{"rk":3,"st":"官窑","rid":205750507,"name":"朱志伟","agency":"海南新盈科技有限公司","jd":523,"yx":439,"rate":0.839388,"attend":"是","jd3":81,"yx3":69,"rate3":0.851852,"d3":1.47,"trend":"↓恶化","slope":-0.022283,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":18,"yx":16,"rate":0.888889},{"day":17,"d":"12/17","jd":40,"yx":33,"rate":0.825}]},{"rk":4,"st":"官窑","rid":1177665128,"name":"张家铭","agency":"海南新盈科技有限公司","jd":414,"yx":355,"rate":0.857488,"attend":"是","jd3":96,"yx3":86,"rate3":0.895833,"d3":4.99,"trend":"↓恶化","slope":-0.043981,"days":[{"day":15,"d":"12/15","jd":27,"yx":26,"rate":0.962963},{"day":16,"d":"12/16","jd":45,"yx":39,"rate":0.866667},{"day":17,"d":"12/17","jd":24,"yx":21,"rate":0.875}]},{"rk":5,"st":"官窑","rid":187900723,"name":"徐海","agency":"海南新盈科技有限公司","jd":347,"yx":300,"rate":0.864553,"attend":"是","jd3":90,"yx3":76,"rate3":0.844444,"d3":-2.72,"trend":"↓恶化","slope":-0.01861,"days":[{"day":15,"d":"12/15","jd":31,"yx":25,"rate":0.806452},{"day":16,"d":"12/16","jd":33,"yx":31,"rate":0.939394},{"day":17,"d":"12/17","jd":26,"yx":20,"rate":0.769231}]},{"rk":6,"st":"官窑","rid":1172290027,"name":"潘家辉","agency":"海南新盈科技有限公司","jd":523,"yx":473,"rate":0.904398,"attend":"是","jd3":83,"yx3":73,"rate3":0.879518,"d3":-2.96,"trend":"↓恶化","slope":-0.02795,"days":[{"day":15,"d":"12/15","jd":23,"yx":21,"rate":0.913043},{"day":16,"d":"12/16","jd":25,"yx":22,"rate":0.88},{"day":17,"d":"12/17","jd":35,"yx":30,"rate":0.857143}]},{"rk":1,"st":"罗村","rid":1160848190,"name":"陈日辉","agency":"海南新盈科技有限公司","jd":529,"yx":338,"rate":0.638941,"attend":"是","jd3":100,"yx3":62,"rate3":0.62,"d3":-2.34,"trend":"↑改善","slope":0.030303,"days":[{"day":15,"d":"12/15","jd":33,"yx":18,"rate":0.545455},{"day":16,"d":"12/16","jd":34,"yx":24,"rate":0.705882},{"day":17,"d":"12/17","jd":33,"yx":20,"rate":0.606061}]},{"rk":2,"st":"罗村","rid":1179110039,"name":"谭荣灿","agency":"海南新盈科技有限公司","jd":171,"yx":121,"rate":0.707602,"attend":"是","jd3":55,"yx3":41,"rate3":0.745455,"d3":5.58,"trend":"↑改善","slope":0.083333,"days":[{"day":15,"d":"12/15","jd":20,"yx":14,"rate":0.7},{"day":16,"d":"12/16","jd":20,"yx":14,"rate":0.7},{"day":17,"d":"12/17","jd":15,"yx":13,"rate":0.866667}]},{"rk":3,"st":"罗村","rid":1086880311,"name":"莫坚平","agency":"海南新盈科技有限公司","jd":208,"yx":157,"rate":0.754808,"attend":"是","jd3":121,"yx3":97,"rate3":0.801653,"d3":11.2,"trend":"↓恶化","slope":-0.021053,"days":[{"day":15,"d":"12/15","jd":38,"yx":32,"rate":0.842105},{"day":16,"d":"12/16","jd":43,"yx":33,"rate":0.767442},{"day":17,"d":"12/17","jd":40,"yx":32,"rate":0.8}]},{"rk":4,"st":"罗村","rid":1165695079,"name":"陈伟飞","agency":"海南新盈科技有限公司","jd":599,"yx":475,"rate":0.792988,"attend":"是","jd3":104,"yx3":78,"rate3":0.75,"d3":-5.2,"trend":"↓恶化","slope":-0.028125,"days":[{"day":15,"d":"12/15","jd":32,"yx":25,"rate":0.78125},{"day":16,"d":"12/16","jd":32,"yx":24,"rate":0.75},{"day":17,"d":"12/17","jd":40,"yx":29,"rate":0.725}]},{"rk":5,"st":"罗村","rid":1123109368,"name":"陈荣雄","agency":"海南新盈科技有限公司","jd":596,"yx":503,"rate":0.84396,"attend":"是","jd3":95,"yx3":84,"rate3":0.884211,"d3":4.79,"trend":"↓恶化","slope":-0.033769,"days":[{"day":15,"d":"12/15","jd":34,"yx":30,"rate":0.882353},{"day":16,"d":"12/16","jd":34,"yx":32,"rate":0.941176},{"day":17,"d":"12/17","jd":27,"yx":22,"rate":0.814815}]},{"rk":6,"st":"罗村","rid":189564347,"name":"林建伟","agency":"海南新盈科技有限公司","jd":512,"yx":434,"rate":0.847656,"attend":"是","jd3":98,"yx3":81,"rate3":0.826531,"d3":-2.61,"trend":"↑改善","slope":0.027244,"days":[{"day":15,"d":"12/15","jd":39,"yx":32,"rate":0.820513},{"day":16,"d":"12/16","jd":35,"yx":28,"rate":0.8},{"day":17,"d":"12/17","jd":24,"yx":21,"rate":0.875}]},{"rk":7,"st":"罗村","rid":1161175006,"name":"邓家欢","agency":"海南新盈科技有限公司","jd":528,"yx":457,"rate":0.86553,"attend":"是","jd3":102,"yx3":89,"rate3":0.872549,"d3":0.87,"trend":"↓恶化","slope":-0.054554,"days":[{"day":15,"d":"12/15","jd":31,"yx":28,"rate":0.903226},{"day":16,"d":"12/16","jd":37,"yx":34,"rate":0.918919},{"day":17,"d":"12/17","jd":34,"yx":27,"rate":0.794118}]},{"rk":1,"st":"洲村","rid":1165115115,"name":"曹和星","agency":"海南新盈科技有限公司","jd":419,"yx":210,"rate":0.501193,"attend":"是","jd3":79,"yx3":29,"rate3":0.367089,"d3":-16.53,"trend":"↑改善","slope":0.005185,"days":[{"day":15,"d":"12/15","jd":25,"yx":9,"rate":0.36},{"day":16,"d":"12/16","jd":27,"yx":10,"rate":0.37037},{"day":17,"d":"12/17","jd":27,"yx":10,"rate":0.37037}]},{"rk":2,"st":"洲村","rid":1052384654,"name":"李志彬","agency":"海南新盈科技有限公司","jd":280,"yx":147,"rate":0.525,"attend":"是","jd3":64,"yx3":24,"rate3":0.375,"d3":-19.44,"trend":"↓恶化","slope":-0.083333,"days":[{"day":15,"d":"12/15","jd":22,"yx":11,"rate":0.5},{"day":16,"d":"12/16","jd":21,"yx":6,"rate":0.285714},{"day":17,"d":"12/17","jd":21,"yx":7,"rate":0.333333}]},{"rk":3,"st":"洲村","rid":1006810119,"name":"邓嵘年","agency":"海南新盈科技有限公司","jd":316,"yx":271,"rate":0.857595,"attend":"是","jd3":56,"yx3":49,"rate3":0.875,"d3":2.12,"trend":"↓恶化","slope":-0.049708,"days":[{"day":15,"d":"12/15","jd":18,"yx":16,"rate":0.888889},{"day":16,"d":"12/16","jd":19,"yx":18,"rate":0.947368},{"day":17,"d":"12/17","jd":19,"yx":15,"rate":0.789474}]},{"rk":4,"st":"洲村","rid":1171520029,"name":"王达权","agency":"海南新盈科技有限公司","jd":345,"yx":309,"rate":0.895652,"attend":"是","jd3":76,"yx3":67,"rate3":0.881579,"d3":-1.8,"trend":"↓恶化","slope":-0.09375,"days":[{"day":15,"d":"12/15","jd":26,"yx":26,"rate":1.0},{"day":16,"d":"12/16","jd":34,"yx":28,"rate":0.823529},{"day":17,"d":"12/17","jd":16,"yx":13,"rate":0.8125}]},{"rk":1,"st":"黄岐","rid":1133480105,"name":"农海球","agency":"海南新盈科技有限公司","jd":311,"yx":157,"rate":0.504823,"attend":"是","jd3":90,"yx3":38,"rate3":0.422222,"d3":-11.62,"trend":"↑改善","slope":0.076246,"days":[{"day":15,"d":"12/15","jd":33,"yx":12,"rate":0.363636},{"day":16,"d":"12/16","jd":26,"yx":10,"rate":0.384615},{"day":17,"d":"12/17","jd":31,"yx":16,"rate":0.516129}]},{"rk":2,"st":"黄岐","rid":1051257060,"name":"张晓彬","agency":"海南新盈科技有限公司","jd":581,"yx":299,"rate":0.51463,"attend":"是","jd3":68,"yx3":44,"rate3":0.647059,"d3":15.0,"trend":"↑改善","slope":0.091304,"days":[{"day":15,"d":"12/15","jd":25,"yx":15,"rate":0.6},{"day":16,"d":"12/16","jd":20,"yx":11,"rate":0.55},{"day":17,"d":"12/17","jd":23,"yx":18,"rate":0.782609}]},{"rk":3,"st":"黄岐","rid":320161172,"name":"梁豪新","agency":"海南新盈科技有限公司","jd":397,"yx":245,"rate":0.617128,"attend":"是","jd3":129,"yx3":78,"rate3":0.604651,"d3":-1.85,"trend":"↑改善","slope":0.013736,"days":[{"day":15,"d":"12/15","jd":52,"yx":32,"rate":0.615385},{"day":16,"d":"12/16","jd":35,"yx":19,"rate":0.542857},{"day":17,"d":"12/17","jd":42,"yx":27,"rate":0.642857}]},{"rk":4,"st":"黄岐","rid":1151172660,"name":"张金浩","agency":"海南新盈科技有限公司","jd":777,"yx":518,"rate":0.666667,"attend":"是","jd3":180,"yx3":113,"rate3":0.627778,"d3":-5.06,"trend":"↓恶化","slope":-0.034483,"days":[{"day":15,"d":"12/15","jd":58,"yx":41,"rate":0.706897},{"day":16,"d":"12/16","jd":64,"yx":35,"rate":0.546875},{"day":17,"d":"12/17","jd":58,"yx":37,"rate":0.637931}]},{"rk":5,"st":"黄岐","rid":1049380717,"name":"肖金宝","agency":"海南新盈科技有限公司","jd":722,"yx":483,"rate":0.668975,"attend":"否","jd3":140,"yx3":96,"rate3":0.685714,"d3":2.08,"trend":"↓恶化","slope":-0.231707,"days":[{"day":15,"d":"12/15","jd":1,"yx":1,"rate":1.0},{"day":16,"d":"12/16","jd":98,"yx":73,"rate":0.744898},{"day":17,"d":"12/17","jd":41,"yx":22,"rate":0.536585}]},{"rk":6,"st":"黄岐","rid":121644393,"name":"区志毅","agency":"海南新盈科技有限公司","jd":211,"yx":142,"rate":0.672986,"attend":"是","jd3":84,"yx3":53,"rate3":0.630952,"d3":-6.98,"trend":"↑改善","slope":0.0625,"days":[{"day":15,"d":"12/15","jd":26,"yx":13,"rate":0.5},{"day":16,"d":"12/16","jd":26,"yx":20,"rate":0.769231},{"day":17,"d":"12/17","jd":32,"yx":20,"rate":0.625}]},{"rk":7,"st":"黄岐","rid":1165380076,"name":"黄世明","agency":"海南新盈科技有限公司","jd":478,"yx":325,"rate":0.679916,"attend":"是","jd3":104,"yx3":78,"rate3":0.75,"d3":8.96,"trend":"↓恶化","slope":-0.085714,"days":[{"day":15,"d":"12/15","jd":35,"yx":30,"rate":0.857143},{"day":16,"d":"12/16","jd":34,"yx":24,"rate":0.705882},{"day":17,"d":"12/17","jd":35,"yx":24,"rate":0.685714}]},{"rk":8,"st":"黄岐","rid":1160863225,"name":"林群丰","agency":"海南新盈科技有限公司","jd":280,"yx":195,"rate":0.696429,"attend":"是","jd3":53,"yx3":42,"rate3":0.792453,"d3":11.84,"trend":"↑改善","slope":0.131944,"days":[{"day":15,"d":"12/15","jd":16,"yx":10,"rate":0.625},{"day":16,"d":"12/16","jd":19,"yx":16,"rate":0.842105},{"day":17,"d":"12/17","jd":18,"yx":16,"rate":0.888889}]},{"rk":9,"st":"黄岐","rid":1125738241,"name":"曾文汉","agency":"海南新盈科技有限公司","jd":588,"yx":415,"rate":0.705782,"attend":"是","jd3":86,"yx3":60,"rate3":0.697674,"d3":-0.95,"trend":"↓恶化","slope":-0.048611,"days":[{"day":15,"d":"12/15","jd":24,"yx":19,"rate":0.791667},{"day":16,"d":"12/16","jd":26,"yx":16,"rate":0.615385},{"day":17,"d":"12/17","jd":36,"yx":25,"rate":0.694444}]}]},"tail2":{"t2":"2026-12-17","win":["2026-12-15","2026-12-16","2026-12-17"],"rows":[{"rk":1,"st":"龙江","rid":1160820388,"name":"王世铎","agency":"海南新盈科技有限公司","jd":286,"yx":265,"rate":0.926573,"attend":"是","jd3":62,"yx3":56,"rate3":0.903226,"d3":-2.98,"trend":"↓恶化","slope":-0.085263,"days":[{"day":15,"d":"12/15","jd":25,"yx":24,"rate":0.96},{"day":16,"d":"12/16","jd":18,"yx":17,"rate":0.944444},{"day":17,"d":"12/17","jd":19,"yx":15,"rate":0.789474}],"t2jd":19,"t2yx":15,"t2rate":0.789474,"t2ok":false},{"rk":2,"st":"龙江","rid":1051069106,"name":"陶小四","agency":"海南新盈科技有限公司","jd":618,"yx":541,"rate":0.875405,"attend":"是","jd3":150,"yx3":127,"rate3":0.846667,"d3":-3.79,"trend":"↓恶化","slope":-0.036221,"days":[{"day":15,"d":"12/15","jd":42,"yx":37,"rate":0.880952},{"day":16,"d":"12/16","jd":61,"yx":52,"rate":0.852459},{"day":17,"d":"12/17","jd":47,"yx":38,"rate":0.808511}],"t2jd":47,"t2yx":38,"t2rate":0.808511,"t2ok":false},{"rk":3,"st":"龙江","rid":1093302910,"name":"叶文亮","agency":"海南新盈科技有限公司","jd":214,"yx":181,"rate":0.845794,"attend":"是","jd3":60,"yx3":52,"rate3":0.866667,"d3":2.9,"trend":"↑改善","slope":0.003947,"days":[{"day":15,"d":"12/15","jd":19,"yx":16,"rate":0.842105},{"day":16,"d":"12/16","jd":21,"yx":19,"rate":0.904762},{"day":17,"d":"12/17","jd":20,"yx":17,"rate":0.85}],"t2jd":20,"t2yx":17,"t2rate":0.85,"t2ok":true},{"rk":4,"st":"龙江","rid":1083774125,"name":"何梓朝","agency":"海南新盈科技有限公司","jd":373,"yx":347,"rate":0.930295,"attend":"是","jd3":83,"yx3":70,"rate3":0.843373,"d3":-11.18,"trend":"↑改善","slope":0.026393,"days":[{"day":15,"d":"12/15","jd":22,"yx":18,"rate":0.818182},{"day":16,"d":"12/16","jd":30,"yx":25,"rate":0.833333},{"day":17,"d":"12/17","jd":31,"yx":27,"rate":0.870968}],"t2jd":31,"t2yx":27,"t2rate":0.870968,"t2ok":true},{"rk":5,"st":"龙江","rid":1092909613,"name":"卢宏豪","agency":"海南新盈科技有限公司","jd":596,"yx":532,"rate":0.892617,"attend":"是","jd3":126,"yx3":107,"rate3":0.849206,"d3":-5.5,"trend":"↑改善","slope":0.032738,"days":[{"day":15,"d":"12/15","jd":42,"yx":34,"rate":0.809524},{"day":16,"d":"12/16","jd":44,"yx":38,"rate":0.863636},{"day":17,"d":"12/17","jd":40,"yx":35,"rate":0.875}],"t2jd":40,"t2yx":35,"t2rate":0.875,"t2ok":true},{"rk":6,"st":"龙江","rid":1110922451,"name":"王狄龙","agency":"海南新盈科技有限公司","jd":493,"yx":443,"rate":0.89858,"attend":"是","jd3":109,"yx3":97,"rate3":0.889908,"d3":-1.11,"trend":"↓恶化","slope":-0.003268,"days":[{"day":15,"d":"12/15","jd":36,"yx":32,"rate":0.888889},{"day":16,"d":"12/16","jd":39,"yx":35,"rate":0.897436},{"day":17,"d":"12/17","jd":34,"yx":30,"rate":0.882353}],"t2jd":34,"t2yx":30,"t2rate":0.882353,"t2ok":true},{"rk":7,"st":"龙江","rid":166213763,"name":"钟海涛","agency":"海南新盈科技有限公司","jd":471,"yx":425,"rate":0.902335,"attend":"是","jd3":98,"yx3":87,"rate3":0.887755,"d3":-1.84,"trend":"↑改善","slope":0.008075,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":40,"yx":36,"rate":0.9},{"day":17,"d":"12/17","jd":35,"yx":31,"rate":0.885714}],"t2jd":35,"t2yx":31,"t2rate":0.885714,"t2ok":true},{"rk":8,"st":"龙江","rid":1153581334,"name":"麦源明","agency":"海南新盈科技有限公司","jd":571,"yx":528,"rate":0.924694,"attend":"是","jd3":169,"yx3":154,"rate3":0.911243,"d3":-1.91,"trend":"↓恶化","slope":-0.017984,"days":[{"day":15,"d":"12/15","jd":55,"yx":51,"rate":0.927273},{"day":16,"d":"12/16","jd":68,"yx":62,"rate":0.911765},{"day":17,"d":"12/17","jd":46,"yx":41,"rate":0.891304}],"t2jd":46,"t2yx":41,"t2rate":0.891304,"t2ok":true},{"rk":9,"st":"龙江","rid":1143026655,"name":"覃达勇","agency":"海南新盈科技有限公司","jd":544,"yx":508,"rate":0.933824,"attend":"是","jd3":126,"yx3":117,"rate3":0.928571,"d3":-0.68,"trend":"↓恶化","slope":-0.036576,"days":[{"day":15,"d":"12/15","jd":34,"yx":33,"rate":0.970588},{"day":16,"d":"12/16","jd":53,"yx":49,"rate":0.924528},{"day":17,"d":"12/17","jd":39,"yx":35,"rate":0.897436}],"t2jd":39,"t2yx":35,"t2rate":0.897436,"t2ok":true},{"rk":1,"st":"九江","rid":1170485050,"name":"梁自林","agency":"海南新盈科技有限公司","jd":392,"yx":294,"rate":0.75,"attend":"是","jd3":99,"yx3":73,"rate3":0.737374,"d3":-1.69,"trend":"↓恶化","slope":-0.063564,"days":[{"day":15,"d":"12/15","jd":37,"yx":28,"rate":0.756757},{"day":16,"d":"12/16","jd":35,"yx":28,"rate":0.8},{"day":17,"d":"12/17","jd":27,"yx":17,"rate":0.62963}],"t2jd":27,"t2yx":17,"t2rate":0.62963,"t2ok":false},{"rk":2,"st":"九江","rid":1100595050,"name":"黄伟明","agency":"海南新盈科技有限公司","jd":844,"yx":718,"rate":0.850711,"attend":"是","jd3":203,"yx3":168,"rate3":0.827586,"d3":-3.04,"trend":"↓恶化","slope":-0.056112,"days":[{"day":15,"d":"12/15","jd":59,"yx":54,"rate":0.915254},{"day":16,"d":"12/16","jd":78,"yx":61,"rate":0.782051},{"day":17,"d":"12/17","jd":66,"yx":53,"rate":0.80303}],"t2jd":66,"t2yx":53,"t2rate":0.80303,"t2ok":false},{"rk":3,"st":"九江","rid":1031910467,"name":"何轩","agency":"海南新盈科技有限公司","jd":548,"yx":531,"rate":0.968978,"attend":"是","jd3":97,"yx3":92,"rate3":0.948454,"d3":-2.49,"trend":"↓恶化","slope":-0.031377,"days":[{"day":15,"d":"12/15","jd":38,"yx":36,"rate":0.947368},{"day":16,"d":"12/16","jd":33,"yx":33,"rate":1.0},{"day":17,"d":"12/17","jd":26,"yx":23,"rate":0.884615}],"t2jd":26,"t2yx":23,"t2rate":0.884615,"t2ok":true},{"rk":4,"st":"九江","rid":271608028,"name":"邹伟","agency":"海南新盈科技有限公司","jd":332,"yx":299,"rate":0.900602,"attend":"是","jd3":56,"yx3":53,"rate3":0.946429,"d3":5.51,"trend":"↓恶化","slope":-0.030556,"days":[{"day":15,"d":"12/15","jd":20,"yx":19,"rate":0.95},{"day":16,"d":"12/16","jd":18,"yx":18,"rate":1.0},{"day":17,"d":"12/17","jd":18,"yx":16,"rate":0.888889}],"t2jd":18,"t2yx":16,"t2rate":0.888889,"t2ok":true},{"rk":5,"st":"九江","rid":1025825062,"name":"梁柏明","agency":"海南新盈科技有限公司","jd":502,"yx":462,"rate":0.920319,"attend":"是","jd3":102,"yx3":89,"rate3":0.872549,"d3":-6.0,"trend":"↓恶化","slope":-0.005556,"days":[{"day":15,"d":"12/15","jd":20,"yx":18,"rate":0.9},{"day":16,"d":"12/16","jd":37,"yx":31,"rate":0.837838},{"day":17,"d":"12/17","jd":45,"yx":40,"rate":0.888889}],"t2jd":45,"t2yx":40,"t2rate":0.888889,"t2ok":true},{"rk":6,"st":"九江","rid":1078710463,"name":"李芊芊","agency":"海南新盈科技有限公司","jd":511,"yx":476,"rate":0.931507,"attend":"是","jd3":84,"yx3":80,"rate3":0.952381,"d3":2.5,"trend":"↓恶化","slope":-0.055556,"days":[{"day":15,"d":"12/15","jd":22,"yx":22,"rate":1.0},{"day":16,"d":"12/16","jd":35,"yx":34,"rate":0.971429},{"day":17,"d":"12/17","jd":27,"yx":24,"rate":0.888889}],"t2jd":27,"t2yx":24,"t2rate":0.888889,"t2ok":true},{"rk":7,"st":"九江","rid":1179465014,"name":"周俊维","agency":"海南新盈科技有限公司","jd":99,"yx":87,"rate":0.878788,"attend":"是","jd3":59,"yx3":53,"rate3":0.898305,"d3":4.83,"trend":"↓恶化","slope":-0.02924,"days":[{"day":15,"d":"12/15","jd":19,"yx":18,"rate":0.947368},{"day":16,"d":"12/16","jd":22,"yx":19,"rate":0.863636},{"day":17,"d":"12/17","jd":18,"yx":16,"rate":0.888889}],"t2jd":18,"t2yx":16,"t2rate":0.888889,"t2ok":true},{"rk":8,"st":"九江","rid":1107331610,"name":"陶勇","agency":"海南新盈科技有限公司","jd":428,"yx":407,"rate":0.950935,"attend":"是","jd3":91,"yx3":87,"rate3":0.956044,"d3":0.65,"trend":"↓恶化","slope":-0.037926,"days":[{"day":15,"d":"12/15","jd":34,"yx":33,"rate":0.970588},{"day":16,"d":"12/16","jd":38,"yx":37,"rate":0.973684},{"day":17,"d":"12/17","jd":19,"yx":17,"rate":0.894737}],"t2jd":19,"t2yx":17,"t2rate":0.894737,"t2ok":true},{"rk":1,"st":"杏坛","rid":1034185495,"name":"赖杰银","agency":"海南新盈科技有限公司","jd":821,"yx":674,"rate":0.82095,"attend":"是","jd3":165,"yx3":137,"rate3":0.830303,"d3":1.17,"trend":"↑改善","slope":0.010989,"days":[{"day":15,"d":"12/15","jd":56,"yx":44,"rate":0.785714},{"day":16,"d":"12/16","jd":57,"yx":51,"rate":0.894737},{"day":17,"d":"12/17","jd":52,"yx":42,"rate":0.807692}],"t2jd":52,"t2yx":42,"t2rate":0.807692,"t2ok":false},{"rk":2,"st":"杏坛","rid":1091186527,"name":"罗泽超","agency":"海南新盈科技有限公司","jd":875,"yx":764,"rate":0.873143,"attend":"是","jd3":112,"yx3":92,"rate3":0.821429,"d3":-5.93,"trend":"→持平","slope":-0.000255,"days":[{"day":15,"d":"12/15","jd":53,"yx":43,"rate":0.811321},{"day":16,"d":"12/16","jd":22,"yx":19,"rate":0.863636},{"day":17,"d":"12/17","jd":37,"yx":30,"rate":0.810811}],"t2jd":37,"t2yx":30,"t2rate":0.810811,"t2ok":false},{"rk":3,"st":"杏坛","rid":1113350592,"name":"何相君","agency":"海南新盈科技有限公司","jd":655,"yx":615,"rate":0.938931,"attend":"是","jd3":124,"yx3":113,"rate3":0.91129,"d3":-3.41,"trend":"↓恶化","slope":-0.07702,"days":[{"day":15,"d":"12/15","jd":36,"yx":35,"rate":0.972222},{"day":16,"d":"12/16","jd":44,"yx":42,"rate":0.954545},{"day":17,"d":"12/17","jd":44,"yx":36,"rate":0.818182}],"t2jd":44,"t2yx":36,"t2rate":0.818182,"t2ok":false},{"rk":4,"st":"杏坛","rid":1037566925,"name":"王创辉","agency":"海南新盈科技有限公司","jd":714,"yx":611,"rate":0.855742,"attend":"是","jd3":111,"yx3":95,"rate3":0.855856,"d3":0.01,"trend":"↓恶化","slope":-0.02726,"days":[{"day":15,"d":"12/15","jd":41,"yx":36,"rate":0.878049},{"day":16,"d":"12/16","jd":36,"yx":31,"rate":0.861111},{"day":17,"d":"12/17","jd":34,"yx":28,"rate":0.823529}],"t2jd":34,"t2yx":28,"t2rate":0.823529,"t2ok":false},{"rk":5,"st":"杏坛","rid":254051196,"name":"刘明全","agency":"海南新盈科技有限公司","jd":253,"yx":222,"rate":0.87747,"attend":"是","jd3":59,"yx3":54,"rate3":0.915254,"d3":4.93,"trend":"↓恶化","slope":-0.026316,"days":[{"day":15,"d":"12/15","jd":19,"yx":17,"rate":0.894737},{"day":16,"d":"12/16","jd":21,"yx":21,"rate":1.0},{"day":17,"d":"12/17","jd":19,"yx":16,"rate":0.842105}],"t2jd":19,"t2yx":16,"t2rate":0.842105,"t2ok":false},{"rk":6,"st":"杏坛","rid":1074479438,"name":"莫庚其","agency":"海南新盈科技有限公司","jd":508,"yx":441,"rate":0.86811,"attend":"是","jd3":96,"yx3":84,"rate3":0.875,"d3":0.85,"trend":"↓恶化","slope":-0.014286,"days":[{"day":15,"d":"12/15","jd":35,"yx":31,"rate":0.885714},{"day":16,"d":"12/16","jd":33,"yx":29,"rate":0.878788},{"day":17,"d":"12/17","jd":28,"yx":24,"rate":0.857143}],"t2jd":28,"t2yx":24,"t2rate":0.857143,"t2ok":true},{"rk":7,"st":"杏坛","rid":1087770115,"name":"王龙","agency":"海南新盈科技有限公司","jd":671,"yx":601,"rate":0.895678,"attend":"是","jd3":158,"yx3":138,"rate3":0.873418,"d3":-2.91,"trend":"↓恶化","slope":-0.028627,"days":[{"day":15,"d":"12/15","jd":50,"yx":46,"rate":0.92},{"day":16,"d":"12/16","jd":57,"yx":48,"rate":0.842105},{"day":17,"d":"12/17","jd":51,"yx":44,"rate":0.862745}],"t2jd":51,"t2yx":44,"t2rate":0.862745,"t2ok":true},{"rk":8,"st":"杏坛","rid":1180250003,"name":"郑锦雨","agency":"海南新盈科技有限公司","jd":199,"yx":169,"rate":0.849246,"attend":"是","jd3":77,"yx3":64,"rate3":0.831169,"d3":-2.95,"trend":"↑改善","slope":0.030936,"days":[{"day":15,"d":"12/15","jd":26,"yx":21,"rate":0.807692},{"day":16,"d":"12/16","jd":28,"yx":23,"rate":0.821429},{"day":17,"d":"12/17","jd":23,"yx":20,"rate":0.869565}],"t2jd":23,"t2yx":20,"t2rate":0.869565,"t2ok":true},{"rk":9,"st":"杏坛","rid":1085850053,"name":"黄裕鸣","agency":"海南新盈科技有限公司","jd":882,"yx":807,"rate":0.914966,"attend":"是","jd3":163,"yx3":146,"rate3":0.895706,"d3":-2.36,"trend":"↓恶化","slope":-0.030362,"days":[{"day":15,"d":"12/15","jd":54,"yx":51,"rate":0.944444},{"day":16,"d":"12/16","jd":66,"yx":57,"rate":0.863636},{"day":17,"d":"12/17","jd":43,"yx":38,"rate":0.883721}],"t2jd":43,"t2yx":38,"t2rate":0.883721,"t2ok":true},{"rk":10,"st":"杏坛","rid":1020290142,"name":"王德前","agency":"海南新盈科技有限公司","jd":661,"yx":565,"rate":0.854766,"attend":"是","jd3":136,"yx3":118,"rate3":0.867647,"d3":1.62,"trend":"↓恶化","slope":-0.010466,"days":[{"day":15,"d":"12/15","jd":49,"yx":45,"rate":0.918367},{"day":16,"d":"12/16","jd":48,"yx":38,"rate":0.791667},{"day":17,"d":"12/17","jd":39,"yx":35,"rate":0.897436}],"t2jd":39,"t2yx":35,"t2rate":0.897436,"t2ok":true},{"rk":1,"st":"和顺","rid":1151170920,"name":"邓先樟","agency":"海南新盈科技有限公司","jd":613,"yx":509,"rate":0.830343,"attend":"是","jd3":101,"yx3":79,"rate3":0.782178,"d3":-5.77,"trend":"↓恶化","slope":-0.054762,"days":[{"day":15,"d":"12/15","jd":30,"yx":24,"rate":0.8},{"day":16,"d":"12/16","jd":29,"yx":26,"rate":0.896552},{"day":17,"d":"12/17","jd":42,"yx":29,"rate":0.690476}],"t2jd":42,"t2yx":29,"t2rate":0.690476,"t2ok":false},{"rk":2,"st":"和顺","rid":1150766447,"name":"林兴翔","agency":"海南新盈科技有限公司","jd":674,"yx":534,"rate":0.792285,"attend":"是","jd3":110,"yx3":85,"rate3":0.772727,"d3":-2.34,"trend":"↓恶化","slope":-0.050498,"days":[{"day":15,"d":"12/15","jd":37,"yx":31,"rate":0.837838},{"day":16,"d":"12/16","jd":35,"yx":26,"rate":0.742857},{"day":17,"d":"12/17","jd":38,"yx":28,"rate":0.736842}],"t2jd":38,"t2yx":28,"t2rate":0.736842,"t2ok":false},{"rk":1,"st":"嘉州","rid":90000337251596,"name":"陆旭毅","agency":"海南新盈科技有限公司","jd":261,"yx":200,"rate":0.766284,"attend":"是","jd3":65,"yx3":47,"rate3":0.723077,"d3":-5.75,"trend":"↓恶化","slope":-0.10352,"days":[{"day":15,"d":"12/15","jd":23,"yx":19,"rate":0.826087},{"day":16,"d":"12/16","jd":21,"yx":15,"rate":0.714286},{"day":17,"d":"12/17","jd":21,"yx":13,"rate":0.619048}],"t2jd":21,"t2yx":13,"t2rate":0.619048,"t2ok":false},{"rk":2,"st":"嘉州","rid":1166475067,"name":"何熙胜","agency":"海南新盈科技有限公司","jd":351,"yx":274,"rate":0.780627,"attend":"是","jd3":72,"yx3":55,"rate3":0.763889,"d3":-2.11,"trend":"↑改善","slope":0.026364,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":25,"yx":20,"rate":0.8},{"day":17,"d":"12/17","jd":22,"yx":17,"rate":0.772727}],"t2jd":22,"t2yx":17,"t2rate":0.772727,"t2ok":false},{"rk":3,"st":"嘉州","rid":1100240209,"name":"王铭宽","agency":"海南新盈科技有限公司","jd":860,"yx":719,"rate":0.836047,"attend":"是","jd3":165,"yx3":138,"rate3":0.836364,"d3":0.04,"trend":"↓恶化","slope":-0.047373,"days":[{"day":15,"d":"12/15","jd":41,"yx":37,"rate":0.902439},{"day":16,"d":"12/16","jd":72,"yx":59,"rate":0.819444},{"day":17,"d":"12/17","jd":52,"yx":42,"rate":0.807692}],"t2jd":52,"t2yx":42,"t2rate":0.807692,"t2ok":false},{"rk":4,"st":"嘉州","rid":1099434399,"name":"李圣","agency":"海南新盈科技有限公司","jd":543,"yx":499,"rate":0.918969,"attend":"是","jd3":144,"yx3":127,"rate3":0.881944,"d3":-5.04,"trend":"↓恶化","slope":-0.044218,"days":[{"day":15,"d":"12/15","jd":42,"yx":38,"rate":0.904762},{"day":16,"d":"12/16","jd":53,"yx":49,"rate":0.924528},{"day":17,"d":"12/17","jd":49,"yx":40,"rate":0.816327}],"t2jd":49,"t2yx":40,"t2rate":0.816327,"t2ok":false},{"rk":5,"st":"嘉州","rid":90000337251524,"name":"李家杰","agency":"海南新盈科技有限公司","jd":107,"yx":84,"rate":0.785047,"attend":"是","jd3":67,"yx3":50,"rate3":0.746269,"d3":-10.37,"trend":"↑改善","slope":0.049091,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":20,"yx":14,"rate":0.7},{"day":17,"d":"12/17","jd":22,"yx":18,"rate":0.818182}],"t2jd":22,"t2yx":18,"t2rate":0.818182,"t2ok":false},{"rk":6,"st":"嘉州","rid":1134656650,"name":"黄嘉星","agency":"海南新盈科技有限公司","jd":583,"yx":535,"rate":0.917667,"attend":"是","jd3":104,"yx3":93,"rate3":0.894231,"d3":-2.85,"trend":"↓恶化","slope":-0.067708,"days":[{"day":15,"d":"12/15","jd":32,"yx":31,"rate":0.96875},{"day":16,"d":"12/16","jd":36,"yx":32,"rate":0.888889},{"day":17,"d":"12/17","jd":36,"yx":30,"rate":0.833333}],"t2jd":36,"t2yx":30,"t2rate":0.833333,"t2ok":false},{"rk":7,"st":"嘉州","rid":309637892,"name":"邹辉","agency":"海南新盈科技有限公司","jd":697,"yx":643,"rate":0.922525,"attend":"是","jd3":131,"yx3":120,"rate3":0.916031,"d3":-0.8,"trend":"↓恶化","slope":-0.023173,"days":[{"day":15,"d":"12/15","jd":33,"yx":30,"rate":0.909091},{"day":16,"d":"12/16","jd":47,"yx":46,"rate":0.978723},{"day":17,"d":"12/17","jd":51,"yx":44,"rate":0.862745}],"t2jd":51,"t2yx":44,"t2rate":0.862745,"t2ok":true},{"rk":8,"st":"嘉州","rid":1106720028,"name":"孙玉翔","agency":"海南新盈科技有限公司","jd":518,"yx":484,"rate":0.934363,"attend":"是","jd3":76,"yx3":66,"rate3":0.868421,"d3":-7.73,"trend":"↑改善","slope":0.028533,"days":[{"day":15,"d":"12/15","jd":32,"yx":26,"rate":0.8125},{"day":16,"d":"12/16","jd":21,"yx":20,"rate":0.952381},{"day":17,"d":"12/17","jd":23,"yx":20,"rate":0.869565}],"t2jd":23,"t2yx":20,"t2rate":0.869565,"t2ok":true},{"rk":9,"st":"嘉州","rid":1049150034,"name":"詹光信","agency":"海南新盈科技有限公司","jd":912,"yx":800,"rate":0.877193,"attend":"是","jd3":180,"yx3":160,"rate3":0.888889,"d3":1.46,"trend":"↓恶化","slope":-0.009314,"days":[{"day":15,"d":"12/15","jd":51,"yx":46,"rate":0.901961},{"day":16,"d":"12/16","jd":69,"yx":61,"rate":0.884058},{"day":17,"d":"12/17","jd":60,"yx":53,"rate":0.883333}],"t2jd":60,"t2yx":53,"t2rate":0.883333,"t2ok":true},{"rk":10,"st":"嘉州","rid":1151198039,"name":"贾奎","agency":"海南新盈科技有限公司","jd":856,"yx":694,"rate":0.810748,"attend":"是","jd3":139,"yx3":121,"rate3":0.870504,"d3":7.13,"trend":"↑改善","slope":0.004372,"days":[{"day":15,"d":"12/15","jd":41,"yx":36,"rate":0.878049},{"day":16,"d":"12/16","jd":45,"yx":38,"rate":0.844444},{"day":17,"d":"12/17","jd":53,"yx":47,"rate":0.886792}],"t2jd":53,"t2yx":47,"t2rate":0.886792,"t2ok":true},{"rk":1,"st":"勒流","rid":1163085858,"name":"杨阿荣","agency":"海南新盈科技有限公司","jd":454,"yx":389,"rate":0.856828,"attend":"是","jd3":86,"yx3":77,"rate3":0.895349,"d3":4.75,"trend":"↓恶化","slope":-0.09697,"days":[{"day":15,"d":"12/15","jd":30,"yx":29,"rate":0.966667},{"day":16,"d":"12/16","jd":34,"yx":31,"rate":0.911765},{"day":17,"d":"12/17","jd":22,"yx":17,"rate":0.772727}],"t2jd":22,"t2yx":17,"t2rate":0.772727,"t2ok":false},{"rk":2,"st":"勒流","rid":1176245015,"name":"韦青洹","agency":"海南新盈科技有限公司","jd":373,"yx":336,"rate":0.900804,"attend":"否","jd3":48,"yx3":41,"rate3":0.854167,"d3":-5.35,"trend":"↓恶化","slope":-0.038947,"days":[{"day":15,"d":"12/15","jd":25,"yx":23,"rate":0.92},{"day":16,"d":"12/16","jd":4,"yx":2,"rate":0.5},{"day":17,"d":"12/17","jd":19,"yx":16,"rate":0.842105}],"t2jd":19,"t2yx":16,"t2rate":0.842105,"t2ok":false},{"rk":1,"st":"祥瑞","rid":308733036,"name":"郭姿华","agency":"海南新盈科技有限公司","jd":230,"yx":156,"rate":0.678261,"attend":"是","jd3":43,"yx3":25,"rate3":0.581395,"d3":-11.91,"trend":"↑改善","slope":0.144231,"days":[{"day":15,"d":"12/15","jd":13,"yx":6,"rate":0.461538},{"day":16,"d":"12/16","jd":18,"yx":10,"rate":0.555556},{"day":17,"d":"12/17","jd":12,"yx":9,"rate":0.75}],"t2jd":12,"t2yx":9,"t2rate":0.75,"t2ok":false},{"rk":2,"st":"祥瑞","rid":1156370061,"name":"唐颂钧","agency":"海南新盈科技有限公司","jd":323,"yx":284,"rate":0.879257,"attend":"是","jd3":73,"yx3":65,"rate3":0.890411,"d3":1.44,"trend":"↓恶化","slope":-0.007525,"days":[{"day":15,"d":"12/15","jd":26,"yx":23,"rate":0.884615},{"day":16,"d":"12/16","jd":24,"yx":22,"rate":0.916667},{"day":17,"d":"12/17","jd":23,"yx":20,"rate":0.869565}],"t2jd":23,"t2yx":20,"t2rate":0.869565,"t2ok":true},{"rk":3,"st":"祥瑞","rid":1145328144,"name":"黄科皓","agency":"海南新盈科技有限公司","jd":577,"yx":537,"rate":0.930676,"attend":"是","jd3":109,"yx3":101,"rate3":0.926606,"d3":-0.5,"trend":"↓恶化","slope":-0.054054,"days":[{"day":15,"d":"12/15","jd":42,"yx":42,"rate":1.0},{"day":16,"d":"12/16","jd":30,"yx":26,"rate":0.866667},{"day":17,"d":"12/17","jd":37,"yx":33,"rate":0.891892}],"t2jd":37,"t2yx":33,"t2rate":0.891892,"t2ok":true},{"rk":4,"st":"祥瑞","rid":1129742555,"name":"闫子阳","agency":"海南新盈科技有限公司","jd":581,"yx":531,"rate":0.913941,"attend":"是","jd3":103,"yx3":94,"rate3":0.912621,"d3":-0.16,"trend":"↓恶化","slope":-0.034774,"days":[{"day":15,"d":"12/15","jd":28,"yx":27,"rate":0.964286},{"day":16,"d":"12/16","jd":37,"yx":33,"rate":0.891892},{"day":17,"d":"12/17","jd":38,"yx":34,"rate":0.894737}],"t2jd":38,"t2yx":34,"t2rate":0.894737,"t2ok":true},{"rk":1,"st":"新城","rid":1130085737,"name":"黄文康","agency":"海南新盈科技有限公司","jd":478,"yx":417,"rate":0.872385,"attend":"是","jd3":102,"yx3":81,"rate3":0.794118,"d3":-9.95,"trend":"↓恶化","slope":-0.092172,"days":[{"day":15,"d":"12/15","jd":18,"yx":16,"rate":0.888889},{"day":16,"d":"12/16","jd":40,"yx":34,"rate":0.85},{"day":17,"d":"12/17","jd":44,"yx":31,"rate":0.704545}],"t2jd":44,"t2yx":31,"t2rate":0.704545,"t2ok":false},{"rk":2,"st":"新城","rid":319114788,"name":"何学森","agency":"海南新盈科技有限公司","jd":521,"yx":414,"rate":0.794626,"attend":"是","jd3":86,"yx3":64,"rate3":0.744186,"d3":-6.04,"trend":"↑改善","slope":0.010436,"days":[{"day":15,"d":"12/15","jd":29,"yx":20,"rate":0.689655},{"day":16,"d":"12/16","jd":19,"yx":17,"rate":0.894737},{"day":17,"d":"12/17","jd":38,"yx":27,"rate":0.710526}],"t2jd":38,"t2yx":27,"t2rate":0.710526,"t2ok":false},{"rk":3,"st":"新城","rid":331318628,"name":"蒋泽文","agency":"海南新盈科技有限公司","jd":415,"yx":321,"rate":0.773494,"attend":"是","jd3":65,"yx3":50,"rate3":0.769231,"d3":-0.51,"trend":"↓恶化","slope":-0.003788,"days":[{"day":15,"d":"12/15","jd":33,"yx":25,"rate":0.757576},{"day":16,"d":"12/16","jd":12,"yx":10,"rate":0.833333},{"day":17,"d":"12/17","jd":20,"yx":15,"rate":0.75}],"t2jd":20,"t2yx":15,"t2rate":0.75,"t2ok":false},{"rk":4,"st":"新城","rid":1153148850,"name":"黄国标","agency":"海南新盈科技有限公司","jd":634,"yx":572,"rate":0.902208,"attend":"是","jd3":146,"yx3":127,"rate3":0.869863,"d3":-4.2,"trend":"↓恶化","slope":-0.113889,"days":[{"day":15,"d":"12/15","jd":45,"yx":44,"rate":0.977778},{"day":16,"d":"12/16","jd":49,"yx":44,"rate":0.897959},{"day":17,"d":"12/17","jd":52,"yx":39,"rate":0.75}],"t2jd":52,"t2yx":39,"t2rate":0.75,"t2ok":false},{"rk":5,"st":"新城","rid":1082155119,"name":"甘定浩","agency":"海南新盈科技有限公司","jd":100,"yx":73,"rate":0.73,"attend":"是","jd3":73,"yx3":54,"rate3":0.739726,"d3":3.6,"trend":"↑改善","slope":0.031304,"days":[{"day":15,"d":"12/15","jd":25,"yx":18,"rate":0.72},{"day":16,"d":"12/16","jd":25,"yx":18,"rate":0.72},{"day":17,"d":"12/17","jd":23,"yx":18,"rate":0.782609}],"t2jd":23,"t2yx":18,"t2rate":0.782609,"t2ok":false},{"rk":6,"st":"新城","rid":1179870096,"name":"陈家龙","agency":"海南新盈科技有限公司","jd":186,"yx":158,"rate":0.849462,"attend":"是","jd3":72,"yx3":60,"rate3":0.833333,"d3":-2.63,"trend":"↓恶化","slope":-0.048696,"days":[{"day":15,"d":"12/15","jd":25,"yx":22,"rate":0.88},{"day":16,"d":"12/16","jd":24,"yx":20,"rate":0.833333},{"day":17,"d":"12/17","jd":23,"yx":18,"rate":0.782609}],"t2jd":23,"t2yx":18,"t2rate":0.782609,"t2ok":false},{"rk":7,"st":"新城","rid":1093293455,"name":"周冠群","agency":"海南新盈科技有限公司","jd":617,"yx":531,"rate":0.860616,"attend":"是","jd3":108,"yx3":93,"rate3":0.861111,"d3":0.06,"trend":"↓恶化","slope":-0.016734,"days":[{"day":15,"d":"12/15","jd":29,"yx":24,"rate":0.827586},{"day":16,"d":"12/16","jd":45,"yx":42,"rate":0.933333},{"day":17,"d":"12/17","jd":34,"yx":27,"rate":0.794118}],"t2jd":34,"t2yx":27,"t2rate":0.794118,"t2ok":false},{"rk":8,"st":"新城","rid":331214308,"name":"戴学松","agency":"海南新盈科技有限公司","jd":264,"yx":205,"rate":0.776515,"attend":"否","jd3":33,"yx3":30,"rate3":0.909091,"d3":15.15,"trend":"↓恶化","slope":-0.028571,"days":[{"day":15,"d":"12/15","jd":14,"yx":12,"rate":0.857143},{"day":16,"d":"12/16","jd":14,"yx":14,"rate":1.0},{"day":17,"d":"12/17","jd":5,"yx":4,"rate":0.8}],"t2jd":5,"t2yx":4,"t2rate":0.8,"t2ok":false},{"rk":9,"st":"新城","rid":1101146993,"name":"龙常","agency":"海南新盈科技有限公司","jd":682,"yx":587,"rate":0.860704,"attend":"是","jd3":147,"yx3":123,"rate3":0.836735,"d3":-3.06,"trend":"↓恶化","slope":-0.025692,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":69,"yx":58,"rate":0.84058},{"day":17,"d":"12/17","jd":55,"yx":45,"rate":0.818182}],"t2jd":55,"t2yx":45,"t2rate":0.818182,"t2ok":false},{"rk":10,"st":"新城","rid":1161165999,"name":"黄健星","agency":"海南新盈科技有限公司","jd":483,"yx":409,"rate":0.846791,"attend":"是","jd3":108,"yx3":91,"rate3":0.842593,"d3":-0.54,"trend":"↑改善","slope":0.02605,"days":[{"day":15,"d":"12/15","jd":35,"yx":27,"rate":0.771429},{"day":16,"d":"12/16","jd":39,"yx":36,"rate":0.923077},{"day":17,"d":"12/17","jd":34,"yx":28,"rate":0.823529}],"t2jd":34,"t2yx":28,"t2rate":0.823529,"t2ok":false},{"rk":1,"st":"官窑","rid":187900723,"name":"徐海","agency":"海南新盈科技有限公司","jd":347,"yx":300,"rate":0.864553,"attend":"是","jd3":90,"yx3":76,"rate3":0.844444,"d3":-2.72,"trend":"↓恶化","slope":-0.01861,"days":[{"day":15,"d":"12/15","jd":31,"yx":25,"rate":0.806452},{"day":16,"d":"12/16","jd":33,"yx":31,"rate":0.939394},{"day":17,"d":"12/17","jd":26,"yx":20,"rate":0.769231}],"t2jd":26,"t2yx":20,"t2rate":0.769231,"t2ok":false},{"rk":2,"st":"官窑","rid":1094723156,"name":"劳士陸","agency":"海南新盈科技有限公司","jd":898,"yx":751,"rate":0.836303,"attend":"是","jd3":180,"yx3":147,"rate3":0.816667,"d3":-2.46,"trend":"→持平","slope":-0.001852,"days":[{"day":15,"d":"12/15","jd":45,"yx":36,"rate":0.8},{"day":16,"d":"12/16","jd":81,"yx":68,"rate":0.839506},{"day":17,"d":"12/17","jd":54,"yx":43,"rate":0.796296}],"t2jd":54,"t2yx":43,"t2rate":0.796296,"t2ok":false},{"rk":3,"st":"官窑","rid":205750507,"name":"朱志伟","agency":"海南新盈科技有限公司","jd":523,"yx":439,"rate":0.839388,"attend":"是","jd3":81,"yx3":69,"rate3":0.851852,"d3":1.47,"trend":"↓恶化","slope":-0.022283,"days":[{"day":15,"d":"12/15","jd":23,"yx":20,"rate":0.869565},{"day":16,"d":"12/16","jd":18,"yx":16,"rate":0.888889},{"day":17,"d":"12/17","jd":40,"yx":33,"rate":0.825}],"t2jd":40,"t2yx":33,"t2rate":0.825,"t2ok":false},{"rk":4,"st":"官窑","rid":1180280075,"name":"潘林志","agency":"海南新盈科技有限公司","jd":147,"yx":122,"rate":0.829932,"attend":"是","jd3":59,"yx3":51,"rate3":0.864407,"d3":5.76,"trend":"→持平","slope":0.0,"days":[{"day":15,"d":"12/15","jd":20,"yx":17,"rate":0.85},{"day":16,"d":"12/16","jd":19,"yx":17,"rate":0.894737},{"day":17,"d":"12/17","jd":20,"yx":17,"rate":0.85}],"t2jd":20,"t2yx":17,"t2rate":0.85,"t2ok":true},{"rk":5,"st":"官窑","rid":1172290027,"name":"潘家辉","agency":"海南新盈科技有限公司","jd":523,"yx":473,"rate":0.904398,"attend":"是","jd3":83,"yx3":73,"rate3":0.879518,"d3":-2.96,"trend":"↓恶化","slope":-0.02795,"days":[{"day":15,"d":"12/15","jd":23,"yx":21,"rate":0.913043},{"day":16,"d":"12/16","jd":25,"yx":22,"rate":0.88},{"day":17,"d":"12/17","jd":35,"yx":30,"rate":0.857143}],"t2jd":35,"t2yx":30,"t2rate":0.857143,"t2ok":true},{"rk":6,"st":"官窑","rid":1177665128,"name":"张家铭","agency":"海南新盈科技有限公司","jd":414,"yx":355,"rate":0.857488,"attend":"是","jd3":96,"yx3":86,"rate3":0.895833,"d3":4.99,"trend":"↓恶化","slope":-0.043981,"days":[{"day":15,"d":"12/15","jd":27,"yx":26,"rate":0.962963},{"day":16,"d":"12/16","jd":45,"yx":39,"rate":0.866667},{"day":17,"d":"12/17","jd":24,"yx":21,"rate":0.875}],"t2jd":24,"t2yx":21,"t2rate":0.875,"t2ok":true},{"rk":7,"st":"官窑","rid":298542252,"name":"张建军","agency":"海南新盈科技有限公司","jd":675,"yx":611,"rate":0.905185,"attend":"是","jd3":115,"yx3":105,"rate3":0.913043,"d3":0.95,"trend":"↓恶化","slope":-0.039593,"days":[{"day":15,"d":"12/15","jd":26,"yx":25,"rate":0.961538},{"day":16,"d":"12/16","jd":55,"yx":50,"rate":0.909091},{"day":17,"d":"12/17","jd":34,"yx":30,"rate":0.882353}],"t2jd":34,"t2yx":30,"t2rate":0.882353,"t2ok":true},{"rk":1,"st":"罗村","rid":1160848190,"name":"陈日辉","agency":"海南新盈科技有限公司","jd":529,"yx":338,"rate":0.638941,"attend":"是","jd3":100,"yx3":62,"rate3":0.62,"d3":-2.34,"trend":"↑改善","slope":0.030303,"days":[{"day":15,"d":"12/15","jd":33,"yx":18,"rate":0.545455},{"day":16,"d":"12/16","jd":34,"yx":24,"rate":0.705882},{"day":17,"d":"12/17","jd":33,"yx":20,"rate":0.606061}],"t2jd":33,"t2yx":20,"t2rate":0.606061,"t2ok":false},{"rk":2,"st":"罗村","rid":1165695079,"name":"陈伟飞","agency":"海南新盈科技有限公司","jd":599,"yx":475,"rate":0.792988,"attend":"是","jd3":104,"yx3":78,"rate3":0.75,"d3":-5.2,"trend":"↓恶化","slope":-0.028125,"days":[{"day":15,"d":"12/15","jd":32,"yx":25,"rate":0.78125},{"day":16,"d":"12/16","jd":32,"yx":24,"rate":0.75},{"day":17,"d":"12/17","jd":40,"yx":29,"rate":0.725}],"t2jd":40,"t2yx":29,"t2rate":0.725,"t2ok":false},{"rk":3,"st":"罗村","rid":1161175006,"name":"邓家欢","agency":"海南新盈科技有限公司","jd":528,"yx":457,"rate":0.86553,"attend":"是","jd3":102,"yx3":89,"rate3":0.872549,"d3":0.87,"trend":"↓恶化","slope":-0.054554,"days":[{"day":15,"d":"12/15","jd":31,"yx":28,"rate":0.903226},{"day":16,"d":"12/16","jd":37,"yx":34,"rate":0.918919},{"day":17,"d":"12/17","jd":34,"yx":27,"rate":0.794118}],"t2jd":34,"t2yx":27,"t2rate":0.794118,"t2ok":false},{"rk":4,"st":"罗村","rid":1086880311,"name":"莫坚平","agency":"海南新盈科技有限公司","jd":208,"yx":157,"rate":0.754808,"attend":"是","jd3":121,"yx3":97,"rate3":0.801653,"d3":11.2,"trend":"↓恶化","slope":-0.021053,"days":[{"day":15,"d":"12/15","jd":38,"yx":32,"rate":0.842105},{"day":16,"d":"12/16","jd":43,"yx":33,"rate":0.767442},{"day":17,"d":"12/17","jd":40,"yx":32,"rate":0.8}],"t2jd":40,"t2yx":32,"t2rate":0.8,"t2ok":false},{"rk":5,"st":"罗村","rid":1123109368,"name":"陈荣雄","agency":"海南新盈科技有限公司","jd":596,"yx":503,"rate":0.84396,"attend":"是","jd3":95,"yx3":84,"rate3":0.884211,"d3":4.79,"trend":"↓恶化","slope":-0.033769,"days":[{"day":15,"d":"12/15","jd":34,"yx":30,"rate":0.882353},{"day":16,"d":"12/16","jd":34,"yx":32,"rate":0.941176},{"day":17,"d":"12/17","jd":27,"yx":22,"rate":0.814815}],"t2jd":27,"t2yx":22,"t2rate":0.814815,"t2ok":false},{"rk":6,"st":"罗村","rid":1179110039,"name":"谭荣灿","agency":"海南新盈科技有限公司","jd":171,"yx":121,"rate":0.707602,"attend":"是","jd3":55,"yx3":41,"rate3":0.745455,"d3":5.58,"trend":"↑改善","slope":0.083333,"days":[{"day":15,"d":"12/15","jd":20,"yx":14,"rate":0.7},{"day":16,"d":"12/16","jd":20,"yx":14,"rate":0.7},{"day":17,"d":"12/17","jd":15,"yx":13,"rate":0.866667}],"t2jd":15,"t2yx":13,"t2rate":0.866667,"t2ok":true},{"rk":7,"st":"罗村","rid":189564347,"name":"林建伟","agency":"海南新盈科技有限公司","jd":512,"yx":434,"rate":0.847656,"attend":"是","jd3":98,"yx3":81,"rate3":0.826531,"d3":-2.61,"trend":"↑改善","slope":0.027244,"days":[{"day":15,"d":"12/15","jd":39,"yx":32,"rate":0.820513},{"day":16,"d":"12/16","jd":35,"yx":28,"rate":0.8},{"day":17,"d":"12/17","jd":24,"yx":21,"rate":0.875}],"t2jd":24,"t2yx":21,"t2rate":0.875,"t2ok":true},{"rk":1,"st":"洲村","rid":1052384654,"name":"李志彬","agency":"海南新盈科技有限公司","jd":280,"yx":147,"rate":0.525,"attend":"是","jd3":64,"yx3":24,"rate3":0.375,"d3":-19.44,"trend":"↓恶化","slope":-0.083333,"days":[{"day":15,"d":"12/15","jd":22,"yx":11,"rate":0.5},{"day":16,"d":"12/16","jd":21,"yx":6,"rate":0.285714},{"day":17,"d":"12/17","jd":21,"yx":7,"rate":0.333333}],"t2jd":21,"t2yx":7,"t2rate":0.333333,"t2ok":false},{"rk":2,"st":"洲村","rid":1165115115,"name":"曹和星","agency":"海南新盈科技有限公司","jd":419,"yx":210,"rate":0.501193,"attend":"是","jd3":79,"yx3":29,"rate3":0.367089,"d3":-16.53,"trend":"↑改善","slope":0.005185,"days":[{"day":15,"d":"12/15","jd":25,"yx":9,"rate":0.36},{"day":16,"d":"12/16","jd":27,"yx":10,"rate":0.37037},{"day":17,"d":"12/17","jd":27,"yx":10,"rate":0.37037}],"t2jd":27,"t2yx":10,"t2rate":0.37037,"t2ok":false},{"rk":3,"st":"洲村","rid":1006810119,"name":"邓嵘年","agency":"海南新盈科技有限公司","jd":316,"yx":271,"rate":0.857595,"attend":"是","jd3":56,"yx3":49,"rate3":0.875,"d3":2.12,"trend":"↓恶化","slope":-0.049708,"days":[{"day":15,"d":"12/15","jd":18,"yx":16,"rate":0.888889},{"day":16,"d":"12/16","jd":19,"yx":18,"rate":0.947368},{"day":17,"d":"12/17","jd":19,"yx":15,"rate":0.789474}],"t2jd":19,"t2yx":15,"t2rate":0.789474,"t2ok":false},{"rk":4,"st":"洲村","rid":1171520029,"name":"王达权","agency":"海南新盈科技有限公司","jd":345,"yx":309,"rate":0.895652,"attend":"是","jd3":76,"yx3":67,"rate3":0.881579,"d3":-1.8,"trend":"↓恶化","slope":-0.09375,"days":[{"day":15,"d":"12/15","jd":26,"yx":26,"rate":1.0},{"day":16,"d":"12/16","jd":34,"yx":28,"rate":0.823529},{"day":17,"d":"12/17","jd":16,"yx":13,"rate":0.8125}],"t2jd":16,"t2yx":13,"t2rate":0.8125,"t2ok":false},{"rk":1,"st":"黄岐","rid":1133480105,"name":"农海球","agency":"海南新盈科技有限公司","jd":311,"yx":157,"rate":0.504823,"attend":"是","jd3":90,"yx3":38,"rate3":0.422222,"d3":-11.62,"trend":"↑改善","slope":0.076246,"days":[{"day":15,"d":"12/15","jd":33,"yx":12,"rate":0.363636},{"day":16,"d":"12/16","jd":26,"yx":10,"rate":0.384615},{"day":17,"d":"12/17","jd":31,"yx":16,"rate":0.516129}],"t2jd":31,"t2yx":16,"t2rate":0.516129,"t2ok":false},{"rk":2,"st":"黄岐","rid":1049380717,"name":"肖金宝","agency":"海南新盈科技有限公司","jd":722,"yx":483,"rate":0.668975,"attend":"否","jd3":140,"yx3":96,"rate3":0.685714,"d3":2.08,"trend":"↓恶化","slope":-0.231707,"days":[{"day":15,"d":"12/15","jd":1,"yx":1,"rate":1.0},{"day":16,"d":"12/16","jd":98,"yx":73,"rate":0.744898},{"day":17,"d":"12/17","jd":41,"yx":22,"rate":0.536585}],"t2jd":41,"t2yx":22,"t2rate":0.536585,"t2ok":false},{"rk":3,"st":"黄岐","rid":1165410093,"name":"张鼎","agency":"海南新盈科技有限公司","jd":558,"yx":397,"rate":0.71147,"attend":"是","jd3":132,"yx3":95,"rate3":0.719697,"d3":1.08,"trend":"↓恶化","slope":-0.138956,"days":[{"day":15,"d":"12/15","jd":49,"yx":41,"rate":0.836735},{"day":16,"d":"12/16","jd":49,"yx":35,"rate":0.714286},{"day":17,"d":"12/17","jd":34,"yx":19,"rate":0.558824}],"t2jd":34,"t2yx":19,"t2rate":0.558824,"t2ok":false},{"rk":4,"st":"黄岐","rid":121644393,"name":"区志毅","agency":"海南新盈科技有限公司","jd":211,"yx":142,"rate":0.672986,"attend":"是","jd3":84,"yx3":53,"rate3":0.630952,"d3":-6.98,"trend":"↑改善","slope":0.0625,"days":[{"day":15,"d":"12/15","jd":26,"yx":13,"rate":0.5},{"day":16,"d":"12/16","jd":26,"yx":20,"rate":0.769231},{"day":17,"d":"12/17","jd":32,"yx":20,"rate":0.625}],"t2jd":32,"t2yx":20,"t2rate":0.625,"t2ok":false},{"rk":5,"st":"黄岐","rid":1151172660,"name":"张金浩","agency":"海南新盈科技有限公司","jd":777,"yx":518,"rate":0.666667,"attend":"是","jd3":180,"yx3":113,"rate3":0.627778,"d3":-5.06,"trend":"↓恶化","slope":-0.034483,"days":[{"day":15,"d":"12/15","jd":58,"yx":41,"rate":0.706897},{"day":16,"d":"12/16","jd":64,"yx":35,"rate":0.546875},{"day":17,"d":"12/17","jd":58,"yx":37,"rate":0.637931}],"t2jd":58,"t2yx":37,"t2rate":0.637931,"t2ok":false},{"rk":6,"st":"黄岐","rid":320161172,"name":"梁豪新","agency":"海南新盈科技有限公司","jd":397,"yx":245,"rate":0.617128,"attend":"是","jd3":129,"yx3":78,"rate3":0.604651,"d3":-1.85,"trend":"↑改善","slope":0.013736,"days":[{"day":15,"d":"12/15","jd":52,"yx":32,"rate":0.615385},{"day":16,"d":"12/16","jd":35,"yx":19,"rate":0.542857},{"day":17,"d":"12/17","jd":42,"yx":27,"rate":0.642857}],"t2jd":42,"t2yx":27,"t2rate":0.642857,"t2ok":false},{"rk":7,"st":"黄岐","rid":1171976331,"name":"陈太勇","agency":"海南新盈科技有限公司","jd":560,"yx":427,"rate":0.7625,"attend":"是","jd3":101,"yx3":72,"rate3":0.712871,"d3":-6.05,"trend":"↓恶化","slope":-0.018576,"days":[{"day":15,"d":"12/15","jd":38,"yx":26,"rate":0.684211},{"day":16,"d":"12/16","jd":29,"yx":24,"rate":0.827586},{"day":17,"d":"12/17","jd":34,"yx":22,"rate":0.647059}],"t2jd":34,"t2yx":22,"t2rate":0.647059,"t2ok":false},{"rk":8,"st":"黄岐","rid":157664771,"name":"吴小凯","agency":"海南新盈科技有限公司","jd":505,"yx":395,"rate":0.782178,"attend":"是","jd3":91,"yx3":68,"rate3":0.747253,"d3":-4.26,"trend":"↓恶化","slope":-0.118842,"days":[{"day":15,"d":"12/15","jd":28,"yx":25,"rate":0.892857},{"day":16,"d":"12/16","jd":34,"yx":24,"rate":0.705882},{"day":17,"d":"12/17","jd":29,"yx":19,"rate":0.655172}],"t2jd":29,"t2yx":19,"t2rate":0.655172,"t2ok":false},{"rk":9,"st":"黄岐","rid":1178765045,"name":"凌桂海","agency":"海南新盈科技有限公司","jd":500,"yx":369,"rate":0.738,"attend":"是","jd3":126,"yx3":101,"rate3":0.801587,"d3":8.5,"trend":"↓恶化","slope":-0.123701,"days":[{"day":15,"d":"12/15","jd":39,"yx":36,"rate":0.923077},{"day":16,"d":"12/16","jd":50,"yx":40,"rate":0.8},{"day":17,"d":"12/17","jd":37,"yx":25,"rate":0.675676}],"t2jd":37,"t2yx":25,"t2rate":0.675676,"t2ok":false},{"rk":10,"st":"黄岐","rid":1165380076,"name":"黄世明","agency":"海南新盈科技有限公司","jd":478,"yx":325,"rate":0.679916,"attend":"是","jd3":104,"yx3":78,"rate3":0.75,"d3":8.96,"trend":"↓恶化","slope":-0.085714,"days":[{"day":15,"d":"12/15","jd":35,"yx":30,"rate":0.857143},{"day":16,"d":"12/16","jd":34,"yx":24,"rate":0.705882},{"day":17,"d":"12/17","jd":35,"yx":24,"rate":0.685714}],"t2jd":35,"t2yx":24,"t2rate":0.685714,"t2ok":false}]},"counts":{"riders":534,"elig":328,"tail":67,"tail2":83}};
+
+(function(){
+ var root=document.getElementById('dlCards');
+ if(typeof DL==='undefined'||!DL||!DL.stations||!DL.stations.length){
+  if(root)root.innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">送达电联数据未拉取</div></div>';
+  var ec=document.getElementById('dlChart');if(ec)ec.innerHTML='<div class="hint">暂无数据，请点击右下角「刷新数据」。</div>';
+  return;
+ }
+ var M=DL.meta||{},C=DL.city||{},ST=DL.stations||[],D=DL.daily||[],MTX=DL.matrix||{days:[],rows:[]},TAIL=DL.tail||{rows:[]},T2=DL.tail2||{rows:[]},CN=DL.counts||{};
+ var TG=(M.target==null?0.85:M.target),EX90=(M.ex90==null?0.9:M.ex90),MINO=(M.min_orders==null?50:M.min_orders);
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var fmt=function(n){return n==null||isNaN(n)?'—':Number(n).toLocaleString('en-US');};
+ var p2=function(v){return v==null||isNaN(v)?'—':(v*100).toFixed(2)+'%';};
+ var md=function(s){s=String(s||'').slice(5,10);return s?s.replace('-','/'):'—';};
+ var win=(M.win||[]),w1=win.length?md(win[0]):md(M.t2),w3=win.length?md(win[win.length-1]):md(M.t2);
+ var last=D.length?D[D.length-1]:null;
+ var fails=ST.filter(function(s){return !s.ok;});
+ var low=ST.slice().sort(function(a,b){return a.rate-b.rate;})[0];
+
+ // ---------- KPI 卡片 ----------
+ var h='';
+ h+='<div class="kpi '+(C.rate>=TG?'good':'bad')+'"><div class="kv">'+(C.rate*100).toFixed(2)+'<span class="unit">%</span></div><div class="kl">整体 MTD 送达电联率（'+esc(M.range||'')+'）</div><div class="sub" style="color:'+(C.rate>=TG?'#1f8a55':'#cf3b2f')+'">'+(C.rate>=TG?'达标':'未达标')+' ｜ 有效电联 '+fmt(C.yx)+' / 接单 '+fmt(C.jd)+'</div></div>';
+ if(last){
+  var dl=last.delta;
+  h+='<div class="kpi '+(last.rate>=TG?'good':'bad')+'"><div class="kv">'+(last.rate*100).toFixed(2)+'<span class="unit">%</span></div><div class="kl">'+esc(last.d)+'（T-1）当日送达电联率</div><div class="sub" style="color:'+(dl==null?'#9aa7ab':(dl>=0?'#1f8a55':'#cf3b2f'))+'">较前日 '+(dl==null?'—':(dl>=0?'+':'')+dl.toFixed(2)+'pp')+' ｜ 接单 '+fmt(last.jd)+'</div></div>';
+ }
+ h+='<div class="kpi '+(fails.length?'warn':'good')+'"><div class="kv">'+(C.okN==null?ST.filter(function(s){return s.ok;}).length:C.okN)+'<span class="unit">/ '+ST.length+' 站</span></div><div class="kl">站点 MTD 达标（≥'+(TG*100).toFixed(0)+'%）</div>'+(fails.length?'<div class="sub" style="color:#cf3b2f">未达标：'+esc(fails.map(function(s){return s.n+' '+p2(s.rate);}).join('、'))+'</div>':'<div class="sub" style="color:#1f8a55">全部站点达标</div>')+'</div>';
+ if(low){
+  var need=Math.max(0,Math.ceil(low.jd*TG)-low.yx);
+  h+='<div class="kpi '+(low.ok?'good':'bad')+'"><div class="kv" style="font-size:20px">'+esc(low.n)+' '+p2(low.rate)+'</div><div class="kl">最低站点 · 距达标线 '+((TG-low.rate)*100).toFixed(2)+'pp</div>'+(low.ok?'<div class="sub" style="color:#1f8a55">已达标</div>':'<div class="sub" style="color:#cf3b2f">按当前接单量还需 +'+fmt(need)+' 单有效电联</div>')+'</div>';
+ }
+ h+='<div class="kpi pur"><div class="kv">'+(TAIL.rows||[]).length+'<span class="unit">人</span></div><div class="kl">尾部骑手（MTD 最低 · 截止 '+esc(md(M.t2))+'）</div><div class="sub" style="color:#7a5bb5">T-2 当日尾部 '+(T2.rows||[]).length+' 人 ｜ 可参评 '+fmt(CN.elig)+' 人</div></div>';
+ h+='<div class="kpi mut"><div class="kv">'+fmt(CN.riders)+'<span class="unit">人</span></div><div class="kl">本月有单骑手（'+esc(M.range||'')+' 去重）</div><div class="sub" style="color:#7c8b98">可参评＝截止 T-2 累计接单 ≥ '+MINO+' 且 '+esc(w1)+'–'+esc(w3)+' 每日有有效电联</div></div>';
+ root.innerHTML=h;
+
+ // ---------- 每日走势（柱＝接单量，线＝送达电联率） ----------
+ (function(){
+  var cv=document.getElementById('dlChart');if(!cv||!D.length)return;
+  var W=1000,H=252,L=48,R=54,T=24,B=38;
+  var step=(W-L-R)/D.length;
+  var jds=D.map(function(x){return x.jd||0;});
+  var maxJd=Math.max.apply(null,jds),nice=Math.max(1000,Math.ceil(maxJd/4000)*4000);
+  var yC=function(v){return H-B-(v/nice)*0.62*(H-T-B);};
+  var rts=D.map(function(x){return x.rate==null?0:x.rate*100;});
+  var mn=Math.min.apply(null,rts),mx=Math.max.apply(null,rts);
+  var lo=Math.max(0,Math.floor(mn-1)),hi=Math.min(100,Math.ceil(mx+1));
+  if(hi-lo<6)hi=Math.min(100,lo+6);
+  var yR=function(v){var t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));return T+(1-t)*(H-T-B);};
+  var g='';
+  for(var k=0;k<=4;k++){var vv=lo+(hi-lo)*k/4,y=yR(vv).toFixed(1);
+   g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#eef2f3"/>';
+   g+='<text x="'+(W-R+8)+'" y="'+(+y+4)+'" font-size="10" fill="#9aa7ab">'+(Math.round(vv*10)/10)+'%</text>';
+  }
+  [0,nice/2,nice].forEach(function(v){var y=yC(v).toFixed(1);g+='<text x="'+(L-8)+'" y="'+(+y+4)+'" text-anchor="end" font-size="10" fill="#9aa7ab">'+(v>=1000?(v/1000)+'k':v)+'</text>';});
+  var bw=Math.min(30,Math.max(8,step*0.42));
+  D.forEach(function(x,i){var cx=L+step*i+step/2,yb=H-B,y=yC(x.jd||0);
+   g+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(yb-y).toFixed(1)+'" rx="3" fill="#b9d5f2" opacity="0.8"><title>'+esc(x.d)+' 接单 '+fmt(x.jd)+' ｜ 有效电联 '+fmt(x.yx)+' ｜ 送达电联率 '+(x.rate==null?'—':(x.rate*100).toFixed(2)+'%')+(x.delta==null?'':'（较前日 '+(x.delta>=0?'+':'')+x.delta.toFixed(2)+'pp）')+'</title></rect>';
+   g+='<text x="'+cx.toFixed(1)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11" fill="#64747f">'+esc(x.d)+'</text>';
+  });
+  if(TG*100>=lo&&TG*100<=hi){var yt=yR(TG*100).toFixed(1);
+   g+='<line x1="'+L+'" y1="'+yt+'" x2="'+(W-R)+'" y2="'+yt+'" stroke="#cf3b2f" stroke-dasharray="5 3" stroke-width="1.2"/>';
+   g+='<text x="'+(L+4)+'" y="'+(+yt-4)+'" font-size="10" fill="#cf3b2f" font-weight="700">'+(TG*100).toFixed(0)+'% 达标线</text>';
+  }
+  var pts=D.map(function(x,i){return [L+step*i+step/2,yR(x.rate==null?lo:x.rate*100)];});
+  g+='<polyline fill="none" stroke="#0d4a80" stroke-width="2.2" stroke-linejoin="round" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'"/>';
+  pts.forEach(function(p,i){g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.4" fill="#fff" stroke="#0d4a80" stroke-width="2"><title>'+esc(D[i].d)+' 送达电联率 '+(D[i].rate==null?'—':(D[i].rate*100).toFixed(2)+'%')+'</title></circle>';});
+  var lx=D[D.length-1].rate, lp=pts[pts.length-1];
+  if(lx!=null){
+   var ly=lp[1]-10;if(ly<T+14)ly=lp[1]+20;
+   g+='<text x="'+(lp[0]+2).toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+(lx>=TG?'#0d4a80':'#cf3b2f')+'" stroke="#fff" stroke-width="3" paint-order="stroke">'+(lx*100).toFixed(2)+'%</text>';
+  }
+  cv.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+g+'</svg>';
+  var lg=document.getElementById('dlChartLg');
+  if(lg)lg.innerHTML='<span><i style="background:#b9d5f2"></i>当日接单量（左轴）</span><span><i style="background:#0d4a80"></i>当日送达电联率（右轴）</span><span><i style="background:#cf3b2f"></i>'+(TG*100).toFixed(0)+'% 达标线</span>';
+ })();
+
+ // ---------- 站点 MTD 排行 ----------
+ (function(){
+  var rk=document.getElementById('dlRank');if(!rk)return;
+  var list=ST.slice().sort(function(a,b){return b.rate-a.rate;});
+  var rs=list.map(function(s){return s.rate*100;});
+  var lo=Math.max(0,Math.floor(Math.min.apply(null,rs)-1)),hi=Math.min(100,Math.ceil(Math.max.apply(null,rs)+1));
+  if(hi-lo<8)hi=Math.min(100,lo+8);
+  var pos=function(r){return Math.max(0,Math.min(100,(r*100-lo)/(hi-lo)*100));};
+  var ax='<div class="dlRkAxis"><span></span><span></span><span class="ax">';
+  [0,0.25,0.5,0.75,1].forEach(function(t){ax+='<span style="left:'+(t*100)+'%">'+Math.round(lo+(hi-lo)*t)+'%</span>';});
+  ax+='</span><span class="sub" style="text-align:right">电联率</span><span></span><span class="sub">接单 / 有效电联</span></div>';
+  var g=ax;
+  list.forEach(function(s,i){
+   var ok=s.ok,w=pos(s.rate);
+   g+='<div class="dlRk"><span class="no'+(i<3?' top':'')+'">'+(i+1)+'</span><span class="nm">'+esc(s.n)+'</span>'
+    +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+(ok?'linear-gradient(90deg,#8fd9b0,#2fbf86)':'linear-gradient(90deg,#f3a79e,#e0574a)')+'"></i><b style="left:'+pos(TG).toFixed(1)+'%"></b></span>'
+    +'<span class="val '+(ok?'ok':'bad')+'">'+p2(s.rate)+'</span>'
+    +'<span class="tg '+(ok?'ok':'bad')+'">'+(ok?'达标':'未达标')+'</span>'
+    +'<span class="sub">'+fmt(s.jd)+' / '+fmt(s.yx)+'</span></div>';
+  });
+  rk.innerHTML=g;
+  var hint=document.getElementById('dlRankHint');
+  if(hint)hint.innerHTML='横轴刻度 '+lo+'%–'+hi+'%（放大显示），红色竖线＝'+(TG*100).toFixed(0)+'% 达标线；右侧为 MTD 剔除后接单量 / 有效电联单量。'+(fails.length?'当前未达标站点：'+esc(fails.map(function(s){return s.n+' '+p2(s.rate);}).join('、'))+'。':'全部站点达标。');
+ })();
+
+ // ---------- 站点 × 日期 热力 ----------
+ function dlHeat(){
+  var he=document.getElementById('dlHeat');if(!he)return;
+  var days=MTX.days||[],rows=(MTX.rows||[]).slice().sort(function(a,b){return (b.mtd||0)-(a.mtd||0);});
+  if(!days.length||!rows.length){he.innerHTML='<div class="hint">暂无数据</div>';return;}
+  var avail=(he.clientWidth||(he.parentNode&&he.parentNode.clientWidth))||0;if(avail<200)avail=990;
+  var L=82,cols=days.length+1;
+  var cw=Math.max(42,Math.min(64,Math.floor((avail-L-24)/cols)));
+  var rh=26,Tp=32,W=L+cols*cw+10,H=Tp+rows.length*rh+4;
+  var rc=function(r){return r==null?'#f1f4f5':(r>=0.88?'#1b7a4b':(r>=0.85?'#8fd0a8':(r>=0.80?'#e7a53c':'#cf3b2f')));};
+  var tc=function(r){return r==null?'#b3bdc1':(r>=0.88?'#fff':(r>=0.85?'#0f3d26':'#fff'));};
+  var rtxt=function(r){if(r==null)return '—';return (Math.round(r*1000)/10).toFixed(1);};
+  var g='';
+  g+='<text x="'+(L+cw/2)+'" y="'+(Tp-10)+'" text-anchor="middle" font-size="9.5" fill="#0d4a80" font-weight="800">MTD</text>';
+  days.forEach(function(d,j){g+='<text x="'+(L+(j+1)*cw+cw/2).toFixed(1)+'" y="'+(Tp-10)+'" text-anchor="middle" font-size="9.5" fill="#64747f" font-weight="600">'+esc(d)+'</text>';});
+  rows.forEach(function(s,i){
+   var y=Tp+i*rh;
+   g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+esc(s.n)+'</text>';
+   g+='<rect x="'+(L+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(s.mtd)+'"><title>'+esc(s.n)+' MTD 送达电联率 '+(s.mtd==null?'—':(s.mtd*100).toFixed(2)+'%')+'（'+(s.mtd>=TG?'达标':'未达标')+'）</title></rect>';
+   g+='<text x="'+(L+cw/2)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.8" font-weight="700" fill="'+tc(s.mtd)+'">'+rtxt(s.mtd)+'</text>';
+   (s.v||[]).forEach(function(r,j){
+    var x=L+(j+1)*cw;
+    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(r)+'"><title>'+esc(s.n)+' '+esc(days[j]||'')+' 送达电联率 '+(r==null?'—':(r*100).toFixed(2)+'%')+'</title></rect>';
+    g+='<text x="'+(x+cw/2).toFixed(1)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.6" fill="'+tc(r)+'">'+rtxt(r)+'</text>';
+   });
+  });
+  g+='<line x1="'+(L+cw)+'" y1="'+(Tp-16)+'" x2="'+(L+cw)+'" y2="'+(H-4)+'" stroke="#b9c9da" stroke-width="1.4"/>';
+  he.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
+  var lg=document.getElementById('dlHeatLg');
+  if(lg)lg.innerHTML='<span><i style="background:#1b7a4b"></i>≥88%</span><span><i style="background:#8fd0a8"></i>85–88% 达标</span><span><i style="background:#e7a53c"></i>80–85% 未达标</span><span><i style="background:#cf3b2f"></i>＜80%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span>';
+ }
+ dlHeat();
+ var _rz;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTimeout(dlHeat,160);});
+
+ // ---------- 尾部骑手表格（可筛选 + 可下载） ----------
+ function dlTable(tblId,selId,sumId,TA,kind){
+  var tbl=document.getElementById(tblId);if(!tbl||!TA)return;
+  var rows=TA.rows||[],isT2=(kind==='t2'),t2l=md(M.t2);
+  var days=(rows[0]&&rows[0].days)||[];
+  var sel=document.getElementById(selId),sum=document.getElementById(sumId);
+  if(sel&&!sel._dlReady){
+   var seen={};rows.forEach(function(r){if(!seen[r.st]){seen[r.st]=1;var o=document.createElement('option');o.value=r.st;o.textContent=r.st;sel.appendChild(o);}});
+   sel._dlReady=1;sel.addEventListener('change',draw);
+  }
+  function draw(){
+   var f=sel?sel.value:'';
+   var list=rows.filter(function(r){return !f||r.st===f;});
+   var cells=[['排名','stk'],['站点',''],['骑手id',''],['骑手姓名',''],['代理商','']];
+   if(isT2)cells.push(['T-2当日接单','dlG'],['T-2当日有效电联',''],['T-2当日电联率',''],['T-2当日达标','']);
+   cells.push(['累计接单量(截止'+t2l+')','dlG'],['累计有效电联单量',''],['MTD电联率',''],['近3天出勤','dlG'],['近3天接单量',''],['近3天有效电联单量',''],['近3天电联率',''],['近3天较前期(pp)',''],['近3天趋势','']);
+   days.forEach(function(dd){cells.push([dd.d+'接单','dlG'],[dd.d+'有效电联',''],[dd.d+'电联率','']);});
+   var html='<thead><tr>'+cells.map(function(c){return '<th'+(c[1]?' class="'+c[1]+'"':'')+'>'+esc(c[0])+'</th>';}).join('')+'</tr></thead><tbody>';
+   if(!list.length)html+='<tr><td class="dlMut" colspan="'+cells.length+'" style="padding:22px 10px">该站点暂无尾部骑手</td></tr>';
+   list.forEach(function(r){
+    var ok=r.rate>=TG,d3=r.d3,tr=r.trend||'',tgc=tr.indexOf('改善')>=0?'g':(tr.indexOf('恶化')>=0?'r':'m');
+    html+='<tr><td class="stk"><span class="dlRkN">'+r.rk+'</span></td>';
+    html+='<td style="text-align:left;font-weight:700">'+esc(r.st)+'</td>';
+    html+='<td>'+esc(r.rid)+'</td><td style="font-weight:700">'+esc(r.name)+'</td><td class="ag" title="'+esc(r.agency)+'">'+esc(r.agency)+'</td>';
+    if(isT2){
+     html+='<td class="dlG">'+fmt(r.t2jd)+'</td><td>'+fmt(r.t2yx)+'</td>';
+     html+='<td class="dlRate '+(r.t2ok?'dlOk':'dlBad')+'">'+p2(r.t2rate)+'</td>';
+     html+='<td>'+(r.t2ok?'<span class="dlTg g">达标</span>':'<span class="dlTg r">未达标</span>')+'</td>';
+    }
+    html+='<td class="dlG">'+fmt(r.jd)+'</td><td>'+fmt(r.yx)+'</td>';
+    html+='<td class="dlRate '+(ok?'dlOk':'dlBad')+'">'+p2(r.rate)+'</td>';
+    html+='<td class="dlG">'+(r.attend==='是'?'<span class="dlTg g">是</span>':'<span class="dlTg r">否</span>')+'</td>';
+    html+='<td>'+fmt(r.jd3)+'</td><td>'+fmt(r.yx3)+'</td>';
+    html+='<td class="dlRate '+(r.rate3>=TG?'dlOk':'dlBad')+'">'+p2(r.rate3)+'</td>';
+    html+='<td class="'+(d3==null?'dlMut':(d3>=0?'dlOk':'dlBad'))+'">'+(d3==null?'—':(d3>=0?'+':'')+d3.toFixed(1))+'</td>';
+    html+='<td><span class="dlTg '+tgc+'">'+esc(tr||'—')+'</span></td>';
+    (r.days||[]).forEach(function(dd){
+     html+='<td class="dlG">'+fmt(dd.jd)+'</td><td>'+fmt(dd.yx)+'</td><td class="'+(dd.rate==null?'dlMut':(dd.rate>=TG?'dlOk':'dlBad'))+'">'+(dd.rate==null?'—':p2(dd.rate))+'</td>';
+    });
+    html+='</tr>';
+   });
+   html+='</tbody>';
+   tbl.innerHTML=html;
+   if(sum){
+    var lead=f?'站点「<b>'+esc(f)+'</b>」当前 <b>'+list.length+'</b> 人 ｜ ':'';
+    if(isT2)sum.innerHTML=lead+'数据截止 T-2（'+esc(t2l)+'）｜ 入选 <b>'+rows.length+'</b> 人 ｜ 规则：可参评骑手中 T-2 当日送达电联率 &lt; '+(EX90*100).toFixed(0)+'% 的，分站点按 T-2 单日电联率从低到高取后 10 名（不补位）。';
+    else sum.innerHTML=lead+'数据截止 T-2（'+esc(t2l)+'）｜ 入选 <b>'+rows.length+'</b> 人（可参评 <b>'+fmt(CN.elig)+'</b> 人：累计接单 ≥ '+MINO+' 且 '+esc(w1)+'–'+esc(w3)+' 每日均有有效电联单量）｜ 规则：分站点按 MTD 电联率从低到高取后 10 名，且 T-2 当日达成 ≥ '+(EX90*100).toFixed(0)+'% 的不列入（视为已改善，不补位）。';
+   }
+  }
+  draw();
+ }
+ dlTable('dlTailTbl','dlTailSt','dlTailSum',TAIL,'tail');
+ dlTable('dlTail2Tbl','dlTail2St','dlTail2Sum',T2,'t2');
+})();
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
+(function(){
+ var BOARD='dl';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成',dl:'送达电联率'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},6500);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/fsxy-board/sw.js").catch(function(){})}</script></body></html>
