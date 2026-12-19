@@ -128,6 +128,18 @@ tfoot td{background:#f7fafc;font-weight:700}
 #srTbl tr.srNoteRow td{background:#fbfdff}
 #srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
 #srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#17242d;font-weight:700;white-space:nowrap}
+#srTbl td.srTop .srPC{font-weight:600;color:#64747f;font-size:11.5px;margin-left:5px}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
 @media(max-width:720px){
  .ltMask{padding:8px}
  .ltBox{max-height:92vh;width:100%}
@@ -244,7 +256,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="legend" id="hmLegend1"></div>
   <div class="scroll" id="heatT1"></div>
   <div class="hint">格子＝该站 2026-12-18 当日该时段达成率（上行，有效出勤 ÷ 规划出勤，封顶 100%）与<b>该时段得分</b>（下行，达标得该时段权重、未达成 0 分）；<b style="color:#8e1f14">红框格＝未达成 95%</b>，点击弹出该时段未达标骑手明细（几人未达标、达标规则、每人时段完单 / 有效在线时长 / 距达标差单 / 距达标差时长 / 判定）；右侧＝该站当日得分合计（满分 12 分）与未达成时段数；「—」＝当日无规划出勤（按 100% 计、得该时段权重分）。</div></div>
-  <div class="card" id="srCard"><h3>未达标骑手明细 <span class="tag" id="srTag">12/01–12/18 · MTD</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="srDate" class="tselect" aria-label="选择日期"><option value="">全部日期</option></select><select id="srSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="srSlot" class="tselect" aria-label="选择时段"><option value="">全部时段</option></select><button class="copyimg" id="srCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="srCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="card" id="srCard"><h3>未达标骑手明细 <span class="tag" id="srTag">12/01–12/18 · MTD</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><span class="srSeg" id="srSeg" role="tablist"><button type="button" id="srVwRider" class="on">按骑手</button><button type="button" id="srVwDet">按明细</button></span><select id="srDate" class="tselect" aria-label="选择日期"><option value="">全部日期</option></select><select id="srSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="srSlot" class="tselect" aria-label="选择时段"><option value="">全部时段</option></select><button class="copyimg" id="srCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="srCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="sdChips" id="srChips"></div>
   <div class="scroll" id="srWrap"><table id="srTbl"></table></div>
   <div class="hint">列出 12/01–12/18（整月累计，数据截至 2026-12-18）所有<b>站点时段达成率 &lt;95%（未达成）</b>的站点×时段格内未达标骑手（仅统计该时段 排班=是 的骑手）：<b>时段要求</b>＝有效在线时长 ≥ 阈值 且 时段完单 ≥ 阈值单数；<b>时段完单</b>＝该骑手该时段完单量，<b>有效在线时长</b>＝该时段有效在线分钟数；<b>距达标差单</b>＝阈值单数 − 时段完单，<b>距达标差时长</b>＝阈值分钟 − 有效在线时长（不足 0 按 0 计）；<b>判定</b>＝未出勤（完单 0）/ 单量未达标 / 时长未达标 / 单量时长均未达标。一行＝一名骑手某天在某未达成站点×时段格的未达标记录，按日期倒序、站点（当日未达成格数降序）、时段先后排列；同一骑手多天/多时段未达标按多行（人次）计。若某未达成格排班骑手全部达标（规划出勤 &gt; 有效出勤），以说明行列出。<b>选择日期 / 站点 / 时段</b>＝只看所选范围，复制的图片、表格同步只含所选范围；筛选时不显示汇总统计。点击上方 T-1 热力图红框格可看单格弹窗明细；整表 Excel 见上方「T-1 各时段达成明细」右上角「下载不达标明细」。</div></div>
@@ -855,6 +867,30 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
   document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)sdClose();});
   // ── 未达标骑手明细卡片（整月 MTD：未达成格来自 TEAM_SUMMARY（SDF），骑手明细来自 QSSDMX（RVM）） ──
   var SR=[];
+  var srView='rider';
+  var RSH=['骑手','站点','不达标天数','未达标人次','主要时段','未出勤','单量未达标','时长未达标','单量时长均未达标','主要原因'];
+  function srPC(n,tot){return tot?(Math.round(n/tot*1000)/10)+'%':'0%';}
+  function srPT(n,tot){return n?(n+' · '+srPC(n,tot)):'0';}
+  function srRiders(rows){
+   var map={},list=[];
+   rows.forEach(function(x){
+    if(x.type!=='rider')return;
+    var key=x.rid||('n:'+x.name),p=map[key];
+    if(!p){p={key:key,name:x.name,rid:x.rid,site:x.site,days:{},daysN:0,recs:0,slots:{},rs:[0,0,0,0]};map[key]=p;list.push(p);}
+    if(!p.site&&x.site)p.site=x.site;
+    if(!p.days[x.d]){p.days[x.d]=1;p.daysN++;}
+    p.recs++;p.slots[x.slot]=(p.slots[x.slot]||0)+1;p.rs[x.j]++;
+   });
+   list.forEach(function(p){
+    var bn=0,bs='';
+    ORD.forEach(function(k){var sl=SLOTS[k],n=p.slots[sl]||0;if(n>bn){bn=n;bs=sl;}});
+    p.topSlot=bs;p.topN=bn;
+    var mj=0;for(var j=1;j<4;j++){if(p.rs[j]>p.rs[mj])mj=j;}p.mj=mj;
+    p.slotsTip=ORD.filter(function(k){return p.slots[SLOTS[k]];}).map(function(k){return SLOTS[k]+' '+p.slots[SLOTS[k]]+' 次';}).join('、');
+   });
+   list.sort(function(a,b){return b.daysN-a.daysN||b.recs-a.recs||(a.name<b.name?-1:a.name>b.name?1:0);});
+   return list;
+  }
   function srD(d){d=String(d||'');return d.length===8?d.slice(4,6)+'/'+d.slice(6,8):d;}
   var RVC=(RVM&&RVM.cells)||{};
   var SR_DAYS=Object.keys(SDF||{}).filter(function(d){return SDF[d]&&Object.keys(SDF[d]).length;}).sort().reverse();
@@ -927,6 +963,20 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
     else{
      var n=c.cnt[0]+c.cnt[1]+c.cnt[2]+c.cnt[3];
      srChips.style.display='';
+     if(srView==='rider'){
+      var rr=srRiders(SR),d1=0,d2=0,d3=0,scnt={};
+      rr.forEach(function(p){if(p.daysN===1)d1++;else if(p.daysN<=4)d2++;else d3++;Object.keys(p.slots).forEach(function(sl){scnt[sl]=(scnt[sl]||0)+p.slots[sl];});});
+      var top3=ORD.map(function(k){return [SLOTS[k],scnt[SLOTS[k]]||0];}).filter(function(a){return a[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);
+      srChips.innerHTML=
+       '<span class="sdChip bad">未达标骑手 <b>'+rr.length+'</b> 人 · <b>'+n+'</b> 人次</span>'
+       +'<span class="sdChip">不达标天数：1 天 <b>'+d1+'</b> 人 · 2–4 天 <b>'+d2+'</b> 人 · ≥5 天 <b>'+d3+'</b> 人</span>'
+       +'<span class="sdChip'+(c.cnt[0]?'':' mut')+'">未出勤 <b>'+c.cnt[0]+'</b> 人次（'+srPC(c.cnt[0],n)+'）</span>'
+       +'<span class="sdChip'+(c.cnt[1]?'':' mut')+'">单量未达标 <b>'+c.cnt[1]+'</b> 人次（'+srPC(c.cnt[1],n)+'）</span>'
+       +'<span class="sdChip'+(c.cnt[2]?'':' mut')+'">时长未达标 <b>'+c.cnt[2]+'</b> 人次（'+srPC(c.cnt[2],n)+'）</span>'
+       +'<span class="sdChip'+(c.cnt[3]?'':' mut')+'">均未达标 <b>'+c.cnt[3]+'</b> 人次（'+srPC(c.cnt[3],n)+'）</span>'
+       +'<span class="sdChip">主要时段 TOP3：'+top3.map(function(a){return esc(a[0])+' <b>'+a[1]+'</b>';}).join(' · ')+'</span>'
+       +'<span class="sdChip">涉及未达成站点×时段 <b>'+c.grid+'</b> 格（<b>'+c.days+'</b> 天）</span>';
+     }else{
      srChips.innerHTML=
       '<span class="sdChip bad">未达标骑手 <b>'+n+'</b> 人次（<b>'+c.ppl+'</b> 人）</span>'
       +'<span class="sdChip'+(c.cnt[0]?'':' mut')+'">未出勤（完单0） <b>'+c.cnt[0]+'</b> 人次</span>'
@@ -936,9 +986,11 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
       +'<span class="sdChip">涉及未达成站点×时段 <b>'+c.grid+'</b> 格（<b>'+c.days+'</b> 天）</span>'
       +(c.noteOk?'<span class="sdChip">其中 <b>'+c.noteOk+'</b> 格排班骑手全部达标（规划出勤 &gt; 有效出勤）</span>':'')
       +(c.noteNd?'<span class="sdChip">其中 <b>'+c.noteNd+'</b> 格暂无排班骑手明细</span>':'');
+     }
     }
    }
    if(!srTbl)return;
+   if(srView==='rider'){srRenderRider(rows);return;}
    var h='<thead><tr>'+SRH.map(function(t,i){return '<th'+(i===1||i===4?' class="srL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead><tbody>';
    if(!rows.length){
     h+='<tr><td colspan="'+SRH.length+'" class="srEmpty">'+esc(srEmptyTxt())+'</td></tr>';
@@ -959,8 +1011,39 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
    h+='</tbody>';
    srTbl.innerHTML=h;
   }
+  function srRenderRider(rows){
+   var list=srRiders(rows);
+   var h='<thead><tr>'+RSH.map(function(t,i){return '<th'+(i===0||i===1||i===4?' class="srL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead><tbody>';
+   if(!list.length){
+    h+='<tr><td colspan="'+RSH.length+'" class="srEmpty">'+esc(srEmptyTxt())+'</td></tr>';
+   }else{
+    list.forEach(function(p){
+     var r=p.rs;
+     h+='<tr><td class="srNm">'+esc(p.name)+'</td><td class="srSite">'+esc(p.site)+'</td><td class="srDays">'+p.daysN+' 天</td><td>'+p.recs+' 次</td>'
+      +'<td class="srTop" title="'+esc(p.slotsTip)+'">'+esc(p.topSlot||'—')+'<span class="srPC">'+p.topN+' 次 · '+srPC(p.topN,p.recs)+'</span></td>'
+      +'<td><span class="srP '+(r[0]?'k0':'kx')+'">'+srPT(r[0],p.recs)+'</span></td>'
+      +'<td><span class="srP '+(r[1]?'k1':'kx')+'">'+srPT(r[1],p.recs)+'</span></td>'
+      +'<td><span class="srP '+(r[2]?'k2':'kx')+'">'+srPT(r[2],p.recs)+'</span></td>'
+      +'<td><span class="srP '+(r[3]?'k3':'kx')+'">'+srPT(r[3],p.recs)+'</span></td>'
+      +'<td><span class="sdTg k'+p.mj+'">'+KLBL[p.mj]+'</span></td></tr>';
+    });
+   }
+   h+='</tbody>';
+   srTbl.innerHTML=h;
+  }
   function srTSV(){
    var rows=srFiltered();
+   if(srView==='rider'){
+    var rlist=srRiders(rows);
+    var rlines=[RSH.join('\t')];
+    if(!rlist.length){rlines.push(srEmptyTxt());return rlines.join('\n');}
+    rlist.forEach(function(p){
+     rlines.push([p.name,p.site,p.daysN+' 天',p.recs+' 次',(p.topSlot||'—')+' '+p.topN+' 次（'+srPC(p.topN,p.recs)+'）',
+      p.rs[0]?p.rs[0]+'（'+srPC(p.rs[0],p.recs)+'）':'0',p.rs[1]?p.rs[1]+'（'+srPC(p.rs[1],p.recs)+'）':'0',
+      p.rs[2]?p.rs[2]+'（'+srPC(p.rs[2],p.recs)+'）':'0',p.rs[3]?p.rs[3]+'（'+srPC(p.rs[3],p.recs)+'）':'0',KLBL[p.mj]].join('\t'));
+    });
+    return rlines.join('\n');
+   }
    var lines=[SRH.join('\t')];
    if(!rows.length){lines.push(srEmptyTxt());return lines.join('\n');}
    rows.forEach(function(x){
@@ -969,7 +1052,7 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
    });
    return lines.join('\n');
   }
-  function srDraw(){
+  function srDrawDetail(){
    var rows=srFiltered(),s=srScope();
    var F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',S=2,pad=18,rowH=30,hh=36;
    var ft=function(w,sz){return w+' '+sz+'px '+F;};
@@ -1088,10 +1171,110 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
    footLines.forEach(function(l,i){g.fillText(l,pad,by+18+fyo+i*16);});
    return cvs;
   }
+  function srDrawRider(){
+   var rows=srFiltered(),s=srScope(),list=srRiders(rows);
+   var F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',S=2,pad=18,rowH=30,hh=36;
+   var ft=function(w,sz){return w+' '+sz+'px '+F;};
+   var NC=RSH.length,LEFT={0:1,1:1,4:1};
+   var meas=document.createElement('canvas').getContext('2d');
+   function wrap(txt,font,maxw){meas.font=font;var out=[],cur='';for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(cur&&meas.measureText(cur+ch).width>maxw){out.push(cur);cur=ch;}else{cur+=ch;}}if(cur)out.push(cur);return out;}
+   function cell(p,c){
+    if(c===0)return p.name; if(c===1)return p.site; if(c===2)return p.daysN+' 天'; if(c===3)return p.recs+' 次';
+    if(c===4)return (p.topSlot||'—')+' '+p.topN+'次('+srPC(p.topN,p.recs)+')';
+    if(c===5)return srPT(p.rs[0],p.recs); if(c===6)return srPT(p.rs[1],p.recs); if(c===7)return srPT(p.rs[2],p.recs); if(c===8)return srPT(p.rs[3],p.recs);
+    if(c===9)return KLBL[p.mj]; return '';
+   }
+   var ws=[];
+   RSH.forEach(function(t,i){
+    meas.font=ft(700,13);var w=meas.measureText(t).width;
+    meas.font=ft(600,13);
+    list.forEach(function(p){w=Math.max(w,meas.measureText(cell(p,i)).width);});
+    ws.push(Math.max(i===0?58:(i===1?52:56),Math.ceil(w)+(i===NC-1?30:22)));
+   });
+   var TW=0;ws.forEach(function(w){TW+=w;});
+   var W=TW+pad*2;
+   var F10='400 10.5px '+F,F12='400 12px '+F;
+   var tot=0,rs=[0,0,0,0],dd=[0,0,0],scnt={};
+   list.forEach(function(p){tot+=p.recs;for(var j=0;j<4;j++)rs[j]+=p.rs[j];if(p.daysN===1)dd[0]++;else if(p.daysN<=4)dd[1]++;else dd[2]++;Object.keys(p.slots).forEach(function(sl){scnt[sl]=(scnt[sl]||0)+p.slots[sl];});});
+   var top3=ORD.map(function(k){return [SLOTS[k],scnt[SLOTS[k]]||0];}).filter(function(a){return a[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);
+   var sc=(s.date?' · '+srD(s.date):'')+(s.site?' · '+s.site:'')+(s.slot?' · '+s.slot:'');
+   var title='未达标骑手汇总 · '+srPer()+'（MTD）'+sc+'（'+list.length+' 人 · '+tot+' 人次）';
+   var sub='整月累计（'+srPer()+'）站点时段达成率 <95%（未达成）格内的未达标骑手按骑手汇总 ｜ 来源：风神 骑手时段明细（QSSDMX）· 数据截至 '+((SD.meta&&SD.meta.asof)||'');
+   var sumTxt=list.length?('不达标天数：1 天 '+dd[0]+' 人 · 2–4 天 '+dd[1]+' 人 · ≥5 天 '+dd[2]+' 人 ｜ 原因人次占比：未出勤 '+srPC(rs[0],tot)+' · 单量未达标 '+srPC(rs[1],tot)+' · 时长未达标 '+srPC(rs[2],tot)+' · 均未达标 '+srPC(rs[3],tot)+' ｜ 主要时段 TOP3：'+top3.map(function(a){return a[0]+' '+a[1];}).join(' · ')):'';
+   var sumLines=sumTxt?wrap(sumTxt,ft(600,11.5),W-pad*2):[];
+   var y0=pad+58+(sumLines.length?sumLines.length*16+8:0),by=y0+hh,bodyH=list.length?list.length*rowH:rowH;
+   var footLines=wrap('口径：整月累计（'+srPer()+'）所有站点时段达成率 <95%（未达成）的站点×时段格内、排班=是 的未达标骑手，按骑手汇总（同一骑手多天/多时段未达标合并为一行）；不达标天数＝该骑手出现未达标记录的日期数（同一天多个时段未达标按 1 天计）；未达标人次＝记录条数（某天某站某时段计 1 条）；主要时段＝未达标记录最多的时段（并列取排序靠前者）；原因占比＝该原因人次 ÷ 本人未达标人次；判定：未出勤＝该时段完单为 0，单量未达标＝时段完单低于阈值，时长未达标＝有效在线时长短于阈值，均未达标＝两者均低于阈值。站点达成率与计分以「日指标达成（TEAM_SUMMARY）」为准；骑手明细来自风神「骑手时段明细（QSSDMX）」。',F10,W-pad*2);
+   var MAXH=16380,shown=list.length,trunc=false,TRUNCH=36,bodyH2=bodyH;
+   if(y0+hh+bodyH+10+footLines.length*16+14>MAXH){
+    var lim=MAXH-(y0+hh+10+footLines.length*16+14+TRUNCH);
+    shown=Math.max(0,Math.floor(lim/rowH));bodyH2=shown*rowH;trunc=true;
+   }
+   var H=y0+hh+bodyH2+10+footLines.length*16+14+(trunc?TRUNCH:0);
+   var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+   var g=cvs.getContext('2d');g.scale(S,S);g.textBaseline='middle';g.textAlign='left';
+   g.fillStyle='#fff';g.fillRect(0,0,W,H);
+   g.fillStyle='#0f3c60';g.font=ft(700,16);g.fillText(title,pad,pad+12);
+   g.fillStyle='#64747f';g.font=F12;g.fillText(sub,pad,pad+34);
+   g.fillStyle='#35506a';g.font=ft(600,11.5);
+   sumLines.forEach(function(l,i){g.fillText(l,pad,pad+54+i*16);});
+   var x0=pad;
+   function bd(x,y,w,h){g.strokeStyle='#d5dde8';g.lineWidth=1;g.strokeRect(Math.round(x)+0.5,Math.round(y)+0.5,Math.round(w)-1,Math.round(h)-1);}
+   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+   g.fillStyle='#c9d9f2';g.fillRect(x0,y0,TW,hh);
+   var cx=x0;
+   RSH.forEach(function(t,i){g.fillStyle='#12263f';g.font=ft(700,12);g.textAlign=LEFT[i]?'left':'center';g.fillText(t,LEFT[i]?cx+10:cx+ws[i]/2,y0+hh/2+0.5);bd(cx,y0,ws[i],hh);cx+=ws[i];});
+   var KCOL=[['#fde8e6','#b3301f'],['#fdf0e0','#a35a00'],['#eaf2fb','#1b5e9e'],['#f1e8fb','#5b3a8e']],KTX=['#b3301f','#a35a00','#1b5e9e','#5b3a8e'];
+   if(!list.length){
+    g.fillStyle='#64747f';g.font=ft(600,13);g.textAlign='center';g.fillText(srEmptyTxt(),x0+TW/2,by+rowH/2+0.5);
+    bd(x0,by,TW,rowH);by+=rowH;
+   }else{
+    for(var ri=0;ri<shown;ri++){
+     var p=list[ri],cxx=x0;
+     g.fillStyle='#fff';g.fillRect(x0,by,TW,rowH);
+     for(var c=0;c<NC;c++){
+      var w=ws[c];
+      if(c===NC-1){
+       var lbl=KLBL[p.mj],kc=KCOL[p.mj];g.font=ft(700,11.5);
+       var pw=Math.ceil(g.measureText(lbl).width)+20,px=cxx+(w-pw)/2;
+       g.fillStyle=kc[0];rr(px,by+(rowH-20)/2,pw,20,10);g.fill();
+       g.fillStyle=kc[1];g.textAlign='center';g.fillText(lbl,cxx+w/2,by+rowH/2+0.5);
+       bd(cxx,by,w,rowH);cxx+=w;continue;
+      }
+      var tc='#33434c',wt=600,al=LEFT[c]?'left':'center',fs=12.5;
+      if(c===0){tc='#17242d';wt=700;}
+      if(c===1){tc='#17242d';wt=700;}
+      if(c===2||c===3){tc='#17242d';wt=700;}
+      if(c===4){tc='#17242d';wt=700;fs=12;}
+      if(c>=5&&c<=8){var rv=p.rs[c-5];if(rv>0){tc=KTX[c-5];wt=700;}else{tc='#9aa7ab';wt=400;}}
+      g.fillStyle=tc;g.font=ft(wt,fs);g.textAlign=al;
+      g.fillText(cell(p,c),al==='left'?cxx+10:cxx+w/2,by+rowH/2+0.5);
+      bd(cxx,by,w,rowH);cxx+=w;
+     }
+     by+=rowH;
+    }
+   }
+   g.strokeStyle='#c6d2e0';g.lineWidth=1;g.strokeRect(x0+0.5,y0+0.5,TW-1,by-y0-1);
+   var fyo=0;
+   if(trunc){
+    var tls=wrap('注：共 '+list.length+' 行，图片仅展示前 '+shown+' 行（画布高度上限）；可用上方日期 / 站点 / 时段筛选后再生成图片，或点「复制表格」获取全部 '+list.length+' 行。',ft(700,12),W-pad*2);
+    g.fillStyle='#b3301f';g.font=ft(700,12);g.textAlign='left';
+    tls.forEach(function(t,i){g.fillText(t,pad,by+18+i*16);});
+    fyo=TRUNCH;
+   }
+   g.fillStyle='#7b8a94';g.font=F10;g.textAlign='left';
+   footLines.forEach(function(l,i){g.fillText(l,pad,by+18+fyo+i*16);});
+   return cvs;
+  }
+  function srDraw(){return srView==='rider'?srDrawRider():srDrawDetail();}
   window.__srTSV=function(){return srTSV();};
   window.__srRows=function(){return srFiltered();};
   window.__srDraw=srDraw;
   window.__srRender=srRender;
+  var srSegR=document.getElementById('srVwRider'),srSegD=document.getElementById('srVwDet');
+  function srSetView(v){srView=(v==='det')?'det':'rider';if(srSegR)srSegR.classList.toggle('on',srView==='rider');if(srSegD)srSegD.classList.toggle('on',srView==='det');srRender();}
+  if(srSegR)srSegR.addEventListener('click',function(){srSetView('rider');});
+  if(srSegD)srSegD.addEventListener('click',function(){srSetView('det');});
+  window.__srView=function(v){if(v)srSetView(v);return srView;};
   srRender();
   if(srDateSel)srDateSel.addEventListener('change',srRender);
   if(srSiteSel)srSiteSel.addEventListener('change',srRender);
@@ -1104,7 +1287,7 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
    if(!srFiltered().length){srBtnSet(srImgBtn,'无数据');setTimeout(function(){srBtnSet(srImgBtn,old);},1500);return;}
    var cvs=null;try{cvs=srDraw();}catch(e){if(window.console)console.error(e);}
    if(!cvs){srBtnSet(srImgBtn,'生成失败');setTimeout(function(){srBtnSet(srImgBtn,old);},1600);return;}
-   var s=srScope(),nm='未达标骑手明细_'+(s.date?s.date+'_':'')+(s.site?s.site+'_':'')+(s.slot?s.slot+'_':'')+'MTD_'+(((SD.meta&&SD.meta.asof)||'').replace(/-/g,''))+'.png';
+   var s=srScope(),nm=(srView==='rider'?'未达标骑手汇总_':'未达标骑手明细_')+(s.date?s.date+'_':'')+(s.site?s.site+'_':'')+(s.slot?s.slot+'_':'')+'MTD_'+(((SD.meta&&SD.meta.asof)||'').replace(/-/g,''))+'.png';
    cvs.toBlob(function(blob){
     if(!blob){srBtnSet(srImgBtn,'生成失败');setTimeout(function(){srBtnSet(srImgBtn,old);},1600);return;}
     if(navigator.clipboard&&window.ClipboardItem){
