@@ -1164,7 +1164,7 @@ const RVM={"asof":"2026-12-18","from":"2026-12-01","to":"2026-12-18","cells":{"2
    if(!list.length){rej(new Error('no base'));return;}
    var left=list.length,done=false;
    list.forEach(function(u){
-    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},3500);
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},5000);
     fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
      clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
     }).then(function(x){
