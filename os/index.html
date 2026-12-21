@@ -1,0 +1,772 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>橙色风暴 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+.sdTg.k4{background:#eef1f4;color:#4b5b66}
+#srTbl th.srL{text-align:left}
+#srWrap{max-height:620px;overflow:auto}
+#srTbl thead th{position:sticky;top:0;z-index:2}
+#srTbl td.srDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#33434c;font-weight:600;white-space:normal}
+#srTbl td.srTop .srSl{display:inline-block;max-width:300px;line-height:1.7;text-align:left;vertical-align:middle}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+#osTbl,#osUnqTbl{border-collapse:collapse;width:100%;font-size:12px;border:1px solid #c6d2e0}
+#osTbl{min-width:1100px}
+#osUnqTbl{min-width:1280px}
+#osTbl th,#osTbl td,#osUnqTbl th,#osUnqTbl td{border:1px solid #d5dde8;padding:5px 6px;text-align:center;white-space:nowrap;background:#fff;font-variant-numeric:tabular-nums}
+#osTbl thead th,#osUnqTbl thead th{background:#fbd9b5;color:#4a2a10;font-weight:700;font-size:12px;line-height:1.45}
+#osTbl tbody td,#osUnqTbl tbody td{font-weight:600;color:#152430}
+#osTbl tbody td.osTeam{text-align:left;font-weight:700;min-width:168px;background:#fffbf6}
+#osTbl tfoot td{background:#fbf6ef;font-weight:800;border-top:2px solid #d9b68e;color:#3d2410}
+#osTbl tfoot td.osTeam{text-align:center}
+#osTbl tbody tr:hover td{filter:brightness(.985)}
+#osUnqTbl tbody tr:hover td{background:#fffaf3}
+#osUnqTbl thead th.osL,#osUnqTbl tbody td.osL{text-align:left}
+#osUnqTbl tbody td.osName{font-weight:700}
+#osUnqTbl .osEmpty,#osTbl .osEmpty{padding:20px;color:#64747f;text-align:center;font-weight:600;white-space:normal}
+#osUnqTbl tr.osEmptyRow td{background:#fff}
+#osUnqTbl td.osAP.noappeal{color:#b3301f;background:#fdeeea}
+#osUnqTbl td.osAP.appealed{color:#1b5e9e;background:#eaf2fb}
+#osUnqTbl td.osAP.appealpass{color:#1f8a55;background:#e9f7ef}
+#osUnqTbl td.osAP.appealrefuse{color:#8a5a00;background:#fdf5e6}
+#osUnqTbl td.osAP.expired{color:#8a5a00}
+#osUnqTbl td.osAP.disable{color:#64747f;font-weight:600}
+#osUnqTbl td.osPS.waitpunish{color:#b3301f}
+#osUnqTbl td.osPS.punishing{color:#a35a00}
+#osUnqTbl td.osPS.punished{color:#8e1f14}
+#osUnqTbl td.osPS.exempted{color:#64747f}
+#osUnqTbl td.osPS.none{color:#9aa7ab;font-weight:600}
+@media(max-width:760px){#osTbl,#osUnqTbl{font-size:11px}#osTbl{min-width:1160px}#osUnqTbl{min-width:1320px}#osTbl th,#osTbl td,#osUnqTbl th,#osUnqTbl td{padding:4px 6px}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>橙色风暴</h2><div class="msub">今日 2026-12-21 抽检实时监控 ｜ 数据截至 2026-12-21 13:02（今日实时） ｜ 口径：风神 抽检3.0「橙色风暴」今日抽检明细（装备/刷脸抽检，抽检状态、不合格原因、申诉、处罚） ｜ 快照拉取 2026-12-21 13:02 ｜ 每 15 分钟更新</div></div>
+  <div><span class="chip"><span class="pulse"></span>今日实时 · 每 15 分钟更新</span></div>
+</div>
+<div class="kpis" id="osCards"></div>
+<div class="wrap">
+  <div class="card" id="osCard"><h3>今日实时 · 站点抽检明细 <span class="tag" id="osTag">今日 · 2026-12-21</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="osSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="osCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="osCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="scroll" id="osWrap"><table id="osTbl"></table></div>
+  <div class="hint">今日实时抽检（按抽检时间 hitTime 归日）：<b>抽检总数</b>＝今日全部抽检记录数，<b>装备抽检 / 刷脸抽检 / 其他抽检</b>＝按抽检类型（qcType）分类，<b>通过 / 不通过</b>＝抽检状态为 qualified / unqualified，<b>待审核</b>＝待审核＋待复审＋待刷脸审核，<b>待上传</b>＝抽检状态 waitUpload(waitsubmit)，<b>已判定通过率</b>＝通过 ÷ (通过＋不通过)（不含待审核 / 待上传），<b>待申诉</b>＝不通过且申诉状态为待申诉（noappeal），<b>处罚金额(元)</b>＝Σ「处罚金额(元)」列原值（punishAmount÷100，含已免罚记录的名义金额）；底色为本列 12 站数值高低的柔和淡色阶（抽检总数/通过越蓝绿越深、不通过/待申诉越大橙色越深、通过率按相对高低红-黄-绿淡色、待审核越黄），<b>不通过 / 待申诉 &gt;0</b> 标淡橙底；点击右上「复制图片」可截取本表图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点</b>＝只看所选站点，复制的图片 / 表格同步只含该站；选具体站点时不显示合计行，仅选「全部站点」时显示合计行。</div></div>
+  <div class="card" id="osUnqCard"><h3>今日不通过骑手明细 <span class="tag" id="osUnqTag">今日 · —</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="osUnqAppeal" class="tselect" aria-label="选择申诉状态"><option value="">全部申诉状态</option></select><select id="osUnqSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="osUnqImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="osUnqCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="sdChips" id="osUnqChips"></div>
+  <div class="scroll" id="osUnqWrap"><table id="osUnqTbl"></table></div>
+  <div class="hint">今日抽检状态＝<b>不通过</b> 的骑手记录（按抽检时间倒序）：<b>不合格原因</b>＝官方「不合格原因」列，<b>申诉状态</b>＝不可申诉 / 待申诉 / 申诉待审核 / 申诉已通过 / 申诉不通过 / 超时未申诉（与官方列表一致；待申诉记录显示<b>申诉截止</b>时间），<b>处罚结果</b>＝无处罚 / 待处罚 / 处罚中 / 已处罚 / 已免罚，<b>处罚内容</b>＝罚款 / 拉灰 / 安全分 / 派单分，<b>处罚金额(元)</b>＝官方「处罚金额(元)」列原值。点击右上「复制图片」可截取本表图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点 / 选择申诉状态</b>＝只看所选条件的记录（可叠加），复制的图片 / 表格同步只含所选条件，图片标题与文件名注明筛选条件；无符合条件记录时显示空态。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>数据来源</b>：风神「抽检3.0」→ 服务奖惩 → 抽检 → 橙色风暴 tab（queryQcList 抽检明细），今日 00:00 至最新一条记录（按抽检时间 hitTime 归日），拉取 2026-12-21 13:02，数据截至 2026-12-21 13:02（今日实时），每 15 分钟自动更新。<br>
+  <b>字段口径</b>：抽检总数＝今日抽检记录数（含全部状态）；装备抽检 / 刷脸抽检 / 其他抽检＝按抽检类型 qcType 分类（equipment 装备抽检、face 刷脸抽检，车辆 / 口罩 / 冷链等计入其他抽检）；通过＝qualified；不通过＝unqualified；待审核＝waitjudge 待审核＋waitDoubleCheck 待复审＋waitZim 待刷脸审核；待上传＝waitsubmit；已判定通过率＝通过 ÷ (通过＋不通过)（不含待审核 / 待上传，无已判定记录显示 —）；待申诉＝不通过且申诉状态为待申诉（noappeal）；处罚结果取 newPunishStatus（无处罚 / 待处罚 / 处罚中 / 已处罚 / 已免罚）；处罚内容取 punishInfoList 的处罚方式（money 罚款 / gray 拉灰 / safetyScore 安全分 / deliveryScore 派单分）；处罚金额(元)＝Σ 官方「处罚金额(元)」列原值（punishAmount÷100，含已免罚记录的名义金额）。<br>
+  <b>合计行</b>：各列为各站求和；已判定通过率按合计值重新计算；覆盖骑手数按今日抽检记录去重骑手ID计。<br>
+  <b>今日不通过骑手明细</b>：仅列今日抽检状态＝不通过 的骑手记录（按抽检时间倒序）；申诉状态与官方页面一致（待申诉＝noappeal、申诉待审核＝appealed、申诉已通过＝appealpass、申诉不通过＝appealrefuse、超时未申诉＝expired、不可申诉＝disable）；申诉截止时间取 appealExpireTime（仅待申诉记录有）。<br>
+  <b>团队范围</b>：12 个常规站点（无抽检记录的站点显示 0）；若当日出现其他团队（如淘鲜达店配）的记录会追加显示在站点明细中。<br>
+  <b>说明</b>：本页为今日实时过程监控（每 15 分钟快照），抽检与审核状态随时间动态变化，最终以平台为准。
+  </div></details>
+</div>
+<script>const OS={"date":"2026-12-21","asof":"2026-12-21 13:02","asofTime":"13:02","fetchedAt":"2026-12-21T05:02:50.000Z","total":437,"stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":"917576402","tot":16,"eq":14,"face":2,"other":0,"ok":8,"ng":2,"wait":6,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":1,"exempted":1,"amount":100.0,"riders":14,"rate":0.8},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":"917582978","tot":17,"eq":14,"face":3,"other":0,"ok":12,"ng":0,"wait":5,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":14,"rate":1.0},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":"917576909","tot":104,"eq":85,"face":19,"other":0,"ok":50,"ng":2,"wait":52,"waitUpload":0,"appealWait":2,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":2,"punishDoing":0,"punished":0,"exempted":0,"amount":200.0,"riders":90,"rate":0.9615},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":"917581376","tot":37,"eq":31,"face":6,"other":0,"ok":23,"ng":0,"wait":13,"waitUpload":1,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":32,"rate":1.0},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":"917581142","tot":23,"eq":17,"face":6,"other":0,"ok":14,"ng":1,"wait":8,"waitUpload":0,"appealWait":1,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":1,"punishDoing":0,"punished":0,"exempted":0,"amount":100.0,"riders":17,"rate":0.9333},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":"917583212","tot":26,"eq":23,"face":3,"other":0,"ok":20,"ng":0,"wait":6,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":24,"rate":1.0},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":"917583083","tot":36,"eq":27,"face":9,"other":0,"ok":26,"ng":0,"wait":10,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":29,"rate":1.0},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":"917576363","tot":30,"eq":25,"face":5,"other":0,"ok":23,"ng":0,"wait":7,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":25,"rate":1.0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":"917581643","tot":14,"eq":11,"face":3,"other":0,"ok":11,"ng":1,"wait":2,"waitUpload":0,"appealWait":1,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":1,"punishDoing":0,"punished":0,"exempted":0,"amount":100.0,"riders":11,"rate":0.9167},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":"917578316","tot":69,"eq":45,"face":24,"other":0,"ok":55,"ng":0,"wait":14,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":47,"rate":1.0},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":"917582927","tot":50,"eq":41,"face":9,"other":0,"ok":35,"ng":0,"wait":15,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":42,"rate":1.0},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":"917577410","tot":15,"eq":13,"face":2,"other":0,"ok":6,"ng":2,"wait":7,"waitUpload":0,"appealWait":1,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":1,"punishDoing":0,"punished":1,"exempted":0,"amount":200.0,"riders":14,"rate":0.75}],"totals":{"tot":437,"eq":346,"face":91,"other":0,"ok":283,"ng":8,"wait":145,"waitUpload":1,"appealWait":5,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":5,"punishDoing":0,"punished":2,"exempted":1,"amount":700.0,"riders":359,"rate":0.9725},"reasons":[["人脸缺失或拍摄不完整",3],["超时未上传",3],["佩戴非平台指定头盔",1],["工服外有其他衣物遮挡",1]],"unq":[{"t":"12:38","ms":1797827887000,"st":"官窑","full":"佛山新盈-官窑站_新专送","name":"李智强","mobile":"178****7374","type":"刷脸抽检","qt":"face","id":"5006545051","reason":"超时未上传","appeal":"disable","appealTxt":"不可申诉","punish":"punished","punishTxt":"已处罚","pct":"拉灰","amount":0.0,"expire":""},{"t":"12:19","ms":1797826788000,"st":"洲村","full":"佛山新盈-洲村站_新专送","name":"朱本杰","mobile":"188****4854","type":"刷脸抽检","qt":"face","id":"5005844123","reason":"超时未上传","appeal":"disable","appealTxt":"不可申诉","punish":"punished","punishTxt":"已处罚","pct":"拉灰","amount":0.0,"expire":""},{"t":"11:42","ms":1797824574000,"st":"洲村","full":"佛山新盈-洲村站_新专送","name":"麦剑聪","mobile":"176****3007","type":"装备抽检","qt":"equipment","id":"5004503051","reason":"超时未上传","appeal":"noappeal","appealTxt":"待申诉","punish":"waitpunish","punishTxt":"待处罚","pct":"罚款","amount":200.0,"expire":"12-23 11:56"},{"t":"11:20","ms":1797823203000,"st":"官窑","full":"佛山新盈-官窑站_新专送","name":"李智强","mobile":"178****7374","type":"装备抽检","qt":"equipment","id":"5003787131","reason":"人脸缺失或拍摄不完整","appeal":"disable","appealTxt":"不可申诉","punish":"exempted","punishTxt":"已免罚","pct":"罚款","amount":100.0,"expire":""},{"t":"10:10","ms":1797819016000,"st":"祥瑞","full":"佛山新盈-祥瑞站_新专送","name":"邱振鑫","mobile":"199****0624","type":"装备抽检","qt":"equipment","id":"5002132739","reason":"佩戴非平台指定头盔","appeal":"noappeal","appealTxt":"待申诉","punish":"waitpunish","punishTxt":"待处罚","pct":"罚款","amount":100.0,"expire":"12-23 10:23"},{"t":"08:59","ms":1797814755000,"st":"九江","full":"佛山新盈-九江站_新专送","name":"梁自林","mobile":"177****2672","type":"装备抽检","qt":"equipment","id":"5001591003","reason":"人脸缺失或拍摄不完整","appeal":"noappeal","appealTxt":"待申诉","punish":"waitpunish","punishTxt":"待处罚","pct":"罚款","amount":100.0,"expire":"12-23 09:05"},{"t":"08:43","ms":1797813812000,"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"农海球","mobile":"178****7741","type":"装备抽检","qt":"equipment","id":"5001434827","reason":"工服外有其他衣物遮挡","appeal":"noappeal","appealTxt":"待申诉","punish":"waitpunish","punishTxt":"待处罚","pct":"罚款","amount":100.0,"expire":"12-23 09:43"},{"t":"08:22","ms":1797812521000,"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"熊紫文","mobile":"184****9565","type":"装备抽检","qt":"equipment","id":"5001180323","reason":"人脸缺失或拍摄不完整","appeal":"noappeal","appealTxt":"待申诉","punish":"waitpunish","punishTxt":"待处罚","pct":"罚款","amount":100.0,"expire":"12-23 08:35"}],"source":"风神 抽检3.0「橙色风暴」（queryQcList）今日实时抽检明细"};
+
+(function(){
+ var el=document.getElementById('osTbl'),cards=document.getElementById('osCards');
+ if(typeof OS==='undefined'||!OS||!OS.stations||!OS.stations.length){
+  if(cards)cards.innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">橙色风暴数据未拉取</div></div>';
+  if(el)el.innerHTML='<tbody><tr><td style="padding:24px;color:#64747f">橙色风暴数据未生成</td></tr></tbody>';
+  return;
+ }
+ var ST=OS.stations,TT=OS.totals||{};
+ var SCOPE='';
+ function osRows(){return SCOPE?ST.filter(function(r){return r.n===SCOPE;}):ST;}
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var MIX=function(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];};
+ var CG=[141,199,138],CY=[255,233,125],CR=[255,120,106];
+ var PG=[34,150,94],PO=[240,120,40],PA=[226,158,28],PB=[59,130,246],WHT=[255,255,255];
+ var num=function(v){return v==null?'—':String(v);};
+ var p1=function(v){return v==null?'—':(v*100).toFixed(1)+'%';};
+ var f2=function(v){return v==null?'—':(Math.round((+v||0)*100)/100).toFixed(2);};
+ function heat(v,mx,pal){
+  if(!(v>0)||!(mx>0))return '';
+  var t=Math.min(1,v/mx);
+  var c=MIX(WHT,pal,0.12+t*0.40);
+  return 'rgb('+c[0]+','+c[1]+','+c[2]+')';
+ }
+ function grade(v,mn,mx){
+  if(v==null||!isFinite(v))return '';
+  if(mn==null||mx==null||mx-mn<1e-9){var c0=MIX(WHT,PG,0.30);return 'rgb('+c0[0]+','+c0[1]+','+c0[2]+')';}
+  var t=(v-mn)/(mx-mn);if(t<0)t=0;if(t>1)t=1;
+  var c=t>=0.5?MIX(CY,CG,(t-0.5)*2):MIX(CR,CY,t*2);
+  c=MIX(WHT,c,0.55);
+  return 'rgb('+c[0]+','+c[1]+','+c[2]+')';
+ }
+ var COLS=[
+  {k:'tot',t:'抽检总数',f:num,heat:'blue'},
+  {k:'eq',t:'装备抽检',f:num},
+  {k:'face',t:'刷脸抽检',f:num},
+  {k:'other',t:'其他抽检',f:num},
+  {k:'ok',t:'通过',f:num,heat:'green'},
+  {k:'ng',t:'不通过',f:num,heat:'orange'},
+  {k:'wait',t:'待审核',f:num,heat:'amber'},
+  {k:'waitUpload',t:'待上传',f:num},
+  {k:'rate',t:'已判定通过率',f:p1,heat:'grade'},
+  {k:'appealWait',t:'待申诉',f:num,heat:'orange'},
+  {k:'amount',t:'处罚金额(元)',f:f2}
+ ];
+ var MAX={};
+ ['tot','ok','ng','wait','appealWait'].forEach(function(k){var m=0;ST.forEach(function(r){var v=r[k]||0;if(v>m)m=v;});MAX[k]=m;});
+ var RMN=null,RMX=null;
+ ST.forEach(function(r){if(r.rate!=null){if(RMN==null||r.rate<RMN)RMN=r.rate;if(RMX==null||r.rate>RMX)RMX=r.rate;}});
+ function cellBg(r,c){
+  if(!c.heat)return '';
+  if(c.heat==='grade')return grade(r.rate,RMN,RMX);
+  var pal=c.heat==='blue'?PB:(c.heat==='green'?PG:(c.heat==='amber'?PA:PO));
+  return heat(r[c.k],MAX[c.k],pal);
+ }
+ var tag=document.getElementById('osTag');
+ function osTable(){
+  var rows=osRows();
+  var h='<thead><tr><th class="osTeam">团队名称</th>'+COLS.map(function(c){return '<th>'+esc(c.t)+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+   h+='<tr><td class="osTeam">'+esc(r.full||r.n)+'</td>';
+   COLS.forEach(function(c){
+    var bg=cellBg(r,c);
+    h+='<td'+(bg?' style="background:'+bg+'"':'')+'>'+esc(c.f(r[c.k]))+'</td>';
+   });
+   h+='</tr>';
+  });
+  if(!SCOPE){
+   h+='</tbody><tfoot><tr><td class="osTeam">合计</td>';
+   COLS.forEach(function(c){h+='<td>'+esc(c.f(TT[c.k]))+'</td>';});
+   h+='</tr></tfoot>';
+  }else{h+='</tbody>';}
+  el.innerHTML=h;
+  if(tag)tag.textContent='今日 '+(OS.date||'')+(SCOPE?' · '+SCOPE:' · '+ST.length+' 站');
+ }
+ osTable();
+ var osSel=document.getElementById('osSite');
+ if(osSel){
+  ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;osSel.appendChild(o);});
+  osSel.addEventListener('change',function(){SCOPE=osSel.value||'';osTable();});
+ }
+ function kpi(v,unit,l,sub,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kv">'+v+(unit?'<span class="unit">'+unit+'</span>':'')+'</div><div class="kl">'+l+'</div>'+(sub?'<div class="sub" style="color:#64747f;font-weight:600">'+sub+'</div>':'')+'</div>';}
+ if(cards){
+  var UNQ0=(OS.unq||[]);
+  var expMin='';
+  UNQ0.forEach(function(r){if(r.appeal==='noappeal'&&r.expire&&(!expMin||r.expire<expMin))expMin=r.expire;});
+  cards.innerHTML=
+   kpi(esc(num(TT.tot)),'次','今日抽检总数','装备 '+esc(num(TT.eq))+' · 刷脸 '+esc(num(TT.face))+(TT.other?' · 其他 '+esc(TT.other):'')+' · 覆盖骑手 '+esc(num(TT.riders))+' 人')+
+   kpi(esc(p1(TT.rate)),'','已判定通过率','通过 '+esc(num(TT.ok))+' · 不通过 '+esc(num(TT.ng)),'good')+
+   kpi(esc(num(TT.ng)),'次','不通过','待申诉 '+esc(num(TT.appealWait))+' · 申诉待审核 '+esc(num(TT.appealIng))+' · 申诉通过 '+esc(num(TT.appealPass)),'bad')+
+   kpi(esc(num(TT.wait)),'次','待审核','待上传 '+esc(num(TT.waitUpload))+' 次')+
+   kpi(esc(num(TT.appealWait)),'次','待申诉',(expMin?'最近截止 '+esc(expMin):'今日暂无待申诉'),'warn')+
+   kpi(esc(f2(TT.amount)),'元','处罚金额','已处罚 '+esc(num(TT.punished))+' · 待处罚 '+esc(num(TT.punishWait))+(TT.punishDoing?' · 处罚中 '+esc(TT.punishDoing):'')+' · 已免罚 '+esc(num(TT.exempted)));
+ }
+ // ── 站点明细：复制图片 / 复制表格 ──
+ function osBtnTxt(b,t){var s=b&&b.querySelector('.cpt');if(s)s.textContent=t;}
+ function osSaveBlob(blob,nm){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},800);
+ }
+ function osDraw(){
+  var rows=osRows();
+  var dpr=2,pad=18,rowH=30,hh=34;
+  var FAM='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var ft=function(w,s){return w+' '+s+'px '+FAM;};
+  var m=document.createElement('canvas').getContext('2d');
+  var teamW=0;
+  m.font=ft(700,13);
+  ST.forEach(function(r){teamW=Math.max(teamW,m.measureText(r.full||r.n).width);});
+  teamW=Math.max(150,Math.ceil(teamW)+26);
+  var ws=[teamW];
+  COLS.forEach(function(c){
+   var w=0;
+   m.font=ft(700,13); w=Math.max(w,m.measureText(c.t).width);
+   m.font=ft(600,13);
+   rows.forEach(function(r){w=Math.max(w,m.measureText(c.f(r[c.k])).width);});
+   if(!SCOPE)w=Math.max(w,m.measureText(c.f(TT[c.k])).width);
+   ws.push(Math.max(56,Math.ceil(w)+22));
+  });
+  var TW=ws.reduce(function(a,b){return a+b;},0);
+  var W=TW+pad*2, y0=pad+58;
+  var H=y0+hh+rows.length*rowH+(SCOPE?0:rowH)+36+pad;
+  var cvs=document.createElement('canvas');
+  cvs.width=Math.round(W*dpr); cvs.height=Math.round(H*dpr);
+  var g=cvs.getContext('2d'); g.scale(dpr,dpr);
+  var bgc=function(x,y,w,h,b){if(b){g.fillStyle=b;g.fillRect(x,y,w,h);}};
+  var bd=function(x,y,w,h){g.strokeStyle='#e0d6ca';g.lineWidth=1;g.strokeRect(Math.round(x)+0.5,Math.round(y)+0.5,Math.round(w)-1,Math.round(h)-1);};
+  var tx=function(t,x,y,w,h,al,color,weight,size){g.fillStyle=color;g.font=ft(weight||600,size||13);g.textBaseline='middle';g.textAlign=al==='left'?'left':'center';g.fillText(t,al==='left'?x+12:x+w/2,y+h/2+0.5);};
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.textBaseline='alphabetic';g.textAlign='left';
+  g.fillStyle='#5a2d0c';g.font=ft(800,18);
+  g.fillText('橙色风暴 · 今日实时抽检 · 站点明细'+(SCOPE?' · '+SCOPE:''),pad,pad+18);
+  g.fillStyle='#64747f';g.font=ft(400,12);
+  g.fillText('数据截至 '+(OS.asof||'—')+'（今日实时） ｜ 风神 抽检3.0 橙色风暴 ｜ 每 15 分钟更新 ｜ 截图范围：团队名称 → 处罚金额(元)',pad,pad+40);
+  var x=pad,y=y0;
+  bgc(x,y,TW,hh,'#fbd9b5');
+  var cx=x;
+  tx('团队名称',cx,y,ws[0],hh,'center','#4a2a10',700);bd(cx,y,ws[0],hh);cx+=ws[0];
+  COLS.forEach(function(c,i){tx(c.t,cx,y,ws[i+1],hh,'center','#4a2a10',700);bd(cx,y,ws[i+1],hh);cx+=ws[i+1];});
+  var by=y+hh;
+  function drawRow(r,isTot){
+   var cxx=x;
+   bgc(cxx,by,ws[0],rowH,isTot?'#fbf6ef':'#fffbf6');
+   tx(isTot?'合计':(r.full||r.n),cxx,by,ws[0],rowH,'left',isTot?'#3d2410':'#152430',700);
+   bd(cxx,by,ws[0],rowH);cxx+=ws[0];
+   COLS.forEach(function(c,i){
+    var w=ws[i+1],bg=isTot?'#fbf6ef':(cellBg(r,c)||'#ffffff');
+    bgc(cxx,by,w,rowH,bg);
+    tx(c.f(r[c.k]),cxx,by,w,rowH,'center','#152430',isTot?800:600);
+    bd(cxx,by,w,rowH);cxx+=w;
+   });
+   by+=rowH;
+  }
+  rows.forEach(function(r){drawRow(r,false);});
+  var totY=0;
+  if(!SCOPE){
+   totY=by;drawRow(TT,true);
+   g.strokeStyle='#d9b68e';g.lineWidth=2;g.beginPath();g.moveTo(x,totY+1);g.lineTo(x+TW,totY+1);g.stroke();
+  }
+  g.strokeStyle='#e0d6ca';g.lineWidth=1;g.strokeRect(x+0.5,y+0.5,TW-1,(by+2)-y-1);
+  g.fillStyle='#8a97a1';g.font=ft(400,11);g.textAlign='left';g.textBaseline='alphabetic';
+  g.fillText('口径：抽检总数＝今日抽检记录数（按抽检时间归日）；已判定通过率＝通过÷(通过+不通过)；待审核＝待审核+待复审+待刷脸审核；待申诉＝不通过且待申诉；处罚金额＝Σ「处罚金额(元)」列原值',pad,by+20);
+  return cvs;
+ }
+ window.__osDraw=osDraw;
+ function osCopyImg(btn){
+  var old=btn.querySelector('.cpt').textContent;
+  var cvs=null;try{cvs=osDraw();}catch(e){if(window.console)console.error(e);}
+  if(!cvs){osBtnTxt(btn,'生成失败');setTimeout(function(){osBtnTxt(btn,old);},1600);return;}
+  var nm='橙色风暴_站点抽检明细_'+(SCOPE?SCOPE+'_':'')+(OS.date||'')+'.png';
+  cvs.toBlob(function(blob){
+   if(!blob){osBtnTxt(btn,'生成失败');setTimeout(function(){osBtnTxt(btn,old);},1600);return;}
+   if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+     osBtnTxt(btn,'已复制');btn.classList.add('done');
+     setTimeout(function(){osBtnTxt(btn,old);btn.classList.remove('done');},1800);
+    },function(){osSaveBlob(blob,nm);osBtnTxt(btn,'已下载');setTimeout(function(){osBtnTxt(btn,old);},1800);});
+   }else{osSaveBlob(blob,nm);osBtnTxt(btn,'已下载');setTimeout(function(){osBtnTxt(btn,old);},1800);}
+  },'image/png');
+ }
+ var osImg=document.getElementById('osCopyImg');
+ if(osImg)osImg.addEventListener('click',function(){osCopyImg(osImg);});
+ function tsv(){
+  var rows=osRows();
+  var head=['团队名称'].concat(COLS.map(function(c){return c.t;}));
+  var lines=[head.join('\t')];
+  function row(r,isTot){var cs=[isTot?'合计':(r.full||r.n)];COLS.forEach(function(c){cs.push(c.f(r[c.k]));});lines.push(cs.join('\t'));}
+  rows.forEach(function(r){row(r,false);});
+  if(!SCOPE)row(TT,true);
+  return lines.join('\n');
+ }
+ window.__osTSV=tsv;
+ var btn=document.getElementById('osCopyTbl');
+ if(btn)btn.addEventListener('click',function(){
+  var cpt=btn.querySelector('.cpt'),old=cpt.textContent;
+  function done(ok){cpt.textContent=ok?'已复制':'复制失败';if(ok)btn.classList.add('done');setTimeout(function(){cpt.textContent=old;btn.classList.remove('done');},1600);}
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=tsv();ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+  var txt=tsv();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fallback);}else fallback();
+ });
+ // ── 今日不通过骑手明细 ──
+ var UNQ=(OS.unq||[]).slice();
+ var SCOPE_U='',APP_U='';
+ var APPEAL_ORDER=['noappeal','appealed','appealpass','appealrefuse','expired','disable'];
+ var APPEAL_TXT={noappeal:'待申诉',appealed:'申诉待审核',appealpass:'申诉已通过',appealrefuse:'申诉不通过',expired:'超时未申诉',disable:'不可申诉'};
+ var UNOH=['时间','站点','骑手姓名','骑手手机','抽检类型','抽检编号','不合格原因','申诉状态','申诉截止','处罚结果','处罚内容','处罚金额(元)'];
+ function unqRows(){return UNQ.filter(function(r){return (!SCOPE_U||r.st===SCOPE_U)&&(!APP_U||r.appeal===APP_U);});}
+ var utbl=document.getElementById('osUnqTbl'),tagU=document.getElementById('osUnqTag');
+ function unqTag(){return (OS.date||'').slice(5)+(SCOPE_U?' · '+SCOPE_U:'')+(APP_U?' · '+APPEAL_TXT[APP_U]:'')+' · 不通过 '+unqRows().length+' 人次';}
+ function renderChips(){
+  var box=document.getElementById('osUnqChips');if(!box)return;
+  var T0=OS.totals||{},h='';
+  h+='<span class="sdChip bad">今日不通过 <b>'+esc(num(T0.ng))+'</b> 人次</span>';
+  (OS.reasons||[]).forEach(function(kv){h+='<span class="sdChip">'+esc(kv[0])+' <b>'+esc(kv[1])+'</b></span>';});
+  if(T0.appealWait)h+='<span class="sdChip bad">待申诉 <b>'+esc(T0.appealWait)+'</b></span>';
+  if(T0.appealIng)h+='<span class="sdChip">申诉待审核 <b>'+esc(T0.appealIng)+'</b></span>';
+  if(T0.appealPass)h+='<span class="sdChip">申诉已通过 <b>'+esc(T0.appealPass)+'</b></span>';
+  if(T0.appealRefuse)h+='<span class="sdChip">申诉不通过 <b>'+esc(T0.appealRefuse)+'</b></span>';
+  if(T0.appealExpired)h+='<span class="sdChip">超时未申诉 <b>'+esc(T0.appealExpired)+'</b></span>';
+  if(T0.punished)h+='<span class="sdChip">已处罚 <b>'+esc(T0.punished)+'</b></span>';
+  if(T0.punishWait)h+='<span class="sdChip">待处罚 <b>'+esc(T0.punishWait)+'</b></span>';
+  if(T0.exempted)h+='<span class="sdChip">已免罚 <b>'+esc(T0.exempted)+'</b></span>';
+  box.innerHTML=h;
+ }
+ renderChips();
+ function renderUnq(){
+  var rows=unqRows();
+  if(tagU)tagU.textContent=unqTag();
+  if(!utbl)return;
+  var h='<thead><tr>'+UNOH.map(function(t,i){return '<th'+(i===6?' class="osL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead>';
+  if(!rows.length){
+   utbl.innerHTML=h+'<tbody><tr class="osEmptyRow"><td class="osEmpty" colspan="'+UNOH.length+'">'+(SCOPE_U?esc(SCOPE_U)+' ':'')+(APP_U?'申诉状态「'+esc(APPEAL_TXT[APP_U])+'」下':'')+'暂无今日不通过记录</td></tr></tbody>';
+   return;
+  }
+  utbl.innerHTML=h+'<tbody>'+rows.map(function(r){
+   return '<tr>'+
+    '<td>'+esc(r.t)+'</td>'+
+    '<td class="osL" title="'+esc(r.full||r.st)+'">'+esc(r.st)+'</td>'+
+    '<td class="osName">'+esc(r.name)+'</td>'+
+    '<td>'+esc(r.mobile||'—')+'</td>'+
+    '<td>'+esc(r.type)+'</td>'+
+    '<td>'+esc(r.id)+'</td>'+
+    '<td class="osL">'+esc(r.reason)+'</td>'+
+    '<td class="osAP '+esc(r.appeal)+'">'+esc(r.appealTxt)+'</td>'+
+    '<td>'+esc(r.expire||'—')+'</td>'+
+    '<td class="osPS '+esc(r.punish)+'">'+esc(r.punishTxt)+'</td>'+
+    '<td>'+esc(r.pct||'—')+'</td>'+
+    '<td>'+esc(f2(r.amount))+'</td>'+
+   '</tr>';
+  }).join('')+'</tbody>';
+ }
+ renderUnq();
+ var uSel=document.getElementById('osUnqSite');
+ if(uSel){
+  ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;uSel.appendChild(o);});
+  uSel.addEventListener('change',function(){SCOPE_U=uSel.value||'';renderUnq();});
+ }
+ var aSel=document.getElementById('osUnqAppeal');
+ if(aSel){
+  var acnt={};UNQ.forEach(function(r){var k=r.appeal||'disable';acnt[k]=(acnt[k]||0)+1;});
+  if(aSel.options.length)aSel.options[0].textContent='全部申诉状态（'+UNQ.length+'）';
+  APPEAL_ORDER.forEach(function(k){if(acnt[k]){var o=document.createElement('option');o.value=k;o.textContent=APPEAL_TXT[k]+'（'+acnt[k]+'）';aSel.appendChild(o);}});
+  aSel.addEventListener('change',function(){APP_U=aSel.value||'';renderUnq();});
+ }
+ function unqTsv(){
+  var rows=unqRows();
+  var lines=[UNOH.join('\t')];
+  rows.forEach(function(r){lines.push([r.t,r.st,r.name,r.mobile||'',r.type,r.id,r.reason,r.appealTxt,r.expire||'',r.punishTxt,r.pct,f2(r.amount)].join('\t'));});
+  return lines.join('\n');
+ }
+ window.__osUnqTSV=unqTsv;
+ window.__osUnqState=function(){return {site:SCOPE_U,appeal:APP_U,n:unqRows().length};};
+ var nbtn=document.getElementById('osUnqCopyTbl');
+ if(nbtn)nbtn.addEventListener('click',function(){
+  var cpt=nbtn.querySelector('.cpt'),old=cpt.textContent;
+  function done(ok){cpt.textContent=ok?'已复制':'复制失败';if(ok)nbtn.classList.add('done');setTimeout(function(){cpt.textContent=old;nbtn.classList.remove('done');},1600);}
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=unqTsv();ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+  if(!unqRows().length){done(false);return;}
+  var txt=unqTsv();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fallback);}else fallback();
+ });
+ function unqCell(r,i){
+  switch(i){
+   case 0:return r.t; case 1:return r.st; case 2:return r.name; case 3:return r.mobile||'—';
+   case 4:return r.type; case 5:return r.id; case 6:return r.reason; case 7:return r.appealTxt;
+   case 8:return r.expire||'—'; case 9:return r.punishTxt; case 10:return r.pct||'—'; case 11:return f2(r.amount);
+  }
+  return '';
+ }
+ function osUnqDraw(){
+  var rows=unqRows();
+  var dpr=2,pad=18,rowH=30,hh=38,footH=28;
+  var FAM='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var ft=function(w,s){return w+' '+s+'px '+FAM;};
+  var LEFT={6:1};
+  var m=document.createElement('canvas').getContext('2d');
+  var ws=[];
+  UNOH.forEach(function(t,i){
+   var w=0;
+   m.font=ft(700,13); w=Math.max(w,m.measureText(t).width);
+   m.font=ft(600,13);
+   rows.forEach(function(r){w=Math.max(w,m.measureText(unqCell(r,i)).width);});
+   ws.push(Math.max(56,Math.ceil(w)+(LEFT[i]?26:22)));
+  });
+  var TW=ws.reduce(function(a,b){return a+b;},0);
+  var W=TW+pad*2, y0=pad+58;
+  var H=y0+hh+Math.max(rows.length,1)*rowH+footH+pad;
+  var cvs=document.createElement('canvas');
+  cvs.width=Math.round(W*dpr); cvs.height=Math.round(H*dpr);
+  var g=cvs.getContext('2d'); g.scale(dpr,dpr);
+  var bgc=function(x,y,w,h,b){if(b){g.fillStyle=b;g.fillRect(x,y,w,h);}};
+  var bd=function(x,y,w,h){g.strokeStyle='#e0d6ca';g.lineWidth=1;g.strokeRect(Math.round(x)+0.5,Math.round(y)+0.5,Math.round(w)-1,Math.round(h)-1);};
+  var tx=function(t,x,y,w,h,al,color,wt){g.fillStyle=color;g.font=ft(wt||600,13);g.textBaseline='middle';g.textAlign=al==='left'?'left':'center';g.fillText(t,al==='left'?x+12:x+w/2,y+h/2+0.5);};
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.textBaseline='alphabetic';g.textAlign='left';
+  g.fillStyle='#5a2d0c';g.font=ft(800,18);
+  var ttl='橙色风暴 · 今日不通过骑手明细 · '+(OS.date||'')+(SCOPE_U?' · '+SCOPE_U:'')+(APP_U?' · 申诉状态：'+APPEAL_TXT[APP_U]:'')+'（'+rows.length+' 人次）';
+  g.fillText(ttl,pad,pad+18);
+  g.fillStyle='#64747f';g.font=ft(400,12);
+  g.fillText('数据截至 '+(OS.asof||'—')+'（今日实时） ｜ 风神 抽检3.0 橙色风暴 ｜ 每 15 分钟更新',pad,pad+40);
+  var x=pad,y=y0;
+  bgc(x,y,TW,hh,'#fbd9b5');
+  var cx=x;
+  UNOH.forEach(function(t,i){tx(t,cx,y,ws[i],hh,'center','#4a2a10',700);bd(cx,y,ws[i],hh);cx+=ws[i];});
+  var by=y+hh;
+  var APBG={noappeal:'#fdeeea',appealed:'#eaf2fb',appealpass:'#e9f7ef',appealrefuse:'#fdf5e6'};
+  var APTC={noappeal:'#b3301f',appealed:'#1b5e9e',appealpass:'#1f8a55',appealrefuse:'#8a5a00'};
+  if(!rows.length){
+   tx('该筛选条件下暂无今日不通过记录',x,by,TW,rowH,'center','#64747f',600);
+   bd(x,by,TW,rowH);by+=rowH;
+  }else{
+   rows.forEach(function(r){
+    var cxx=x;
+    for(var i=0;i<UNOH.length;i++){
+     var w=ws[i],bg='#fff',tc='#152430',wt=600,al=LEFT[i]?'left':'center';
+     if(i===0){bg='#fffbf6';}
+     if(i===2){wt=700;}
+     if(i===7){bg=APBG[r.appeal]||'#fff';tc=APTC[r.appeal]||'#64747f';wt=700;}
+     if(i===9&&(r.punish==='waitpunish'||r.punish==='punished')){tc=r.punish==='waitpunish'?'#b3301f':'#8e1f14';wt=700;}
+     bgc(cxx,by,w,rowH,bg);
+     tx(unqCell(r,i),cxx,by,w,rowH,al,tc,wt);
+     bd(cxx,by,w,rowH);cxx+=w;
+    }
+    by+=rowH;
+   });
+  }
+  g.strokeStyle='#e0d6ca';g.lineWidth=1;g.strokeRect(x+0.5,y+0.5,TW-1,by-y-1);
+  g.fillStyle='#8a97a1';g.font=ft(400,11);g.textAlign='left';g.textBaseline='alphabetic';
+  g.fillText('口径：仅列今日抽检状态=不通过 的骑手记录（按抽检时间倒序）；申诉截止＝待申诉记录的申诉截止时间；处罚金额＝官方列表「处罚金额(元)」列原值。',pad,by+20);
+  return cvs;
+ }
+ window.__osUnqDraw=osUnqDraw;
+ var nimg=document.getElementById('osUnqImg');
+ if(nimg)nimg.addEventListener('click',function(){
+  var old=nimg.querySelector('.cpt').textContent;
+  if(!unqRows().length){osBtnTxt(nimg,'无数据');setTimeout(function(){osBtnTxt(nimg,old);},1500);return;}
+  var cvs=null;try{cvs=osUnqDraw();}catch(e){if(window.console)console.error(e);}
+  if(!cvs){osBtnTxt(nimg,'生成失败');setTimeout(function(){osBtnTxt(nimg,old);},1600);return;}
+  var nm='橙色风暴_不通过骑手明细_'+(SCOPE_U?SCOPE_U+'_':'')+(APP_U?APPEAL_TXT[APP_U]+'_':'')+(OS.date||'')+'.png';
+  cvs.toBlob(function(blob){
+   if(!blob){osBtnTxt(nimg,'生成失败');setTimeout(function(){osBtnTxt(nimg,old);},1600);return;}
+   if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+     osBtnTxt(nimg,'已复制');nimg.classList.add('done');
+     setTimeout(function(){osBtnTxt(nimg,old);nimg.classList.remove('done');},1800);
+    },function(){osSaveBlob(blob,nm);osBtnTxt(nimg,'已下载');setTimeout(function(){osBtnTxt(nimg,old);},1800);});
+   }else{osSaveBlob(blob,nm);osBtnTxt(nimg,'已下载');setTimeout(function(){osBtnTxt(nimg,old);},1800);}
+  },'image/png');
+ });
+})();
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
+(function(){
+ var BOARD='os';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成',dl:'送达电联率',os:'橙色风暴'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},6500);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/fsxy-board/sw.js").catch(function(){})}</script></body></html>
