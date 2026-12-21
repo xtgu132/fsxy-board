@@ -274,9 +274,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card" id="kgCard"><h3>实时开工 · 站点明细 <span class="tag" id="kgTag">午高峰 · 当前时段</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="kgSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="kgImgRatio" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片·开工占比</span></button><button class="copyimg" id="kgImgFull" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片·全表</span></button><button class="copyimg" id="kgCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll" id="kgWrap"><table id="kgTbl"></table></div>
   <div class="hint">当前时段 <b>午高峰</b>（10:30–13:30） 站点实时开工：<b>时段应排</b>＝排班预测应排人数，<b>时段排班</b>＝当前时段排班人数，<b>排班在线</b>＝时段排班且当前在线，<b>时段在线</b>＝当前在线（工作状态 上班 / 申请下班），<b>配送中单量</b>＝骑手当前配送中未完成单量合计，<b>时段背单</b>＝在线且背单人数，<b>小休背单 / 下线背单</b>＝小休 / 下班且背单人数，<b>申请小休 / 申请下线</b>＝工作状态为申请小休 / 申请下班人数（含背单人数），<b>负载</b>＝配送中单量 ÷ 时段背单，<b>时段开工占比</b>＝时段在线 ÷ 时段排班，<b>在线差值</b>＝排班在线 − 时段排班，<b>在线排班开工率</b>＝排班在线 ÷ 时段排班；底色为本列 12 站数值相对高低的红-黄-绿渐变色阶（配送中单量、负载越高越红，开工占比、开工率越高越绿），背单/申请类 &gt;0 标红；点击右上「复制图片·开工占比」截取「团队名称 → 时段开工占比」的表格图片，「复制图片·全表」截取含「在线差值 / 在线排班开工率」的完整表格图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点</b>＝只看所选站点，复制的图片/表格同步只含该站；选具体站点时不显示合计等汇总行，仅选「全部站点」时显示汇总行。</div></div>
-  <div class="card" id="kgNoCard"><h3>该时段未开工骑手明细 <span class="tag" id="kgNoTag">午高峰 · 未开工 —</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="kgNoSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="kgNoImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="kgNoCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="card" id="kgNoCard"><h3>该时段未开工骑手明细 <span class="tag" id="kgNoTag">午高峰 · 未开工 —</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="kgNoWs" class="tselect" aria-label="选择工作状态"><option value="">全部未开工</option></select><select id="kgNoSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="kgNoImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="kgNoCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll" id="kgNoWrap"><table id="kgNoTbl"></table></div>
-  <div class="hint">「未开工」＝当前时段 <b>午高峰</b> 已排班（scheduledTimeCode 含本时段）但当前未在线的骑手（官方标志 scheduledNotOnline，含小休 / 下班等未上线状态），<b>并额外纳入工作状态为「申请小休」「申请下线」的骑手</b>。<b>排班时段</b>＝该骑手今日已排班的全部时段，<b>上线时间</b>＝该骑手今日首次上线时间（格式 年-月-日 时:分:秒，从未上线显示「未上线」），<b>排班状态</b>＝是否已排班，<b>工作状态</b>＝上班 / 小休 / 下班 / 申请小休 / 申请下班，<b>全天有效在线时长</b>＝今日有效在线时长合计，<b>全天完单量</b>＝今日已完成单量，<b>配送中单量</b>＝当前配送中未完成单量，<b>时段</b>＝当前时段。点击右上「复制图片」可截取本表图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点</b>＝只看所选站点的未开工骑手，复制的图片/表格同步只含该站；选具体站点时不显示未开工人数等汇总信息，仅选「全部站点」时显示。</div></div>
+  <div class="hint">「未开工」＝当前时段 <b>午高峰</b> 已排班（scheduledTimeCode 含本时段）但当前未在线的骑手（官方标志 scheduledNotOnline，含小休 / 下班等未上线状态），<b>并额外纳入工作状态为「申请小休」「申请下线」的骑手</b>。<b>排班时段</b>＝该骑手今日已排班的全部时段，<b>上线时间</b>＝该骑手今日首次上线时间（格式 年-月-日 时:分:秒，从未上线显示「未上线」），<b>排班状态</b>＝是否已排班，<b>工作状态</b>＝上班 / 小休 / 下班 / 申请小休 / 申请下班，<b>全天有效在线时长</b>＝今日有效在线时长合计，<b>全天完单量</b>＝今日已完成单量，<b>配送中单量</b>＝当前配送中未完成单量，<b>时段</b>＝当前时段。点击右上「复制图片」可截取本表图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点</b>＝只看所选站点的未开工骑手，复制的图片/表格同步只含该站；选具体站点时不显示未开工人数等汇总信息，仅选「全部站点」时显示；<b>选择工作状态</b>＝只看所选工作状态的未开工骑手（下班 / 小休 / 申请小休 / 申请下班，下拉选项显示各状态人数），可与「选择站点」叠加，复制的图片 / 表格同步只含所选条件，图片标题与文件名注明筛选条件。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
   <b>数据来源</b>：风神「实时出勤监控」（realTimeAttendance）当前时段实时快照 + 「骑手排班」（listScheduleStatistics 时段应排），拉取 2026-12-21 11:02，数据截至 2026-12-21 11:02（今日实时），每 15 分钟自动更新。<br>
   <b>字段口径</b>：时段应排＝listScheduleStatistics 的时段预测应排人数 predictNum（时段规划出勤）；时段排班＝当前时段排班人数 scheduledNum；排班在线＝时段排班且当前在线的骑手数 scheduledOnlineNum；时段在线＝当前在线骑手数 onlineNum（workStatus∈{上班 1、申请下班 5}）；配送中单量＝该站全部骑手当前配送中未完成单量 deliveryOrder 之和；时段背单＝在线且 deliveryOrder&gt;0 的骑手数；小休背单 / 下线背单＝工作状态为小休(2) / 下班(3) 且背单的骑手数；申请小休＝工作状态为申请小休(4) 的骑手数，申请下线＝工作状态为申请下班(5) 的骑手数；申请小休背单 / 申请下线背单＝对应状态且背单的骑手数；负载＝配送中单量 ÷ 时段背单（保留 1 位小数）；时段开工占比＝时段在线 ÷ 时段排班；在线差值＝排班在线 − 时段排班（负数＝排班中尚未在线人数）；在线排班开工率＝排班在线 ÷ 时段排班。<br>
@@ -533,8 +533,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  });
  // ── 该时段未开工骑手明细 ──
  var NOALL=(KG.notOnline||[]).slice();
- var SCOPE_N='';
- function noRows(){return SCOPE_N?NOALL.filter(function(r){return r.st===SCOPE_N;}):NOALL;}
+ var SCOPE_N='',WS_N='';
+ function noRows(){return NOALL.filter(function(r){return (!SCOPE_N||r.st===SCOPE_N)&&(!WS_N||r.wsName===WS_N);});}
  var tagN=document.getElementById('kgNoTag');
  function fmtDur(sec){sec=+sec||0;if(sec<=0)return '0分';var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);return h?(h+'小时'+m+'分'):(m+'分');}
  function wsCls(w){return w==='下班'?'kgWs-off':(w==='小休'?'kgWs-rest':(w.indexOf('申请')===0?'kgWs-apply':''));}
@@ -542,11 +542,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var NOH=['站点名称','姓名','骑手id','排班时段','上线时间','排班状态','工作状态','全天有效在线时长','全天完单量','配送中单量','时段'];
  function renderNo(){
   var NOTO=noRows();
-  if(tagN)tagN.textContent=(KG.currentSlot||'当前时段')+(SCOPE_N?' · '+SCOPE_N:' · 未开工 '+NOTO.length+' 人');
+  var tg=(KG.currentSlot||'当前时段');
+  if(SCOPE_N)tg+=' · '+SCOPE_N;
+  if(WS_N)tg+=' · '+WS_N;
+  if(!SCOPE_N)tg+=' · 未开工 '+NOTO.length+' 人';
+  if(tagN)tagN.textContent=tg;
   if(!ntbl)return;
   var nh='<thead><tr>'+NOH.map(function(t,i){return '<th'+((i===0||i===3)?' class="kgL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead>';
   var nb;
-  if(!NOTO.length){nb='<tbody><tr><td class="kgEmpty" colspan="'+NOH.length+'">'+(SCOPE_N?esc(SCOPE_N)+' ':'')+'当前时段无未开工骑手（本时段已排班骑手均已在线）</td></tr></tbody>';}
+  if(!NOTO.length){nb='<tbody><tr><td class="kgEmpty" colspan="'+NOH.length+'">'+(SCOPE_N?esc(SCOPE_N)+' ':'')+(WS_N?'工作状态「'+esc(WS_N)+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）')+'</td></tr></tbody>';}
   else{nb='<tbody>'+NOTO.map(function(r){
    var wc=wsCls(r.wsName);
    return '<tr>'+
@@ -572,6 +576,16 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;kgNoSel.appendChild(o);});
   kgNoSel.addEventListener('change',function(){SCOPE_N=kgNoSel.value||'';renderNo();});
  }
+ var kgNoWs=document.getElementById('kgNoWs');
+ if(kgNoWs){
+  var WS_ORDER=['小休','下班','申请小休','申请下班'];
+  var wcnt={};NOALL.forEach(function(r){var w=r.wsName||'未知';wcnt[w]=(wcnt[w]||0)+1;});
+  if(kgNoWs.options.length)kgNoWs.options[0].textContent='全部未开工（'+NOALL.length+'）';
+  var addWs=function(w){var o=document.createElement('option');o.value=w;o.textContent=w+'（'+wcnt[w]+'）';kgNoWs.appendChild(o);};
+  WS_ORDER.forEach(function(w){if(wcnt[w])addWs(w);});
+  Object.keys(wcnt).forEach(function(w){if(WS_ORDER.indexOf(w)<0)addWs(w);});
+  kgNoWs.addEventListener('change',function(){WS_N=kgNoWs.value||'';renderNo();});
+ }
  function noTsv(){
   var NOTO=noRows();
   var lines=[NOH.join('\t')];
@@ -579,6 +593,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return lines.join('\n');
  }
  window.__kgNoTSV=noTsv;
+ window.__kgNoState=function(){return {site:SCOPE_N,ws:WS_N,n:noRows().length};};
  var nbtn=document.getElementById('kgNoCopyTbl');
  if(nbtn)nbtn.addEventListener('click',function(){
   var cpt=nbtn.querySelector('.cpt'),old=cpt.textContent;
@@ -626,7 +641,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.textBaseline='alphabetic';g.textAlign='left';
   g.fillStyle='#0f3c60';g.font=ft(800,18);
-  g.fillText('该时段未开工骑手明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE_N?' · '+SCOPE_N:'（'+NOTO.length+' 人）'),pad,pad+18);
+  var ttl='该时段未开工骑手明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE_N?' · '+SCOPE_N:'')+(WS_N?' · 工作状态：'+WS_N:'');
+  if(!SCOPE_N)ttl+='（'+NOTO.length+' 人）';
+  g.fillText(ttl,pad,pad+18);
   g.fillStyle='#64747f';g.font=ft(400,12);
   g.fillText('数据截至 '+(KG.asof||'—')+'（今日实时） ｜ 未开工＝本时段已排班但未在线（scheduledNotOnline），含申请小休／申请下线 ｜ 上线时间＝今日首次上线时间',pad,pad+40);
   var x=pad,y=y0;
@@ -635,7 +652,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   NOH.forEach(function(t,i){tx(t,cx,y,ws[i],hh,'center','#12263f',700);bd(cx,y,ws[i],hh);cx+=ws[i];});
   var by=y+hh;
   if(!NOTO.length){
-   tx('当前时段无未开工骑手（本时段已排班骑手均已在线）',x,by,TW,rowH,'center','#64747f',600);
+   tx((SCOPE_N?SCOPE_N+' ':'')+(WS_N?'工作状态「'+WS_N+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）'),x,by,TW,rowH,'center','#64747f',600);
    bd(x,by,TW,rowH);by+=rowH;
   }else{
    NOTO.forEach(function(r){
@@ -663,7 +680,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   if(!noRows().length){kgBtnTxt(noBtn,'无数据');setTimeout(function(){kgBtnTxt(noBtn,old);},1500);return;}
   var cvs=null;try{cvs=kgNoDraw();}catch(e){if(window.console)console.error(e);}
   if(!cvs){kgBtnTxt(noBtn,'生成失败');setTimeout(function(){kgBtnTxt(noBtn,old);},1600);return;}
-  var nm='未开工骑手明细_'+(SCOPE_N?SCOPE_N+'_':'')+(KG.currentSlot||'')+'_'+(KG.date||'')+'.png';
+  var nm='未开工骑手明细_'+(SCOPE_N?SCOPE_N+'_':'')+(WS_N?WS_N+'_':'')+(KG.currentSlot||'')+'_'+(KG.date||'')+'.png';
   cvs.toBlob(function(blob){
    if(!blob){kgBtnTxt(noBtn,'生成失败');setTimeout(function(){kgBtnTxt(noBtn,old);},1600);return;}
    if(navigator.clipboard&&window.ClipboardItem){
