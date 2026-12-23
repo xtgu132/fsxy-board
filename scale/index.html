@@ -306,10 +306,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card" id="sfMainCard"><h3>规模跟进 · 站点明细 <span class="tag" id="sfMainTag">2026-12-23 · 今日实时</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><button class="copyimg" id="sfMainImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="sfMainCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll" id="sfMainWrap"><table id="sfTbl"></table></div>
   <div class="hint">今日实时规模跟进（<b>2026-12-23</b>，当前时段 <b>晚高峰</b>）：<b>应排人数</b>＝今日排班预测应排（listScheduleStatistics 9999 全天行，去重人数），<b>实排人数</b>＝今日实排（去重人数），<b>排班率</b>＝实排 ÷ 应排；<b>出勤骑手数</b>＝当天接单且完成≥1单的骑手数（按骑手当日接单完成单明细去重，含转单），<b>出勤差值</b>＝出勤骑手数 − 实排人数；<b>排班出勤骑手数</b>＝实时出勤监控 todayScheduledAttendNum，<b>排班出勤率</b>＝排班出勤骑手数 ÷ 实排人数；<b>排班有效出勤骑手数</b>＝已排班且有效出勤（标准有效完成单≥18 且 全天有效在线≥6h），<b>排班有效出勤率</b>＝排班有效出勤骑手数 ÷ 实排人数；<b>有效出勤骑手数</b>＝全部骑手中有效出勤人数（不限是否排班；标准有效完成单＝今日骑手接单完成单剔除转单）；<b>100%差值</b>＝有效出勤骑手数 − 应排人数，<b>100%产能满足率</b>＝有效出勤骑手数 ÷ 应排人数；<b>95%目标</b>＝应排人数×95% 向上取整（如 112×95%＝106.4 → 107），<b>95%差值</b>＝有效出勤骑手数 − 95%目标，<b>95%产能满足率</b>＝有效出勤骑手数 ÷ 95%目标。底色为本列 12 站数值相对高低的红-黄-绿渐变色阶（率越高越绿）；差值红负绿正；合计行按 12 站合计重算比率（95%目标按合计应排×95% 向上取整）。点击右上「复制图片」可截图本表，「复制表格」可复制为可直接粘贴到 Excel 的文本。</div></div>
-  <div class="card" id="sfRiderCard"><h3>骑手明细 <span class="tag" id="sfTag">—</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="sfSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="sfWarn" class="tselect" aria-label="选择预警"><option value="">全部预警</option></select><select id="sfWs" class="tselect" aria-label="选择工作状态"><option value="">全部工作状态</option></select><input id="sfQ" class="sfQ" type="search" placeholder="姓名 / 骑手ID" aria-label="搜索骑手" autocomplete="off"><label class="sfOpt"><input type="checkbox" id="sfSch">仅已排班</label><button class="copyimg" id="sfRiderImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="sfRiderCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="card" id="sfRiderCard"><h3>骑手明细 <span class="tag" id="sfTag">—</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="sfSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="sfWarn" class="tselect" aria-label="选择预警"><option value="">全部预警</option></select><select id="sfWs" class="tselect" aria-label="选择工作状态"><option value="">全部工作状态</option></select><select id="sfOk" class="tselect" aria-label="选择全天是否达标"><option value="">全天是否达标（全部）</option></select><select id="sfSch" class="tselect" aria-label="选择排班"><option value="">排班（全部）</option></select><input id="sfQ" class="sfQ" type="search" placeholder="姓名 / 骑手ID" aria-label="搜索骑手" autocomplete="off"><button class="copyimg" id="sfRiderImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="sfRiderCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="sdChips" id="sfChips"></div>
   <div class="scroll" id="sfWrap"><table id="sfRiderTbl"></table></div>
-  <div class="hint">骑手口径：<b>团队名称</b>＝站点团队全称（佛山新盈-XX站_新专送）；<b>标准有效完成单</b>＝今日骑手接单并完成的单量剔除转单（即 有效完成单 − 转单单量）；<b>有效完成单</b>＝今日骑手接单（骑手接单时间在今日 00:00 之后）并完成的单量（含转单）；<b>转单单量</b>＝其中标记为转单的单量；<b>距目标单量</b>＝max(0, 18 − 标准有效完成单)；<b>配送中单量</b>＝当前配送中未完成单量；<b>工作状态</b>＝上班 / 小休 / 下班 / 申请小休 / 申请下班；<b>全天有效在线时长</b>＝今日全天有效在线（有背单时长＋圈内无背单但开工中时长＋出圈后最长15分钟返程时长）；<b>有效在线时长</b>＝当前时段有效在线时长；<b>全天是否达标</b>＝标准有效完成单≥18 且 全天有效在线≥6h（标准1）；<b>预警</b>＝按当前节奏线性外推全天（预计单量＝标准有效完成单×1440÷已过分钟，预计有效在线＝全天有效在线×1440÷已过分钟）：已达标 / 未开工 / 单量风险 / 时长风险 / 单量+时长风险 / 无风险，悬停可看预计全天单量与时长。排序：预警严重度（单量+时长 → 单量 → 时长 → 无风险 → 未开工 → 已达标）→ 标准有效完成单升序 → 姓名。筛选：站点 / 预警 / 工作状态 / 搜索姓名或骑手ID / 仅已排班，上方 chips 可点击快速切换预警；复制图片、复制表格跟随当前筛选。</div></div>
+  <div class="hint">骑手口径：<b>团队名称</b>＝站点团队全称（佛山新盈-XX站_新专送）；<b>标准有效完成单</b>＝今日骑手接单并完成的单量剔除转单（即 有效完成单 − 转单单量）；<b>有效完成单</b>＝今日骑手接单（骑手接单时间在今日 00:00 之后）并完成的单量（含转单）；<b>转单单量</b>＝其中标记为转单的单量；<b>距目标单量</b>＝max(0, 18 − 标准有效完成单)；<b>配送中单量</b>＝当前配送中未完成单量；<b>工作状态</b>＝上班 / 小休 / 下班 / 申请小休 / 申请下班；<b>全天有效在线时长</b>＝今日全天有效在线（有背单时长＋圈内无背单但开工中时长＋出圈后最长15分钟返程时长）；<b>有效在线时长</b>＝当前时段有效在线时长；<b>全天是否达标</b>＝标准有效完成单≥18 且 全天有效在线≥6h（标准1）；<b>预警</b>＝按当前节奏线性外推全天（预计单量＝标准有效完成单×1440÷已过分钟，预计有效在线＝全天有效在线×1440÷已过分钟）：已达标 / 未开工 / 单量风险 / 时长风险 / 单量+时长风险 / 无风险，悬停可看预计全天单量与时长。排序：预警严重度（单量+时长 → 单量 → 时长 → 无风险 → 未开工 → 已达标）→ 标准有效完成单升序 → 姓名。筛选：站点 / 预警 / 工作状态 / 全天是否达标（已达标（是）/ 未达标（否））/ 排班（全部 / 已排班 / 未排班）/ 搜索姓名或骑手ID，上方 chips 可点击快速切换预警；复制图片、复制表格跟随当前筛选。</div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
   <b>数据来源</b>：风神「骑手排班」listScheduleStatistics（今日 9999 全天行 predictNum 应排 / actualNum 实排，去重人数）＋「实时出勤监控」queryAttendanceStatistics（站点 todayScheduledNum / todayScheduledAttendNum）＋ listAttendance（站点全部骑手今日实时明细：排班状态 status、工作状态 workStatus、配送中单量 deliveryOrder、全天完单量 fullDayFinishOrder、全天有效在线 fullDayValidOnlineTime、时段有效在线 timeValidOnlineTime）＋ queryTracking（今日完成单明细，按骑手接单时间 assignAtLast 归今日，增量累计），数据截至 2026-12-23 17:49（今日实时），每 15 分钟自动更新。<br>
   <b>有效出勤口径</b>：有效出勤骑手＝标准有效完成单（今日骑手接单完成单剔除转单）≥18 且 全天有效在线≥6h（12 月运力标准 标准1，与日结 QSRMX「是否有效出勤骑手」同规则）；排班有效出勤骑手＝已排班（status=2）且有效出勤；排班出勤骑手数取实时出勤监控 todayScheduledAttendNum（已排班且已出勤）。<br>
@@ -428,14 +428,17 @@ details.card[open] summary:before{transform:rotate(90deg)}
   {t:'全天是否达标',f:function(r){return r.ok?'是':'否';}},
   {t:'预警',f:function(r){return WN[r.warn]||r.warn||'';}}
  ];
- var SEL={site:'',warn:'',ws:'',q:'',sch:false};
+ var SEL={site:'',warn:'',ws:'',ok:'',sch:'',q:''};
  function sfFiltered(){
   var q=(SEL.q||'').trim().toLowerCase();
   return ALLR.filter(function(r){
    if(SEL.site&&r.st!==SEL.site)return false;
    if(SEL.warn&&r.warn!==SEL.warn)return false;
    if(SEL.ws&&r.wsN!==SEL.ws)return false;
-   if(SEL.sch&&!r.sch)return false;
+   if(SEL.ok==='1'&&!r.ok)return false;
+   if(SEL.ok==='0'&&r.ok)return false;
+   if(SEL.sch==='1'&&!r.sch)return false;
+   if(SEL.sch==='0'&&r.sch)return false;
    if(q&&String(r.name||'').toLowerCase().indexOf(q)<0&&String(r.id).indexOf(q)<0)return false;
    return true;
   });
@@ -444,7 +447,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var a=[SEL.site||'全部站点'];
   if(SEL.warn)a.push(WN[SEL.warn]||SEL.warn);
   if(SEL.ws)a.push(SEL.ws);
-  if(SEL.sch)a.push('仅已排班');
+  if(SEL.ok)a.push(SEL.ok==='1'?'已达标（是）':'未达标（否）');
+  if(SEL.sch)a.push(SEL.sch==='1'?'已排班':'未排班');
   if(SEL.q)a.push('搜索「'+SEL.q+'」');
   return a.join(' · ');
  }
@@ -684,12 +688,26 @@ details.card[open] summary:before{transform:rotate(90deg)}
  }
  var qIn=document.getElementById('sfQ');
  if(qIn){var tmr=null;qIn.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){SEL.q=qIn.value||'';sfRender();},180);});}
- var schCk=document.getElementById('sfSch');
- if(schCk)schCk.addEventListener('change',function(){SEL.sch=!!schCk.checked;sfRender();});
+ var okSel=document.getElementById('sfOk');
+ if(okSel){
+  var ocnt={y:0,n:0};ALLR.forEach(function(r){(r.ok?ocnt.y:ocnt.n)++;});
+  if(okSel.options.length)okSel.options[0].textContent='全天是否达标（全部 '+ALLR.length+'）';
+  var oo=document.createElement('option');oo.value='1';oo.textContent='已达标（是）（'+ocnt.y+'）';okSel.appendChild(oo);
+  oo=document.createElement('option');oo.value='0';oo.textContent='未达标（否）（'+ocnt.n+'）';okSel.appendChild(oo);
+  okSel.addEventListener('change',function(){SEL.ok=okSel.value||'';sfRender();});
+ }
+ var schSel=document.getElementById('sfSch');
+ if(schSel){
+  var scnt=0;ALLR.forEach(function(r){if(r.sch)scnt++;});
+  if(schSel.options.length)schSel.options[0].textContent='排班（全部 '+ALLR.length+'）';
+  var so=document.createElement('option');so.value='1';so.textContent='已排班（'+scnt+'）';schSel.appendChild(so);
+  so=document.createElement('option');so.value='0';so.textContent='未排班（'+(ALLR.length-scnt)+'）';schSel.appendChild(so);
+  schSel.addEventListener('change',function(){SEL.sch=schSel.value||'';sfRender();});
+ }
  sfRender();
  window.__sfRows=ALLR;window.__sfFiltered=sfFiltered;window.__sfTSV=sfTSV;window.__sfMainTSV=sfMainTSV;
  window.__sfDrawRiders=sfDrawRiders;window.__sfDrawMain=sfDrawMain;window.__sfRender=sfRender;
- window.__sfState=function(){return {site:SEL.site,warn:SEL.warn,ws:SEL.ws,q:SEL.q,sch:SEL.sch,n:sfFiltered().length};};
+ window.__sfState=function(){return {site:SEL.site,warn:SEL.warn,ws:SEL.ws,ok:SEL.ok,sch:SEL.sch,q:SEL.q,n:sfFiltered().length};};
 })();
 </script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
 (function(){
