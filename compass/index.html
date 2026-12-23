@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>实施运营罗盘 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+.sdTg.k4{background:#eef1f4;color:#4b5b66}
+#srTbl th.srL{text-align:left}
+#srWrap{max-height:620px;overflow:auto}
+#srTbl thead th{position:sticky;top:0;z-index:2}
+#srTbl td.srDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#33434c;font-weight:600;white-space:normal}
+#srTbl td.srTop .srSl{display:inline-block;max-width:300px;line-height:1.7;text-align:left;vertical-align:middle}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
+#lrTbl td.lrDt{color:#5b6b77;font-weight:700}
+#lrTbl td.lrSt,#lrTbl td.lrNm{font-weight:700;color:#17242d}
+#lrTbl td.lrId{font-variant-numeric:tabular-nums;color:#5b6b77;font-size:11.5px}
+#lrTbl td.lrGap,#lrTbl td.lrEx,#lrTbl td.lrNone{color:#b3261e;font-weight:700}
+#lrTbl .lrBadge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+#lrTbl .lrBadge.r0{background:#fdf0e0;color:#a35a00}
+#lrTbl .lrBadge.r1{background:#fde8e6;color:#b3301f}
+#lrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
+#lrTbl td.lrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+#lrHint b.lrS{color:#b3261e}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+.cpCtrl{margin-bottom:14px}
+.cpCtrl h3{margin-bottom:6px}
+.cpSec{margin-bottom:14px}
+.cpSec h3{margin:0 0 2px;font-size:15px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cpDot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.cpSub{font-size:11.5px;font-weight:700;color:#47607a;margin:10px 0 8px;display:flex;align-items:center;gap:6px;line-height:1.5}
+.cpSub:before{content:"";width:3px;height:12px;border-radius:2px;background:#9fb6cf;display:inline-block}
+.cpGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:10px}
+.cpCard{position:relative;background:#fbfdff;border:1px solid #e1eaf2;border-radius:12px;padding:11px 13px 10px 16px;overflow:hidden;min-width:0}
+.cpCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cp,#2b7bd8)}
+.cpHead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cpName{font-size:12.5px;font-weight:700;color:#33434c}
+.cpAlias{font-size:10.5px;color:#7b8b97;background:#eef3f8;border-radius:999px;padding:1px 7px;line-height:1.6;white-space:nowrap}
+.cpVal{font-size:27px;font-weight:800;color:#103e63;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:.2px;white-space:nowrap}
+.cpVal .cpUnit{font-size:12px;font-weight:600;color:#7b8b97;margin-left:3px;letter-spacing:0}
+.cpCmp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;margin-top:5px;line-height:1.5}
+.cpLbl{color:#7b8b97;flex:0 0 auto}
+.cpDlt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cpDlt.good{color:#12855a}
+.cpDlt.bad{color:#c0392b}
+.cpDlt.neu{color:#5b6b77}
+.cpBase{color:#8b9aa6;font-size:11px;white-space:nowrap}
+.cpNote{font-size:10.5px;color:#8b9aa6;line-height:1.65;margin-top:6px;border-top:1px dashed #e3ebf2;padding-top:5px}
+.cpEmpty{padding:26px;text-align:center;color:#64747f;font-weight:600}
+.cpNoteBig{font-size:12px;line-height:1.95;color:#33434c}
+.cpNoteBig b{color:#103e63}
+@media(max-width:720px){.cpVal{font-size:23px}.cpGrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cpBase{white-space:normal}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>实施运营罗盘</h2><div class="msub">数据日期 <b>2026-12-23</b>（今日实时） ｜ 数据更新时间 <b>2026-12-23 19:20</b>（风神 实时运营罗盘，平台每 10 分钟更新） ｜ 快照拉取 2026-12-23 19:27 ｜ 每 15 分钟自动同步 ｜ 来源：风神 · 实时运营罗盘</div></div>
+  <div><span class="chip"><span class="pulse"></span>今日实时 · 每 15 分钟同步</span></div>
+</div>
+<div class="wrap">
+  <div class="card cpCtrl"><h3>站点视角 <span class="tag" id="cpScopeTag">—</span><span class="t1ctrl"><select id="cpSite" class="tselect" aria-label="选择站点"><option value="">全部站点（12 站合计）</option></select></span></h3>
+    <div class="hint" style="margin-top:0">默认显示 12 站合计（风神运营罗盘 代理商口径）；右上「站点视角」选择具体站点后，下方「今日单量概况 / 履约表现 / 今日运力概况」全部指标卡切换为该站点数据。每张卡片的<b>日环比</b>＝对比昨日同期、<b>周同比</b>＝对比上周同一天同一时刻；单量 / 人数类为相对变化率（%），率类 / 占比类为百分点差值（pp），骑手负载为绝对值差值。</div>
+  </div>
+  <div id="cpSections"></div>
+  <details class="card"><summary>口径与说明</summary><div class="cpNoteBig" style="margin-top:10px">
+  <b>数据来源</b>：蜂鸟风神「实时运营罗盘」——代理商 12 站合计（xtop.lgt.datacenter.dashboard.aeolus.agency.basicAnalysis）＋ 站点明细（dimAnalysis）＋ 站点列表（searchSite），数据更新时间 <b>2026-12-23 19:20</b>（平台每 10 分钟更新，本页每 15 分钟拉取一次快照）。<br>
+  <b>今日单量概况 · 单量规模</b>：<b>接单量</b>＝专送_实时累计_推单量（按运单创建时间，实时统计从 0 点截止当前推送到专送代理商的运单量；风神页面指标名为「推单量」）；<b>配送中运单量</b>＝专送_实时_配送中运单量（实时统计当前处于待接单 / 待到店 / 待取餐 / 待送达的运单量）；<b>完单量</b>＝专送_实时累计_完单量（按运单完成时间，实时统计从 0 点截止当前专送服务商配送成功的运单量）；<b>恶劣天气占比</b>＝专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量（按运单终态时间，天气等级为二级及以上：恶劣 / 极恶劣 / 罕见恶劣）。<br>
+  <b>履约表现</b>：<b>物流妥投率</b>＝专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%（风神指标 专送_实时累计_物流妥投率，即 妥投单量 ÷（妥投单量＋物流责取消单量））；<b>预测T8准时率</b>＝专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单（按运单完成时间，0 点至当前专送配送成功订单中符合预测 T8 准时的运单占比）；<b>不满意率</b>＝（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量，本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入取整），索赔单量＝超时索赔单（overtime_claim_count），终态单量＝完单量＋取消单量（与妥投率分母一致）；卡片下方展示 投诉×5＋差评×5＋超时索赔 的明细与终态单量。<br>
+  <b>今日运力概况</b>：<b>应排骑手数</b>＝专送_实时累计_排班需出勤骑手数（shift_driver_count，风神页面名「排班应出勤骑手数」）；<b>排班出勤骑手数</b>＝专送_实时累计_排班出勤骑手数（shift_attend_driver_count，排班骑手当日接单完单大于 0 单即算作出勤）；<b>未出勤骑手数</b>＝应排骑手数 − 排班出勤骑手数（本页计算）；<b>骑手负载</b>＝专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数（风神指标 专送_实时_骑手负载 driver_payload，卡片下方列出分子 / 分母）。<br>
+  <b>日环比 / 周同比</b>：日环比＝对比昨日同期，周同比＝对比上周同一天同一时刻（取风神运营罗盘 compareDay / compareWeek 口径）。单量、人数类为相对变化率（%）；率类 / 占比类（恶劣天气占比、物流妥投率、预测T8准时率、不满意率）为百分点差值（pp）；骑手负载为绝对值差值。颜色含义：接单量 / 配送中运单量 / 完单量 / 应排骑手数 / 排班出勤骑手数「增为绿、减为红」，恶劣天气占比 / 不满意率 / 未出勤骑手数「增为红、减为绿」，骑手负载为中性色。不满意率数值较小保留 3 位小数（其余率类 2 位小数）；昨日同期 / 上周同日随当前时刻同步滚动（对比同一时点）。<br>
+  <b>站点视角</b>：默认 12 站合计（代理商整体）；选择具体站点后三块指标全部切换为该站点数据（站点值取 dimAnalysis）。站点级基期值按指标类型由平台环比反推：计数类 基期＝今日÷(1＋环比)、率类 / 骑手负载 基期＝今日−环比，个别极小值反推后四舍五入可能与平台原始对比值有 ±0.01 的显示差异。未出勤骑手数、不满意率为本页按平台指标推算，其余指标与风神运营罗盘 27 项原始指标一一对应。
+  </div></details>
+</div>
+<script>const CP={"date":"2026-12-23","asof":"2026-12-23 19:20","asofTime":"19:20","fetchedAt":"2026-12-23T11:27:43.000Z","source":"风神 · 实时运营罗盘（xtop.lgt.datacenter.dashboard.aeolus.agency.basicAnalysis / dimAnalysis）","agency":"海南新盈科技有限公司（31031532）","agencyId":31031532,"layout":[{"key":"volume","title":"今日单量概况","dot":"#2b7bd8","subs":[{"name":"单量规模","keys":["accept","delivering","complete","badw"]}]},{"key":"perf","title":"履约表现","dot":"#7a5bb5","subs":[{"name":"履约指标","keys":["wl","t8","unsat"]}]},{"key":"capacity","title":"今日运力概况","dot":"#f27b1c","subs":[{"name":"排班出勤","keys":["plan","attend","absent"]},{"name":"骑手负载","keys":["payload"]}]}],"totals":{"n":"全城（12 站合计）","cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":10547,"day":{"base":10263,"delta":0.027672220598265615,"type":"pct"},"week":{"base":12185,"delta":-0.13442757488715634,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":348,"day":{"base":343,"delta":0.014577259475218658,"type":"pct"},"week":{"base":486,"delta":-0.2839506172839506,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量。"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":10376,"day":{"base":10028,"delta":0.03470283207020343,"type":"pct"},"week":{"base":11897,"delta":-0.12784735647642262,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.09668001334668001,"delta":-0.09668001334668001,"type":"pp"},"detail":{"weather":0,"final":10461},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比，计算公式为：专送_实时累计_恶劣天气终态单量 / 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":0.9998072846405859,"day":{"base":0.9998005982053838,"delta":6.68643520207457e-06,"type":"pp"},"week":{"base":0.9999159522608841,"delta":-0.00010866762029826393,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商的物流妥投率，计算公式为：专送_实时累计_妥投单量 / （专送_实时累计_妥投单量 + 专送_实时累计_物流责取消单）"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9819776407093292,"day":{"base":0.9704826485839649,"delta":0.011494992125364312,"type":"pp"},"week":{"base":0.9694881062452719,"delta":0.012489534464057317,"type":"pp"},"def":"按运单完成时间统计，从0点截止当前，专送配送成功的订单中，符合预测T8准时的运单占比\n计算公式：专送_实时累计_预测T8准时单/ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0014338973329509608,"day":{"base":0.000491787154519524,"delta":0.0009421101784314369,"type":"pp"},"week":{"base":0.0012512512512512512,"delta":0.00018264608169970956,"type":"pp"},"detail":{"today":{"complaint":0,"bad":3,"claim":0,"final":10461},"day":{"complaint":0,"bad":1,"claim":0,"final":10167},"week":{"complaint":0,"bad":3,"claim":0,"final":11988}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":426,"day":{"base":432,"delta":-0.013888888888888888,"type":"pct"},"week":{"base":414,"delta":0.028985507246376812,"type":"pct"},"alias":"排班应出勤骑手数","def":"按排班班次时间，实时统计从 0 点截止当前，有排班且未休假且在职的骑手数，比如当前是15点，骑手排班16点，那么在15点半来看，这个骑手不会算作排班需出勤骑手数，16点半之后来看就算排班需出勤骑手数了。"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":417,"day":{"base":427,"delta":-0.0234192037470726,"type":"pct"},"week":{"base":410,"delta":0.01707317073170732,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"按排班班次时间和运单完成时间统计，实时统计从0点截止当前，排班应出勤的骑手中出勤（完单大于1）骑手数"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":9,"day":{"base":5,"delta":0.8,"type":"pct"},"week":{"base":4,"delta":1.25,"type":"pct"},"note":"应排骑手数 426 − 排班出勤骑手数 417 ＝ 9（本页计算）","detail":{"plan":426,"attend":417}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.7575757576,"day":{"base":1.6896551724,"delta":0.0679205852,"type":"abs"},"week":{"base":2.0,"delta":-0.24242424240000005,"type":"abs"},"note":"配送中运单量 348 ÷ 背单骑手数 198","detail":{"num":348,"den":198},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},"sites":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":917576402,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":385,"day":{"base":364,"delta":0.057692307692307696,"type":"pct"},"week":{"base":405,"delta":-0.04938271604938271,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":12,"day":{"base":15,"delta":-0.2,"type":"pct"},"week":{"base":9,"delta":0.3333333333333333,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":376,"day":{"base":350,"delta":0.07428571428571429,"type":"pct"},"week":{"base":405,"delta":-0.07160493827160494,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1324,"delta":-0.1324,"type":"pp"},"detail":{"weather":0,"final":381},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":0.9973474801061007,"day":{"base":1.0,"delta":-0.0026525198938992522,"type":"pp"},"week":{"base":1.0,"delta":-0.0026525198938992522,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9946808510638298,"day":{"base":0.9799808510638297,"delta":0.014700000000000046,"type":"pp"},"week":{"base":0.9752808510638298,"delta":0.019399999999999973,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":381},"day":{"complaint":0,"bad":0,"claim":0,"final":353},"week":{"complaint":0,"bad":0,"claim":0,"final":408}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":14,"day":{"base":17,"delta":-0.17647058823529413,"type":"pct"},"week":{"base":13,"delta":0.07692307692307693,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":14,"day":{"base":17,"delta":-0.17647058823529413,"type":"pct"},"week":{"base":13,"delta":0.07692307692307693,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":0,"day":{"base":0,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":0.0,"type":"pct"},"note":"应排骑手数 14 − 排班出勤骑手数 14 ＝ 0（本页计算）","detail":{"plan":14,"attend":14}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.2,"day":{"base":1.6667,"delta":-0.4667000000000001,"type":"abs"},"week":{"base":1.8,"delta":-0.6000000000000001,"type":"abs"},"note":"配送中运单量 12 ÷ 背单骑手数 10","detail":{"num":12,"den":10},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":917582978,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":415,"day":{"base":387,"delta":0.07235142118863049,"type":"pct"},"week":{"base":475,"delta":-0.12631578947368421,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":13,"day":{"base":5,"delta":1.6,"type":"pct"},"week":{"base":23,"delta":-0.43478260869565216,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":412,"day":{"base":384,"delta":0.07291666666666667,"type":"pct"},"week":{"base":458,"delta":-0.10043668122270742,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0584,"delta":-0.0584,"type":"pp"},"detail":{"weather":0,"final":417},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9781553398058253,"day":{"base":0.9765553398058252,"delta":0.0016000000000000458,"type":"pp"},"week":{"base":0.9585553398058253,"delta":0.01959999999999995,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":417},"day":{"complaint":0,"bad":0,"claim":0,"final":387},"week":{"complaint":0,"bad":0,"claim":0,"final":462}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":15,"day":{"base":14,"delta":0.07142857142857142,"type":"pct"},"week":{"base":15,"delta":0.0,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":15,"day":{"base":13,"delta":0.15384615384615385,"type":"pct"},"week":{"base":14,"delta":0.07142857142857142,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":0,"day":{"base":1,"delta":-1.0,"type":"pct"},"week":{"base":1,"delta":-1.0,"type":"pct"},"note":"应排骑手数 15 − 排班出勤骑手数 15 ＝ 0（本页计算）","detail":{"plan":15,"attend":15}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.857143,"day":{"base":1.250043,"delta":0.6071,"type":"abs"},"week":{"base":1.642843,"delta":0.21429999999999993,"type":"abs"},"note":"配送中运单量 13 ÷ 背单骑手数 7","detail":{"num":13,"den":7},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":917576909,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":2632,"day":{"base":2499,"delta":0.05322128851540616,"type":"pct"},"week":{"base":3385,"delta":-0.2224519940915805,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":113,"day":{"base":118,"delta":-0.0423728813559322,"type":"pct"},"week":{"base":162,"delta":-0.30246913580246915,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":2580,"day":{"base":2414,"delta":0.0687655343827672,"type":"pct"},"week":{"base":3299,"delta":-0.2179448317672022,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1144,"delta":-0.1144,"type":"pp"},"detail":{"weather":0,"final":2596},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":0.9997,"delta":0.00029999999999996696,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9810077519379845,"day":{"base":0.9731077519379845,"delta":0.007900000000000018,"type":"pp"},"week":{"base":0.9688077519379845,"delta":0.012199999999999989,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0020491803278688526,"delta":-0.0020491803278688526,"type":"pp"},"week":{"base":0.0015051173991571343,"delta":-0.0015051173991571343,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":2596},"day":{"complaint":0,"bad":1,"claim":0,"final":2440},"week":{"complaint":0,"bad":1,"claim":0,"final":3322}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":113,"day":{"base":110,"delta":0.02727272727272727,"type":"pct"},"week":{"base":111,"delta":0.018018018018018018,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":112,"day":{"base":109,"delta":0.027522935779816515,"type":"pct"},"week":{"base":110,"delta":0.01818181818181818,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":1,"delta":0.0,"type":"pct"},"week":{"base":1,"delta":0.0,"type":"pct"},"note":"应排骑手数 113 − 排班出勤骑手数 112 ＝ 1（本页计算）","detail":{"plan":113,"attend":112}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.915254,"day":{"base":1.934454,"delta":-0.019199999999999884,"type":"abs"},"week":{"base":2.189154,"delta":-0.2738999999999998,"type":"abs"},"note":"配送中运单量 113 ÷ 背单骑手数 59","detail":{"num":113,"den":59},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":917581376,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":796,"day":{"base":801,"delta":-0.006242197253433208,"type":"pct"},"week":{"base":981,"delta":-0.18858307849133538,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":26,"day":{"base":34,"delta":-0.23529411764705882,"type":"pct"},"week":{"base":38,"delta":-0.3157894736842105,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":797,"day":{"base":795,"delta":0.0025157232704402514,"type":"pct"},"week":{"base":960,"delta":-0.16979166666666667,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1014,"delta":-0.1014,"type":"pp"},"detail":{"weather":0,"final":805},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":0.9987,"delta":0.0012999999999999678,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9799247176913425,"day":{"base":0.9798247176913425,"delta":9.999999999998899e-05,"type":"pp"},"week":{"base":0.9614247176913425,"delta":0.01849999999999996,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.006211180124223602,"day":{"base":0.0,"delta":0.006211180124223602,"type":"pp"},"week":{"base":0.0,"delta":0.006211180124223602,"type":"pp"},"detail":{"today":{"complaint":0,"bad":1,"claim":0,"final":805},"day":{"complaint":0,"bad":0,"claim":0,"final":804},"week":{"complaint":0,"bad":0,"claim":0,"final":966}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":37,"day":{"base":38,"delta":-0.02631578947368421,"type":"pct"},"week":{"base":37,"delta":0.0,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":36,"day":{"base":37,"delta":-0.02702702702702703,"type":"pct"},"week":{"base":37,"delta":-0.02702702702702703,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":1,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":null,"type":"pct"},"note":"应排骑手数 37 − 排班出勤骑手数 36 ＝ 1（本页计算）","detail":{"plan":37,"attend":36}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.857143,"day":{"base":1.888843,"delta":-0.03170000000000006,"type":"abs"},"week":{"base":1.900043,"delta":-0.04289999999999994,"type":"abs"},"note":"配送中运单量 26 ÷ 背单骑手数 14","detail":{"num":26,"den":14},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":917581142,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":574,"day":{"base":549,"delta":0.04553734061930783,"type":"pct"},"week":{"base":532,"delta":0.07894736842105263,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":13,"day":{"base":23,"delta":-0.43478260869565216,"type":"pct"},"week":{"base":18,"delta":-0.2777777777777778,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":566,"day":{"base":526,"delta":0.07604562737642585,"type":"pct"},"week":{"base":517,"delta":0.09477756286266925,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0385,"delta":-0.0385,"type":"pp"},"detail":{"weather":0,"final":573},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.980565371024735,"day":{"base":0.9676653710247349,"delta":0.012900000000000023,"type":"pp"},"week":{"base":0.961265371024735,"delta":0.019299999999999984,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":573},"day":{"complaint":0,"bad":0,"claim":0,"final":532},"week":{"complaint":0,"bad":0,"claim":0,"final":520}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":20,"day":{"base":22,"delta":-0.09090909090909091,"type":"pct"},"week":{"base":19,"delta":0.05263157894736842,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":19,"day":{"base":22,"delta":-0.13636363636363635,"type":"pct"},"week":{"base":19,"delta":0.0,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":0,"delta":null,"type":"pct"},"week":{"base":0,"delta":null,"type":"pct"},"note":"应排骑手数 20 − 排班出勤骑手数 19 ＝ 1（本页计算）","detail":{"plan":20,"attend":19}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.444444,"day":{"base":1.533344,"delta":-0.08889999999999998,"type":"abs"},"week":{"base":2.000044,"delta":-0.5555999999999999,"type":"abs"},"note":"配送中运单量 13 ÷ 背单骑手数 9","detail":{"num":13,"den":9},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":917583212,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":586,"day":{"base":610,"delta":-0.03934426229508197,"type":"pct"},"week":{"base":662,"delta":-0.1148036253776435,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":19,"day":{"base":20,"delta":-0.05,"type":"pct"},"week":{"base":21,"delta":-0.09523809523809523,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":572,"day":{"base":600,"delta":-0.04666666666666667,"type":"pct"},"week":{"base":658,"delta":-0.13069908814589665,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0136,"delta":-0.0136,"type":"pp"},"detail":{"weather":0,"final":578},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":0.9982547993019197,"day":{"base":0.9999547993019198,"delta":-0.0017000000000000348,"type":"pp"},"week":{"base":0.9999547993019198,"delta":-0.0017000000000000348,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9895104895104895,"day":{"base":0.9617104895104894,"delta":0.027800000000000047,"type":"pp"},"week":{"base":0.9818104895104894,"delta":0.00770000000000004,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.00865051903114187,"day":{"base":0.0,"delta":0.00865051903114187,"type":"pp"},"week":{"base":0.0,"delta":0.00865051903114187,"type":"pp"},"detail":{"today":{"complaint":0,"bad":1,"claim":0,"final":578},"day":{"complaint":0,"bad":0,"claim":0,"final":607},"week":{"complaint":0,"bad":0,"claim":0,"final":663}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":25,"day":{"base":26,"delta":-0.038461538461538464,"type":"pct"},"week":{"base":25,"delta":0.0,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":25,"day":{"base":26,"delta":-0.038461538461538464,"type":"pct"},"week":{"base":25,"delta":0.0,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":0,"day":{"base":0,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":0.0,"type":"pct"},"note":"应排骑手数 25 − 排班出勤骑手数 25 ＝ 0（本页计算）","detail":{"plan":25,"attend":25}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.583333,"day":{"base":1.428533,"delta":0.15480000000000005,"type":"abs"},"week":{"base":1.615433,"delta":-0.032099999999999795,"type":"abs"},"note":"配送中运单量 19 ÷ 背单骑手数 12","detail":{"num":19,"den":12},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":917583083,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":857,"day":{"base":875,"delta":-0.02057142857142857,"type":"pct"},"week":{"base":916,"delta":-0.06441048034934498,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":21,"day":{"base":20,"delta":0.05,"type":"pct"},"week":{"base":48,"delta":-0.5625,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":852,"day":{"base":882,"delta":-0.034013605442176874,"type":"pct"},"week":{"base":889,"delta":-0.04161979752530934,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0335,"delta":-0.0335,"type":"pp"},"detail":{"weather":0,"final":858},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":0.9989,"delta":0.0010999999999999899,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9788732394366197,"day":{"base":0.9670732394366197,"delta":0.011800000000000033,"type":"pp"},"week":{"base":0.9696732394366198,"delta":0.009199999999999986,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":858},"day":{"complaint":0,"bad":0,"claim":0,"final":892},"week":{"complaint":0,"bad":0,"claim":0,"final":895}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":34,"day":{"base":37,"delta":-0.08108108108108109,"type":"pct"},"week":{"base":32,"delta":0.0625,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":34,"day":{"base":37,"delta":-0.08108108108108109,"type":"pct"},"week":{"base":32,"delta":0.0625,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":0,"day":{"base":0,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":0.0,"type":"pct"},"note":"应排骑手数 34 − 排班出勤骑手数 34 ＝ 0（本页计算）","detail":{"plan":34,"attend":34}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.615385,"day":{"base":1.428585,"delta":0.18680000000000008,"type":"abs"},"week":{"base":2.181785,"delta":-0.5664,"type":"abs"},"note":"配送中运单量 21 ÷ 背单骑手数 13","detail":{"num":21,"den":13},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":917576363,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":582,"day":{"base":597,"delta":-0.02512562814070352,"type":"pct"},"week":{"base":654,"delta":-0.11009174311926606,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":20,"day":{"base":29,"delta":-0.3103448275862069,"type":"pct"},"week":{"base":17,"delta":0.17647058823529413,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":568,"day":{"base":566,"delta":0.0035335689045936395,"type":"pct"},"week":{"base":642,"delta":-0.11526479750778816,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1391,"delta":-0.1391,"type":"pp"},"detail":{"weather":0,"final":576},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9876760563380281,"day":{"base":0.9858760563380281,"delta":0.0018000000000000238,"type":"pp"},"week":{"base":0.9828760563380281,"delta":0.0048000000000000265,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":576},"day":{"complaint":0,"bad":0,"claim":0,"final":579},"week":{"complaint":0,"bad":0,"claim":0,"final":647}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":26,"day":{"base":27,"delta":-0.037037037037037035,"type":"pct"},"week":{"base":25,"delta":0.04,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":25,"day":{"base":27,"delta":-0.07407407407407407,"type":"pct"},"week":{"base":25,"delta":0.0,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":0,"delta":null,"type":"pct"},"week":{"base":0,"delta":null,"type":"pct"},"note":"应排骑手数 26 − 排班出勤骑手数 25 ＝ 1（本页计算）","detail":{"plan":26,"attend":25}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.25,"day":{"base":1.6111,"delta":-0.3611,"type":"abs"},"week":{"base":1.5455,"delta":-0.2955000000000001,"type":"abs"},"note":"配送中运单量 20 ÷ 背单骑手数 16","detail":{"num":20,"den":16},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":917581643,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":486,"day":{"base":373,"delta":0.30294906166219837,"type":"pct"},"week":{"base":368,"delta":0.32065217391304346,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":21,"day":{"base":7,"delta":2.0,"type":"pct"},"week":{"base":18,"delta":0.16666666666666666,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":463,"day":{"base":362,"delta":0.27900552486187846,"type":"pct"},"week":{"base":349,"delta":0.32664756446991405,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1396,"delta":-0.1396,"type":"pp"},"detail":{"weather":0,"final":465},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9913606911447084,"day":{"base":0.9696606911447083,"delta":0.021700000000000053,"type":"pp"},"week":{"base":0.9827606911447083,"delta":0.008600000000000052,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":465},"day":{"complaint":0,"bad":0,"claim":0,"final":366},"week":{"complaint":0,"bad":0,"claim":0,"final":351}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":12,"day":{"base":12,"delta":0.0,"type":"pct"},"week":{"base":12,"delta":0.0,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":12,"day":{"base":12,"delta":0.0,"type":"pct"},"week":{"base":12,"delta":0.0,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":0,"day":{"base":0,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":0.0,"type":"pct"},"note":"应排骑手数 12 − 排班出勤骑手数 12 ＝ 0（本页计算）","detail":{"plan":12,"attend":12}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":3.0,"day":{"base":1.4,"delta":1.6,"type":"abs"},"week":{"base":2.0,"delta":1.0,"type":"abs"},"note":"配送中运单量 21 ÷ 背单骑手数 7","detail":{"num":21,"den":7},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":917578316,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":1432,"day":{"base":1377,"delta":0.03994190268700073,"type":"pct"},"week":{"base":1748,"delta":-0.18077803203661327,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":29,"day":{"base":30,"delta":-0.03333333333333333,"type":"pct"},"week":{"base":52,"delta":-0.4423076923076923,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":1428,"day":{"base":1376,"delta":0.0377906976744186,"type":"pct"},"week":{"base":1730,"delta":-0.1745664739884393,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.1855,"delta":-0.1855,"type":"pp"},"detail":{"weather":0,"final":1439},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9796918767507002,"day":{"base":0.9708918767507002,"delta":0.00880000000000003,"type":"pp"},"week":{"base":0.9560918767507003,"delta":0.023599999999999954,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.005743825387708214,"delta":-0.005743825387708214,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":1439},"day":{"complaint":0,"bad":0,"claim":0,"final":1389},"week":{"complaint":0,"bad":2,"claim":0,"final":1741}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":57,"day":{"base":56,"delta":0.017857142857142856,"type":"pct"},"week":{"base":56,"delta":0.017857142857142856,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":56,"day":{"base":55,"delta":0.01818181818181818,"type":"pct"},"week":{"base":56,"delta":0.0,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":1,"delta":0.0,"type":"pct"},"week":{"base":0,"delta":null,"type":"pct"},"note":"应排骑手数 57 − 排班出勤骑手数 56 ＝ 1（本页计算）","detail":{"plan":57,"attend":56}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.380952,"day":{"base":1.764752,"delta":-0.38380000000000014,"type":"abs"},"week":{"base":1.733352,"delta":-0.35240000000000005,"type":"abs"},"note":"配送中运单量 29 ÷ 背单骑手数 21","detail":{"num":29,"den":21},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":917582927,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":1332,"day":{"base":1392,"delta":-0.04310344827586207,"type":"pct"},"week":{"base":1541,"delta":-0.13562621674237507,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":38,"day":{"base":20,"delta":0.9,"type":"pct"},"week":{"base":52,"delta":-0.2692307692307692,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":1317,"day":{"base":1353,"delta":-0.026607538802660754,"type":"pct"},"week":{"base":1495,"delta":-0.11906354515050167,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0218,"delta":-0.0218,"type":"pp"},"detail":{"weather":0,"final":1322},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9787395596051632,"day":{"base":0.9660395596051632,"delta":0.012700000000000045,"type":"pp"},"week":{"base":0.9819395596051632,"delta":-0.0031999999999999806,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0037821482602118004,"day":{"base":0.0,"delta":0.0037821482602118004,"type":"pp"},"week":{"base":0.0,"delta":0.0037821482602118004,"type":"pp"},"detail":{"today":{"complaint":0,"bad":1,"claim":0,"final":1322},"day":{"complaint":0,"bad":0,"claim":0,"final":1395},"week":{"complaint":0,"bad":0,"claim":0,"final":1514}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":53,"day":{"base":53,"delta":0.0,"type":"pct"},"week":{"base":48,"delta":0.10416666666666667,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":52,"day":{"base":53,"delta":-0.018867924528301886,"type":"pct"},"week":{"base":48,"delta":0.08333333333333333,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":1,"day":{"base":0,"delta":null,"type":"pct"},"week":{"base":0,"delta":null,"type":"pct"},"note":"应排骑手数 53 − 排班出勤骑手数 52 ＝ 1（本页计算）","detail":{"plan":53,"attend":52}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":1.9,"day":{"base":1.1765,"delta":0.7234999999999998,"type":"abs"},"week":{"base":2.1667,"delta":-0.26670000000000016,"type":"abs"},"note":"配送中运单量 38 ÷ 背单骑手数 20","detail":{"num":38,"den":20},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":917577410,"cards":{"accept":{"key":"accept","name":"接单量","kind":"count","dir":1,"unit":"单","value":470,"day":{"base":439,"delta":0.07061503416856492,"type":"pct"},"week":{"base":518,"delta":-0.09266409266409266,"type":"pct"},"alias":"推单量","def":"按运单创建时间，实时统计从0点截止当前，推送到专送代理商的运单量（专送_实时累计_推单量）"},"delivering":{"key":"delivering","name":"配送中运单量","kind":"count","dir":1,"unit":"单","value":23,"day":{"base":22,"delta":0.045454545454545456,"type":"pct"},"week":{"base":28,"delta":-0.17857142857142858,"type":"pct"},"def":"实时统计当前专送服务商处于配送中（待接单、待到店、待取餐、待送达）运单量（专送_实时_配送中运单量）"},"complete":{"key":"complete","name":"完单量","kind":"count","dir":1,"unit":"单","value":445,"day":{"base":420,"delta":0.05952380952380952,"type":"pct"},"week":{"base":495,"delta":-0.10101010101010101,"type":"pct"},"def":"按运单完成时间，实时统计从0点截止当前，专送服务商配送成功的运单量（专送_实时累计_完单量）"},"badw":{"key":"badw","name":"恶劣天气占比","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0922,"delta":-0.0922,"type":"pp"},"detail":{"weather":0,"final":451},"def":"按运单终态时间，实时统计从0点截止当前，专送代理商承接的运单中天气等级为二级及以上（恶劣、极恶劣、罕见恶劣）的运单占比；专送_实时累计_恶劣天气终态单量 ÷ 专送_实时累计_终态单量"},"wl":{"key":"wl","name":"物流妥投率","kind":"rate","dir":1,"unit":"%","value":1.0,"day":{"base":1.0,"delta":0.0,"type":"pp"},"week":{"base":1.0,"delta":0.0,"type":"pp"},"def":"按运单终态时间，实时统计从0点截止当前：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）×100%"},"t8":{"key":"t8","name":"预测T8准时率","kind":"rate","dir":1,"unit":"%","value":0.9820224719101124,"day":{"base":0.9405224719101124,"delta":0.04149999999999998,"type":"pp"},"week":{"base":0.9697224719101124,"delta":0.012299999999999978,"type":"pp"},"def":"按运单完成时间，实时统计从0点截止当前，专送配送成功的订单中符合预测T8准时的运单占比：专送_实时累计_预测T8准时单 ÷ 专送_实时累计_完成单"},"unsat":{"key":"unsat","name":"不满意率","kind":"rate","dir":-1,"unit":"%","value":0.0,"day":{"base":0.0,"delta":0.0,"type":"pp"},"week":{"base":0.0,"delta":0.0,"type":"pp"},"detail":{"today":{"complaint":0,"bad":0,"claim":0,"final":451},"day":{"complaint":0,"bad":0,"claim":0,"final":423},"week":{"complaint":0,"bad":0,"claim":0,"final":499}},"def":"（专送_实时累计_投诉单量×5 ＋ 专送_实时累计_差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量；本页按 投诉单量＝投诉率×终态单量、差评单量＝差评率×终态单量 还原（四舍五入），索赔单量＝超时索赔单，终态单量＝完单量＋取消单量","dp":3},"plan":{"key":"plan","name":"应排骑手数","kind":"count","dir":1,"unit":"人","value":20,"day":{"base":20,"delta":0.0,"type":"pct"},"week":{"base":21,"delta":-0.047619047619047616,"type":"pct"},"alias":"排班应出勤骑手数","def":"专送_实时累计_排班需出勤骑手数（排班应出勤骑手数）"},"attend":{"key":"attend","name":"排班出勤骑手数","kind":"count","dir":1,"unit":"人","value":17,"day":{"base":19,"delta":-0.10526315789473684,"type":"pct"},"week":{"base":19,"delta":-0.10526315789473684,"type":"pct"},"note":"排班骑手当日接单完单大于 0 单即算作出勤","def":"专送_实时累计_排班出勤骑手数（排班骑手当日接单完单大于 0 单即算作出勤）"},"absent":{"key":"absent","name":"未出勤骑手数","kind":"count","dir":-1,"unit":"人","value":3,"day":{"base":1,"delta":2.0,"type":"pct"},"week":{"base":2,"delta":0.5,"type":"pct"},"note":"应排骑手数 20 − 排班出勤骑手数 17 ＝ 3（本页计算）","detail":{"plan":20,"attend":17}},"payload":{"key":"payload","name":"骑手负载","kind":"num","dir":0,"unit":"","value":2.3,"day":{"base":2.0,"delta":0.2999999999999998,"type":"abs"},"week":{"base":2.3333,"delta":-0.03330000000000011,"type":"abs"},"note":"配送中运单量 23 ÷ 背单骑手数 10","detail":{"num":23,"den":10},"def":"专送_实时_配送中运单量 ÷ 专送_实时_背单骑手数"}}}]};
+
+(function(){
+ var root=document.getElementById('cpSections');
+ if(typeof CP==='undefined'||!CP||!CP.totals||!CP.totals.cards){
+  if(root)root.innerHTML='<div class="card"><div class="cpEmpty">实施运营罗盘数据未拉取（operation_compass.json 未生成）</div></div>';
+  return;
+ }
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ function thousands(n){var v=Math.round(+n||0);var s=String(Math.abs(v));s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (v<0?'-':'')+s;}
+ function dpOf(c){return c.dp!=null?+c.dp:2;}
+ function fmtVal(c){
+  if(c.value==null||!isFinite(+c.value))return '—';
+  if(c.kind==='rate')return (c.value*100).toFixed(dpOf(c))+'%';
+  if(c.kind==='num')return (+c.value).toFixed(2);
+  return thousands(c.value);
+ }
+ function fmtBase(c,k){
+  var b=c[k]&&c[k].base;
+  if(b==null||!isFinite(+b))return '';
+  if(c.kind==='rate')return (b*100).toFixed(dpOf(c))+'%';
+  if(c.kind==='num')return (+b).toFixed(2);
+  return thousands(b);
+ }
+ function fmtDelta(c,k){
+  var o=c[k]||{},d=o.delta;
+  if(d==null||!isFinite(+d))return {txt:'—',cls:'neu',ar:''};
+  var txt;
+  if(o.type==='pp')txt=(Math.abs(d)*100).toFixed(dpOf(c))+'pp';
+  else if(o.type==='abs')txt=Math.abs(d).toFixed(2);
+  else txt=(Math.abs(d)*100).toFixed(2)+'%';
+  if(Math.abs(d)<1e-12||parseFloat(txt)===0)return {txt:txt,cls:'neu',ar:''};
+  var sign=d>0?1:-1,dir=+c.dir||0;
+  var cls=dir===0?'neu':((sign*dir>0)?'good':'bad');
+  return {txt:(sign>0?'+':'-')+txt,cls:cls,ar:sign>0?'▲':'▼'};
+ }
+ function cardNote(c){
+  if(c.key==='unsat'&&c.detail&&c.detail.today){
+   var t=c.detail.today;
+   return '投诉 '+t.complaint+'×5 ＋ 差评 '+t.bad+'×5 ＋ 超时索赔 '+t.claim+' ＝ '+(t.complaint*5+t.bad*5+t.claim)+'；终态单量 '+thousands(t.final)+' 单';
+  }
+  if(c.key==='badw'&&c.detail&&c.detail.final!=null){
+   return '恶劣天气终态单 '+thousands(c.detail.weather||0)+' 单 ÷ 终态单量 '+thousands(c.detail.final)+' 单';
+  }
+  return c.note||'';
+ }
+ function cardHtml(c,dot){
+  var d=fmtDelta(c,'day'),w=fmtDelta(c,'week');
+  var bd=fmtBase(c,'day'),bw=fmtBase(c,'week');
+  var h='<div class="cpCard" style="--cp:'+esc(dot||'#2b7bd8')+'" data-key="'+esc(c.key)+'">';
+  h+='<div class="cpHead"><span class="cpName">'+esc(c.name)+'</span>'+(c.alias?'<span class="cpAlias">'+esc(c.alias)+'</span>':'')+'</div>';
+  h+='<div class="cpVal">'+fmtVal(c)+(c.kind==='count'?'<span class="cpUnit">'+esc(c.unit||'')+'</span>':'')+'</div>';
+  h+='<div class="cpCmp"><span class="cpLbl">日环比</span><span class="cpDlt '+d.cls+'">'+(d.ar?d.ar+' ':'')+esc(d.txt)+'</span>'+(bd!==''?'<span class="cpBase">昨日同期 '+esc(bd)+'</span>':'')+'</div>';
+  h+='<div class="cpCmp"><span class="cpLbl">周同比</span><span class="cpDlt '+w.cls+'">'+(w.ar?w.ar+' ':'')+esc(w.txt)+'</span>'+(bw!==''?'<span class="cpBase">上周同日 '+esc(bw)+'</span>':'')+'</div>';
+  var nt=cardNote(c);
+  if(nt)h+='<div class="cpNote">'+esc(nt)+'</div>';
+  return h+'</div>';
+ }
+ function findScope(site){
+  if(!site)return CP.totals;
+  var ss=CP.sites||[];
+  for(var i=0;i<ss.length;i++)if(ss[i].n===site)return ss[i];
+  return null;
+ }
+ function render(site){
+  if(!root)return;
+  var data=findScope(site);
+  if(!data||!data.cards){root.innerHTML='<div class="card"><div class="cpEmpty">该站点暂无数据</div></div>';window.__cpScope='';return;}
+  var h='';
+  (CP.layout||[]).forEach(function(g){
+   h+='<div class="card cpSec" data-group="'+esc(g.key)+'"><h3><span class="cpDot" style="background:'+esc(g.dot||'#2b7bd8')+'"></span>'+esc(g.title)+'</h3>';
+   (g.subs||[]).forEach(function(sb){
+    h+='<div class="cpSub">'+esc(sb.name)+'</div><div class="cpGrid">';
+    (sb.keys||[]).forEach(function(k){
+     var c=data.cards[k];
+     if(c)h+=cardHtml(c,g.dot);
+    });
+    h+='</div>';
+   });
+   h+='</div>';
+  });
+  root.innerHTML=h;
+  window.__cpScope=data.n||(site||'');
+  var tag=document.getElementById('cpScopeTag');
+  if(tag)tag.textContent=window.__cpScope+' · 更新 '+(CP.asofTime||'—');
+ }
+ var sel=document.getElementById('cpSite');
+ if(sel){
+  var st=CP.sites||[];
+  if(sel.options.length)sel.options[0].textContent='全部站点（'+st.length+' 站合计）';
+  st.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n+'站';sel.appendChild(o);});
+  sel.addEventListener('change',function(){render(sel.value||'');});
+ }
+ render('');
+ window.__cpRender=render;
+ window.__cpState=function(){return {scope:window.__cpScope||'',site:(sel&&sel.value)||'',n:document.querySelectorAll('#cpSections .cpCard').length};};
+})();
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
+(function(){
+ var BOARD='compass';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成',dl:'送达电联率',os:'橙色风暴',scale:'每天规模跟进',compass:'实施运营罗盘'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},6500);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/fsxy-board/sw.js").catch(function(){})}</script></body></html>
