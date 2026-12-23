@@ -690,10 +690,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
  if(qIn){var tmr=null;qIn.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){SEL.q=qIn.value||'';sfRender();},180);});}
  var okSel=document.getElementById('sfOk');
  if(okSel){
-  var ocnt={y:0,n:0};ALLR.forEach(function(r){(r.ok?ocnt.y:ocnt.n)++;});
-  if(okSel.options.length)okSel.options[0].textContent='全天是否达标（全部 '+ALLR.length+'）';
-  var oo=document.createElement('option');oo.value='1';oo.textContent='已达标（是）（'+ocnt.y+'）';okSel.appendChild(oo);
-  oo=document.createElement('option');oo.value='0';oo.textContent='未达标（否）（'+ocnt.n+'）';okSel.appendChild(oo);
+  var ocnt={y:0,n:0};ALLR.forEach(function(r){if(r.ok)ocnt.y++;else ocnt.n++;});
+  if(okSel.options.length)okSel.options[0].textContent='全天达标（全部 '+ALLR.length+'）';
+  var oo=document.createElement('option');oo.value='1';oo.textContent='已达标（是）'+ocnt.y;okSel.appendChild(oo);
+  oo=document.createElement('option');oo.value='0';oo.textContent='未达标（否）'+ocnt.n;okSel.appendChild(oo);
   okSel.addEventListener('change',function(){SEL.ok=okSel.value||'';sfRender();});
  }
  var schSel=document.getElementById('sfSch');
