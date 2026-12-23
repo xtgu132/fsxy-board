@@ -11,6 +11,7 @@ self.addEventListener('install', e => {
     ORIGIN + '/fsxy-board/sd/',
     ORIGIN + '/fsxy-board/rt/',
     ORIGIN + '/fsxy-board/kg/',
+    ORIGIN + '/fsxy-board/scale/',
     ORIGIN + '/fsxy-board/pb/',
     ORIGIN + '/fsxy-board/dl/',
     ORIGIN + '/fsxy-board/manifest.json'
