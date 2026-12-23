@@ -254,7 +254,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card"><h3>站点 × 日期 规模达成率热力 <span class="tag">% · 截至 2026-12-22</span></h3>
   <div class="legend" id="hmLegend"></div>
   <div class="scroll" id="heat"></div>
-  <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；格内右上角白底红字 <b style="color:#b3261e">×</b> 角标＝该日未过门槛（标准1–5达标骑手数合计 &lt; 运力门槛值），与格子颜色是两套口径；站名旁 ×n＝该站期间未过门槛的天数。</div>
+  <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；格内右上角白底红字 <b style="color:#b3261e">×</b> 角标＝该日未过门槛（标准1–5达标骑手数合计 &lt; 运力门槛值），与格子颜色是两套口径；<b style="display:inline-block;padding:0 4px;border-radius:2px;background:#b3261e;color:#fff;font-size:10px;line-height:14px">×</b> 红底白字角标＝该日未过门槛但规模达成率仍 ≥95%；站名旁 ×n＝该站期间未过门槛的天数，≥95%·n天＝其中规模达成率≥95% 仍未免门槛的天数。</div>
   <div class="hint" id="hmFailList" style="margin-top:2px"></div></div>
   <div class="card"><h3>2026-12-22 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div class="scroll"><table id="tbl"></table></div>
@@ -264,6 +264,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>数据来源</b>：风神「考核数据明细 · 日指标达成（TEAM_SUMMARY）」，每日更新至 T-1；本页快照拉取 2026-12-23 09:46，数据截至 2026-12-22，最终以月结为准。<br>
   <b>规模达成率</b>：＝源表「有效规模达成率」＝有效出勤骑手数 ÷ 规划出勤骑手数，可超过 100%（有效出勤大于规划时）。<br>
   <b>规模化门槛</b>：标准1、标准2、标准3、标准4、标准5达标骑手数合计 ≥ 运力门槛值，满足才计入规模化达成。该口径与「有效出勤骑手数」不同，未过门槛不代表规模达成率低。<br>
+  <b>规模达成率≥95% 但未过门槛</b>：规模达成率 ≥95%（有效出勤基本到位）但标准1–5达标骑手数合计仍 &lt; 运力门槛值的天数，单列统计（KPI 卡片、热力格红底白×角标、日期清单）。此类站日五档合计通常比有效出勤少 1 人（有效出勤中有骑手未被判定为标准骑手），所以会出现「规模达成率 100% 仍未免门槛」。<br>
   <b>电动车不合规影响</b>：电动车不合规的骑手不被判定为标准骑手，会直接压低标准1–5达标骑手数合计，是该值骤降的常见原因（非月累计重置）。<br>
   <b>12 月口径变化</b>：时段出勤不再考核，本页已去除时段部分；时段相关规则见「时段考核12分」板块。<br>
   <b>其余字段</b>：运力上限值 / 运力门槛值取自当月「月度运力标准&amp;定价同步」，随站点规划动态变化；规划出勤骑手数＝当日应到骑手数。
@@ -280,6 +281,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function lc(s){return s.days[s.days.length-1];}
  function pc(s){return s.days.length>1?s.days[s.days.length-2]:null;}
  var fail=st.filter(function(s){return !lc(s).okThr;});
+ var LR=dsLrStats();
  var low=st.slice().filter(function(s){return lc(s).rate!=null;}).sort(function(a,b){return lc(a).rate-lc(b).rate;})[0];
  var prev=CITY.days.length>1?CITY.days[CITY.days.length-2]:null;
  var delta=(prev&&prev.rate&&CITY.asofRate!=null)?(CITY.asofRate-prev.rate)*100:null;
@@ -288,6 +290,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   '<div class="kpi '+(CITY.asofRate>=1?'good':'bad')+'"><div class="kv">'+ratePct(CITY.asofRate)+'</div><div class="kl">城市规模达成率（'+M.asof.slice(5)+' · 加权）'+deltaTxt+'</div></div>'
   +'<div class="kpi '+(CITY.okN>=N?'good':'warn')+'"><div class="kv">'+CITY.okN+'<span class="unit">/'+N+'</span></div><div class="kl">规模达成率 ≥100% 站点</div></div>'
   +'<div class="kpi '+(CITY.thrN>=N?'good':'bad')+'"><div class="kv">'+CITY.thrN+'<span class="unit">/'+N+'</span></div><div class="kl">过门槛站点（标准1–5合计 ≥ 门槛值）</div></div>'
+  +'<div class="kpi '+(LR.cells?'warn':'good')+'"><div class="kv">'+LR.cells+'<span class="unit">站日</span></div><div class="kl">规模达成率≥95% 但未过门槛（'+LR.days+' 天）'+(LR.cells?' · '+Object.keys(LR.bys).map(function(k){return k+LR.bys[k]+'天';}).join('、'):'')+'</div></div>'
   +'<div class="kpi '+(fail.length?'bad':'good')+'"><div class="kv" style="font-size:17px">'+(fail.length?fail.map(function(s){return s.name;}).join('、'):'全部过门槛')+'</div><div class="kl">'+(fail.length?'未过门槛站点（'+fail.length+' 个）':'无未过门槛站点')+'</div></div>'
   +'<div class="kpi mut"><div class="kv" style="font-size:17px">'+(low?low.name+' '+ratePct(lc(low).rate):'—')+'</div><div class="kl">最低规模达成率站点</div></div>'
   +'<div class="kpi pur"><div class="kv" style="font-size:17px">'+M.asof+'</div><div class="kl">数据日期（T-1）· 已运营 '+M.days+' 天</div></div>';
@@ -322,8 +325,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var _he=document.getElementById('heat');
   var _avail=(_he&&(_he.clientWidth||(_he.parentNode&&_he.parentNode.clientWidth)))||0;
   if(_avail<200)_avail=990;
-  var cw=Math.max(58,Math.min(100,Math.floor((_avail-86-12)/D.length)));
-  var rh=26,L=86,Tp=32;
+  var rh=26,L=116,Tp=32;
+  var cw=Math.max(58,Math.min(100,Math.floor((_avail-L-12)/D.length)));
   var W=L+D.length*cw+12,H=Tp+st.length*rh+6;
   var rc=function(r){return r==null?'#f1f4f5':(r>=1?'#1f8a55':(r>=0.95?'#d68910':'#cf3b2f'));};
   var rtxt=function(r){if(r==null)return '—';var v=Math.round(r*1000)/10;return (v%1===0)?String(v):v.toFixed(1);};
@@ -332,27 +335,35 @@ details.card[open] summary:before{transform:rotate(90deg)}
   st.forEach(function(s,i){
    var y=Tp+i*rh;
    var fails=s.days.filter(function(c){return !c.okThr;}).length;
-   g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+s.name+(fails>0?' <tspan fill="#cf3b2f" font-size="9">×'+fails+'</tspan>':'')+'</text>';
+   var lrc=s.days.filter(function(c){return c.rate!=null&&c.rate>=0.95&&!c.okThr;}).length;
+   g+='<text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="#17242d">'+s.name+(fails>0?' <tspan fill="#cf3b2f" font-size="9">×'+fails+'</tspan>':'')+(lrc>0?' <tspan fill="#b3261e" font-size="8.5" font-weight="600">≥95%·'+lrc+'天</tspan>':'')+'</text>';
    s.days.forEach(function(c,j){
     var x=L+j*cw;
     var gap=(c.s15!=null&&c.thr!=null)?(c.thr-c.s15):null;
-    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(c.rate)+'"><title>'+s.name+' '+dfmt(c.d)+'｜规模达成率 '+(c.rate==null?'—':(c.rate*100).toFixed(1)+'%')+'｜有效出勤 '+c.eff+' / 规划 '+c.plan+'｜'+(c.okThr?'门槛达标':'门槛未达')+'：标准1–5合计 '+(c.s15==null?'—':c.s15)+' vs 门槛 '+(c.thr==null?'—':c.thr)+(gap!=null&&gap>0?'（差 '+gap+'）':'')+'</title></rect>';
+    var lr=(c.rate!=null&&c.rate>=0.95&&!c.okThr);
+    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(c.rate)+'"><title>'+s.name+' '+dfmt(c.d)+'｜规模达成率 '+(c.rate==null?'—':(c.rate*100).toFixed(1)+'%')+'｜有效出勤 '+c.eff+' / 规划 '+c.plan+'｜'+(c.okThr?'门槛达标':'门槛未达')+'：标准1–5合计 '+(c.s15==null?'—':c.s15)+' vs 门槛 '+(c.thr==null?'—':c.thr)+(gap!=null&&gap>0?'（差 '+gap+'）':'')+(lr?'｜率≥95% 但未过门槛':'')+'</title></rect>';
     g+='<text x="'+(x+cw/2)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.6" fill="'+(c.rate==null?'#b3bdc1':'#fff')+'">'+rtxt(c.rate)+'</text>';
     if(!c.okThr){
-     g+='<path d="M'+(x+cw-12.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+12.5)+' Z" fill="#ffffff" opacity="0.94"/>';
-     g+='<text x="'+(x+cw-5.6)+'" y="'+(y+9.4)+'" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b3261e">×</text>';
+     g+='<path d="M'+(x+cw-12.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+12.5)+' Z" fill="'+(lr?'#b3261e':'#ffffff')+'" opacity="'+(lr?'1':'0.94')+'"/>';
+     g+='<text x="'+(x+cw-5.6)+'" y="'+(y+9.4)+'" text-anchor="middle" font-size="8.8" font-weight="700" fill="'+(lr?'#ffffff':'#b3261e')+'">×</text>';
     }
    });
   });
   document.getElementById('heat').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
-  document.getElementById('hmLegend').innerHTML='<span><i style="background:#1f8a55"></i>≥100%</span><span><i style="background:#d68910"></i>95–100%</span><span><i style="background:#cf3b2f"></i>&lt;95%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#b3261e;background:#fff;border:1px solid #cf3b2f;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 该日未过门槛</span><span>站名旁 ×n＝未过门槛天数</span>';
+  document.getElementById('hmLegend').innerHTML='<span><i style="background:#1f8a55"></i>≥100%</span><span><i style="background:#d68910"></i>95–100%</span><span><i style="background:#cf3b2f"></i>&lt;95%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#b3261e;background:#fff;border:1px solid #cf3b2f;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 该日未过门槛</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:#b3261e;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 率≥95% 但未过门槛</span><span>站名旁 ×n＝未过门槛天数；≥95%·n天＝其中率≥95% 仍未免门槛天数</span>';
   var fl=[];
   st.forEach(function(s){
    var ds=s.days.filter(function(c){return !c.okThr;}).map(function(c){return dfmt(c.d);});
    if(ds.length)fl.push('<b>'+s.name+'</b> '+ds.join('、'));
   });
+  var lrl=[];
+  st.forEach(function(s){
+   var ds=s.days.filter(function(c){return c.rate!=null&&c.rate>=0.95&&!c.okThr;});
+   if(ds.length)lrl.push('<b>'+s.name+'</b> '+ds.length+' 天（'+ds.map(function(c){return dfmt(c.d)+' '+rtxt(c.rate)+'%';}).join('、')+'）');
+  });
   var _fl=document.getElementById('hmFailList');
-  if(_fl)_fl.innerHTML=fl.length?('<span style="color:#b3261e;font-weight:600">未过门槛日期</span>（标准1–5达标骑手数合计＜运力门槛值）：'+fl.join('；')+'。'):'期间各站每日均过门槛。';
+  if(_fl)_fl.innerHTML=(fl.length?('<span style="color:#b3261e;font-weight:600">未过门槛日期</span>（标准1–5达标骑手数合计＜运力门槛值）：'+fl.join('；')+'。'):'期间各站每日均过门槛。')
+   +'<div style="margin-top:2px">'+(lrl.length?('<span style="color:#b3261e;font-weight:600">规模达成率≥95% 但未过门槛</span>（'+LR.days+' 天 · '+LR.cells+' 站日，热力格红底白×）：'+lrl.join('；')+'。'):'期间无「规模达成率≥95% 但未过门槛」的站日。')+'</div>';
  }
  dsHeat();
  var _dsrz;window.addEventListener('resize',function(){clearTimeout(_dsrz);_dsrz=setTimeout(dsHeat,160);});
@@ -387,6 +398,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
   document.getElementById('tbl').innerHTML=t;
  })();
 })();
+function dsLrStats(){
+ var days={},cells=0,bys={};
+ (DS.stations||[]).forEach(function(s){
+  (s.days||[]).forEach(function(c){
+   if(c.rate!=null&&c.rate>=0.95&&!c.okThr){days[c.d]=1;cells++;bys[s.name]=(bys[s.name]||0)+1;}
+  });
+ });
+ return {days:Object.keys(days).length,cells:cells,bys:bys};
+}
 function dsSummaryText(){
  var A=DS.stations||[],low=[],fail=[];
  A.forEach(function(s){var c=s.days&&s.days[s.days.length-1];if(!c)return;
@@ -394,7 +414,9 @@ function dsSummaryText(){
   if(!c.okThr)fail.push(s.name);});
  var t1=low.length?(low.length+'个规模未达100%（'+low.join('、')+'）'):'规模全部达100%';
  var t2=fail.length?(fail.length+'个未达门槛值（'+fail.join('、')+'）'):'全部过门槛';
- return t1+'，'+t2;
+ var lr=dsLrStats();
+ var t3=lr.cells?('；MTD 规模达成率≥95% 但未过门槛 '+lr.days+' 天（'+lr.cells+' 站日：'+Object.keys(lr.bys).map(function(k){return k+' '+lr.bys[k]+' 天';}).join('、')+'）'):'；MTD 无「规模达成率≥95% 但未过门槛」的站日';
+ return t1+'，'+t2+t3;
 }
 function dsTableRows(){
  var lc=function(s){return s.days[s.days.length-1];};
