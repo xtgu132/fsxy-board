@@ -526,8 +526,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ctx.fillText('每天规模跟进 · 站点明细',pad,top+titleH/2);
   ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
   ctx.fillText('截至 '+SF.asof+'（今日实时） · '+(SF.currentSlot||'—')+(SF.win?'（'+SF.win+'）':''),W-pad,top+titleH/2+1);
-  ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
-  ctx.fillText('有效出勤＝标准有效完成单（剔除转单）≥18 且 全天有效在线≥6h（标准1）；100%差值＝有效出勤−应排（向上取整）；100%产能满足率＝有效出勤÷应排；95%差值＝有效出勤−应排×95%（向上取整）；95%产能满足率＝有效出勤÷（应排×95%）',pad,top+titleH+subH/2);
+  ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11px '+F;
+  ctx.fillText('有效出勤＝标准有效完成单（剔除转单）≥18 且 全天有效在线≥6h（标准1）；100%差值＝有效出勤−应排；100%产能满足率＝有效出勤÷应排；95%差值＝有效出勤−应排×95%；95%产能满足率＝有效出勤÷（应排×95%）；差值向上取整',pad,top+titleH+subH/2);
   var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
   var y0=top+titleH+subH+sgap,y=y0;
   var HF='600 11.5px '+F,HC='#5b6b77';
