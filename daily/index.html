@@ -266,7 +266,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="scroll" id="heat"></div>
   <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；格内右上角白底红字 <b style="color:#b3261e">×</b> 角标＝该日未过门槛（标准1–5达标骑手数合计 &lt; 运力门槛值），与格子颜色是两套口径；<b style="display:inline-block;padding:0 4px;border-radius:2px;background:#b3261e;color:#fff;font-size:10px;line-height:14px">×</b> 红底白字角标＝该日未过门槛但规模达成率仍 ≥95%；站名旁 ×n＝该站期间未过门槛的天数，≥95%·n天＝其中规模达成率≥95% 仍未免门槛的天数。</div>
   <div class="hint" id="hmFailList" style="margin-top:2px"></div></div>
-  <div class="card" id="lrCard"><h3>规模达成率≥95% 但未过门槛 · 缺人骑手明细 <span class="tag" id="lrTag">截至 2026-12-22</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><button class="copyimg" id="lrCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="lrCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div class="card" id="lrCard"><h3>规模达成率≥95% 但未过门槛 · 缺人骑手明细 <span class="tag" id="lrTag">截至 2026-12-22</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="lrSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="lrCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="lrCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll"><table id="lrTbl"></table></div>
   <div class="hint" id="lrHint"><span id="lrSum"></span>「缺人骑手」＝当日「是否有效出勤骑手=是」但未被判定为标准骑手（骑手达标标准为空）的骑手，其「不达标原因」命中即不计入标准1–5达标骑手数合计；「按门槛本应达」＝按其「完单量（不含改派）」与「有效在线时长」回推的标准档位（标准1–5：≥18 / 22 / 27 / 33 / 41 单 且 ≥6 / 6 / 6 / 7 / 8 小时）；「完单量（不含改派）」红色＝改派单剔除后低于含改派单量。数据源：风神 骑手日明细（QSRMX）＋ 月度运力标准&amp;定价同步（BASE_INFO）。</div></div>
   <div class="card"><h3>2026-12-22 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
@@ -562,6 +562,8 @@ function lrRows(){
  });
  return rows;
 }
+function lrSiteName(){var s=document.getElementById('lrSite');return s?s.value:'';}
+function lrFiltered(){var v=lrSiteName(),rows=lrRows();if(!v)return rows;return rows.filter(function(r){return r.s.name===v;});}
 function lrTierTip(r){
  var t=(typeof LRD!=='undefined'&&LRD&&LRD.meta&&LRD.meta.ths)||{},m=r.m;
  if(!m)return '';
@@ -578,7 +580,7 @@ function lrReasonHtml(s){
 function lrTSV(){
  var H=['日期','站点','规模达成率','有效出勤','规划出勤','标准1–5合计','运力门槛值','缺口','缺人骑手','骑手ID','完单量（含改派）','完单量（不含改派）','有效在线时长(h)','按门槛本应达','不达标原因'];
  var out=[H.join('\t')];
- lrRows().forEach(function(r){
+ lrFiltered().forEach(function(r){
   var c=r.c,m=r.m||{};
   var gap=(c.s15!=null&&c.thr!=null)?(c.s15-c.thr):null;
   out.push([lrDf(c.d),r.s.name,lrPct(c.rate),c.eff==null?'':c.eff,c.plan==null?'':c.plan,
@@ -591,10 +593,10 @@ function lrTSV(){
 }
 function lrRender(){
  var tb=document.getElementById('lrTbl');if(!tb)return;
- var rows=lrRows();
+ var all=lrRows(),rows=lrFiltered(),site=lrSiteName();
  var t='<thead><tr><th>日期</th><th>站点</th><th>规模达成率</th><th>有效出勤 / 规划</th><th>标准1–5合计</th><th>运力门槛值</th><th>缺口</th><th>缺人骑手</th><th>骑手ID</th><th>完单量（含改派）</th><th>完单量（不含改派）</th><th>有效在线时长</th><th>按门槛本应达</th><th>不达标原因</th></tr></thead><tbody>';
  if(!rows.length){
-  t+='<tr><td class="lrEmpty" colspan="14">当前无「规模达成率≥95% 但未过门槛」的站日</td></tr>';
+  t+='<tr><td class="lrEmpty" colspan="14">'+(all.length?'该站点暂无缺人骑手明细':'当前无「规模达成率≥95% 但未过门槛」的站日')+'</td></tr>';
  }else{
   rows.forEach(function(r){
    var c=r.c,m=r.m,gap=(c.s15!=null&&c.thr!=null)?(c.s15-c.thr):null;
@@ -625,12 +627,12 @@ function lrRender(){
  var nd={},cnt={},ordr=[];
  rows.forEach(function(r){nd[r.c.d]=1;if(r.m){var k=r.m.reason||'—';if(!cnt[k]){cnt[k]=0;ordr.push(k);}cnt[k]++;}});
  var tg=document.getElementById('lrTag');
- if(tg)tg.textContent='截至 '+((DS.meta&&DS.meta.asof)||'—')+' · '+Object.keys(nd).length+' 站日 · '+rows.filter(function(r){return !!r.m;}).length+' 人次';
+ if(tg)tg.textContent='截至 '+((DS.meta&&DS.meta.asof)||'—')+' · '+(site?site+' · ':'')+Object.keys(nd).length+' 站日 · '+rows.filter(function(r){return !!r.m;}).length+' 人次';
  var sm=document.getElementById('lrSum');
- if(sm)sm.innerHTML=rows.length?('<b class="lrS">本期缺人骑手 '+rows.filter(function(r){return !!r.m;}).length+' 人次（'+ordr.map(function(k){return k+' '+cnt[k]+' 人次';}).join('、')+'）。</b>'):'';
+ if(sm)sm.innerHTML=rows.length?('<b class="lrS">'+(site?site+' ':'本期')+'缺人骑手 '+rows.filter(function(r){return !!r.m;}).length+' 人次（'+ordr.map(function(k){return k+' '+cnt[k]+' 人次';}).join('、')+'）。</b>'):'';
 }
 function lrDraw(){
- var M=DS.meta||{},rows=lrRows();
+ var M=DS.meta||{},rows=lrFiltered(),SITE=lrSiteName();
  if(!rows.length)return null;
  var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
  var cw=[46,52,62,72,64,54,40,66,86,98,106,64,62,106];
@@ -646,7 +648,7 @@ function lrDraw(){
  ctx.fillText('规模达成率≥95% 但未过门槛 · 缺人骑手明细',pad,top+titleH/2);
  var nd={};rows.forEach(function(r){nd[r.c.d]=1;});
  ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
- ctx.fillText('截至 '+M.asof+'（T-1） · '+Object.keys(nd).length+' 站日 · '+rows.length+' 人次',W-pad,top+titleH/2+1);
+ ctx.fillText('截至 '+M.asof+'（T-1） · '+(SITE?SITE+' · ':'')+Object.keys(nd).length+' 站日 · '+rows.length+' 人次',W-pad,top+titleH/2+1);
  ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
  ctx.fillText('缺人骑手＝当日有效出勤但未被判定为标准骑手（骑手达标标准为空）；不达标原因命中即不计入标准1–5达标骑手数合计',pad,top+titleH+subH/2);
  var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
@@ -691,15 +693,23 @@ function lrDraw(){
 }
 function lrInit(){
  var tb=document.getElementById('lrTbl');if(!tb)return;
+ var sel=document.getElementById('lrSite');
+ if(sel){
+  var seen={},names=[];
+  lrRows().forEach(function(r){if(!seen[r.s.name]){seen[r.s.name]=1;names.push(r.s.name);}});
+  names.forEach(function(nm){var o=document.createElement('option');o.value=nm;o.textContent=nm;sel.appendChild(o);});
+  sel.addEventListener('change',lrRender);
+ }
  lrRender();
  function lbl(btn,t){var s=btn&&btn.querySelector('.cpt');if(s)s.textContent=t;}
  var bi=document.getElementById('lrCopyImg');
  if(bi)bi.addEventListener('click',function(){
   var old='复制图片';
-  if(!lrRows().length){lbl(bi,'无数据');setTimeout(function(){lbl(bi,old);},1500);return;}
+  if(!lrFiltered().length){lbl(bi,'无数据');setTimeout(function(){lbl(bi,old);},1500);return;}
   var cvs=null;try{cvs=lrDraw();}catch(e){}
   if(!cvs){lbl(bi,'生成失败');setTimeout(function(){lbl(bi,old);},1500);return;}
-  var nm='缺人骑手明细_'+String((DS.meta&&DS.meta.asof)||'').replace(/-/g,'')+'.png';
+  var sn=lrSiteName();
+  var nm='缺人骑手明细'+(sn?'_'+sn:'')+'_'+String((DS.meta&&DS.meta.asof)||'').replace(/-/g,'')+'.png';
   function dl(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();
    lbl(bi,'已下载');bi.classList.add('done');setTimeout(function(){lbl(bi,old);bi.classList.remove('done');URL.revokeObjectURL(a.href);},1800);}
   cvs.toBlob(function(blob){
@@ -719,7 +729,7 @@ function lrInit(){
   function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(ok);}catch(e){done(false);}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fb);}else fb();
  });
- window.__lrRows=lrRows;window.__lrTSV=lrTSV;window.__lrDraw=lrDraw;window.__lrRender=lrRender;
+ window.__lrRows=lrRows;window.__lrFiltered=lrFiltered;window.__lrTSV=lrTSV;window.__lrDraw=lrDraw;window.__lrRender=lrRender;
 }
 (function(){
  var b=document.getElementById('copyTbl');
