@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>实时开工 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1224112827"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>实时开工 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -754,6 +754,29 @@ details.card[open] summary:before{transform:rotate(90deg)}
   });
  }
  try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ // 刷新完成后的载入：本机通道 → 直接从本机服务载入新页面（即时）；
+ // 远端（手机）→ 轮询线上页面 fsver 与本次构建号一致后再跳转（GitHub Pages 通常 20~40 秒）
+ function isLocal(u){try{var h=new URL(u).hostname;return h==='127.0.0.1'||h==='localhost'||h==='[::1]'||h==='::1';}catch(e){return false;}}
+ function goFresh(cfg,j){
+  var u=base(cfg.base);
+  if(isLocal(u)){location.replace(u+'/fsxy-board/'+BOARD+'/?v='+Date.now());return;}
+  var ver=j.ver||'',done=false;
+  function jump(){if(done)return;done=true;location.replace(location.pathname+'?v='+Date.now());}
+  if(!ver){setTimeout(jump,800);return;}
+  var t0=Date.now();
+  function chk(){
+   fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    if(t.indexOf('name="fsver" content="'+ver+'"')>=0){say('线上已更新，正在载入…','ok');jump();return;}
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,2500);
+   }).catch(function(){
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,3000);
+   });
+  }
+  say('已发布，等待线上生效（通常半分钟内）…','ok');
+  setTimeout(chk,1500);
+ }
  function poll(cfg,id){
   var t0=Date.now();
   function tick(){
@@ -767,7 +790,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
     if(j.state==='done'){
      say('采集完成，正在载入最新数据…','ok');
      btn.querySelector('.tx').textContent='载入中…';
-     setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},800);
+     goFresh(cfg,j);
      return;
     }
     fail('刷新失败：'+(j.error||'未知错误'));
