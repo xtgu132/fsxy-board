@@ -1,0 +1,711 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1224121734"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>各站实时 KPI 达成 · 佛山新盈</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+.sdTg.k4{background:#eef1f4;color:#4b5b66}
+#srTbl th.srL{text-align:left}
+#srWrap{max-height:620px;overflow:auto}
+#srTbl thead th{position:sticky;top:0;z-index:2}
+#srTbl td.srDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#33434c;font-weight:600;white-space:normal}
+#srTbl td.srTop .srSl{display:inline-block;max-width:300px;line-height:1.7;text-align:left;vertical-align:middle}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
+#lrTbl td.lrDt{color:#5b6b77;font-weight:700}
+#lrTbl td.lrSt,#lrTbl td.lrNm{font-weight:700;color:#17242d}
+#lrTbl td.lrId{font-variant-numeric:tabular-nums;color:#5b6b77;font-size:11.5px}
+#lrTbl td.lrGap,#lrTbl td.lrEx,#lrTbl td.lrNone{color:#b3261e;font-weight:700}
+#lrTbl .lrBadge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+#lrTbl .lrBadge.r0{background:#fdf0e0;color:#a35a00}
+#lrTbl .lrBadge.r1{background:#fde8e6;color:#b3301f}
+#lrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
+#lrTbl td.lrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+#lrHint b.lrS{color:#b3261e}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+#rkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:12px}
+.rkCard{position:relative;background:#fff;border:1px solid #e1eaf2;border-radius:13px;padding:10px 13px 7px;min-width:0;box-shadow:0 1px 2px rgba(16,62,99,.04)}
+.rkCard.lv-ok{border-top:3px solid #35b97a}
+.rkCard.lv-warn{border-top:3px solid #eab13b}
+.rkCard.lv-bad{border-top:3px solid #e0604b}
+.rkCard.lv-mut{border-top:3px solid #c3ccd5}
+.rkTop{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.rkName{font-size:15.5px;font-weight:800;color:#103e63;letter-spacing:.3px}
+.rkPill{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;line-height:1.75;white-space:nowrap}
+.rkPill.ok{background:#e2f6eb;color:#0f7a4d}
+.rkPill.warn{background:#fdf2d4;color:#8a5a00}
+.rkPill.bad{background:#fce8e4;color:#b3301f}
+.rkPill.mut{background:#eef2f6;color:#5b6b77}
+.rkRow{padding:5px 0 4px;border-top:1px dashed #e6edf4}
+.rkRow:first-of-type{border-top:0}
+.rkMh{display:flex;align-items:baseline;gap:6px;line-height:1.35}
+.rkMt{font-size:11.5px;font-weight:700;color:#5b6b77;white-space:nowrap}
+.rkMv{margin-left:auto;font-size:15px;font-weight:800;color:#17242d;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.rkMv.good{color:#0f7a4d}
+.rkMv.warn{color:#9a6400}
+.rkMv.bad{color:#b3301f}
+.rkMv.mut{color:#8b9aa6}
+.rkMb{position:relative;height:5px;border-radius:3px;background:#eef3f8;margin:4px 0 3px;overflow:hidden}
+.rkMb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.rkMb i.good{background:linear-gradient(90deg,#9ee6c3,#36bd82)}
+.rkMb i.warn{background:linear-gradient(90deg,#ffe19a,#efb23a)}
+.rkMb i.bad{background:linear-gradient(90deg,#f7b9af,#e0604b)}
+.rkMb i.mut{background:#cfd9e3}
+.rkFt{display:flex;align-items:baseline;gap:6px;font-size:10.5px;color:#8b9aa6;line-height:1.45;min-height:15px}
+.rkFt .rkTab{margin-left:auto;font-weight:800;white-space:nowrap}
+.rkTab.good{color:#0f7a4d}.rkTab.warn{color:#9a6400}.rkTab.bad{color:#b3301f}.rkTab.mut{color:#8b9aa6}
+.rkFt .rkFail{color:#b3301f;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkFt .rkFail.warn{color:#9a6400}
+.rkListRow{display:flex;align-items:flex-start;gap:10px;padding:7px 2px;border-top:1px dashed #e6edf4;font-size:12px;line-height:1.7}
+.rkListRow:first-child{border-top:0}
+.rkListH{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;line-height:1.8;margin-top:1px;white-space:nowrap}
+.rkListH.bad{background:#fce8e4;color:#b3301f}
+.rkListH.warn{background:#fdf2d4;color:#8a5a00}
+.rkListH.ok{background:#e2f6eb;color:#0f7a4d}
+.rkListN{flex:0 0 44px;font-weight:800;color:#103e63}
+.rkListI{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:5px 6px}
+.rkIt{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 8px;line-height:1.75;white-space:nowrap}
+.rkIt.bad{background:#fce8e4;color:#b3301f}
+.rkIt.warn{background:#fdf2d4;color:#8a5a00}
+.rkEmpty{font-size:12.5px;color:#0f7a4d;font-weight:700;padding:10px 2px 6px}
+#rkTbl{border-collapse:collapse;width:100%;font-size:12px;border:1px solid #c6d2e0;min-width:1220px}
+#rkTbl th,#rkTbl td{border:1px solid #d5dde8;padding:5px 6px;text-align:center;white-space:nowrap;background:#fff;font-variant-numeric:tabular-nums}
+#rkTbl thead th{background:#c9d9f2;color:#12263f;font-weight:700;font-size:12px;line-height:1.4;white-space:normal;vertical-align:middle}
+#rkTbl thead th .rkTh{display:block;font-weight:600;color:#4a6485;font-size:10.5px;line-height:1.4}
+#rkTbl tbody td{font-weight:600;color:#152430}
+#rkTbl tbody td.rkTeam,#rkTbl tfoot td.rkTeam{text-align:left;font-weight:700;min-width:64px;background:#fbfdff}
+#rkTbl td.good{color:#0f7a4d;font-weight:800}
+#rkTbl td.warn{background:#fdf6e0;color:#8a5a00;font-weight:800}
+#rkTbl td.bad{background:#fdece9;color:#b3301f;font-weight:800}
+#rkTbl td.mut{color:#9aa7ab}
+#rkTbl tfoot td{background:#f5f8fb;font-weight:800;border-top:2px solid #9fb6cf;color:#103e63}
+#rkTbl tfoot td.warn{background:#fdf6e0;color:#8a5a00}
+#rkTbl tfoot td.bad{background:#fdece9;color:#b3301f}
+#rkTbl tfoot td.good{background:#f5f8fb;color:#0f7a4d}
+#rkTbl tbody tr:hover td{filter:brightness(.985)}
+@media(max-width:760px){#rkGrid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}#rkTbl{font-size:11px}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>各站实时 KPI 达成</h2><div class="msub">数据日期 <b>2026-12-24</b>（今日实时） ｜ 今日 T8 准时率 / 单均复合超时 截至 <b>2026-12-24 12:02</b> ｜ 物流妥投率 / 不满意率 截至 <b>12:10</b>（实时运营罗盘） ｜ 时段有效出勤 截至 <b>12:17</b>（当前时段 午高峰） ｜ 快照拉取 2026-12-24 12:17 ｜ 每 15 分钟自动同步</div></div>
+  <div><span class="chip"><span class="pulse"></span>今日实时 · 5 项 KPI</span></div>
+</div>
+<div class="kpis" id="rkCards"></div>
+<div class="wrap">
+  <div class="card"><h3>各站 KPI 达成卡片 <span class="tag" id="rkGridTag">—</span><span class="t1ctrl"><button class="copyimg" id="rkImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="rkCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+    <div class="rkGrid" id="rkGrid"></div>
+    <div class="hint">每张卡片＝1 个站点 × 5 项今日实时 KPI，右上角徽标为该站<b>达标项数</b>（绿＝达标 / 黄＝预警 / 红＝未达标），卡片按达标项数由少到多（<b>风险优先</b>）排序；悬停数值可看该指标口径与明细。<b>进度条</b>：T8 准时率 / 物流妥投率 / 时段有效出勤＝达成值（越长越好）；单均复合超时 / 不满意率＝相对「预警线」的占比（越长越接近或超过风险线，仅作直观对比）。<b>达标线</b>（12 月 KPI 指标考核阈值）：T8 准时率 ≥98% 达标、≥97% 预警；单均复合超时 ≤10 秒 达标、≤15 秒 预警；物流妥投率 ≥100% 达标、≥99.95% 预警；不满意率 ≤0.03% 达标、≤0.08% 预警；时段有效出勤＝<b>已结束时段</b>未达成（&lt;95%）0 格 达标、1 格 预警、≥2 格 未达标（进行中时段不计入判定）。</div></div>
+  <div class="card"><h3>未达标 / 预警站点清单 <span class="tag" id="rkListTag">—</span></h3><div id="rkList"></div></div>
+  <div class="card"><h3>各站实时 KPI 明细 <span class="tag" id="rkTblTag">—</span><span class="swipe">左右滑动查看</span></h3>
+    <div class="scroll"><table id="rkTbl"></table></div>
+    <div class="hint">「T8 准时率 / 单均复合超时」取<b>今日 T8 实时</b>（截至 2026-12-24 12:02，完成单＝今日 0 点起按运单完成时间累计，超时单＝未符合预测 T8 准时口径）；「物流妥投率 / 不满意率」取<b>实时运营罗盘</b>（截至 12:10）；「时段有效出勤」取<b>实时各时段达成明细</b>（截至 12:17，当前时段 午高峰；已得/满分＝已结束时段已得分 ÷ 已结束时段满分，未达成格数＝已结束时段达成率 &lt;95% 的格数，当前时段列为进行中时段实时暂计达成率、仅参考、不计入达标判定）。达标项＝5 项 KPI 中达标（绿）项数；状态：任一项未达标→<b>未达标</b>，无未达标但有预警→<b>有预警</b>，5 项全部达标→<b>全达标</b>。合计行：完成单/超时单/T8 准时率/单均复合超时/物流妥投率/不满意率取 12 站合计口径；时段有效出勤为 12 站站均已得/已结束满分，未达成格数为 12 站合计，当前时段达成率为全城口径；底色绿字＝达标、黄底＝预警、红底＝未达标。</div></div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
+  <b>数据来源</b>：本页为「今日实时」过程口径 KPI 达成看板，5 项指标取自 3 个实时数据源（均为蜂鸟风神登录态实时快照），各源更新时间见页面顶部：① <b>T8 准时率、单均复合超时</b> ← 今日 T8 实时（t8_today.json，每 30 分钟更新）；② <b>物流妥投率、不满意率</b> ← 风神 实时运营罗盘（operation_compass.json，平台每 10 分钟更新，本页每 15 分钟拉取快照，合计取代理商 12 站口径、站点取 dimAnalysis）；③ <b>时段有效出勤</b> ← 风神 实时出勤监控（realTimeAttendance：queryAttendanceStatistics / listKnightAttendance）× 骑手排班 listScheduleStatistics（shiduan_rt.json，每 15 分钟更新）。<br>
+  <b>T8 准时率</b>（今日实时）：今日完成单中符合 T8 准时的运单占比（今日 T8 实时看板同口径）；达标线 ≥98%、预警 ≥97%（与 12 月 KPI「T8准时」指标配色阈值一致）。<br>
+  <b>单均复合超时</b>（秒，今日实时）：Σ分层复合超时 ÷ 有效完单（今日 T8 实时看板同口径 cot）；达标线 ≤10 秒、预警 ≤15 秒（与 12 月 KPI「单均复合超时时长」指标配色阈值一致）。<br>
+  <b>物流妥投率</b>（今日实时）：专送_实时累计_完单量 ÷（专送_实时累计_完单量 ＋ 专送_实时累计_物流责取消单量）；达标线 ≥100%、预警 ≥99.95%。<br>
+  <b>不满意率</b>（今日实时）：（投诉单量×5 ＋ 差评单量×5 ＋ 索赔单量）÷ 专送_实时累计_终态单量（与运营罗盘同口径）；达标线 ≤0.03%、预警 ≤0.08%。<br>
+  <b>时段有效出勤</b>（今日实时，12 月 KPI 时段考核 12 分口径）：站点时段有效出勤达成率 ＝ 时段排班有效出勤骑手数 ÷ 时段规划出勤骑手数（封顶 100%），达成率 ≥95% 得该时段权重分（凌晨1/2/3 各 0.5 分、早餐1 1 分、早餐2 0.5 分、下午茶1/2 各 0.5 分、午高峰 3 分、晚高峰 2 分、夜宵1/2 各 1.5 分），否则该时段 0 分；规划出勤为 0 按 100% 计。本页「时段有效出勤」KPI <b>只判定已结束时段</b>：已结束时段未达成（&lt;95%）0 格＝达标、1 格＝预警、≥2 格＝未达标；「已得/满分」＝已结束时段已得分 ÷ 已结束时段满分（未开始时段不计分）。<b>进行中时段</b>的实时暂计达成率（骑手双阈值实时暂计，时段结束后以平台打标 scheduledEffectiveAttend 为准）单列在明细表「当前时段」列，仅作参考、不计入达标判定。<br>
+  <b>达标项 / 状态 / 排序</b>：达标项＝5 项 KPI 中处于「达标（绿）」的项数；任一项未达标 → 未达标；无未达标但有预警 → 有预警；5 项全部达标 → 全达标。卡片、清单与明细均按达标项数由少到多（风险优先）排序（同达标项数：未达标多→预警多→T8 准时率低者靠前）。<br>
+  <b>与 T-1「KPI 达成」的关系</b>：本页为<b>今日实时过程监控</b>（数据随当日订单完成、出勤打卡动态变化，晚间仍在滚动），与 T-1「KPI 达成」页的月度考核口径（MTD，含电联率、拜访率、星级、百万单等全量指标，按日结数据结算）不能直接对比；月度最终达成请以 T-1「KPI 达成」为准。<br>
+  <b>同步与刷新</b>：今日 T8 实时源每 30 分钟更新（:01 / :31），运营罗盘与实时时段源每 15 分钟更新，页面随任一源更新自动重建。点击「刷新当前板块」可立即并行拉取三个数据源并重建页面（约 30~40 秒）；复制的图片 / 表格与页面口径一致。
+  </div></details>
+</div>
+<script>const RK={"date":"2026-12-24","t8asof":"2026-12-24 12:02","cpasof":"12:10","rtasof":"12:17","slot":"午高峰","win":"10:30–13:30","sites":[{"n":"罗村","done":200,"late":4,"t8":98.0,"cot":37.39,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":0,"wl":2,"unsat":2,"sd":2},"okN":4,"badN":1,"warnN":0},{"n":"官窑","done":106,"late":0,"t8":100.0,"cot":0.0,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":5,"badN":0,"warnN":0},{"n":"黄岐","done":1098,"late":24,"t8":97.81,"cot":7.17,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐2","rate":0.9231,"valid":24,"plan":26}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":1},"okN":3,"badN":0,"warnN":2},{"n":"洲村","done":125,"late":3,"t8":97.6,"cot":12.94,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.5,"valid":2,"plan":4}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":1,"wl":2,"unsat":2,"sd":1},"okN":2,"badN":0,"warnN":3},{"n":"新城","done":739,"late":14,"t8":98.11,"cot":12.08,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":1,"wl":2,"unsat":2,"sd":2},"okN":4,"badN":0,"warnN":1},{"n":"九江","done":175,"late":1,"t8":99.43,"cot":0.14,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":5,"badN":0,"warnN":0},{"n":"嘉州","done":249,"late":8,"t8":96.79,"cot":41.5,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":0,"wl":2,"unsat":2,"sd":2},"okN":3,"badN":2,"warnN":0},{"n":"祥瑞","done":114,"late":0,"t8":100.0,"cot":0.0,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":5,"badN":0,"warnN":0},{"n":"杏坛","done":453,"late":7,"t8":98.45,"cot":1.3,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":5,"badN":0,"warnN":0},{"n":"和顺","done":106,"late":5,"t8":95.28,"cot":38.5,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"凌晨1","rate":0.5,"valid":1,"plan":2}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":0,"wl":2,"unsat":2,"sd":1},"okN":2,"badN":2,"warnN":1},{"n":"龙江","done":461,"late":10,"t8":97.83,"cot":4.1,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":4,"badN":0,"warnN":1},{"n":"勒流","done":233,"late":7,"t8":97.0,"cot":9.3,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":2},"okN":4,"badN":0,"warnN":1}],"city":{"n":12,"done":4059,"late":83,"t8":97.96,"cot":11.08,"wl":1.0,"unsat":0.0,"sdAvg":2.83,"sdFull":3.0,"sdDoneN":5,"sdFailN":3,"curRate":0.0,"okN":{"t8":6,"cot":7,"wl":12,"unsat":12,"sd":9},"allOk":4,"badN":3,"warnN":5}};
+
+(function(){
+ var grid=document.getElementById('rkGrid'),cards=document.getElementById('rkCards'),tbl=document.getElementById('rkTbl'),listEl=document.getElementById('rkList');
+ if(typeof RK==='undefined'||!RK||!RK.sites||!RK.sites.length){
+  if(cards)cards.innerHTML='<div class="kpi mut"><div class="kv">—</div><div class="kl">实时 KPI 数据未拉取</div></div>';
+  if(grid)grid.innerHTML='<div class="hint">各站实时 KPI 达成数据未生成（需先拉取 t8_today / operation_compass / shiduan_rt）</div>';
+  return;
+ }
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ var C=RK.city||{},N=C.n||RK.sites.length;
+ var LVCN={2:'达标',1:'预警',0:'未达标'};
+ var LVCL=function(lv){return lv===2?'good':(lv===1?'warn':(lv===0?'bad':'mut'));};
+ var f1=function(v){return (v==null||isNaN(v))?'—':Number(v).toFixed(1);};
+ var f2=function(v){return (v==null||isNaN(v))?'—':Number(v).toFixed(2);};
+ var fmtT8=function(v){return (v==null||isNaN(v))?'—':Number(v).toFixed(2)+'%';};
+ var fmtCot=function(v){return (v==null||isNaN(v))?'—':Number(v).toFixed(1)+'s';};
+ var fmtWl=function(v){return (v==null||isNaN(v))?'—':(Number(v)*100).toFixed(2)+'%';};
+ var fmtUn=function(v){return (v==null||isNaN(v))?'—':(Number(v)*100).toFixed(3)+'%';};
+ var fmtSd=function(s){return (s.sdFull>0)?(Number(s.sdScore).toFixed(1)+'/'+Number(s.sdFull).toFixed(1)):'—';};
+ function valTxt(s,k){return k==='t8'?fmtT8(s.t8):(k==='cot'?fmtCot(s.cot):(k==='wl'?fmtWl(s.wl):(k==='unsat'?fmtUn(s.unsat):fmtSd(s))));}
+ var METS=[
+  {k:'t8',t:'T8 准时率',th:'≥98% 达标 · ≥97% 预警'},
+  {k:'cot',t:'单均复合超时',th:'≤10s 达标 · ≤15s 预警'},
+  {k:'wl',t:'物流妥投率',th:'≥100% 达标 · ≥99.95% 预警'},
+  {k:'unsat',t:'不满意率',th:'≤0.03% 达标 · ≤0.08% 预警'},
+  {k:'sd',t:'时段有效出勤',th:'已结束时段未达成 0 格 达标'}
+ ];
+ function lvT8(v){return (v==null||isNaN(v))?null:(v>=98?2:(v>=97?1:0));}
+ function lvCot(v){return (v==null||isNaN(v))?null:(v<=10+1e-9?2:(v<=15+1e-9?1:0));}
+ function lvWl(v){return (v==null||isNaN(v))?null:(v>=1-1e-12?2:(v>=0.9995-1e-12?1:0));}
+ function lvUn(v){return (v==null||isNaN(v))?null:(v<=0.0003+1e-12?2:(v<=0.0008+1e-12?1:0));}
+ function barPct(s,k){
+  var v;
+  if(k==='t8'){v=s.t8;return v==null?0:Math.max(0,Math.min(100,v));}
+  if(k==='cot'){v=s.cot;return v==null?0:Math.max(0,Math.min(100,v/15*100));}
+  if(k==='wl'){v=s.wl;return v==null?0:Math.max(0,Math.min(100,Number(v)*100));}
+  if(k==='unsat'){v=s.unsat;return v==null?0:Math.max(0,Math.min(100,Number(v)/0.0008*100));}
+  return s.sdFull>0?Math.max(0,Math.min(100,s.sdScore/s.sdFull*100)):0;
+ }
+ function failTxt(s){return (s.sdFailSlots||[]).map(function(x){return x.slot;}).join('、');}
+ function titleOf(s,k){
+  if(k==='t8')return s.n+' T8 准时率 '+fmtT8(s.t8)+'｜今日完成 '+s.done+' 单，超时 '+s.late+' 单｜达标线 ≥98%，预警 ≥97%｜今日 T8 实时，截至 '+RK.t8asof;
+  if(k==='cot')return s.n+' 单均复合超时 '+fmtCot(s.cot)+'｜Σ分层复合超时 ÷ 有效完单｜达标线 ≤10 秒，预警 ≤15 秒｜进度条为相对预警线 15 秒的占比｜今日 T8 实时，截至 '+RK.t8asof;
+  if(k==='wl')return s.n+' 物流妥投率 '+fmtWl(s.wl)+'｜完单 ÷（完单＋物流责取消单）｜达标线 ≥100%，预警 ≥99.95%｜实时运营罗盘，截至 '+RK.cpasof;
+  if(k==='unsat')return s.n+' 不满意率 '+fmtUn(s.unsat)+'｜（投诉×5＋差评×5＋超时索赔）÷ 终态单量｜达标线 ≤0.03%，预警 ≤0.08%｜进度条为相对预警线 0.08% 的占比｜实时运营罗盘，截至 '+RK.cpasof;
+  var cur=s.sdCur?('｜当前时段 '+s.sdCur.slot+' 进行中'+(s.sdCur.rate!=null?(' '+(s.sdCur.rate*100).toFixed(1)+'%'):'')):'';
+  var fs=(s.sdFailSlots||[]).length?('｜未达成：'+s.sdFailSlots.map(function(x){return x.slot+' '+(x.rate*100).toFixed(1)+'%（有效 '+x.valid+'/'+x.plan+'）';}).join('、')):'';
+  return s.n+' 时段有效出勤 '+fmtSd(s)+'｜已结束 '+s.sdDoneN+' 个时段，未达成 '+s.sdFails+' 格'+fs+'｜已结束时段未达成 0 格为达标'+cur+'｜实时各时段达成明细，截至 '+RK.rtasof;
+ }
+ var SITES=RK.sites.slice().sort(function(a,b){
+  if(a.okN!==b.okN)return a.okN-b.okN;
+  if(a.badN!==b.badN)return b.badN-a.badN;
+  if(a.warnN!==b.warnN)return b.warnN-a.warnN;
+  var ta=a.t8==null?999:a.t8,tb=b.t8==null?999:b.t8;
+  if(ta!==tb)return ta-tb;
+  return a.n<b.n?-1:(a.n>b.n?1:0);
+ });
+ function stName(s){return s.badN>0?'未达标':(s.warnN>0?'有预警':(s.okN>=5?'全达标':'待考'));}
+ function stCls(s){return s.badN>0?'bad':(s.warnN>0?'warn':(s.okN>=5?'good':'mut'));}
+ function topCls(s){return s.badN>0?'bad':(s.warnN>0?'warn':(s.okN>=5?'ok':'mut'));}
+ function cardHtml(s){
+  var pc=topCls(s);
+  var h='<div class="rkCard lv-'+pc+'" data-site="'+esc(s.n)+'" data-ok="'+s.okN+'" data-bad="'+s.badN+'" data-warn="'+s.warnN+'">';
+  h+='<div class="rkTop"><span class="rkName">'+esc(s.n)+'</span><span class="rkPill '+pc+'">'+s.okN+'/5 达标</span></div>';
+  METS.forEach(function(m){
+   var lv=s.lv[m.k],c=LVCL(lv),vt=valTxt(s,m.k),w=barPct(s,m.k),ft;
+   if(m.k==='sd'){
+    if(lv==null)ft='<span>暂无已结束时段</span>';
+    else if(s.sdFails>0)ft='<span class="rkFail'+(lv===1?' warn':'')+'">未达成 '+s.sdFails+' 格：'+esc(failTxt(s))+'</span>';
+    else ft='<span>已结束 '+s.sdDoneN+' 时段全部达标</span>';
+   }else{ft='<span>'+esc(m.th)+'</span>';}
+   h+='<div class="rkRow" data-k="'+m.k+'" data-lv="'+(lv==null?'-':lv)+'" title="'+esc(titleOf(s,m.k))+'">'
+     +'<div class="rkMh"><span class="rkMt">'+esc(m.t)+'</span><span class="rkMv '+c+'">'+esc(vt)+'</span></div>'
+     +'<div class="rkMb"><i class="'+c+'" style="width:'+(Math.round(w*10)/10)+'%"></i></div>'
+     +'<div class="rkFt">'+ft+'<span class="rkTab '+c+'">'+(lv==null?'待考':LVCN[lv])+'</span></div></div>';
+  });
+  return h+'</div>';
+ }
+ function cntLv(k,lv){var c=0;RK.sites.forEach(function(s){if(s.lv[k]===lv)c++;});return c;}
+ function kpiHtml(){
+  var ok=C.okN||{},h='';
+  h+='<div class="kpi '+(C.allOk===N?'good':(C.badN>0?'warn':''))+'"><div class="kv">'+(C.allOk||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">5 项 KPI 全部达标站点</div><div class="sub">未达标 '+(C.badN||0)+' 站 · 有预警 '+(C.warnN||0)+' 站</div></div>';
+  h+='<div class="kpi '+((ok.t8===N)?'good':((ok.t8||0)===0?'bad':'warn'))+'"><div class="kv">'+(ok.t8||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">T8 准时率达标（≥98%）</div><div class="sub">全城 '+fmtT8(C.t8)+' · 预警 '+cntLv('t8',1)+' 站 · 未达标 '+cntLv('t8',0)+' 站</div></div>';
+  h+='<div class="kpi '+((ok.cot===N)?'good':((ok.cot||0)===0?'bad':'warn'))+'"><div class="kv">'+(ok.cot||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">单均复合超时达标（≤10s）</div><div class="sub">全城 '+fmtCot(C.cot)+' · 预警 '+cntLv('cot',1)+' 站 · 未达标 '+cntLv('cot',0)+' 站</div></div>';
+  h+='<div class="kpi '+((ok.wl===N)?'good':((ok.wl||0)===0?'bad':'warn'))+'"><div class="kv">'+(ok.wl||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">物流妥投率达标（≥100%）</div><div class="sub">全城 '+fmtWl(C.wl)+' · 预警 '+cntLv('wl',1)+' 站 · 未达标 '+cntLv('wl',0)+' 站</div></div>';
+  h+='<div class="kpi '+((ok.unsat===N)?'good':((ok.unsat||0)===0?'bad':'warn'))+'"><div class="kv">'+(ok.unsat||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">不满意率达标（≤0.03%）</div><div class="sub">全城 '+fmtUn(C.unsat)+' · 预警 '+cntLv('unsat',1)+' 站 · 未达标 '+cntLv('unsat',0)+' 站</div></div>';
+  h+='<div class="kpi '+((ok.sd===N)?'good':((ok.sd||0)===0?'bad':'warn'))+'"><div class="kv">'+(ok.sd||0)+'<span class="unit">/ '+N+' 站</span></div><div class="kl">时段有效出勤达标（已结束时段 0 未达成）</div><div class="sub">站均已得 '+(C.sdAvg==null?'—':Number(C.sdAvg).toFixed(2))+'/'+f1(C.sdFull)+' 分 · 未达成 '+(C.sdFailN||0)+' 格 · 已结束 '+(C.sdDoneN||0)+' 时段</div></div>';
+  h+='<div class="kpi mut"><div class="kv" style="font-size:17px">'+esc(RK.t8asof||'—')+'</div><div class="kl">今日 T8 数据截至（罗盘 '+esc(RK.cpasof||'—')+' · 时段 '+esc(RK.rtasof||'—')+'）</div><div class="sub">当前时段 '+esc(RK.slot||'—')+'（'+esc(RK.win||'—')+'）</div></div>';
+  return h;
+ }
+ function listItemTxt(s,m){
+  if(m.k==='sd')return '时段有效出勤 未达成 '+s.sdFails+' 格（'+failTxt(s)+'）';
+  return m.t+' '+valTxt(s,m.k);
+ }
+ function listHtml(){
+  var bad=[],warn=[],ok=[];
+  SITES.forEach(function(s){if(s.badN>0)bad.push(s);else if(s.warnN>0)warn.push(s);else ok.push(s);});
+  var h='';
+  if(!bad.length&&!warn.length)h+='<div class="rkEmpty">'+N+' 站 5 项 KPI 全部达标</div>';
+  function items(s){
+   var out='';
+   METS.forEach(function(m){
+    var lv=s.lv[m.k];if(lv==null||lv===2)return;
+    out+='<span class="rkIt '+(lv===0?'bad':'warn')+'">'+esc(listItemTxt(s,m))+'</span>';
+   });
+   return out;
+  }
+  bad.forEach(function(s){h+='<div class="rkListRow" data-site="'+esc(s.n)+'" data-t="bad"><span class="rkListH bad">未达标</span><span class="rkListN">'+esc(s.n)+'</span><span class="rkListI">'+items(s)+'</span></div>';});
+  warn.forEach(function(s){h+='<div class="rkListRow" data-site="'+esc(s.n)+'" data-t="warn"><span class="rkListH warn">有预警</span><span class="rkListN">'+esc(s.n)+'</span><span class="rkListI">'+items(s)+'</span></div>';});
+  if(ok.length)h+='<div class="rkListRow" data-t="ok"><span class="rkListH ok">全达标</span><span class="rkListN" style="flex:1 1 auto;color:#0f7a4d;line-height:1.9">'+esc(ok.map(function(s){return s.n;}).join('、'))+'（'+ok.length+' 站）</span></div>';
+  return h;
+ }
+ function tblHtml(){
+  var h='<thead><tr>'
+   +'<th>站点</th><th>完成单</th><th>超时单</th>'
+   +'<th>T8 准时率<span class="rkTh">达标 ≥98%</span></th>'
+   +'<th>单均复合超时（秒）<span class="rkTh">达标 ≤10</span></th>'
+   +'<th>物流妥投率<span class="rkTh">达标 ≥100%</span></th>'
+   +'<th>不满意率<span class="rkTh">达标 ≤0.03%</span></th>'
+   +'<th>时段有效出勤<span class="rkTh">已得 / 已结束满分</span></th>'
+   +'<th>未达成格数<span class="rkTh">已结束时段 &lt;95%</span></th>'
+   +'<th>当前时段<span class="rkTh">'+esc(RK.slot||'—')+' · 进行中</span></th>'
+   +'<th>达标项</th><th>状态</th></tr></thead><tbody>';
+  SITES.forEach(function(s){
+   var l=s.lv;
+   h+='<tr data-site="'+esc(s.n)+'"><td class="rkTeam">'+esc(s.n)+'</td><td>'+s.done+'</td><td>'+s.late+'</td>'
+    +'<td class="'+LVCL(l.t8)+'">'+fmtT8(s.t8)+'</td>'
+    +'<td class="'+LVCL(l.cot)+'">'+f1(s.cot)+'</td>'
+    +'<td class="'+LVCL(l.wl)+'">'+fmtWl(s.wl)+'</td>'
+    +'<td class="'+LVCL(l.unsat)+'">'+fmtUn(s.unsat)+'</td>'
+    +'<td class="'+LVCL(l.sd)+'">'+fmtSd(s)+'</td>'
+    +'<td class="'+LVCL(l.sd)+'">'+s.sdFails+'</td>'
+    +'<td class="mut" title="进行中时段实时暂计达成率，不计入达标判定">'+(s.sdCur&&s.sdCur.rate!=null?(s.sdCur.rate*100).toFixed(1)+'%':'—')+'</td>'
+    +'<td>'+s.okN+'/5</td><td class="'+stCls(s)+'">'+stName(s)+'</td></tr>';
+  });
+  h+='</tbody><tfoot><tr><td class="rkTeam">全城合计</td><td>'+C.done+'</td><td>'+C.late+'</td>'
+   +'<td class="'+LVCL(lvT8(C.t8))+'">'+fmtT8(C.t8)+'</td>'
+   +'<td class="'+LVCL(lvCot(C.cot))+'">'+f1(C.cot)+'</td>'
+   +'<td class="'+LVCL(lvWl(C.wl))+'">'+fmtWl(C.wl)+'</td>'
+   +'<td class="'+LVCL(lvUn(C.unsat))+'">'+fmtUn(C.unsat)+'</td>'
+   +'<td>站均 '+f2(C.sdAvg)+' / '+f1(C.sdFull)+'</td><td>'+(C.sdFailN||0)+'</td>'
+   +'<td>'+(C.curRate!=null?(C.curRate*100).toFixed(1)+'%':'—')+'</td>'
+   +'<td>'+(C.allOk||0)+' 站全达标</td><td>'+(C.badN||0)+' 未达标 · '+(C.warnN||0)+' 预警</td></tr></tfoot>';
+  return h;
+ }
+ function tsv(){
+  var lines=[['站点','完成单','超时单','T8 准时率','单均复合超时(秒)','物流妥投率','不满意率','时段有效出勤 已得','已结束满分','未达成格数','未达成时段','当前时段','当前时段达成率','达标项','状态'].join('\t')];
+  SITES.forEach(function(s){
+   var cur=s.sdCur&&s.sdCur.rate!=null?(s.sdCur.rate*100).toFixed(1)+'%':'';
+   lines.push([s.n,s.done,s.late,fmtT8(s.t8),f1(s.cot),fmtWl(s.wl),fmtUn(s.unsat),f1(s.sdScore),f1(s.sdFull),s.sdFails,failTxt(s),RK.slot||'',cur,s.okN+'/5',stName(s)].join('\t'));
+  });
+  lines.push(['全城合计',C.done,C.late,fmtT8(C.t8),f1(C.cot),fmtWl(C.wl),fmtUn(C.unsat),'站均 '+f2(C.sdAvg),f1(C.sdFull),C.sdFailN||0,'',RK.slot||'',(C.curRate!=null?(C.curRate*100).toFixed(1)+'%':''),(C.allOk||0)+' 站全达标',(C.badN||0)+' 未达标 · '+(C.warnN||0)+' 预警'].join('\t'));
+  return lines.join('\n');
+ }
+ function draw(){
+  var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var cw=[84,98,108,98,92,128,64,70],hs=['站点','T8 准时率','单均复合超时','物流妥投率','不满意率','时段有效出勤','达标项','状态'];
+  var tw=0;cw.forEach(function(w){tw+=w;});
+  var top=16,titleH=30,subH=20,hh=30,rh=27,footH=50,gap=10;
+  var W=tw+pad*2,H=top+titleH+subH+gap+hh+rh*(SITES.length+1)+footH+10;
+  var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+  var ctx=cvs.getContext('2d');ctx.scale(S,S);ctx.textBaseline='middle';
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+  ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
+  ctx.fillText('各站实时 KPI 达成 · '+N+' 站',pad,top+titleH/2);
+  ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
+  ctx.fillText('T8/超时 截至 '+RK.t8asof+' · 罗盘 截至 '+RK.cpasof+' · 时段 截至 '+RK.rtasof+(RK.slot?'（'+RK.slot+' 进行中）':''),W-pad,top+titleH/2+1);
+  ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11px '+F;
+  ctx.fillText('达标线：T8 准时率 ≥98% ｜ 单均复合超时 ≤10s ｜ 物流妥投率 ≥100% ｜ 不满意率 ≤0.03% ｜ 时段有效出勤＝已结束时段未达成 0 格；黄＝预警（T8 ≥97% / 超时 ≤15s / 妥投率 ≥99.95% / 不满意率 ≤0.08% / 未达成 1 格）',pad,top+titleH+subH/2);
+  var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
+  var y0=top+titleH+subH+gap,y=y0;
+  function cell(x,yy,w,h,txt,bg,fg,font,align){
+   if(bg){ctx.fillStyle=bg;ctx.fillRect(x,yy,w,h);}
+   ctx.strokeStyle='#dfe6ec';ctx.lineWidth=1;ctx.strokeRect(x+0.5,yy+0.5,w-1,h-1);
+   if(txt!=null){ctx.fillStyle=fg||'#33434c';ctx.font=font||('400 11.5px '+F);ctx.textAlign=align||'center';ctx.fillText(txt,align==='left'?x+9:x+w/2,yy+h/2+0.5);}
+  }
+  hs.forEach(function(t,i){cell(xs[i],y,cw[i],hh,t,'#eef3f8','#33506b','700 11.5px '+F,i===0?'left':'center');});
+  y+=hh;
+  var BGC={good:'#eefaf3',warn:'#fdf5df',bad:'#fcebe8',mut:'#ffffff'},FGC={good:'#0f7a4d',warn:'#8a5a00',bad:'#b3301f',mut:'#8b9aa6'};
+  var HDR={'700 11.5px '+F};
+  function rowDraw(s,isTot){
+   if(isTot){
+    var cl=[LVCL(lvT8(C.t8)),LVCL(lvCot(C.cot)),LVCL(lvWl(C.wl)),LVCL(lvUn(C.unsat)),'mut','mut','mut'];
+    var vs=[fmtT8(C.t8),f1(C.cot),fmtWl(C.wl),fmtUn(C.unsat),f2(C.sdAvg)+'/'+f1(C.sdFull),(C.allOk||0)+' 站全达标',(C.badN||0)+'未达标·'+(C.warnN||0)+'预警'];
+    cell(xs[0],y,cw[0],rh,'全城合计','#f5f8fb','#103e63',HDR,'left');
+    vs.forEach(function(t,i){var c=cl[i],b=(c==='good'||c==='mut')?'#f5f8fb':BGC[c];cell(xs[i+1],y,cw[i+1],rh,t,b,(c==='good'||c==='mut')?'#103e63':FGC[c],HDR,'center');});
+   }else{
+    var l=s.lv||{},cks=['t8','cot','wl','unsat','sd'],cl=[LVCL(l.t8),LVCL(l.cot),LVCL(l.wl),LVCL(l.unsat),LVCL(l.sd)];
+    var vs=[fmtT8(s.t8),f1(s.cot),fmtWl(s.wl),fmtUn(s.unsat),fmtSd(s)];
+    cell(xs[0],y,cw[0],rh,s.n,'#fbfdff','#17242d',HDR,'left');
+    vs.forEach(function(t,i){var c=cl[i];cell(xs[i+1],y,cw[i+1],rh,t,BGC[c],FGC[c],HDR,'center');});
+    cell(xs[6],y,cw[6],rh,s.okN+'/5','#ffffff',s.okN>=5?'#0f7a4d':'#33434c',HDR,'center');
+    var sc=stCls(s);cell(xs[7],y,cw[7],rh,stName(s),BGC[sc],FGC[sc],HDR,'center');
+   }
+   y+=rh;
+  }
+  SITES.forEach(function(s){rowDraw(s,false);});
+  rowDraw(null,true);
+  ctx.strokeStyle='#c6d2e0';ctx.lineWidth=1;ctx.strokeRect(xs[0]+0.5,y0+0.5,tw-1,y-y0-1);
+  ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
+  ctx.fillText('口径：T8 准时率＝今日完成单中符合 T8 准时占比；单均复合超时＝Σ分层复合超时÷有效完单；物流妥投率＝完单÷（完单＋物流责取消单）；不满意率＝（投诉×5＋差评×5＋超时索赔）÷终态单量；时段有效出勤＝已结束时段已得分/已结束时段满分（时段达成率≥95% 得该时段权重分，未达成 0 格为达标）。',pad,y+15);
+  ctx.fillText('数据来源：风神 今日 T8 实时（'+RK.t8asof+'）＋实时运营罗盘（'+RK.cpasof+'）＋实时出勤监控/骑手排班（'+RK.rtasof+'）；本页为今日实时过程口径，月度最终达成以 T-1「KPI 达成」为准。',pad,y+30);
+  return cvs;
+ }
+ function btnTxt(b,t){var s=b&&b.querySelector('.cpt');if(s)s.textContent=t;}
+ function saveBlob(blob,nm){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},800);}
+ function copyImg(btn){
+  var old=btn.querySelector('.cpt').textContent,cvs=null;
+  try{cvs=draw();}catch(e){if(window.console)console.error(e);}
+  if(!cvs){btnTxt(btn,'生成失败');setTimeout(function(){btnTxt(btn,old);},1600);return;}
+  var nm='各站实时KPI达成_'+String(RK.date||'').replace(/-/g,'')+'.png';
+  cvs.toBlob(function(blob){
+   if(!blob){btnTxt(btn,'生成失败');setTimeout(function(){btnTxt(btn,old);},1600);return;}
+   if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+     btnTxt(btn,'已复制');btn.classList.add('done');setTimeout(function(){btnTxt(btn,old);btn.classList.remove('done');},1800);
+    },function(){saveBlob(blob,nm);btnTxt(btn,'已下载');setTimeout(function(){btnTxt(btn,old);},1800);});
+   }else{saveBlob(blob,nm);btnTxt(btn,'已下载');setTimeout(function(){btnTxt(btn,old);},1800);}
+  },'image/png');
+ }
+ function copyText(text,btn){
+  var cpt=btn.querySelector('.cpt'),old=cpt.textContent;
+  function done(ok){cpt.textContent=ok?'已复制':'复制失败';if(ok)btn.classList.add('done');setTimeout(function(){cpt.textContent=old;btn.classList.remove('done');},1600);}
+  function fb(){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+  if(!text){done(false);return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},fb);}else fb();
+ }
+ cards.innerHTML=kpiHtml();
+ grid.innerHTML=SITES.map(cardHtml).join('');
+ listEl.innerHTML=listHtml();
+ tbl.innerHTML=tblHtml();
+ var tg=document.getElementById('rkGridTag');if(tg)tg.textContent='风险优先 · 全达标 '+(C.allOk||0)+'/'+N+' 站 · 5 项 KPI';
+ var tl=document.getElementById('rkListTag');if(tl)tl.textContent='未达标 '+(C.badN||0)+' 站 · 有预警 '+(C.warnN||0)+' 站';
+ var tt=document.getElementById('rkTblTag');if(tt)tt.textContent=(RK.date||'')+' · 今日实时';
+ var b1=document.getElementById('rkImg');if(b1)b1.addEventListener('click',function(){copyImg(b1);});
+ var b2=document.getElementById('rkCopy');if(b2)b2.addEventListener('click',function(){copyText(tsv(),b2);});
+ window.__rkSites=SITES;window.__rkTSV=tsv;window.__rkDraw=draw;window.__rkRows=SITES;
+ window.__rkState=function(){return {n:SITES.length,order:SITES.map(function(s){return s.n;}),allOk:C.allOk||0,badN:C.badN||0,warnN:C.warnN||0,cards:document.querySelectorAll('#rkGrid .rkCard').length,rows:document.querySelectorAll('#rkTbl tbody tr').length,slot:RK.slot||''};};
+})();
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
+(function(){
+ var BOARD='rkpi';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成',dl:'送达电联率',os:'橙色风暴',scale:'每天规模跟进',compass:'实施运营罗盘'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},9000);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ // 刷新完成后的载入：本机通道 → 直接从本机服务载入新页面（即时）；
+ // 远端（手机）→ 轮询线上页面 fsver 与本次构建号一致后再跳转（GitHub Pages 通常 20~40 秒）
+ function isLocal(u){try{var h=new URL(u).hostname;return h==='127.0.0.1'||h==='localhost'||h==='[::1]'||h==='::1';}catch(e){return false;}}
+ function goFresh(cfg,j){
+  var u=base(cfg.base);
+  if(isLocal(u)){location.replace(u+'/fsxy-board/'+BOARD+'/?v='+Date.now());return;}
+  var ver=j.ver||'',done=false;
+  function jump(){if(done)return;done=true;location.replace(location.pathname+'?v='+Date.now());}
+  if(!ver){setTimeout(jump,800);return;}
+  var t0=Date.now();
+  function chk(){
+   fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    if(t.indexOf('name="fsver" content="'+ver+'"')>=0){say('线上已更新，正在载入…','ok');jump();return;}
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,2500);
+   }).catch(function(){
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,3000);
+   });
+  }
+  say('已发布，等待线上生效（通常半分钟内）…','ok');
+  setTimeout(chk,1500);
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     goFresh(cfg,j);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/fsxy-board/sw.js").catch(function(){})}</script></body></html>

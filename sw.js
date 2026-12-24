@@ -1,4 +1,4 @@
-const CACHE = 'fsxy-v2';
+const CACHE = 'fsxy-v3';
 const ORIGIN = 'https://xtgu132.github.io';
 
 self.addEventListener('install', e => {
@@ -15,6 +15,7 @@ self.addEventListener('install', e => {
     ORIGIN + '/fsxy-board/compass/',
     ORIGIN + '/fsxy-board/pb/',
     ORIGIN + '/fsxy-board/dl/',
+    ORIGIN + '/fsxy-board/rkpi/',
     ORIGIN + '/fsxy-board/manifest.json'
   ])).then(() => self.skipWaiting()));
 });
