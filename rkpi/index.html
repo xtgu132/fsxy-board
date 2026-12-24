@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1224121854"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>各站实时 KPI 达成 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1224122150"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>各站实时 KPI 达成 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -315,7 +315,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </style>
 <div class="pbar"></div>
 <div class="phead">
-  <div><h2>各站实时 KPI 达成</h2><div class="msub">数据日期 <b>2026-12-24</b>（今日实时） ｜ 今日 T8 准时率 / 单均复合超时 截至 <b>2026-12-24 12:02</b> ｜ 物流妥投率 / 不满意率 截至 <b>12:10</b>（实时运营罗盘） ｜ 时段有效出勤 截至 <b>12:17</b>（当前时段 午高峰） ｜ 快照拉取 2026-12-24 12:18 ｜ 每 15 分钟自动同步</div></div>
+  <div><h2>各站实时 KPI 达成</h2><div class="msub">数据日期 <b>2026-12-24</b>（今日实时） ｜ 今日 T8 准时率 / 单均复合超时 截至 <b>2026-12-24 12:02</b> ｜ 物流妥投率 / 不满意率 截至 <b>12:10</b>（实时运营罗盘） ｜ 时段有效出勤 截至 <b>12:17</b>（当前时段 午高峰） ｜ 快照拉取 2026-12-24 12:21 ｜ 每 15 分钟自动同步</div></div>
   <div><span class="chip"><span class="pulse"></span>今日实时 · 5 项 KPI</span></div>
 </div>
 <div class="kpis" id="rkCards"></div>
@@ -520,7 +520,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   hs.forEach(function(t,i){cell(xs[i],y,cw[i],hh,t,'#eef3f8','#33506b','700 11.5px '+F,i===0?'left':'center');});
   y+=hh;
   var BGC={good:'#eefaf3',warn:'#fdf5df',bad:'#fcebe8',mut:'#ffffff'},FGC={good:'#0f7a4d',warn:'#8a5a00',bad:'#b3301f',mut:'#8b9aa6'};
-  var HDR={'700 11.5px '+F};
+  var HDR='700 11.5px '+F;
   function rowDraw(s,isTot){
    if(isTot){
     var cl=[LVCL(lvT8(C.t8)),LVCL(lvCot(C.cot)),LVCL(lvWl(C.wl)),LVCL(lvUn(C.unsat)),'mut','mut','mut'];
