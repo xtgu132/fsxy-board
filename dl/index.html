@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115244"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>送达电联率 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115517"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>送达电联率 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -687,8 +687,8 @@ a.copyimg{text-decoration:none}
   var cells=[['站点','stk'],['排名',''],['骑手id',''],['骑手姓名',''],['代理商',''],['近3天出勤','dlG'],['近3天接单量',''],['近3天有效电联单量',''],['近3天电联率',''],['近3天较前期(pp)',''],['近3天趋势','']];
   days.forEach(function(dd){cells.push([dd.d+'接单','dlG'],[dd.d+'有效电联',''],[dd.d+'电联率','']);});
   function draw(){
-   var f=sel?sel.value:'';
-   var list=ROWS.filter(function(o){return !f||o.st===f;});
+   var f=sel?MS.vals(sel):[];
+   var list=ROWS.filter(function(o){return !f.length||f.indexOf(o.st)>=0;});
    var html='<thead><tr>'+cells.map(function(c){return '<th'+(c[1]?' class="'+c[1]+'"':'')+'>'+esc(c[0])+'</th>';}).join('')+'</tr></thead><tbody>';
    if(!list.length)html+='<tr><td class="dlMut" colspan="'+cells.length+'" style="padding:22px 10px">该筛选条件下暂无尾部骑手</td></tr>';
    list.forEach(function(r){
@@ -709,7 +709,7 @@ a.copyimg{text-decoration:none}
    html+='</tbody>';
    tbl.innerHTML=html;
    if(sum){
-    var lead=(f?'站点「<b>'+esc(f)+'</b>」 ':'')+'当前 <b>'+list.length+'</b> 人 ｜ 近 3 天（'+esc(w1)+'–'+esc(w3)+'）口径 ｜ ';
+    var lead=(f.length?'站点「<b>'+esc(MS.txt(f))+'</b>」 ':'')+'当前 <b>'+list.length+'</b> 人 ｜ 近 3 天（'+esc(w1)+'–'+esc(w3)+'）口径 ｜ ';
     sum.innerHTML=lead+'全量名单 <b>'+ROWS.length+'</b> 人（可参评 <b>'+fmt(CN.elig)+'</b> 人：近 3 天每日均有有效电联单量 且 近 3 天累计接单 ≥ '+MINO+' 单）｜ 规则：分站点按近 3 天电联率从低到高取后 10 名。';
    }
   }
