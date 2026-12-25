@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>橙色风暴 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115134"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>橙色风暴 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -461,8 +461,19 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return;
  }
  var ST=OS.stations,TT=OS.totals||{};
- var SCOPE='';
- function osRows(){return SCOPE?ST.filter(function(r){return r.n===SCOPE;}):ST;}
+ var SCOPE=[];
+ function osRows(){return SCOPE.length?ST.filter(function(r){return SCOPE.indexOf(r.n)>=0;}):ST;}
+ function osAgg(rows){
+  var a={tot:0,eq:0,face:0,other:0,ok:0,ng:0,wait:0,waitUpload:0,appealWait:0,appealIng:0,appealPass:0,appealRefuse:0,appealExpired:0,punishWait:0,punishDoing:0,punished:0,exempted:0,amount:0,riders:0};
+  rows.forEach(function(r){
+   a.tot+=r.tot||0;a.eq+=r.eq||0;a.face+=r.face||0;a.other+=r.other||0;a.ok+=r.ok||0;a.ng+=r.ng||0;a.wait+=r.wait||0;a.waitUpload+=r.waitUpload||0;
+   a.appealWait+=r.appealWait||0;a.appealIng+=r.appealIng||0;a.appealPass+=r.appealPass||0;a.appealRefuse+=r.appealRefuse||0;a.appealExpired+=r.appealExpired||0;
+   a.punishWait+=r.punishWait||0;a.punishDoing+=r.punishDoing||0;a.punished+=r.punished||0;a.exempted+=r.exempted||0;a.amount+=r.amount||0;a.riders+=r.riders||0;
+  });
+  a.amount=Math.round(a.amount*100)/100;
+  a.rate=(a.ok+a.ng)>0?Math.round(a.ok/(a.ok+a.ng)*10000)/10000:null;
+  return a;
+ }
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
  var MIX=function(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];};
  var CG=[141,199,138],CY=[255,233,125],CR=[255,120,106];
@@ -519,19 +530,20 @@ details.card[open] summary:before{transform:rotate(90deg)}
    });
    h+='</tr>';
   });
-  if(!SCOPE){
-   h+='</tbody><tfoot><tr><td class="osTeam">合计</td>';
-   COLS.forEach(function(c){h+='<td>'+esc(c.f(TT[c.k]))+'</td>';});
+  var TOTA=(SCOPE.length===1)?null:(SCOPE.length?osAgg(rows):TT);
+  if(TOTA){
+   h+='</tbody><tfoot><tr><td class="osTeam">'+(SCOPE.length?esc(MS.txt(SCOPE))+' 合计':'合计')+'</td>';
+   COLS.forEach(function(c){h+='<td>'+esc(c.f(TOTA[c.k]))+'</td>';});
    h+='</tr></tfoot>';
   }else{h+='</tbody>';}
   el.innerHTML=h;
-  if(tag)tag.textContent='今日 '+(OS.date||'')+(SCOPE?' · '+SCOPE:' · '+ST.length+' 站');
+  if(tag)tag.textContent='今日 '+(OS.date||'')+(SCOPE.length?' · '+MS.txt(SCOPE):' · '+ST.length+' 站');
  }
  osTable();
  var osSel=document.getElementById('osSite');
  if(osSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;osSel.appendChild(o);});
-  osSel.addEventListener('change',function(){SCOPE=osSel.value||'';osTable();});
+  osSel.addEventListener('change',function(){SCOPE=MS.vals(osSel);osTable();});
  }
  function kpi(v,unit,l,sub,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kv">'+v+(unit?'<span class="unit">'+unit+'</span>':'')+'</div><div class="kl">'+l+'</div>'+(sub?'<div class="sub" style="color:#64747f;font-weight:600">'+sub+'</div>':'')+'</div>';}
  if(cards){
@@ -569,12 +581,14 @@ details.card[open] summary:before{transform:rotate(90deg)}
    m.font=ft(700,13); w=Math.max(w,m.measureText(c.t).width);
    m.font=ft(600,13);
    rows.forEach(function(r){w=Math.max(w,m.measureText(c.f(r[c.k])).width);});
-   if(!SCOPE)w=Math.max(w,m.measureText(c.f(TT[c.k])).width);
+   var TOTD=(SCOPE.length===1)?null:(SCOPE.length?osAgg(rows):TT);
+   if(TOTD)w=Math.max(w,m.measureText(c.f(TOTD[c.k])).width);
    ws.push(Math.max(56,Math.ceil(w)+22));
   });
   var TW=ws.reduce(function(a,b){return a+b;},0);
+  var TOTD=(SCOPE.length===1)?null:(SCOPE.length?osAgg(rows):TT);
   var W=TW+pad*2, y0=pad+58;
-  var H=y0+hh+rows.length*rowH+(SCOPE?0:rowH)+36+pad;
+  var H=y0+hh+rows.length*rowH+(TOTD?rowH:0)+36+pad;
   var cvs=document.createElement('canvas');
   cvs.width=Math.round(W*dpr); cvs.height=Math.round(H*dpr);
   var g=cvs.getContext('2d'); g.scale(dpr,dpr);
@@ -584,7 +598,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.textBaseline='alphabetic';g.textAlign='left';
   g.fillStyle='#5a2d0c';g.font=ft(800,18);
-  g.fillText('橙色风暴 · 今日实时抽检 · 站点明细'+(SCOPE?' · '+SCOPE:''),pad,pad+18);
+  g.fillText('橙色风暴 · 今日实时抽检 · 站点明细'+(SCOPE.length?' · '+MS.txt(SCOPE):''),pad,pad+18);
   g.fillStyle='#64747f';g.font=ft(400,12);
   g.fillText('数据截至 '+(OS.asof||'—')+'（今日实时） ｜ 风神 抽检3.0 橙色风暴 ｜ 每 15 分钟更新 ｜ 截图范围：团队名称 → 处罚金额(元)',pad,pad+40);
   var x=pad,y=y0;
@@ -596,7 +610,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   function drawRow(r,isTot){
    var cxx=x;
    bgc(cxx,by,ws[0],rowH,isTot?'#fbf6ef':'#fffbf6');
-   tx(isTot?'合计':(r.full||r.n),cxx,by,ws[0],rowH,'left',isTot?'#3d2410':'#152430',700);
+   tx(isTot?((SCOPE.length&&SCOPE.length!==1?MS.txt(SCOPE)+' ':'')+'合计'):(r.full||r.n),cxx,by,ws[0],rowH,'left',isTot?'#3d2410':'#152430',700);
    bd(cxx,by,ws[0],rowH);cxx+=ws[0];
    COLS.forEach(function(c,i){
     var w=ws[i+1],bg=isTot?'#fbf6ef':(cellBg(r,c)||'#ffffff');
@@ -608,8 +622,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
   }
   rows.forEach(function(r){drawRow(r,false);});
   var totY=0;
-  if(!SCOPE){
-   totY=by;drawRow(TT,true);
+  if(TOTD){
+   totY=by;drawRow(TOTD,true);
    g.strokeStyle='#d9b68e';g.lineWidth=2;g.beginPath();g.moveTo(x,totY+1);g.lineTo(x+TW,totY+1);g.stroke();
   }
   g.strokeStyle='#e0d6ca';g.lineWidth=1;g.strokeRect(x+0.5,y+0.5,TW-1,(by+2)-y-1);
@@ -622,7 +636,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var old=btn.querySelector('.cpt').textContent;
   var cvs=null;try{cvs=osDraw();}catch(e){if(window.console)console.error(e);}
   if(!cvs){osBtnTxt(btn,'生成失败');setTimeout(function(){osBtnTxt(btn,old);},1600);return;}
-  var nm='橙色风暴_站点抽检明细_'+(SCOPE?SCOPE+'_':'')+(OS.date||'')+'.png';
+  var nm='橙色风暴_站点抽检明细_'+(SCOPE.length?SCOPE.join('+')+'_':'')+(OS.date||'')+'.png';
   cvs.toBlob(function(blob){
    if(!blob){osBtnTxt(btn,'生成失败');setTimeout(function(){osBtnTxt(btn,old);},1600);return;}
    if(navigator.clipboard&&window.ClipboardItem){
@@ -639,9 +653,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var rows=osRows();
   var head=['团队名称'].concat(COLS.map(function(c){return c.t;}));
   var lines=[head.join('\t')];
-  function row(r,isTot){var cs=[isTot?'合计':(r.full||r.n)];COLS.forEach(function(c){cs.push(c.f(r[c.k]));});lines.push(cs.join('\t'));}
+  function row(r,isTot){var cs=[isTot?((SCOPE.length&&SCOPE.length!==1?MS.txt(SCOPE)+' ':'')+'合计'):(r.full||r.n)];COLS.forEach(function(c){cs.push(c.f(r[c.k]));});lines.push(cs.join('\t'));}
   rows.forEach(function(r){row(r,false);});
-  if(!SCOPE)row(TT,true);
+  if(SCOPE.length!==1)row(SCOPE.length?osAgg(rows):TT,true);
   return lines.join('\n');
  }
  window.__osTSV=tsv;
@@ -655,15 +669,15 @@ details.card[open] summary:before{transform:rotate(90deg)}
  });
  // ── 今日不通过骑手明细 ──
  var UNQ=(OS.unq||[]).slice();
- var SCOPE_U='',APP_U='';
+ var SCOPE_U=[],APP_U='';
  var APPEAL_ORDER=['noappeal','appealed','appealpass','appealrefuse','expired','disable'];
  var APPEAL_TXT={noappeal:'待申诉',appealed:'申诉待审核',appealpass:'申诉已通过',appealrefuse:'申诉不通过',expired:'超时未申诉',disable:'不可申诉'};
  var UNOH=['时间','站点','骑手姓名','骑手手机','抽检类型','抽检编号','抽检图片','不合格原因','申诉状态','申诉截止','处罚结果','处罚内容','处罚金额(元)'];
  var PHOTO_BASE='https://xtgu132.github.io/fsxy-board/os/';
  var UNQ_PHOTO={};UNQ.forEach(function(r){if(r.photo)UNQ_PHOTO[r.id]=r.photo;});
- function unqRows(){return UNQ.filter(function(r){return (!SCOPE_U||r.st===SCOPE_U)&&(!APP_U||r.appeal===APP_U);});}
+ function unqRows(){return UNQ.filter(function(r){return (!SCOPE_U.length||SCOPE_U.indexOf(r.st)>=0)&&(!APP_U||r.appeal===APP_U);});}
  var utbl=document.getElementById('osUnqTbl'),tagU=document.getElementById('osUnqTag');
- function unqTag(){return (OS.date||'').slice(5)+(SCOPE_U?' · '+SCOPE_U:'')+(APP_U?' · '+APPEAL_TXT[APP_U]:'')+' · 不通过 '+unqRows().length+' 人次';}
+ function unqTag(){return (OS.date||'').slice(5)+(SCOPE_U.length?' · '+MS.txt(SCOPE_U):'')+(APP_U?' · '+APPEAL_TXT[APP_U]:'')+' · 不通过 '+unqRows().length+' 人次';}
  function renderChips(){
   var box=document.getElementById('osUnqChips');if(!box)return;
   var T0=OS.totals||{},h='';
@@ -686,7 +700,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   if(!utbl)return;
   var h='<thead><tr>'+UNOH.map(function(t,i){return '<th'+(i===7?' class="osL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead>';
   if(!rows.length){
-   utbl.innerHTML=h+'<tbody><tr class="osEmptyRow"><td class="osEmpty" colspan="'+UNOH.length+'">'+(SCOPE_U?esc(SCOPE_U)+' ':'')+(APP_U?'申诉状态「'+esc(APPEAL_TXT[APP_U])+'」下':'')+'暂无今日不通过记录</td></tr></tbody>';
+   utbl.innerHTML=h+'<tbody><tr class="osEmptyRow"><td class="osEmpty" colspan="'+UNOH.length+'">'+(SCOPE_U.length?esc(MS.txt(SCOPE_U))+' ':'')+(APP_U?'申诉状态「'+esc(APPEAL_TXT[APP_U])+'」下':'')+'暂无今日不通过记录</td></tr></tbody>';
    return;
   }
   utbl.innerHTML=h+'<tbody>'+rows.map(function(r){
@@ -732,7 +746,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var uSel=document.getElementById('osUnqSite');
  if(uSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;uSel.appendChild(o);});
-  uSel.addEventListener('change',function(){SCOPE_U=uSel.value||'';renderUnq();});
+  uSel.addEventListener('change',function(){SCOPE_U=MS.vals(uSel);renderUnq();});
  }
  var aSel=document.getElementById('osUnqAppeal');
  if(aSel){
@@ -748,7 +762,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return lines.join('\n');
  }
  window.__osUnqTSV=unqTsv;
- window.__osUnqState=function(){return {site:SCOPE_U,appeal:APP_U,n:unqRows().length};};
+ window.__osUnqState=function(){return {site:SCOPE_U.join('、'),appeal:APP_U,n:unqRows().length};};
  var nbtn=document.getElementById('osUnqCopyTbl');
  if(nbtn)nbtn.addEventListener('click',function(){
   var cpt=nbtn.querySelector('.cpt'),old=cpt.textContent;
@@ -810,7 +824,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.textBaseline='alphabetic';g.textAlign='left';
   g.fillStyle='#5a2d0c';g.font=ft(800,18);
-  var ttl='橙色风暴 · 今日不通过骑手明细 · '+(OS.date||'')+(SCOPE_U?' · '+SCOPE_U:'')+(APP_U?' · 申诉状态：'+APPEAL_TXT[APP_U]:'')+'（'+rows.length+' 人次）';
+  var ttl='橙色风暴 · 今日不通过骑手明细 · '+(OS.date||'')+(SCOPE_U.length?' · '+MS.txt(SCOPE_U):'')+(APP_U?' · 申诉状态：'+APPEAL_TXT[APP_U]:'')+'（'+rows.length+' 人次）';
   g.fillText(ttl,pad,pad+18);
   g.fillStyle='#64747f';g.font=ft(400,12);
   g.fillText('数据截至 '+(OS.asof||'—')+'（今日实时） ｜ 风神 抽检3.0 橙色风暴 ｜ 每 15 分钟更新',pad,pad+40);
@@ -866,7 +880,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   loadPics(unqRows(),function(){
    var cvs=null;try{cvs=osUnqDraw();}catch(e){if(window.console)console.error(e);}
    if(!cvs){osBtnTxt(nimg,'生成失败');setTimeout(function(){osBtnTxt(nimg,old);},1600);return;}
-   var nm='橙色风暴_不通过骑手明细_'+(SCOPE_U?SCOPE_U+'_':'')+(APP_U?APPEAL_TXT[APP_U]+'_':'')+(OS.date||'')+'.png';
+   var nm='橙色风暴_不通过骑手明细_'+(SCOPE_U.length?SCOPE_U.join('+')+'_':'')+(APP_U?APPEAL_TXT[APP_U]+'_':'')+(OS.date||'')+'.png';
    cvs.toBlob(function(blob){
     if(!blob){osBtnTxt(nimg,'生成失败');setTimeout(function(){osBtnTxt(nimg,old);},1600);return;}
     if(navigator.clipboard&&window.ClipboardItem){

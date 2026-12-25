@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>每天规模跟进 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115134"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>每天规模跟进 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -542,8 +542,27 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ST.forEach(function(r){var v=r[c.k];if(v==null||!isFinite(v))return;if(mn==null||v<mn)mn=v;if(mx==null||v>mx)mx=v;});
   RANGE[c.k]=[mn,mx];
  });
- var MSITE='';
- function sfMRows(){return MSITE?ST.filter(function(r){return r.n===MSITE;}):ST;}
+ function sfAgg(rows){
+  var a={plan:0,act:0,schedAttend:0,schedValid:0,valid:0,attN:0,absent:0,midOnly:0,nRiders:0};
+  rows.forEach(function(r){
+   a.plan+=r.plan||0;a.act+=r.act||0;a.schedAttend+=r.schedAttend||0;a.schedValid+=r.schedValid||0;a.valid+=r.valid||0;
+   a.attN+=r.attN||0;a.absent+=r.absent||0;a.midOnly+=r.midOnly||0;a.nRiders+=r.nRiders||0;
+  });
+  function r4(v){return Math.round(v*10000)/10000;}
+  function r6(v){return Math.round(v*1000000)/1000000;}
+  a.schedRate=a.plan?r4(a.act/a.plan):null;
+  a.diffAtt=a.act==null?null:(a.attN-a.act);
+  a.schedAttendRate=a.act?r4(a.schedAttend/a.act):null;
+  a.schedValidRate=a.act?r4(a.schedValid/a.act):null;
+  a.diff100=a.valid-a.plan;
+  a.rate100=a.plan?r4(a.valid/a.plan):null;
+  a.t95=Math.ceil(a.plan*0.95-1e-9);
+  a.diff95=a.valid-a.t95;
+  a.rate95=a.t95?r6(a.valid/a.t95):null;
+  return a;
+ }
+ var MSITE=[];
+ function sfMRows(){return MSITE.length?ST.filter(function(r){return MSITE.indexOf(r.n)>=0;}):ST;}
  function sfTable(){
   var rows=sfMRows();
   var h='<thead><tr><th class="sfTeam">团队名称</th>'+SCOLS.map(function(c){return '<th'+(c.key?' class="sfKey"':'')+'>'+esc(c.t)+'</th>';}).join('')+'</tr></thead><tbody>';
@@ -558,10 +577,11 @@ details.card[open] summary:before{transform:rotate(90deg)}
   }
   rows.forEach(function(r){h+='<tr><td class="sfTeam">'+esc(r.full||r.n)+'</td>'+cells(r,false)+'</tr>';});
   h+='</tbody>';
-  if(!MSITE)h+='<tfoot><tr><td class="sfTeam">合计</td>'+cells(TT,true)+'</tr></tfoot>';
+  var TOTA=(MSITE.length===1)?null:(MSITE.length?sfAgg(rows):TT);
+  if(TOTA)h+='<tfoot><tr><td class="sfTeam">'+(MSITE.length?esc(MS.txt(MSITE))+' 合计':'合计')+'</td>'+cells(TOTA,true)+'</tr></tfoot>';
   if(el)el.innerHTML=h;
   var tg0=document.getElementById('sfMainTag');
-  if(tg0)tg0.textContent=(SF.date||'—')+' · 今日实时 · '+(MSITE?MSITE:'全城 '+ST.length+' 站');
+  if(tg0)tg0.textContent=(SF.date||'—')+' · 今日实时 · '+(MSITE.length?MS.txt(MSITE):'全城 '+ST.length+' 站');
  }
  sfTable();
  function kpi(v,unit,l,sub,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kv">'+v+(unit?'<span class="unit">'+unit+'</span>':'')+'</div><div class="kl">'+l+'</div>'+(sub?'<div class="sub" style="color:#64747f;font-weight:600">'+sub+'</div>':'')+'</div>';}
@@ -597,11 +617,11 @@ details.card[open] summary:before{transform:rotate(90deg)}
   {t:'全天是否达标',f:function(r){return r.ok?'是':'否';}},
   {t:'预警',f:function(r){return WN[r.warn]||r.warn||'';}}
  ];
- var SEL={site:'',warn:'',ws:'',ok:'',sch:'',q:''};
+ var SEL={site:[],warn:'',ws:'',ok:'',sch:'',q:''};
  function sfFiltered(){
   var q=(SEL.q||'').trim().toLowerCase();
   return VISR.filter(function(r){
-   if(SEL.site&&r.st!==SEL.site)return false;
+   if(SEL.site.length&&SEL.site.indexOf(r.st)<0)return false;
    if(SEL.warn&&r.warn!==SEL.warn)return false;
    if(SEL.ws&&r.wsN!==SEL.ws)return false;
    if(SEL.ok==='1'&&!r.ok)return false;
@@ -613,7 +633,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   });
  }
  function sfFilterDesc(){
-  var a=[SEL.site||'全部站点'];
+  var a=[SEL.site.length?MS.txt(SEL.site):'全部站点'];
   if(SEL.warn)a.push(WN[SEL.warn]||SEL.warn);
   if(SEL.ws)a.push(SEL.ws);
   if(SEL.ok)a.push(SEL.ok==='1'?'已达标（是）':'未达标（否）');
@@ -692,7 +712,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var lines=[['团队名称'].concat(SCOLS.map(function(c){return c.t;})).join('\t')];
   function row(r,isTot){lines.push([isTot?'合计':(r.full||r.n)].concat(SCOLS.map(function(c){return c.f(r[c.k]);})).join('\t'));}
   rows.forEach(function(r){row(r,false);});
-  if(!MSITE)row(TT,true);
+  if(MSITE.length!==1)row(MSITE.length?sfAgg(rows):TT,true);
   return lines.join('\n');
  }
  function sfDrawMain(){
@@ -701,13 +721,13 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var cw=[196,62,62,66,78,66,96,76,112,86,92,66,96,64,96];
   var tw=0;cw.forEach(function(w){tw+=w;});
   var top=18,titleH=30,subH=20,sgap=12,hh=32,rh=30,noteH=48;
-  var W=tw+pad*2,H=top+titleH+subH+sgap+hh+rh*(rows.length+(MSITE?0:1))+noteH+12;
+  var W=tw+pad*2,H=top+titleH+subH+sgap+hh+rh*(rows.length+(MSITE.length===1?0:1))+noteH+12;
   var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
   var ctx=cvs.getContext('2d');ctx.scale(S,S);ctx.textBaseline='middle';
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
   ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
-  ctx.fillText('每天规模跟进 · 站点明细'+(MSITE?' · '+MSITE:''),pad,top+titleH/2);
+  ctx.fillText('每天规模跟进 · 站点明细'+(MSITE.length?' · '+MS.txt(MSITE):''),pad,top+titleH/2);
   ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
   ctx.fillText('截至 '+SF.asof+'（今日实时） · '+(SF.currentSlot||'—')+(SF.win?'（'+SF.win+'）':''),W-pad,top+titleH/2+1);
   ctx.textAlign='left';ctx.fillStyle='#64747f';
@@ -728,7 +748,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   SCOLS.forEach(function(c,i){cell(xs[i+1],y,cw[i+1],hh,c.t,c.key?'#ffe94d':'#f2f6fa',HC,HF,'center');});
   y+=hh;
   function drawRow(r,isTot){
-   cell(xs[0],y,cw[0],rh,isTot?'合计':(r.full||r.n),isTot?'#f5f8fb':'#fbfdff',isTot?'#103e63':'#17242d','700 11.5px '+F,'left');
+   cell(xs[0],y,cw[0],rh,isTot?((MSITE.length&&MSITE.length!==1?MS.txt(MSITE)+' ':'')+'合计'):(r.full||r.n),isTot?'#f5f8fb':'#fbfdff',isTot?'#103e63':'#17242d','700 11.5px '+F,'left');
    SCOLS.forEach(function(c,i){
     var v=r[c.k],bg=isTot?'#f5f8fb':'#ffffff',color='#33434c',font='400 11.5px '+F,txt=c.f(v);
     if(c.rate&&!isTot){bg=col(v,RANGE[c.k][0],RANGE[c.k][1],true)||'#ffffff';font='700 11.5px '+F;}
@@ -740,7 +760,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
    y+=rh;
   }
   rows.forEach(function(r){drawRow(r,false);});
-  if(!MSITE)drawRow(TT,true);
+  if(MSITE.length!==1)drawRow(MSITE.length?sfAgg(rows):TT,true);
   ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
   ctx.fillText('口径：出勤骑手数＝当天接单且完成≥1单的骑手数（按骑手明细去重，含转单）；出勤差值＝出勤骑手数−实排；排班率＝实排÷应排；排班出勤率＝排班出勤骑手数÷实排；排班有效出勤骑手数＝已排班且有效出勤（标准有效完成单≥18 且 全天有效在线≥6h）；排班有效出勤率＝排班有效出勤骑手数÷实排。',pad,y+16);
   ctx.fillText('数据来源：风神 骑手排班（listScheduleStatistics 9999 全天行）＋实时出勤监控（queryAttendanceStatistics / listAttendance）＋完成单明细（queryTracking 增量），截至 '+SF.asof+'（今日实时）。',pad,y+31);
@@ -763,7 +783,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
   ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
-  ctx.fillText('每天规模跟进 · 骑手明细'+(SEL.site?' · '+SEL.site:'')+(SEL.warn?' · '+(WN[SEL.warn]||SEL.warn):''),pad,top+titleH/2);
+  ctx.fillText('每天规模跟进 · 骑手明细'+(SEL.site.length?' · '+MS.txt(SEL.site):'')+(SEL.warn?' · '+(WN[SEL.warn]||SEL.warn):''),pad,top+titleH/2);
   ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
   ctx.fillText('截至 '+SF.asof+'（今日实时） · '+sfFilterDesc()+' · '+rows.length+' 人'+(cut?'（图片截取前 '+maxRows+' 行）':''),W-pad,top+titleH/2+1);
   ctx.textAlign='left';ctx.fillStyle='#64747f';
@@ -823,17 +843,17 @@ details.card[open] summary:before{transform:rotate(90deg)}
   {t:'工作状态',f:function(r){return r.wsN||'';}},
   {t:'明日排班',f:function(r){return r.tms||'—';}}
  ];
- var ASEL={site:'',type:''};
+ var ASEL={site:[],type:''};
  function sfAbsFiltered(){
   return ABSR.filter(function(r){
-   if(ASEL.site&&r.st!==ASEL.site)return false;
+   if(ASEL.site.length&&ASEL.site.indexOf(r.st)<0)return false;
    if(ASEL.type==='na'&&!r.na)return false;
    if(ASEL.type==='mo'&&!r.mo)return false;
    return true;
   });
  }
  function sfAbsDesc(){
-  var a=[ASEL.site||'全部站点'];
+  var a=[ASEL.site.length?MS.txt(ASEL.site):'全部站点'];
   if(ASEL.type==='na')a.push('排班未出勤');
   else if(ASEL.type==='mo')a.push('仅凌晨1、2有完单');
   else a.push('全部类型');
@@ -928,7 +948,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
   ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
-  var ttl='每天规模跟进 · 排班未出勤骑手明细'+(ASEL.site?' · '+ASEL.site:'')+(ASEL.type==='na'?' · 排班未出勤':(ASEL.type==='mo'?' · 仅凌晨1、2有完单':''));
+  var ttl='每天规模跟进 · 排班未出勤骑手明细'+(ASEL.site.length?' · '+MS.txt(ASEL.site):'')+(ASEL.type==='na'?' · 排班未出勤':(ASEL.type==='mo'?' · 仅凌晨1、2有完单':''));
   ctx.fillText(ttl,pad,top+titleH/2);
   ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
   ctx.fillText('截至 '+SF.asof+'（今日实时） · '+sfAbsDesc()+' · '+rows.length+' 人'+(cut?'（图片截取前 '+picked.length+' 行）':''),W-pad,top+titleH/2+1);
@@ -989,10 +1009,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var cvs=null;try{cvs=(kind==='riders')?sfDrawRiders():(kind==='absent'?sfDrawAbsent():sfDrawMain());}catch(e){if(window.console)console.error(e);}
   if(!cvs){sfBtnTxt(btn,'生成失败');setTimeout(function(){sfBtnTxt(btn,old);},1600);return;}
   var nm=kind==='riders'
-   ?('每天规模跟进_骑手明细'+(SEL.site?'_'+SEL.site:'')+(SEL.warn?'_'+WN[SEL.warn]:'')+'_'+String(SF.date||'').replace(/-/g,'')+'.png')
+   ?('每天规模跟进_骑手明细'+(SEL.site.length?'_'+SEL.site.join('+'):'')+(SEL.warn?'_'+WN[SEL.warn]:'')+'_'+String(SF.date||'').replace(/-/g,'')+'.png')
    :(kind==='absent'
-     ?('每天规模跟进_排班未出勤骑手明细'+(ASEL.site?'_'+ASEL.site:'')+(ASEL.type==='na'?'_排班未出勤':(ASEL.type==='mo'?'_仅凌晨1、2有完单':''))+'_'+String(SF.date||'').replace(/-/g,'')+'.png')
-     :('每天规模跟进_站点明细'+(MSITE?'_'+MSITE:'')+'_'+String(SF.date||'').replace(/-/g,'')+'.png'));
+     ?('每天规模跟进_排班未出勤骑手明细'+(ASEL.site.length?'_'+ASEL.site.join('+'):'')+(ASEL.type==='na'?'_排班未出勤':(ASEL.type==='mo'?'_仅凌晨1、2有完单':''))+'_'+String(SF.date||'').replace(/-/g,'')+'.png')
+     :('每天规模跟进_站点明细'+(MSITE.length?'_'+MSITE.join('+'):'')+'_'+String(SF.date||'').replace(/-/g,'')+'.png'));
   cvs.toBlob(function(blob){
    if(!blob){sfBtnTxt(btn,'生成失败');setTimeout(function(){sfBtnTxt(btn,old);},1600);return;}
    if(navigator.clipboard&&window.ClipboardItem){
@@ -1019,12 +1039,12 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var siteSel=document.getElementById('sfSite');
  if(siteSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;siteSel.appendChild(o);});
-  siteSel.addEventListener('change',function(){SEL.site=siteSel.value||'';sfRender();});
+  siteSel.addEventListener('change',function(){SEL.site=MS.vals(siteSel);sfRender();});
  }
  var mainSel=document.getElementById('sfMainSite');
  if(mainSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;mainSel.appendChild(o);});
-  mainSel.addEventListener('change',function(){MSITE=mainSel.value||'';sfTable();});
+  mainSel.addEventListener('change',function(){MSITE=MS.vals(mainSel);sfTable();});
  }
  var warnSel=document.getElementById('sfWarn');
  if(warnSel){
@@ -1061,7 +1081,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var absSiteSel=document.getElementById('sfAbsentSite');
  if(absSiteSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;absSiteSel.appendChild(o);});
-  absSiteSel.addEventListener('change',function(){ASEL.site=absSiteSel.value||'';sfAbsRender();});
+  absSiteSel.addEventListener('change',function(){ASEL.site=MS.vals(absSiteSel);sfAbsRender();});
  }
  var absTypeSel=document.getElementById('sfAbsentType');
  if(absTypeSel){
@@ -1075,9 +1095,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
  sfAbsRender();
  window.__sfRows=VISR;window.__sfAllRows=ALLR;window.__sfFiltered=sfFiltered;window.__sfTSV=sfTSV;window.__sfMainTSV=sfMainTSV;
  window.__sfDrawRiders=sfDrawRiders;window.__sfDrawMain=sfDrawMain;window.__sfRender=sfRender;
- window.__sfState=function(){return {mainSite:MSITE,site:SEL.site,warn:SEL.warn,ws:SEL.ws,ok:SEL.ok,sch:SEL.sch,q:SEL.q,n:sfFiltered().length};};
+ window.__sfState=function(){return {mainSite:MSITE.join('、'),site:SEL.site.join('、'),warn:SEL.warn,ws:SEL.ws,ok:SEL.ok,sch:SEL.sch,q:SEL.q,n:sfFiltered().length};};
  window.__sfAbsentRows=ABSR;window.__sfAbsentFiltered=sfAbsFiltered;window.__sfAbsentTSV=sfAbsTSV;window.__sfDrawAbsent=sfDrawAbsent;window.__sfAbsentRender=sfAbsRender;window.__sfAbsentTypeTxt=sfAbsTypeTxt;
- window.__sfAbsentState=function(){return {site:ASEL.site,type:ASEL.type,n:sfAbsFiltered().length};};
+ window.__sfAbsentState=function(){return {site:ASEL.site.join('、'),type:ASEL.type,n:sfAbsFiltered().length};};
 })();
 </script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
 (function(){
