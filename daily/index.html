@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115134"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>12 月日指标达成 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115244"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>12 月日指标达成 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -692,8 +692,9 @@ function lrRows(){
  });
  return rows;
 }
-function lrSiteName(){var s=document.getElementById('lrSite');return s?s.value:'';}
-function lrFiltered(){var v=lrSiteName(),rows=lrRows();if(!v)return rows;return rows.filter(function(r){return r.s.name===v;});}
+function lrSiteVals(){var s=document.getElementById('lrSite');return s?MS.vals(s):[];}
+function lrSiteName(){var a=lrSiteVals();return a.length?MS.txt(a):'';}
+function lrFiltered(){var v=lrSiteVals(),rows=lrRows();if(!v.length)return rows;return rows.filter(function(r){return v.indexOf(r.s.name)>=0;});}
 function lrTierTip(r){
  var t=(typeof LRD!=='undefined'&&LRD&&LRD.meta&&LRD.meta.ths)||{},m=r.m;
  if(!m)return '';
@@ -726,7 +727,7 @@ function lrRender(){
  var all=lrRows(),rows=lrFiltered(),site=lrSiteName();
  var t='<thead><tr><th>日期</th><th>站点</th><th>规模达成率</th><th>有效出勤 / 规划</th><th>标准1–5合计</th><th>运力门槛值</th><th>缺口</th><th>缺人骑手</th><th>骑手ID</th><th>完单量（含改派）</th><th>完单量（不含改派）</th><th>有效在线时长</th><th>按门槛本应达</th><th>不达标原因</th></tr></thead><tbody>';
  if(!rows.length){
-  t+='<tr><td class="lrEmpty" colspan="14">'+(all.length?'该站点暂无缺人骑手明细':'当前无「规模达成率≥95% 但未过门槛」的站日')+'</td></tr>';
+  t+='<tr><td class="lrEmpty" colspan="14">'+(all.length?(site?'「'+site+'」暂无缺人骑手明细':'该站点暂无缺人骑手明细'):'当前无「规模达成率≥95% 但未过门槛」的站日')+'</td></tr>';
  }else{
   rows.forEach(function(r){
    var c=r.c,m=r.m,gap=(c.s15!=null&&c.thr!=null)?(c.s15-c.thr):null;
@@ -838,8 +839,8 @@ function lrInit(){
   if(!lrFiltered().length){lbl(bi,'无数据');setTimeout(function(){lbl(bi,old);},1500);return;}
   var cvs=null;try{cvs=lrDraw();}catch(e){}
   if(!cvs){lbl(bi,'生成失败');setTimeout(function(){lbl(bi,old);},1500);return;}
-  var sn=lrSiteName();
-  var nm='缺人骑手明细'+(sn?'_'+sn:'')+'_'+String((DS.meta&&DS.meta.asof)||'').replace(/-/g,'')+'.png';
+  var vs=lrSiteVals();
+  var nm='缺人骑手明细'+(vs.length?'_'+vs.join('+'):'')+'_'+String((DS.meta&&DS.meta.asof)||'').replace(/-/g,'')+'.png';
   function dl(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();
    lbl(bi,'已下载');bi.classList.add('done');setTimeout(function(){lbl(bi,old);bi.classList.remove('done');URL.revokeObjectURL(a.href);},1800);}
   cvs.toBlob(function(blob){

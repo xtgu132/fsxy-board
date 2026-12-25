@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115134"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>排班达成 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225115244"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>排班达成 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -449,9 +449,22 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function slotName(c){return NAME[c]||KN[c]||('时段'+c);}
  function dayOf(st,d){return (st.days&&st.days[d])||null;}
  var KEY=1;function curDate(){return KEY===0?TODAY:TMR;}
- var SCOPE='';
+ var SCOPE=[];
  var selSite=document.getElementById('pbSite');
- if(selSite){ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;selSite.appendChild(o);});selSite.addEventListener('change',function(){SCOPE=selSite.value||'';render();});}
+ if(selSite){ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;selSite.appendChild(o);});selSite.addEventListener('change',function(){SCOPE=MS.vals(selSite);render();});}
+ function pbAgg(sts,d){
+  var a={totalPlan:0,totalAct:0,act:0,plan:0,slots:{}};
+  sts.forEach(function(s){
+   var dv=dayOf(s,d);if(!dv)return;
+   a.totalPlan+=(dv.totalPlan||0);a.totalAct+=(dv.totalAct||0);a.plan+=(dv.plan||0);a.act+=(dv.act||0);
+   SLOTORDER.forEach(function(c){
+    var x=dv.slots&&dv.slots[c];if(!x)return;
+    var t=a.slots[String(c)]||(a.slots[String(c)]={plan:0,act:0});
+    t.plan+=(x.plan||0);t.act+=(x.act||0);
+   });
+  });
+  return a;
+ }
  // 每站分组：全天(去重) + 各时段(人次)
  function groups(dv){
    var g=[{key:'day',name:'全天',plan:dv&&dv.totalPlan,act:dv&&dv.totalAct}];
@@ -479,7 +492,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 
  function render(){
   var d=curDate(),dc=CITY[d]||{},tf=fltTag();
-  document.getElementById('pbDayTag').textContent=d+(KEY===0?'（今日）':'（明日）')+(SCOPE?' · '+SCOPE:'')+(tf?' · '+tf:'');
+  document.getElementById('pbDayTag').textContent=d+(KEY===0?'（今日）':'（明日）')+(SCOPE.length?' · '+MS.txt(SCOPE):'')+(tf?' · '+tf:'');
   var viol=[],under=[];
   ST.forEach(function(s){var dv=dayOf(s,d);if(!dv)return;if(overBad(dv))viol.push(s.n);if(isUnder(dv))under.push(s.n);});
   var avgShift=(function(){var sum=0,n=0;ST.forEach(function(s){var dv=dayOf(s,d);var v=shiftOf(dv);if(v!=null){sum+=v;n++;}});return n?sum/n:null;})();
@@ -491,7 +504,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   html+='<div class="kpi"><div class="kv">'+num(dc.totalPlan)+'</div><div class="kl">全城全天应排（去重）</div><div class="ks">数据截至 '+esc(PB.asof||'—')+'</div></div>';
   cards.innerHTML=html;
 
-  var stList=ST.filter(function(s){var dv=dayOf(s,d);if(!dv)return false;if(SCOPE&&s.n!==SCOPE)return false;return rowOk(dv);});
+  var stList=ST.filter(function(s){var dv=dayOf(s,d);if(!dv)return false;if(SCOPE.length&&SCOPE.indexOf(s.n)<0)return false;return rowOk(dv);});
   var G0=groups(dayOf(ST[0],d))||groups(null);
   var cg=cityGroups(dc);
   var head='<thead><tr><th rowspan="2" class="pbTeam">团队名称</th>';
@@ -512,13 +525,19 @@ details.card[open] summary:before{transform:rotate(90deg)}
   if(!stList.length)body+='<tr><td colspan="'+(2+G0.length*4+1)+'" style="padding:16px;color:#7c8a99;font-weight:600">当前筛选条件下无符合条件的站点</td></tr>';
   body+='</tbody>';
   var foot='';
-  if(!SCOPE){
-   foot='<tfoot><tr><th class="pbTeam">全城合计</th>';
-   cg.forEach(function(g){var r=ratio(g),df=(g.act==null||g.plan==null)?null:(g.act-g.plan);
+  var FGRP=null,FSH=null,FN='';
+  if(!SCOPE.length){FGRP=cg;FSH=shiftOf(dc);FN='全城合计';}
+  else if(SCOPE.length>1){
+   var agg=pbAgg(ST.filter(function(s){return SCOPE.indexOf(s.n)>=0;}),d);
+   FGRP=cityGroups(agg);FSH=shiftOf(agg);FN=MS.txt(SCOPE)+' 合计';
+  }
+  if(FGRP){
+   foot='<tfoot><tr><th class="pbTeam">'+esc(FN)+'</th>';
+   FGRP.forEach(function(g){var r=ratio(g),df=(g.act==null||g.plan==null)?null:(g.act-g.plan);
      var exc=exCls(cellEx(g));
      foot+='<td class="gs'+exc+'">'+num(g.plan)+'</td><td class="'+exc.trim()+'">'+num(g.act)+'</td><td class="'+exc+'">'+sgn(df)+'</td><td class="'+exc+'">'+p1(r)+'</td>';
    });
-   foot+='<td class="pbShift">'+num(shiftOf(dc))+'</td></tr></tfoot>';
+   foot+='<td class="pbShift">'+num(FSH)+'</td></tr></tfoot>';
   }
   tbl.innerHTML=head+body+foot;
 
@@ -549,7 +568,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   G0.forEach(function(g){h1.push(g.name,'','');h2.push('目标','排班','差值','目标占比');});
   h1.push('班次');h2.push('');
   lines.push(h1.join('\t'));lines.push(h2.join('\t'));
-  ST.filter(function(x){return (!SCOPE||x.n===SCOPE)&&rowOk(dayOf(x,d));}).forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),row=[s.full||s.n];
+  ST.filter(function(x){return (!SCOPE.length||SCOPE.indexOf(x.n)>=0)&&rowOk(dayOf(x,d));}).forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),row=[s.full||s.n];
    gs.forEach(function(g){var r=ratio(g),df=(g.act==null||g.plan==null)?null:(g.act-g.plan);row.push(num(g.plan),num(g.act),(df==null?'':df),p1(r));});
    row.push(num(shiftOf(dv)));lines.push(row.join('\t'));});
   return lines.join('\n');
@@ -590,20 +609,22 @@ details.card[open] summary:before{transform:rotate(90deg)}
    return cells;
   }
   var rows=[],meta=[];
-  ST.filter(function(x){return (!SCOPE||x.n===SCOPE)&&rowOk(dayOf(x,d));}).forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),bad=overBad(dv);
+  ST.filter(function(x){return (!SCOPE.length||SCOPE.indexOf(x.n)>=0)&&rowOk(dayOf(x,d));}).forEach(function(s){var dv=dayOf(s,d),gs=groups(dv),bad=overBad(dv);
    var cells=build(gs,bad,false,shiftOf(dv));cells[0]={v:(s.full||s.n),team:1};
    rows.push(cells);meta.push(bad?'bad':'');});
   if(!rows.length){rows.push(COLS.map(function(c,i){return i===0?{v:'无符合条件的站点',team:1}:{v:''};}));meta.push('');}
-  if(!SCOPE){
-   var cg=cityGroups(dc);
-   var fcells=build(cg,false,true,shiftOf(dc));fcells[0]={v:'全城合计',team:1};
+  var FGS=null,FSH=null,FN='';
+  if(!SCOPE.length){FGS=cityGroups(dc);FSH=shiftOf(dc);FN='全城合计';}
+  else if(SCOPE.length>1){var agg=pbAgg(ST.filter(function(s){return SCOPE.indexOf(s.n)>=0;}),d);FGS=cityGroups(agg);FSH=shiftOf(agg);FN=MS.txt(SCOPE)+' 合计';}
+  if(FGS){
+   var fcells=build(FGS,false,true,FSH);fcells[0]={v:FN,team:1};
    rows.push(fcells);meta.push('foot');
   }
   var pad=16,rowH=28,headH=34,W=COLS.reduce(function(a,c){return a+c.w;},0)+pad*2,H=headH+rows.length*rowH+pad+58;
   var cvs=document.createElement('canvas'),dpr=2;cvs.width=W*dpr;cvs.height=H*dpr;var g=cvs.getContext('2d');g.scale(dpr,dpr);
   g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
   g.font='700 15px "Hiragino Sans GB","Microsoft YaHei",sans-serif';g.fillStyle='#12263f';g.textBaseline='middle';
-  g.fillText('排班达成 · '+d+(KEY===0?'（今日）':'（明日）')+(SCOPE?' · '+SCOPE:'')+(fltTag()?' · '+fltTag():''),pad,18);
+  g.fillText('排班达成 · '+d+(KEY===0?'（今日）':'（明日）')+(SCOPE.length?' · '+MS.txt(SCOPE):'')+(fltTag()?' · '+fltTag():''),pad,18);
   var y0=34,tblH=headH+rows.length*rowH;
   // header band
   g.fillStyle='#c9d9f2';g.fillRect(pad,y0,W-pad*2,headH);
@@ -635,7 +656,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return cvs;
  }
  window.__pbDraw=pbDraw;
- function pbSaveBlob(b){try{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='排班达成_'+(SCOPE?SCOPE+'_':'')+(fltTag()?fltTag()+'_':'')+(curDate()||'')+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);return true;}catch(e){return false;}}
+ function pbSaveBlob(b){try{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='排班达成_'+(SCOPE.length?SCOPE.join('+')+'_':'')+(fltTag()?fltTag()+'_':'')+(curDate()||'')+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);return true;}catch(e){return false;}}
  var ib=document.getElementById('pbImg');
  if(ib)ib.addEventListener('click',function(){
   var cpt=ib.querySelector('.cpt'),old=cpt.textContent;
