@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114234"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>合作商评价 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>合作商评价 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,6 +24,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
 .tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.msWrap{position:relative;margin-left:auto;display:inline-flex;align-items:center}
+.msNative{display:none!important}
+.msBtn{margin-left:0;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:190px;line-height:1.4;white-space:nowrap}
+.msBtn .msLb{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.msBtn:after{content:"▾";font-size:9px;opacity:.6;flex:none}
+.msBtn.open{background:#eaf4ff;border-color:#a9cdec}
+.msPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:90;display:none;background:#fff;border:1px solid #c9daeb;border-radius:10px;box-shadow:0 8px 26px rgba(16,48,82,.18);padding:6px;min-width:210px;max-width:min(360px,calc(100vw - 24px));text-align:left}
+.msPanel.open{display:block}
+.msList{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:1px 6px;max-height:260px;overflow:auto}
+.msOpt{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;font-size:12px;font-weight:600;color:#1f3345;cursor:pointer;white-space:nowrap;margin:0}
+.msOpt:hover{background:#f2f8fe}
+.msOpt input{margin:0;accent-color:#2f6feb;cursor:pointer}
+.msOpt.on{background:#eaf4ff;color:#0d4a80}
+.msOpt.msAllOpt{grid-column:1/-1;border-bottom:1px solid #edf2f7;border-radius:7px 7px 0 0;padding-bottom:6px;margin-bottom:3px}
+.msFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 2px;border-top:1px solid #edf2f7;margin-top:4px;font-size:11px;color:#64747f}
+.msClr{font-family:inherit;font-size:11px;font-weight:700;color:#2b5f86;background:#f2f8fe;border:1px solid #d3e4f8;border-radius:999px;padding:2px 9px;cursor:pointer}
+.msClr:hover{background:#e5f2fd}
+.t1ctrl .msWrap{margin-left:0}
+.rkCaSel .msWrap{margin-left:0}
+.rkCaSel .msBtn{font-size:12.5px;font-weight:700;padding:4px 8px;border:1px solid #c6d2e0;border-radius:8px;background:#fff;color:#103e63}
 .tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
 .tailOpt input{margin:0;vertical-align:-1px}
 .tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
@@ -224,6 +244,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
  .tselect{margin-left:0}
+ .msWrap{margin-left:0}
+ .msPanel{left:0;right:auto}
  .t1ctrl{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
@@ -270,7 +292,115 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>评级口径</b>：子商/战区商/整商为季度评价（评分按月刷新），站点组/商圈片为月度评价；不达标以平台字段为准。
   </div></details>
 </div>
-<script>const EVAL={"reportId":1899478,"asof":"2026-12-23","asofRaw":"20261223","fetchedAt":"2026-12-25 11:34","sub":{"asof":"2026-12-23","period":"2026年12-次年2月","month":"202612","wholeId":"22476763","wholeName":"海南新盈科技有限公司","subId":"31031532","subName":"海南新盈科技有限公司","shift":"二班","warZone":"物流华南战区","city":"佛山","joinDate":"20260312","startMonth":"202611","endMonth":"202612","grade":"A","score":75.2948003779231,"warAvg":74.69600999349584,"p10":79.83809173314201,"pBottom10":71.05694777640876,"p20":72.06768060849427,"p30":73.68468461174851,"rank":2.0,"quality":74.44149675630811,"qualityRank":2.0,"monthDone":350479.0,"scaleMin":10000.0,"scaleFit":18548.5962,"scaleMax":34606.90026,"stock":0.8373989278996713,"stockRank":3.0,"baseDiffShare":0.1674797855799343,"inc":0.0159046937153184,"incRank":3.0,"endDiffShare":0.1706607243229979,"endCityDiffShare":0.3127507198761478,"safetyProd":0.0,"safetyProdRank":1.0,"safetyDuty":0.0,"safetyDutyRank":0.0,"traffic":0.0,"trafficRank":0.0,"ticket":0.0,"ticketRank":0.0,"safetyComp":0.0,"safetyCompRank":1.0,"risk":0.0,"riskRank":1.0,"emergency":0.0,"emergencyRank":1.0,"exitStations":0.0,"exitDeduct":0.0,"raw":[{"k":"数据日期","v":"2026-12-23 00:00:00"},{"k":"评级周期","v":"2026年12-次年2月"},{"k":"数据月份","v":"202612"},{"k":"整商id","v":"22476763"},{"k":"整商名称","v":"海南新盈科技有限公司"},{"k":"子商id","v":"31031532"},{"k":"子商名称","v":"海南新盈科技有限公司"},{"k":"分班","v":"二班"},{"k":"战区名称","v":"物流华南战区"},{"k":"城市名称","v":"佛山"},{"k":"子商入驻日期","v":"20260312"},{"k":"期初月份","v":"202611"},{"k":"期末月份","v":"202612"},{"k":"子商评级","v":"A"},{"k":"子商评分","v":"75.2948003779231"},{"k":"战区平均分","v":"74.69600999349584"},{"k":"分班战区前10p子商评分","v":"79.83809173314201"},{"k":"分班战区后10p子商评分","v":"71.05694777640876"},{"k":"分班战区后20p子商评分","v":"72.06768060849427"},{"k":"分班战区后30p子商评分","v":"73.68468461174851"},{"k":"子商评分排名","v":"2"},{"k":"履约质量得分","v":"74.44149675630811"},{"k":"履约质量得分排名","v":"2"},{"k":"月完单","v":"350479"},{"k":"子商规模下限","v":"10000"},{"k":"子商合理规模","v":"18548.5962"},{"k":"子商规模上限","v":"34606.90026"},{"k":"存量贡献得分","v":"0.8373989278996713"},{"k":"期初难度单量占比","v":"0.1674797855799343"},{"k":"增量贡献得分","v":"0.0159046937153184"},{"k":"存量贡献得分排名","v":"3"},{"k":"增量贡献得分排名","v":"3"},{"k":"期末难度单量占比","v":"0.1706607243229979"},{"k":"期末城市难度单量占比","v":"0.3127507198761478"},{"k":"安全生产得分","v":"0"},{"k":"安全生产得分排名","v":"1"},{"k":"安全尽职考核得分","v":"0"},{"k":"安全尽职考核得分排名","v":"0"},{"k":"交安违规治理得分","v":"0"},{"k":"交安违规治理得分排名","v":"0"},{"k":"工单处置考核得分","v":"0"},{"k":"工单处置考核得分排名","v":"0"},{"k":"安全合规得分","v":"0"},{"k":"安全合规得分排名","v":"1"},{"k":"风险治理得分","v":"0"},{"k":"风险治理得分排名","v":"1"},{"k":"应急处置得分","v":"0"},{"k":"应急处置得分排名","v":"1"},{"k":"退出站点组数量","v":"0"},{"k":"退出扣分","v":"0"}]},"stations":[{"name":"杏坛站","id":"917582927","area":"佛山顺德区杏坛镇商圈片","firstDay":"20260501","monthDone":46452.0,"opDays":23.0,"kpi":111.380386768,"diff":0.96584580042916,"score":107.57627881004838,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"罗村站","id":"917576363","area":"佛山禅城区罗村镇商圈片","firstDay":"20260501","monthDone":18811.0,"opDays":23.0,"kpi":106.1634940646,"diff":0.9926435126905382,"score":105.38250366778564,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"祥瑞站","id":"917581643","area":"佛山顺德区沙头镇商圈片","firstDay":"20260501","monthDone":11438.0,"opDays":23.0,"kpi":110.0533932866,"diff":0.9438011854684013,"score":103.86852304871327,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"嘉州站","id":"917581376","area":"佛山南海区里水商圈片","firstDay":"20260501","monthDone":28699.0,"opDays":23.0,"kpi":102.3527160585,"diff":0.9914745664413083,"score":101.4801147781916,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"龙江站","id":"917583083","area":"佛山顺德区龙江镇商圈片","firstDay":"20260501","monthDone":29164.0,"opDays":23.0,"kpi":100.9811115008,"diff":0.9697052495564167,"score":97.9219139283676,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"九江站","id":"917581142","area":"佛山顺德区九江镇商圈片","firstDay":"20260501","monthDone":16842.0,"opDays":23.0,"kpi":101.5363088751,"diff":0.9588619321930293,"score":97.35930131572663,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"新城站","id":"917578316","area":"佛山禅城区智慧新城商圈片","firstDay":"20260501","monthDone":46452.0,"opDays":23.0,"kpi":91.10076678940001,"diff":1.0002320372672728,"score":91.12190556237229,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"黄岐站","id":"917576909","area":"佛山南海区黄岐商圈片","firstDay":"20260501","monthDone":92534.0,"opDays":23.0,"kpi":89.3195852557,"diff":0.985551918505058,"score":88.02908860883123,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"勒流站","id":"917583212","area":"佛山顺德区勒流镇商圈片","firstDay":"20260501","monthDone":20337.0,"opDays":23.0,"kpi":91.3558862353,"diff":0.9558169724015295,"score":87.31950659248301,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"官窑站","id":"917576402","area":"佛山南海区官窑汇东购物广场商圈片","firstDay":"20260501","monthDone":12794.0,"opDays":23.0,"kpi":91.0403726196,"diff":0.9244325198118156,"score":84.16068106534345,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"和顺站","id":"917582978","area":"佛山南海区官窑和顺商圈片","firstDay":"20260501","monthDone":13595.0,"opDays":23.0,"kpi":74.3356826201,"diff":0.9433590223210936,"score":70.12523688006864,"warAvg":0.0,"war20p":82.86107820419348,"ok":false},{"name":"洲村站","id":"917577410","area":"佛山南海区里水洲村商圈片","firstDay":"20260501","monthDone":13361.0,"opDays":23.0,"kpi":63.7951865755,"diff":1.0006217754961366,"score":63.834852859284105,"warAvg":0.0,"war20p":82.86107820419348,"ok":false}],"okCount":10,"n":12};
+<script>
+(function(){
+ function isExcl(o){return o.getAttribute('data-ms-excl')==='1'||o.value===''||o.value==='__all';}
+ function optList(sel){var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.getAttribute('data-ms-ph')==='1')continue;a.push(o);}return a;}
+ function vals(sel){if(!sel)return [];var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.selected&&!o.disabled&&!isExcl(o))a.push(o.value);}return a;}
+ function all(sel){return !vals(sel).length;}
+ function has(sel,v){return vals(sel).indexOf(v)>=0;}
+ function txt(a){if(!a||!a.length)return '';if(a.length<=3)return a.join('、');return a.slice(0,3).join('、')+' 等'+a.length+'站';}
+ function exclOpt(sel){var op=optList(sel);for(var i=0;i<op.length;i++)if(isExcl(op[i]))return op[i];return null;}
+ function label(sel){
+  var v=vals(sel);
+  if(!v.length){var e=exclOpt(sel);return e?e.textContent:'全部站点';}
+  if(sel.id==='rkCalcSite'&&v.length===1){var op=optList(sel);for(var i=0;i<op.length;i++)if(op[i].value===v[0])return op[i].textContent;return v[0];}
+  return txt(v);
+ }
+ function closeAll(){var ps=document.querySelectorAll('.msPanel.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open');var bs=document.querySelectorAll('.msBtn.open');for(var j=0;j<bs.length;j++)bs[j].classList.remove('open');}
+ document.addEventListener('click',closeAll);
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.keyCode===27)closeAll();});
+ function norm(sel){
+  var op=optList(sel),ex=[],nonse=[],selEx=[],nonseSel=false;
+  for(var i=0;i<op.length;i++){var o=op[i];if(isExcl(o)){ex.push(o);if(o.selected)selEx.push(o);}else{nonse.push(o);if(o.selected)nonseSel=true;}}
+  if(selEx.length){for(var j=0;j<ex.length;j++)ex[j].selected=false;selEx[0].selected=true;}
+  else if(ex.length&&!nonseSel){ex[0].selected=true;}
+ }
+ function enhance(sel){
+  if(sel._msDone||sel.multiple)return;
+  sel._msDone=true;
+  sel.multiple=true;
+  sel.classList.add('msNative');
+  var wrap=document.createElement('span');wrap.className='msWrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  var btn=document.createElement('button');btn.type='button';btn.className='msBtn';btn.setAttribute('aria-haspopup','listbox');
+  var lb=document.createElement('span');lb.className='msLb';btn.appendChild(lb);
+  var panel=document.createElement('div');panel.className='msPanel';
+  var list=document.createElement('div');list.className='msList';
+  var foot=document.createElement('div');foot.className='msFoot';
+  var hint=document.createElement('span');hint.textContent='可多选，多个站点自动汇总';
+  var clr=document.createElement('button');clr.type='button';clr.className='msClr';
+  foot.appendChild(hint);foot.appendChild(clr);
+  panel.appendChild(list);panel.appendChild(foot);
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  sel._msWrap=wrap;sel._msBtn=btn;sel._msPanel=panel;sel._msList=list;
+  function build(){
+   list.innerHTML='';
+   var op=optList(sel);
+   for(var i=0;i<op.length;i++){
+    (function(o){
+     var lab=document.createElement('label');lab.className='msOpt'+(isExcl(o)?' msAllOpt':'');
+     var cb=document.createElement('input');cb.type='checkbox';cb.value=o.value;
+     var sp=document.createElement('span');sp.textContent=o.textContent;
+     lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+     cb.addEventListener('change',function(){
+      var op2=optList(sel);
+      if(isExcl(o)){
+       for(var k=0;k<op2.length;k++)op2[k].selected=(op2[k]===o);
+      }else if(cb.checked){
+       for(var k2=0;k2<op2.length;k2++){if(isExcl(op2[k2]))op2[k2].selected=false;else if(op2[k2]===o)op2[k2].selected=true;}
+      }else{
+       o.selected=false;
+      }
+      norm(sel);sync();
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+    })(op[i]);
+   }
+   var e=exclOpt(sel);
+   if(e){clr.textContent='重置为'+e.textContent;clr.style.display='';}else{clr.style.display='none';}
+  }
+  function sync(){
+   var op=optList(sel),cbs=list.querySelectorAll('input[type=checkbox]');
+   for(var i=0;i<op.length&&i<cbs.length;i++){
+    cbs[i].checked=!!op[i].selected;
+    var pl=cbs[i].parentNode;if(pl)pl.classList.toggle('on',!!op[i].selected);
+   }
+   var t=label(sel),v=vals(sel);
+   lb.textContent=t;
+   btn.title=v.length>1?v.join('、'):(v.length?'':'点击选择站点，可多选');
+  }
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var was=panel.classList.contains('open');
+   closeAll();
+   if(!was){panel.classList.add('open');btn.classList.add('open');}
+  });
+  panel.addEventListener('click',function(ev){ev.stopPropagation();});
+  clr.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var e=exclOpt(sel),op=optList(sel);
+   if(e){for(var i=0;i<op.length;i++)op[i].selected=(op[i]===e);}
+   norm(sel);sync();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+   closeAll();
+  });
+  sel.addEventListener('change',function(){sync();});
+  if(window.MutationObserver){new MutationObserver(function(){build();norm(sel);sync();}).observe(sel,{childList:true});}
+  build();norm(sel);sync();
+ }
+ var allSel=document.querySelectorAll('select.tselect');
+ for(var i=0;i<allSel.length;i++){
+  var s=allSel[i];
+  if(s.id==='cpSite')continue;
+  if(s.id==='rkCalcSite'||s.getAttribute('aria-label')==='选择站点')enhance(s);
+ }
+ var rk=document.getElementById('rkCalcSite');
+ if(rk&&!rk._msDone)enhance(rk);
+ window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
+})();
+</script><script>const EVAL={"reportId":1899478,"asof":"2026-12-23","asofRaw":"20261223","fetchedAt":"2026-12-25 11:34","sub":{"asof":"2026-12-23","period":"2026年12-次年2月","month":"202612","wholeId":"22476763","wholeName":"海南新盈科技有限公司","subId":"31031532","subName":"海南新盈科技有限公司","shift":"二班","warZone":"物流华南战区","city":"佛山","joinDate":"20260312","startMonth":"202611","endMonth":"202612","grade":"A","score":75.2948003779231,"warAvg":74.69600999349584,"p10":79.83809173314201,"pBottom10":71.05694777640876,"p20":72.06768060849427,"p30":73.68468461174851,"rank":2.0,"quality":74.44149675630811,"qualityRank":2.0,"monthDone":350479.0,"scaleMin":10000.0,"scaleFit":18548.5962,"scaleMax":34606.90026,"stock":0.8373989278996713,"stockRank":3.0,"baseDiffShare":0.1674797855799343,"inc":0.0159046937153184,"incRank":3.0,"endDiffShare":0.1706607243229979,"endCityDiffShare":0.3127507198761478,"safetyProd":0.0,"safetyProdRank":1.0,"safetyDuty":0.0,"safetyDutyRank":0.0,"traffic":0.0,"trafficRank":0.0,"ticket":0.0,"ticketRank":0.0,"safetyComp":0.0,"safetyCompRank":1.0,"risk":0.0,"riskRank":1.0,"emergency":0.0,"emergencyRank":1.0,"exitStations":0.0,"exitDeduct":0.0,"raw":[{"k":"数据日期","v":"2026-12-23 00:00:00"},{"k":"评级周期","v":"2026年12-次年2月"},{"k":"数据月份","v":"202612"},{"k":"整商id","v":"22476763"},{"k":"整商名称","v":"海南新盈科技有限公司"},{"k":"子商id","v":"31031532"},{"k":"子商名称","v":"海南新盈科技有限公司"},{"k":"分班","v":"二班"},{"k":"战区名称","v":"物流华南战区"},{"k":"城市名称","v":"佛山"},{"k":"子商入驻日期","v":"20260312"},{"k":"期初月份","v":"202611"},{"k":"期末月份","v":"202612"},{"k":"子商评级","v":"A"},{"k":"子商评分","v":"75.2948003779231"},{"k":"战区平均分","v":"74.69600999349584"},{"k":"分班战区前10p子商评分","v":"79.83809173314201"},{"k":"分班战区后10p子商评分","v":"71.05694777640876"},{"k":"分班战区后20p子商评分","v":"72.06768060849427"},{"k":"分班战区后30p子商评分","v":"73.68468461174851"},{"k":"子商评分排名","v":"2"},{"k":"履约质量得分","v":"74.44149675630811"},{"k":"履约质量得分排名","v":"2"},{"k":"月完单","v":"350479"},{"k":"子商规模下限","v":"10000"},{"k":"子商合理规模","v":"18548.5962"},{"k":"子商规模上限","v":"34606.90026"},{"k":"存量贡献得分","v":"0.8373989278996713"},{"k":"期初难度单量占比","v":"0.1674797855799343"},{"k":"增量贡献得分","v":"0.0159046937153184"},{"k":"存量贡献得分排名","v":"3"},{"k":"增量贡献得分排名","v":"3"},{"k":"期末难度单量占比","v":"0.1706607243229979"},{"k":"期末城市难度单量占比","v":"0.3127507198761478"},{"k":"安全生产得分","v":"0"},{"k":"安全生产得分排名","v":"1"},{"k":"安全尽职考核得分","v":"0"},{"k":"安全尽职考核得分排名","v":"0"},{"k":"交安违规治理得分","v":"0"},{"k":"交安违规治理得分排名","v":"0"},{"k":"工单处置考核得分","v":"0"},{"k":"工单处置考核得分排名","v":"0"},{"k":"安全合规得分","v":"0"},{"k":"安全合规得分排名","v":"1"},{"k":"风险治理得分","v":"0"},{"k":"风险治理得分排名","v":"1"},{"k":"应急处置得分","v":"0"},{"k":"应急处置得分排名","v":"1"},{"k":"退出站点组数量","v":"0"},{"k":"退出扣分","v":"0"}]},"stations":[{"name":"杏坛站","id":"917582927","area":"佛山顺德区杏坛镇商圈片","firstDay":"20260501","monthDone":46452.0,"opDays":23.0,"kpi":111.380386768,"diff":0.96584580042916,"score":107.57627881004838,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"罗村站","id":"917576363","area":"佛山禅城区罗村镇商圈片","firstDay":"20260501","monthDone":18811.0,"opDays":23.0,"kpi":106.1634940646,"diff":0.9926435126905382,"score":105.38250366778564,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"祥瑞站","id":"917581643","area":"佛山顺德区沙头镇商圈片","firstDay":"20260501","monthDone":11438.0,"opDays":23.0,"kpi":110.0533932866,"diff":0.9438011854684013,"score":103.86852304871327,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"嘉州站","id":"917581376","area":"佛山南海区里水商圈片","firstDay":"20260501","monthDone":28699.0,"opDays":23.0,"kpi":102.3527160585,"diff":0.9914745664413083,"score":101.4801147781916,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"龙江站","id":"917583083","area":"佛山顺德区龙江镇商圈片","firstDay":"20260501","monthDone":29164.0,"opDays":23.0,"kpi":100.9811115008,"diff":0.9697052495564167,"score":97.9219139283676,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"九江站","id":"917581142","area":"佛山顺德区九江镇商圈片","firstDay":"20260501","monthDone":16842.0,"opDays":23.0,"kpi":101.5363088751,"diff":0.9588619321930293,"score":97.35930131572663,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"新城站","id":"917578316","area":"佛山禅城区智慧新城商圈片","firstDay":"20260501","monthDone":46452.0,"opDays":23.0,"kpi":91.10076678940001,"diff":1.0002320372672728,"score":91.12190556237229,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"黄岐站","id":"917576909","area":"佛山南海区黄岐商圈片","firstDay":"20260501","monthDone":92534.0,"opDays":23.0,"kpi":89.3195852557,"diff":0.985551918505058,"score":88.02908860883123,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"勒流站","id":"917583212","area":"佛山顺德区勒流镇商圈片","firstDay":"20260501","monthDone":20337.0,"opDays":23.0,"kpi":91.3558862353,"diff":0.9558169724015295,"score":87.31950659248301,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"官窑站","id":"917576402","area":"佛山南海区官窑汇东购物广场商圈片","firstDay":"20260501","monthDone":12794.0,"opDays":23.0,"kpi":91.0403726196,"diff":0.9244325198118156,"score":84.16068106534345,"warAvg":0.0,"war20p":82.86107820419348,"ok":true},{"name":"和顺站","id":"917582978","area":"佛山南海区官窑和顺商圈片","firstDay":"20260501","monthDone":13595.0,"opDays":23.0,"kpi":74.3356826201,"diff":0.9433590223210936,"score":70.12523688006864,"warAvg":0.0,"war20p":82.86107820419348,"ok":false},{"name":"洲村站","id":"917577410","area":"佛山南海区里水洲村商圈片","firstDay":"20260501","monthDone":13361.0,"opDays":23.0,"kpi":63.7951865755,"diff":1.0006217754961366,"score":63.834852859284105,"warAvg":0.0,"war20p":82.86107820419348,"ok":false}],"okCount":10,"n":12};
 
 (function(){
  const E=EVAL||{}, arr=(E.stations||[]).slice().sort((a,b)=>(b.score||0)-(a.score||0)), sub=E.sub||{};

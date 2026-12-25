@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114234"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>实时开工 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>实时开工 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,6 +24,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
 .tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.msWrap{position:relative;margin-left:auto;display:inline-flex;align-items:center}
+.msNative{display:none!important}
+.msBtn{margin-left:0;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:190px;line-height:1.4;white-space:nowrap}
+.msBtn .msLb{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.msBtn:after{content:"▾";font-size:9px;opacity:.6;flex:none}
+.msBtn.open{background:#eaf4ff;border-color:#a9cdec}
+.msPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:90;display:none;background:#fff;border:1px solid #c9daeb;border-radius:10px;box-shadow:0 8px 26px rgba(16,48,82,.18);padding:6px;min-width:210px;max-width:min(360px,calc(100vw - 24px));text-align:left}
+.msPanel.open{display:block}
+.msList{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:1px 6px;max-height:260px;overflow:auto}
+.msOpt{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;font-size:12px;font-weight:600;color:#1f3345;cursor:pointer;white-space:nowrap;margin:0}
+.msOpt:hover{background:#f2f8fe}
+.msOpt input{margin:0;accent-color:#2f6feb;cursor:pointer}
+.msOpt.on{background:#eaf4ff;color:#0d4a80}
+.msOpt.msAllOpt{grid-column:1/-1;border-bottom:1px solid #edf2f7;border-radius:7px 7px 0 0;padding-bottom:6px;margin-bottom:3px}
+.msFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 2px;border-top:1px solid #edf2f7;margin-top:4px;font-size:11px;color:#64747f}
+.msClr{font-family:inherit;font-size:11px;font-weight:700;color:#2b5f86;background:#f2f8fe;border:1px solid #d3e4f8;border-radius:999px;padding:2px 9px;cursor:pointer}
+.msClr:hover{background:#e5f2fd}
+.t1ctrl .msWrap{margin-left:0}
+.rkCaSel .msWrap{margin-left:0}
+.rkCaSel .msBtn{font-size:12.5px;font-weight:700;padding:4px 8px;border:1px solid #c6d2e0;border-radius:8px;background:#fff;color:#103e63}
 .tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
 .tailOpt input{margin:0;vertical-align:-1px}
 .tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
@@ -224,6 +244,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
  .tselect{margin-left:0}
+ .msWrap{margin-left:0}
+ .msPanel{left:0;right:auto}
  .t1ctrl{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
@@ -295,7 +317,115 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>说明</b>：本页为今日实时过程监控（骑手实时明细每 15 分钟快照），数值随时间动态变化，最终以平台月结口径为准。
   </div></details>
 </div>
-<script>const KG={"date":"2026-12-25","asof":"2026-12-25 11:36","asofTime":"11:36","fetchedAt":"2026-12-25T03:36:01.000Z","currentSlot":"午高峰","timeCode":120,"win":"10:30–13:30","stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":917576402,"plan":11,"sn":14,"dlv":27,"schedOnline":13,"online":13,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.5,"workRatio":0.9286,"diff":-1,"onlineRate":0.9286,"noCnt":1},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":917582978,"plan":13,"sn":15,"dlv":20,"schedOnline":14,"online":14,"carry":10,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.0,"workRatio":0.9333,"diff":-1,"onlineRate":0.9333,"noCnt":1},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":917576909,"plan":104,"sn":99,"dlv":180,"schedOnline":97,"online":97,"carry":70,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":2,"applyRestCarry":0,"applyOffCarry":1,"load":2.6,"workRatio":0.9798,"diff":-2,"onlineRate":0.9798,"noCnt":4},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":917581376,"plan":36,"sn":40,"dlv":90,"schedOnline":38,"online":38,"carry":32,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":1,"load":2.8,"workRatio":0.95,"diff":-2,"onlineRate":0.95,"noCnt":3},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":917581142,"plan":17,"sn":19,"dlv":42,"schedOnline":18,"online":18,"carry":13,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":2,"applyRestCarry":0,"applyOffCarry":0,"load":3.2,"workRatio":0.9474,"diff":-1,"onlineRate":0.9474,"noCnt":3},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":917583212,"plan":24,"sn":26,"dlv":69,"schedOnline":24,"online":24,"carry":21,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.3,"workRatio":0.9231,"diff":-2,"onlineRate":0.9231,"noCnt":2},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":917583083,"plan":32,"sn":33,"dlv":110,"schedOnline":33,"online":33,"carry":31,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.5,"workRatio":1.0,"diff":0,"onlineRate":1.0,"noCnt":0},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":917576363,"plan":23,"sn":27,"dlv":64,"schedOnline":25,"online":25,"carry":23,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.8,"workRatio":0.9259,"diff":-2,"onlineRate":0.9259,"noCnt":2},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":917581643,"plan":11,"sn":12,"dlv":41,"schedOnline":12,"online":12,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.7,"workRatio":1.0,"diff":0,"onlineRate":1.0,"noCnt":0},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":917578316,"plan":56,"sn":55,"dlv":164,"schedOnline":53,"online":53,"carry":51,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.2,"workRatio":0.9636,"diff":-2,"onlineRate":0.9636,"noCnt":2},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":917582927,"plan":49,"sn":53,"dlv":164,"schedOnline":52,"online":52,"carry":42,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":1,"load":3.9,"workRatio":0.9811,"diff":-1,"onlineRate":0.9811,"noCnt":2},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":917577410,"plan":20,"sn":20,"dlv":49,"schedOnline":19,"online":19,"carry":15,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.3,"workRatio":0.95,"diff":-1,"onlineRate":0.95,"noCnt":1}],"totals":{"plan":396,"sn":413,"dlv":1020,"schedOnline":398,"online":398,"carry":330,"restCarry":0,"offCarry":2,"applyRest":0,"applyOff":6,"applyRestCarry":0,"applyOffCarry":3,"load":3.1,"workRatio":0.9637,"diff":-15,"onlineRate":0.9637},"notOnline":[{"st":"官窑","full":"佛山新盈-官窑站_新专送","name":"刘铭钊","id":"1184585059","slots":["午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"和顺","full":"佛山新盈-和顺站_新专送","name":"黄韦思","id":"1069740540","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"邓益驹","id":"1086685138","slots":["午高峰","下午茶1","晚高峰","夜宵1"],"slotOnlineSec":3937,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3940,"dayFinish":0,"dlv":5,"onlineAt":"2026-12-25 10:29:57"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"李康胜","id":"1050615676","slots":["午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":3775,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3775,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:31:00"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"杨智宇","id":"1126950964","slots":["午高峰","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":308,"ws":3,"wsName":"下班","sched":true,"dayValidSec":308,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:58:21"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"谢博","id":"1129650093","slots":["午高峰","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"吴崇旺","id":"322113932","slots":["午高峰","下午茶1","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3819,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3819,"dayFinish":3,"dlv":3,"onlineAt":"2026-12-25 10:32:12"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"郑泉","id":"1125683448","slots":["早餐2","午高峰","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"贾奎","id":"1151198039","slots":["凌晨1","午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3299,"ws":3,"wsName":"下班","sched":true,"dayValidSec":10642,"dayFinish":19,"dlv":0,"onlineAt":"2026-12-25 10:33:40"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"潘鸿基","id":"1134488201","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":2556,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":2556,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:53:16"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"朱继亲","id":"1160848961","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3015,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3015,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:42:48"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"李清华","id":"1034951191","slots":["早餐1","早餐2","午高峰","下午茶1","下午茶2"],"slotOnlineSec":3958,"ws":3,"wsName":"下班","sched":true,"dayValidSec":19215,"dayFinish":12,"dlv":3,"onlineAt":"2026-12-25 06:07:51"},{"st":"勒流","full":"佛山新盈-勒流站_新专送","name":"庞成胜","id":"1144670020","slots":["午高峰","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"勒流","full":"佛山新盈-勒流站_新专送","name":"龚杰","id":"274839068","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":3720,"ws":3,"wsName":"下班","sched":true,"dayValidSec":3720,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:30:22"},{"st":"罗村","full":"佛山新盈-罗村站_新专送","name":"江润辉","id":"1019649094","slots":["早餐1","早餐2","午高峰","下午茶1","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"罗村","full":"佛山新盈-罗村站_新专送","name":"李庆迎","id":"1185380050","slots":["午高峰","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"新城","full":"佛山新盈-新城站_新专送","name":"陈考艺","id":"1137395095","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"新城","full":"佛山新盈-新城站_新专送","name":"邢钧权","id":"1034298563","slots":["早餐2","午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"杏坛","full":"佛山新盈-杏坛站_新专送","name":"黄守初","id":"1088773216","slots":["早餐1","早餐2","午高峰","下午茶1"],"slotOnlineSec":3841,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":19435,"dayFinish":8,"dlv":5,"onlineAt":"2026-12-25 06:00:27"},{"st":"杏坛","full":"佛山新盈-杏坛站_新专送","name":"罗浩","id":"1090295220","slots":["凌晨1","午高峰","下午茶1","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":5600,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"洲村","full":"佛山新盈-洲村站_新专送","name":"麦宗羲","id":"1088170009","slots":["凌晨1","午高峰","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3493,"ws":3,"wsName":"下班","sched":true,"dayValidSec":10835,"dayFinish":11,"dlv":7,"onlineAt":"2026-12-25 01:45:42"}],"notOnlineCnt":21,"source":"风神 实时出勤监控（realTimeAttendance：queryAttendanceStatistics + listKnightAttendance）× 骑手排班（listScheduleStatistics）"};
+<script>
+(function(){
+ function isExcl(o){return o.getAttribute('data-ms-excl')==='1'||o.value===''||o.value==='__all';}
+ function optList(sel){var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.getAttribute('data-ms-ph')==='1')continue;a.push(o);}return a;}
+ function vals(sel){if(!sel)return [];var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.selected&&!o.disabled&&!isExcl(o))a.push(o.value);}return a;}
+ function all(sel){return !vals(sel).length;}
+ function has(sel,v){return vals(sel).indexOf(v)>=0;}
+ function txt(a){if(!a||!a.length)return '';if(a.length<=3)return a.join('、');return a.slice(0,3).join('、')+' 等'+a.length+'站';}
+ function exclOpt(sel){var op=optList(sel);for(var i=0;i<op.length;i++)if(isExcl(op[i]))return op[i];return null;}
+ function label(sel){
+  var v=vals(sel);
+  if(!v.length){var e=exclOpt(sel);return e?e.textContent:'全部站点';}
+  if(sel.id==='rkCalcSite'&&v.length===1){var op=optList(sel);for(var i=0;i<op.length;i++)if(op[i].value===v[0])return op[i].textContent;return v[0];}
+  return txt(v);
+ }
+ function closeAll(){var ps=document.querySelectorAll('.msPanel.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open');var bs=document.querySelectorAll('.msBtn.open');for(var j=0;j<bs.length;j++)bs[j].classList.remove('open');}
+ document.addEventListener('click',closeAll);
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.keyCode===27)closeAll();});
+ function norm(sel){
+  var op=optList(sel),ex=[],nonse=[],selEx=[],nonseSel=false;
+  for(var i=0;i<op.length;i++){var o=op[i];if(isExcl(o)){ex.push(o);if(o.selected)selEx.push(o);}else{nonse.push(o);if(o.selected)nonseSel=true;}}
+  if(selEx.length){for(var j=0;j<ex.length;j++)ex[j].selected=false;selEx[0].selected=true;}
+  else if(ex.length&&!nonseSel){ex[0].selected=true;}
+ }
+ function enhance(sel){
+  if(sel._msDone||sel.multiple)return;
+  sel._msDone=true;
+  sel.multiple=true;
+  sel.classList.add('msNative');
+  var wrap=document.createElement('span');wrap.className='msWrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  var btn=document.createElement('button');btn.type='button';btn.className='msBtn';btn.setAttribute('aria-haspopup','listbox');
+  var lb=document.createElement('span');lb.className='msLb';btn.appendChild(lb);
+  var panel=document.createElement('div');panel.className='msPanel';
+  var list=document.createElement('div');list.className='msList';
+  var foot=document.createElement('div');foot.className='msFoot';
+  var hint=document.createElement('span');hint.textContent='可多选，多个站点自动汇总';
+  var clr=document.createElement('button');clr.type='button';clr.className='msClr';
+  foot.appendChild(hint);foot.appendChild(clr);
+  panel.appendChild(list);panel.appendChild(foot);
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  sel._msWrap=wrap;sel._msBtn=btn;sel._msPanel=panel;sel._msList=list;
+  function build(){
+   list.innerHTML='';
+   var op=optList(sel);
+   for(var i=0;i<op.length;i++){
+    (function(o){
+     var lab=document.createElement('label');lab.className='msOpt'+(isExcl(o)?' msAllOpt':'');
+     var cb=document.createElement('input');cb.type='checkbox';cb.value=o.value;
+     var sp=document.createElement('span');sp.textContent=o.textContent;
+     lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+     cb.addEventListener('change',function(){
+      var op2=optList(sel);
+      if(isExcl(o)){
+       for(var k=0;k<op2.length;k++)op2[k].selected=(op2[k]===o);
+      }else if(cb.checked){
+       for(var k2=0;k2<op2.length;k2++){if(isExcl(op2[k2]))op2[k2].selected=false;else if(op2[k2]===o)op2[k2].selected=true;}
+      }else{
+       o.selected=false;
+      }
+      norm(sel);sync();
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+    })(op[i]);
+   }
+   var e=exclOpt(sel);
+   if(e){clr.textContent='重置为'+e.textContent;clr.style.display='';}else{clr.style.display='none';}
+  }
+  function sync(){
+   var op=optList(sel),cbs=list.querySelectorAll('input[type=checkbox]');
+   for(var i=0;i<op.length&&i<cbs.length;i++){
+    cbs[i].checked=!!op[i].selected;
+    var pl=cbs[i].parentNode;if(pl)pl.classList.toggle('on',!!op[i].selected);
+   }
+   var t=label(sel),v=vals(sel);
+   lb.textContent=t;
+   btn.title=v.length>1?v.join('、'):(v.length?'':'点击选择站点，可多选');
+  }
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var was=panel.classList.contains('open');
+   closeAll();
+   if(!was){panel.classList.add('open');btn.classList.add('open');}
+  });
+  panel.addEventListener('click',function(ev){ev.stopPropagation();});
+  clr.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var e=exclOpt(sel),op=optList(sel);
+   if(e){for(var i=0;i<op.length;i++)op[i].selected=(op[i]===e);}
+   norm(sel);sync();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+   closeAll();
+  });
+  sel.addEventListener('change',function(){sync();});
+  if(window.MutationObserver){new MutationObserver(function(){build();norm(sel);sync();}).observe(sel,{childList:true});}
+  build();norm(sel);sync();
+ }
+ var allSel=document.querySelectorAll('select.tselect');
+ for(var i=0;i<allSel.length;i++){
+  var s=allSel[i];
+  if(s.id==='cpSite')continue;
+  if(s.id==='rkCalcSite'||s.getAttribute('aria-label')==='选择站点')enhance(s);
+ }
+ var rk=document.getElementById('rkCalcSite');
+ if(rk&&!rk._msDone)enhance(rk);
+ window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
+})();
+</script><script>const KG={"date":"2026-12-25","asof":"2026-12-25 11:36","asofTime":"11:36","fetchedAt":"2026-12-25T03:36:01.000Z","currentSlot":"午高峰","timeCode":120,"win":"10:30–13:30","stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":917576402,"plan":11,"sn":14,"dlv":27,"schedOnline":13,"online":13,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.5,"workRatio":0.9286,"diff":-1,"onlineRate":0.9286,"noCnt":1},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":917582978,"plan":13,"sn":15,"dlv":20,"schedOnline":14,"online":14,"carry":10,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.0,"workRatio":0.9333,"diff":-1,"onlineRate":0.9333,"noCnt":1},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":917576909,"plan":104,"sn":99,"dlv":180,"schedOnline":97,"online":97,"carry":70,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":2,"applyRestCarry":0,"applyOffCarry":1,"load":2.6,"workRatio":0.9798,"diff":-2,"onlineRate":0.9798,"noCnt":4},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":917581376,"plan":36,"sn":40,"dlv":90,"schedOnline":38,"online":38,"carry":32,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":1,"load":2.8,"workRatio":0.95,"diff":-2,"onlineRate":0.95,"noCnt":3},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":917581142,"plan":17,"sn":19,"dlv":42,"schedOnline":18,"online":18,"carry":13,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":2,"applyRestCarry":0,"applyOffCarry":0,"load":3.2,"workRatio":0.9474,"diff":-1,"onlineRate":0.9474,"noCnt":3},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":917583212,"plan":24,"sn":26,"dlv":69,"schedOnline":24,"online":24,"carry":21,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.3,"workRatio":0.9231,"diff":-2,"onlineRate":0.9231,"noCnt":2},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":917583083,"plan":32,"sn":33,"dlv":110,"schedOnline":33,"online":33,"carry":31,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.5,"workRatio":1.0,"diff":0,"onlineRate":1.0,"noCnt":0},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":917576363,"plan":23,"sn":27,"dlv":64,"schedOnline":25,"online":25,"carry":23,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":2.8,"workRatio":0.9259,"diff":-2,"onlineRate":0.9259,"noCnt":2},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":917581643,"plan":11,"sn":12,"dlv":41,"schedOnline":12,"online":12,"carry":11,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.7,"workRatio":1.0,"diff":0,"onlineRate":1.0,"noCnt":0},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":917578316,"plan":56,"sn":55,"dlv":164,"schedOnline":53,"online":53,"carry":51,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.2,"workRatio":0.9636,"diff":-2,"onlineRate":0.9636,"noCnt":2},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":917582927,"plan":49,"sn":53,"dlv":164,"schedOnline":52,"online":52,"carry":42,"restCarry":0,"offCarry":0,"applyRest":0,"applyOff":1,"applyRestCarry":0,"applyOffCarry":1,"load":3.9,"workRatio":0.9811,"diff":-1,"onlineRate":0.9811,"noCnt":2},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":917577410,"plan":20,"sn":20,"dlv":49,"schedOnline":19,"online":19,"carry":15,"restCarry":0,"offCarry":1,"applyRest":0,"applyOff":0,"applyRestCarry":0,"applyOffCarry":0,"load":3.3,"workRatio":0.95,"diff":-1,"onlineRate":0.95,"noCnt":1}],"totals":{"plan":396,"sn":413,"dlv":1020,"schedOnline":398,"online":398,"carry":330,"restCarry":0,"offCarry":2,"applyRest":0,"applyOff":6,"applyRestCarry":0,"applyOffCarry":3,"load":3.1,"workRatio":0.9637,"diff":-15,"onlineRate":0.9637},"notOnline":[{"st":"官窑","full":"佛山新盈-官窑站_新专送","name":"刘铭钊","id":"1184585059","slots":["午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"和顺","full":"佛山新盈-和顺站_新专送","name":"黄韦思","id":"1069740540","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"邓益驹","id":"1086685138","slots":["午高峰","下午茶1","晚高峰","夜宵1"],"slotOnlineSec":3937,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3940,"dayFinish":0,"dlv":5,"onlineAt":"2026-12-25 10:29:57"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"李康胜","id":"1050615676","slots":["午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":3775,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3775,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:31:00"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"杨智宇","id":"1126950964","slots":["午高峰","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":308,"ws":3,"wsName":"下班","sched":true,"dayValidSec":308,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:58:21"},{"st":"黄岐","full":"佛山新盈-黄岐站_新专送","name":"谢博","id":"1129650093","slots":["午高峰","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"吴崇旺","id":"322113932","slots":["午高峰","下午茶1","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3819,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3819,"dayFinish":3,"dlv":3,"onlineAt":"2026-12-25 10:32:12"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"郑泉","id":"1125683448","slots":["早餐2","午高峰","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"嘉州","full":"佛山新盈-嘉州站_新专送","name":"贾奎","id":"1151198039","slots":["凌晨1","午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3299,"ws":3,"wsName":"下班","sched":true,"dayValidSec":10642,"dayFinish":19,"dlv":0,"onlineAt":"2026-12-25 10:33:40"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"潘鸿基","id":"1134488201","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":2556,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":2556,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:53:16"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"朱继亲","id":"1160848961","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3015,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":3015,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:42:48"},{"st":"九江","full":"佛山新盈-九江站_新专送","name":"李清华","id":"1034951191","slots":["早餐1","早餐2","午高峰","下午茶1","下午茶2"],"slotOnlineSec":3958,"ws":3,"wsName":"下班","sched":true,"dayValidSec":19215,"dayFinish":12,"dlv":3,"onlineAt":"2026-12-25 06:07:51"},{"st":"勒流","full":"佛山新盈-勒流站_新专送","name":"庞成胜","id":"1144670020","slots":["午高峰","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"勒流","full":"佛山新盈-勒流站_新专送","name":"龚杰","id":"274839068","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":3720,"ws":3,"wsName":"下班","sched":true,"dayValidSec":3720,"dayFinish":0,"dlv":0,"onlineAt":"2026-12-25 10:30:22"},{"st":"罗村","full":"佛山新盈-罗村站_新专送","name":"江润辉","id":"1019649094","slots":["早餐1","早餐2","午高峰","下午茶1","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"罗村","full":"佛山新盈-罗村站_新专送","name":"李庆迎","id":"1185380050","slots":["午高峰","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"新城","full":"佛山新盈-新城站_新专送","name":"陈考艺","id":"1137395095","slots":["午高峰","下午茶1","下午茶2","晚高峰","夜宵1"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"新城","full":"佛山新盈-新城站_新专送","name":"邢钧权","id":"1034298563","slots":["早餐2","午高峰","下午茶1","下午茶2","晚高峰"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":0,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"杏坛","full":"佛山新盈-杏坛站_新专送","name":"黄守初","id":"1088773216","slots":["早餐1","早餐2","午高峰","下午茶1"],"slotOnlineSec":3841,"ws":5,"wsName":"申请下班","sched":true,"dayValidSec":19435,"dayFinish":8,"dlv":5,"onlineAt":"2026-12-25 06:00:27"},{"st":"杏坛","full":"佛山新盈-杏坛站_新专送","name":"罗浩","id":"1090295220","slots":["凌晨1","午高峰","下午茶1","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":0,"ws":3,"wsName":"下班","sched":true,"dayValidSec":5600,"dayFinish":0,"dlv":0,"onlineAt":"未上线"},{"st":"洲村","full":"佛山新盈-洲村站_新专送","name":"麦宗羲","id":"1088170009","slots":["凌晨1","午高峰","下午茶2","晚高峰","夜宵1","夜宵2"],"slotOnlineSec":3493,"ws":3,"wsName":"下班","sched":true,"dayValidSec":10835,"dayFinish":11,"dlv":7,"onlineAt":"2026-12-25 01:45:42"}],"notOnlineCnt":21,"source":"风神 实时出勤监控（realTimeAttendance：queryAttendanceStatistics + listKnightAttendance）× 骑手排班（listScheduleStatistics）"};
 
 (function(){
  var el=document.getElementById('kgTbl'),cards=document.getElementById('kgCards');
@@ -305,8 +435,17 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return;
  }
  var ST=KG.stations,TT=KG.totals||{};
- var SCOPE='';
- function kgRows(){return SCOPE?ST.filter(function(r){return r.n===SCOPE;}):ST;}
+ var SCOPE=[];
+ function kgRows(){return SCOPE.length?ST.filter(function(r){return SCOPE.indexOf(r.n)>=0;}):ST;}
+ function kgAgg(rows){
+  var a={plan:0,sn:0,dlv:0,schedOnline:0,online:0,carry:0,restCarry:0,offCarry:0,applyRest:0,applyOff:0,applyRestCarry:0,applyOffCarry:0};
+  rows.forEach(function(r){Object.keys(a).forEach(function(k){a[k]+=(+r[k]||0);});});
+  a.diff=a.schedOnline-a.sn;
+  a.load=a.carry>0?Math.round(a.dlv/a.carry*10)/10:null;
+  a.workRatio=a.sn>0?Math.round(a.online/a.sn*10000)/10000:null;
+  a.onlineRate=a.sn>0?Math.round(a.schedOnline/a.sn*10000)/10000:null;
+  return a;
+ }
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
  var MIX=function(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];};
  var CG=[147,205,144],CY=[255,233,125],CR=[255,106,106];
@@ -362,17 +501,18 @@ details.card[open] summary:before{transform:rotate(90deg)}
    var bgR=col(r.onlineRate,RANGE.onlineRate[0],RANGE.onlineRate[1],true);
    h+='<td'+(bgR?' style="background:'+bgR+'"':'')+'>'+esc(p2(r.onlineRate))+'</td></tr>';
   });
-  if(!SCOPE){
-   h+='</tbody><tfoot><tr><td class="kgTeam">合计</td>';
+  var TOTA=(SCOPE.length===1)?null:(SCOPE.length?kgAgg(rows):TT);
+  if(TOTA){
+   h+='</tbody><tfoot><tr><td class="kgTeam">'+(SCOPE.length?esc(MS.txt(SCOPE))+' 合计':'合计')+'</td>';
    MID.forEach(function(c){
-    var v=TT[c.k],cls='',st='';
+    var v=TOTA[c.k],cls='',st='';
     if(c.flag&&v>0){cls=' class="kgFlag"';}
     else if(c.scale){var bg=col(v,RANGE[c.k][0],RANGE[c.k][1],!!c.hi);if(bg)st=' style="background:'+bg+'"';}
     var tx=(c.k==='workRatio')?p1(v):c.f(v);
     h+='<td'+cls+st+'>'+esc(tx)+'</td>';
    });
-   var bgT=col(TT.onlineRate,RANGE.onlineRate[0],RANGE.onlineRate[1],true);
-   h+='<td'+(bgT?' style="background:'+bgT+'"':'')+'>'+esc(p2(TT.onlineRate))+'</td></tr></tfoot>';
+   var bgT=col(TOTA.onlineRate,RANGE.onlineRate[0],RANGE.onlineRate[1],true);
+   h+='<td'+(bgT?' style="background:'+bgT+'"':'')+'>'+esc(p2(TOTA.onlineRate))+'</td></tr></tfoot>';
   }else{h+='</tbody>';}
   el.innerHTML=h;
  }
@@ -380,7 +520,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var kgSel=document.getElementById('kgSite');
  if(kgSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;kgSel.appendChild(o);});
-  kgSel.addEventListener('change',function(){SCOPE=kgSel.value||'';kgTable();});
+  kgSel.addEventListener('change',function(){SCOPE=MS.vals(kgSel);kgTable();});
  }
  function kpi(v,unit,l,sub){return '<div class="kpi"><div class="kv">'+v+(unit?'<span class="unit">'+unit+'</span>':'')+'</div><div class="kl">'+l+'</div>'+(sub?'<div class="sub" style="color:#64747f;font-weight:600">'+sub+'</div>':'')+'</div>';}
  if(cards){
@@ -402,6 +542,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function kgDraw(mode){
   mode=(mode==='ratio')?'ratio':'full';
   var rows=kgRows();
+  var TOTD=(SCOPE.length===1)?null:(SCOPE.length?kgAgg(rows):TT);
   var cols=kgCols(mode),dpr=2,pad=18,rowH=30,h1=32,h2=34,footH=30;
   var FAM='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   var ft=function(w,s){return w+' '+s+'px '+FAM;};
@@ -416,12 +557,12 @@ details.card[open] summary:before{transform:rotate(90deg)}
    m.font=ft(700,13); w=Math.max(w,m.measureText(c.t).width);
    m.font=ft(600,13);
    ST.forEach(function(r){w=Math.max(w,m.measureText(kgTxt(r,c,false)).width);});
-   if(!SCOPE)w=Math.max(w,m.measureText(kgTxt(TT,c,true)).width);
+   if(TOTD)w=Math.max(w,m.measureText(kgTxt(TOTD,c,true)).width);
    ws.push(Math.max(52,Math.ceil(w)+22));
   });
   var TW=ws.reduce(function(a,b){return a+b;},0);
   var W=TW+pad*2, y0=pad+58;
-  var H=y0+h1+h2+rows.length*rowH+32+(SCOPE?0:footH)+pad;
+  var H=y0+h1+h2+rows.length*rowH+32+(TOTD?footH:0)+pad;
   var cvs=document.createElement('canvas');
   cvs.width=Math.round(W*dpr); cvs.height=Math.round(H*dpr);
   var g=cvs.getContext('2d');
@@ -435,7 +576,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.textBaseline='alphabetic';g.textAlign='left';
   g.fillStyle='#0f3c60';g.font=ft(800,18);
-  g.fillText('实时开工 · 站点明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE?' · '+SCOPE:''),pad,pad+18);
+  g.fillText('实时开工 · 站点明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE.length?' · '+MS.txt(SCOPE):''),pad,pad+18);
   g.fillStyle='#64747f';g.font=ft(400,12);
   g.fillText('数据截至 '+(KG.asof||'—')+'（今日实时） ｜ 风神 实时出勤监控 + 骑手排班 ｜ 每 15 分钟更新 ｜ 截图范围：团队名称 → '+(mode==='ratio'?'时段开工占比':'在线排班开工率'),pad,pad+40);
   var x=pad,y=y0;
@@ -467,7 +608,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   function drawRow(r,isTot){
    var cx=x;
    bgc(cx,by,ws[0],rowH,isTot?'#f5f8fb':'#fbfdff');
-   tx(isTot?'合计':(r.full||r.n),cx,by,ws[0],rowH,'left',isTot?'#12263f':'#152430',700,13);
+   tx(isTot?((SCOPE.length?MS.txt(SCOPE)+' ':'')+'合计'):(r.full||r.n),cx,by,ws[0],rowH,'left',isTot?'#12263f':'#152430',700,13);
    bd(cx,by,ws[0],rowH);cx+=ws[0];
    cols.forEach(function(c,ix){
     var w=ws[ix+1],v=r[c.k],bg='',tc='#152430',bold=isTot?800:600;
@@ -482,9 +623,9 @@ details.card[open] summary:before{transform:rotate(90deg)}
   }
   var totY=0;
   rows.forEach(function(r){drawRow(r,false);});
-  if(!SCOPE){
+  if(TOTD){
    totY=by;
-   drawRow(TT,true);
+   drawRow(TOTD,true);
    g.strokeStyle='#9fb6cf';g.lineWidth=2;
    g.beginPath();g.moveTo(x,totY+1);g.lineTo(x+TW,totY+1);g.stroke();
   }
@@ -503,7 +644,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var old=btn.querySelector('.cpt').textContent;
   var cvs=null;try{cvs=kgDraw(mode);}catch(e){if(window.console)console.error(e);}
   if(!cvs){kgBtnTxt(btn,'生成失败');setTimeout(function(){kgBtnTxt(btn,old);},1600);return;}
-  var nm='实时开工_'+(SCOPE?SCOPE+'_':'')+(KG.currentSlot||'')+'_'+(mode==='ratio'?'至时段开工占比':'全表')+'_'+(KG.date||'')+'.png';
+  var nm='实时开工_'+(SCOPE.length?SCOPE.join('+')+'_':'')+(KG.currentSlot||'')+'_'+(mode==='ratio'?'至时段开工占比':'全表')+'_'+(KG.date||'')+'.png';
   cvs.toBlob(function(blob){
    if(!blob){kgBtnTxt(btn,'生成失败');setTimeout(function(){kgBtnTxt(btn,old);},1600);return;}
    if(navigator.clipboard&&window.ClipboardItem){
@@ -523,13 +664,13 @@ details.card[open] summary:before{transform:rotate(90deg)}
   var head=['团队名称'].concat(MID.map(function(c){return c.t;})).concat([RATE.t]);
   var lines=[head.join('\t')];
   function row(r,isTot){
-   var cs=[isTot?'合计':(r.full||r.n)];
+   var cs=[isTot?((SCOPE.length?MS.txt(SCOPE)+' ':'')+'合计'):(r.full||r.n)];
    MID.forEach(function(c){cs.push(c.k==='workRatio'&&isTot?p1(r[c.k]):c.f(r[c.k]));});
    cs.push(RATE.f(r.onlineRate));
    lines.push(cs.join('\t'));
   }
   rows.forEach(function(r){row(r,false);});
-  if(!SCOPE)row(TT,true);
+  if(SCOPE.length!==1)row(SCOPE.length?kgAgg(rows):TT,true);
   return lines.join('\n');
  }
  window.__kgTSV=tsv;
@@ -543,8 +684,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  });
  // ── 该时段未开工骑手明细 ──
  var NOALL=(KG.notOnline||[]).slice();
- var SCOPE_N='',WS_N='';
- function noRows(){return NOALL.filter(function(r){return (!SCOPE_N||r.st===SCOPE_N)&&(!WS_N||r.wsName===WS_N);});}
+ var SCOPE_N=[],WS_N='';
+ function noRows(){return NOALL.filter(function(r){return (!SCOPE_N.length||SCOPE_N.indexOf(r.st)>=0)&&(!WS_N||r.wsName===WS_N);});}
  var tagN=document.getElementById('kgNoTag');
  function fmtDur(sec){sec=+sec||0;if(sec<=0)return '0分';var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);return h?(h+'小时'+m+'分'):(m+'分');}
  function wsCls(w){return w==='下班'?'kgWs-off':(w==='小休'?'kgWs-rest':(w.indexOf('申请')===0?'kgWs-apply':''));}
@@ -553,14 +694,14 @@ details.card[open] summary:before{transform:rotate(90deg)}
  function renderNo(){
   var NOTO=noRows();
   var tg=(KG.currentSlot||'当前时段');
-  if(SCOPE_N)tg+=' · '+SCOPE_N;
+  if(SCOPE_N.length)tg+=' · '+MS.txt(SCOPE_N);
   if(WS_N)tg+=' · '+WS_N;
-  if(!SCOPE_N)tg+=' · 未开工 '+NOTO.length+' 人';
+  if(!SCOPE_N.length)tg+=' · 未开工 '+NOTO.length+' 人';
   if(tagN)tagN.textContent=tg;
   if(!ntbl)return;
   var nh='<thead><tr>'+NOH.map(function(t,i){return '<th'+((i===0||i===3)?' class="kgL"':'')+'>'+esc(t)+'</th>';}).join('')+'</tr></thead>';
   var nb;
-  if(!NOTO.length){nb='<tbody><tr><td class="kgEmpty" colspan="'+NOH.length+'">'+(SCOPE_N?esc(SCOPE_N)+' ':'')+(WS_N?'工作状态「'+esc(WS_N)+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）')+'</td></tr></tbody>';}
+  if(!NOTO.length){nb='<tbody><tr><td class="kgEmpty" colspan="'+NOH.length+'">'+(SCOPE_N.length?esc(MS.txt(SCOPE_N))+' ':'')+(WS_N?'工作状态「'+esc(WS_N)+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）')+'</td></tr></tbody>';}
   else{nb='<tbody>'+NOTO.map(function(r){
    var wc=wsCls(r.wsName);
    return '<tr>'+
@@ -584,7 +725,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
  var kgNoSel=document.getElementById('kgNoSite');
  if(kgNoSel){
   ST.forEach(function(s){var o=document.createElement('option');o.value=s.n;o.textContent=s.n;kgNoSel.appendChild(o);});
-  kgNoSel.addEventListener('change',function(){SCOPE_N=kgNoSel.value||'';renderNo();});
+  kgNoSel.addEventListener('change',function(){SCOPE_N=MS.vals(kgNoSel);renderNo();});
  }
  var kgNoWs=document.getElementById('kgNoWs');
  if(kgNoWs){
@@ -603,7 +744,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   return lines.join('\n');
  }
  window.__kgNoTSV=noTsv;
- window.__kgNoState=function(){return {site:SCOPE_N,ws:WS_N,n:noRows().length};};
+ window.__kgNoState=function(){return {site:SCOPE_N.join('、'),ws:WS_N,n:noRows().length};};
  var nbtn=document.getElementById('kgNoCopyTbl');
  if(nbtn)nbtn.addEventListener('click',function(){
   var cpt=nbtn.querySelector('.cpt'),old=cpt.textContent;
@@ -651,8 +792,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.textBaseline='alphabetic';g.textAlign='left';
   g.fillStyle='#0f3c60';g.font=ft(800,18);
-  var ttl='该时段未开工骑手明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE_N?' · '+SCOPE_N:'')+(WS_N?' · 工作状态：'+WS_N:'');
-  if(!SCOPE_N)ttl+='（'+NOTO.length+' 人）';
+  var ttl='该时段未开工骑手明细 · '+(KG.currentSlot||'当前时段')+(KG.win?'（'+KG.win+'）':'')+(SCOPE_N.length?' · '+MS.txt(SCOPE_N):'')+(WS_N?' · 工作状态：'+WS_N:'');
+  if(!SCOPE_N.length)ttl+='（'+NOTO.length+' 人）';
   g.fillText(ttl,pad,pad+18);
   g.fillStyle='#64747f';g.font=ft(400,12);
   g.fillText('数据截至 '+(KG.asof||'—')+'（今日实时） ｜ 未开工＝本时段已排班但未在线（scheduledNotOnline），含申请小休／申请下线 ｜ 上线时间＝今日首次上线时间',pad,pad+40);
@@ -662,7 +803,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   NOH.forEach(function(t,i){tx(t,cx,y,ws[i],hh,'center','#12263f',700);bd(cx,y,ws[i],hh);cx+=ws[i];});
   var by=y+hh;
   if(!NOTO.length){
-   tx((SCOPE_N?SCOPE_N+' ':'')+(WS_N?'工作状态「'+WS_N+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）'),x,by,TW,rowH,'center','#64747f',600);
+   tx((SCOPE_N.length?MS.txt(SCOPE_N)+' ':'')+(WS_N?'工作状态「'+WS_N+'」下当前无未开工骑手':'当前时段无未开工骑手（本时段已排班骑手均已在线）'),x,by,TW,rowH,'center','#64747f',600);
    bd(x,by,TW,rowH);by+=rowH;
   }else{
    NOTO.forEach(function(r){
@@ -690,7 +831,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   if(!noRows().length){kgBtnTxt(noBtn,'无数据');setTimeout(function(){kgBtnTxt(noBtn,old);},1500);return;}
   var cvs=null;try{cvs=kgNoDraw();}catch(e){if(window.console)console.error(e);}
   if(!cvs){kgBtnTxt(noBtn,'生成失败');setTimeout(function(){kgBtnTxt(noBtn,old);},1600);return;}
-  var nm='未开工骑手明细_'+(SCOPE_N?SCOPE_N+'_':'')+(WS_N?WS_N+'_':'')+(KG.currentSlot||'')+'_'+(KG.date||'')+'.png';
+  var nm='未开工骑手明细_'+(SCOPE_N.length?SCOPE_N.join('+')+'_':'')+(WS_N?WS_N+'_':'')+(KG.currentSlot||'')+'_'+(KG.date||'')+'.png';
   cvs.toBlob(function(blob){
    if(!blob){kgBtnTxt(noBtn,'生成失败');setTimeout(function(){kgBtnTxt(noBtn,old);},1600);return;}
    if(navigator.clipboard&&window.ClipboardItem){

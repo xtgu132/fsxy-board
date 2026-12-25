@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114234"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>各站实时 KPI 达成 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>各站实时 KPI 达成 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,6 +24,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
 .tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.msWrap{position:relative;margin-left:auto;display:inline-flex;align-items:center}
+.msNative{display:none!important}
+.msBtn{margin-left:0;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:190px;line-height:1.4;white-space:nowrap}
+.msBtn .msLb{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.msBtn:after{content:"▾";font-size:9px;opacity:.6;flex:none}
+.msBtn.open{background:#eaf4ff;border-color:#a9cdec}
+.msPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:90;display:none;background:#fff;border:1px solid #c9daeb;border-radius:10px;box-shadow:0 8px 26px rgba(16,48,82,.18);padding:6px;min-width:210px;max-width:min(360px,calc(100vw - 24px));text-align:left}
+.msPanel.open{display:block}
+.msList{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:1px 6px;max-height:260px;overflow:auto}
+.msOpt{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;font-size:12px;font-weight:600;color:#1f3345;cursor:pointer;white-space:nowrap;margin:0}
+.msOpt:hover{background:#f2f8fe}
+.msOpt input{margin:0;accent-color:#2f6feb;cursor:pointer}
+.msOpt.on{background:#eaf4ff;color:#0d4a80}
+.msOpt.msAllOpt{grid-column:1/-1;border-bottom:1px solid #edf2f7;border-radius:7px 7px 0 0;padding-bottom:6px;margin-bottom:3px}
+.msFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 2px;border-top:1px solid #edf2f7;margin-top:4px;font-size:11px;color:#64747f}
+.msClr{font-family:inherit;font-size:11px;font-weight:700;color:#2b5f86;background:#f2f8fe;border:1px solid #d3e4f8;border-radius:999px;padding:2px 9px;cursor:pointer}
+.msClr:hover{background:#e5f2fd}
+.t1ctrl .msWrap{margin-left:0}
+.rkCaSel .msWrap{margin-left:0}
+.rkCaSel .msBtn{font-size:12.5px;font-weight:700;padding:4px 8px;border:1px solid #c6d2e0;border-radius:8px;background:#fff;color:#103e63}
 .tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
 .tailOpt input{margin:0;vertical-align:-1px}
 .tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
@@ -224,6 +244,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
  .tselect{margin-left:0}
+ .msWrap{margin-left:0}
+ .msPanel{left:0;right:auto}
  .t1ctrl{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
@@ -385,7 +407,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </style>
 <div class="pbar"></div>
 <div class="phead">
-  <div><h2>各站实时 KPI 达成</h2><div class="msub">数据日期 <b>2026-12-25</b>（今日实时） ｜ 今日 T8 准时率 / 单均复合超时 截至 <b>2026-12-25 11:31</b> ｜ 物流妥投率 / 不满意率：异常单 / 提前点送达 取违规处罚（截至 <b>11:36</b>）÷ 完单取实时运营罗盘（截至 <b>11:30</b>） ｜ 时段有效出勤 截至 <b>11:36</b>（当前时段 午高峰） ｜ 快照拉取 2026-12-25 11:42 ｜ 每 15 分钟自动同步</div></div>
+  <div><h2>各站实时 KPI 达成</h2><div class="msub">数据日期 <b>2026-12-25</b>（今日实时） ｜ 今日 T8 准时率 / 单均复合超时 截至 <b>2026-12-25 11:31</b> ｜ 物流妥投率 / 不满意率：异常单 / 提前点送达 取违规处罚（截至 <b>11:36</b>）÷ 完单取实时运营罗盘（截至 <b>11:30</b>） ｜ 时段有效出勤 截至 <b>11:36</b>（当前时段 午高峰） ｜ 快照拉取 2026-12-25 11:47 ｜ 每 15 分钟自动同步</div></div>
   <div><span class="chip"><span class="pulse"></span>今日实时 · 5 项 KPI</span></div>
 </div>
 <div class="kpis" id="rkCards"></div>
@@ -438,7 +460,115 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>同步与刷新</b>：今日 T8 实时源每 30 分钟更新（:01 / :31），运营罗盘、实时时段源与违规处罚（异常单）每 15 分钟更新，页面随任一源更新自动重建。点击「刷新当前板块」可立即并行拉取四个数据源并重建页面（约 30~40 秒）；复制的图片 / 表格与页面口径一致。
   </div></details>
 </div>
-<script>const RK={"date":"2026-12-25","fetch":"2026-12-25 11:42","t8asof":"2026-12-25 11:31","cpasof":"11:30","rtasof":"11:36","penasof":"11:36","avgOrd":{"by":{"官窑":556.0,"和顺":586.0,"黄岐":3955.0,"嘉州":1246.0,"九江":629.0,"勒流":775.0,"龙江":1164.0,"罗村":816.0,"祥瑞":503.0,"新城":1642.0,"杏坛":2017.0,"洲村":580.0,"全城":14469.0},"asof":"2026-12-24","days":24,"from":"12/1","to":"12/24"},"mtd":{"by":{"官窑":{"t8":97.64,"cot":8.0,"wlz":1,"tq":2,"cp":0,"bp":0,"cl":4,"ord":556.0,"done":13345,"pwl":99.96,"pun":0.03,"sd":10.94,"sdf":12.0},"和顺":{"t8":96.92,"cot":10.0,"wlz":0,"tq":3,"cp":1,"bp":1,"cl":2,"ord":586.0,"done":14073,"pwl":99.96,"pun":0.0853,"sd":10.4,"sdf":12.0},"黄岐":{"t8":97.4,"cot":6.0,"wlz":9,"tq":6,"cp":2,"bp":1,"cl":33,"ord":3955.0,"done":94911,"pwl":99.98,"pun":0.0506,"sd":7.0,"sdf":12.0},"嘉州":{"t8":97.68,"cot":4.0,"wlz":3,"tq":0,"cp":0,"bp":0,"cl":6,"ord":1246.0,"done":29902,"pwl":99.99,"pun":0.0201,"sd":11.98,"sdf":12.0},"九江":{"t8":97.62,"cot":5.0,"wlz":2,"tq":2,"cp":0,"bp":0,"cl":4,"ord":629.0,"done":15099,"pwl":99.96,"pun":0.0265,"sd":10.85,"sdf":12.0},"勒流":{"t8":97.1,"cot":7.0,"wlz":2,"tq":0,"cp":1,"bp":0,"cl":4,"ord":775.0,"done":18602,"pwl":99.99,"pun":0.0484,"sd":11.42,"sdf":12.0},"龙江":{"t8":97.46,"cot":6.0,"wlz":1,"tq":1,"cp":0,"bp":0,"cl":5,"ord":1164.0,"done":27947,"pwl":99.99,"pun":0.0179,"sd":11.5,"sdf":12.0},"罗村":{"t8":97.92,"cot":6.0,"wlz":4,"tq":0,"cp":0,"bp":0,"cl":3,"ord":816.0,"done":19581,"pwl":99.98,"pun":0.0153,"sd":11.1,"sdf":12.0},"祥瑞":{"t8":98.23,"cot":3.0,"wlz":1,"tq":0,"cp":0,"bp":0,"cl":0,"ord":503.0,"done":12062,"pwl":99.99,"pun":0.0,"sd":12.0,"sdf":12.0},"新城":{"t8":96.96,"cot":9.0,"wlz":2,"tq":3,"cp":0,"bp":1,"cl":9,"ord":1642.0,"done":39403,"pwl":99.98,"pun":0.0355,"sd":9.44,"sdf":12.0},"杏坛":{"t8":98.3,"cot":3.0,"wlz":0,"tq":1,"cp":0,"bp":0,"cl":7,"ord":2017.0,"done":48409,"pwl":100.0,"pun":0.0145,"sd":11.67,"sdf":12.0},"洲村":{"t8":95.76,"cot":12.0,"wlz":0,"tq":3,"cp":1,"bp":0,"cl":7,"ord":580.0,"done":13919,"pwl":99.96,"pun":0.0862,"sd":5.17,"sdf":12.0},"全城":{"t8":97.48,"cot":7.0,"wlz":25,"tq":21,"cp":5,"bp":3,"cl":84,"ord":14469.0,"done":347253,"pwl":99.98,"pun":0.0357,"sd":10.29,"sdf":12.0}},"asof":"2026-12-24","days":24,"from":"12/1","to":"12/24"},"slot":"午高峰","win":"10:30–13:30","sites":[{"n":"罗村","full":"佛山新盈-罗村站_新专送","done":147,"late":3,"doneC":147,"accept":184,"attend":23,"eff":6.4,"onTime":144,"scSum":698.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.96,"cot":4.75,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.6667,"valid":2,"plan":3}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":98.54,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.04,"okN":3,"badN":0,"warnN":2},{"n":"官窑","full":"佛山新盈-官窑站_新专送","done":86,"late":5,"doneC":86,"accept":105,"attend":10,"eff":8.6,"onTime":81,"scSum":965.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":94.19,"cot":11.22,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐2","rate":0.75,"valid":3,"plan":4}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":1,"wl":2,"unsat":2,"sd":1},"sc":{"t8":47.38,"cot":54.37,"wl":100.0,"unsat":100.0,"sd":83.33},"score":77.02,"okN":2,"badN":1,"warnN":2},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","done":762,"late":21,"doneC":764,"accept":860,"attend":71,"eff":10.8,"onTime":741,"scSum":20999.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.24,"cot":27.56,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"凌晨2","rate":0.9,"valid":9,"plan":10}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":0,"wl":2,"unsat":2,"sd":1},"sc":{"t8":72.26,"cot":0.0,"wl":100.0,"unsat":100.0,"sd":83.33},"score":71.12,"okN":2,"badN":1,"warnN":2},{"n":"洲村","full":"佛山新盈-洲村站_新专送","done":95,"late":1,"doneC":96,"accept":135,"attend":17,"eff":5.6,"onTime":94,"scSum":35.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":98.95,"cot":0.37,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.75,"valid":3,"plan":4}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":100.0,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.33,"okN":4,"badN":0,"warnN":1},{"n":"新城","full":"佛山新盈-新城站_新专送","done":561,"late":13,"doneC":564,"accept":703,"attend":48,"eff":11.8,"onTime":548,"scSum":3549.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.68,"cot":6.33,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":88.32,"cot":89.36,"wl":100.0,"unsat":100.0,"sd":100.0},"score":95.54,"okN":4,"badN":0,"warnN":1},{"n":"九江","full":"佛山新盈-九江站_新专送","done":130,"late":2,"doneC":130,"accept":162,"attend":18,"eff":7.2,"onTime":128,"scSum":876.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":98.46,"cot":6.74,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":100.0,"cot":86.08,"wl":100.0,"unsat":100.0,"sd":100.0},"score":97.22,"okN":5,"badN":0,"warnN":0},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","done":209,"late":9,"doneC":209,"accept":267,"attend":35,"eff":6.0,"onTime":200,"scSum":2046.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":95.69,"cot":9.79,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":54.28,"cot":61.68,"wl":100.0,"unsat":100.0,"sd":100.0},"score":83.19,"okN":4,"badN":1,"warnN":0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","done":59,"late":2,"doneC":59,"accept":96,"attend":11,"eff":5.4,"onTime":57,"scSum":909.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":96.61,"cot":15.41,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":0,"wl":2,"unsat":2,"sd":2},"sc":{"t8":58.52,"cot":35.03,"wl":100.0,"unsat":100.0,"sd":100.0},"score":78.71,"okN":3,"badN":2,"warnN":0},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","done":339,"late":9,"doneC":340,"accept":470,"attend":47,"eff":7.2,"onTime":330,"scSum":2676.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.35,"cot":7.9,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.9,"valid":9,"plan":10}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":76.27,"cot":76.8,"wl":100.0,"unsat":100.0,"sd":66.67},"score":83.95,"okN":3,"badN":0,"warnN":2},{"n":"和顺","full":"佛山新盈-和顺站_新专送","done":101,"late":1,"doneC":105,"accept":116,"attend":12,"eff":8.8,"onTime":100,"scSum":58.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":99.01,"cot":0.57,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.5,"valid":1,"plan":2}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":100.0,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.33,"okN":4,"badN":0,"warnN":1},{"n":"龙江","full":"佛山新盈-龙江站_新专送","done":345,"late":11,"doneC":347,"accept":411,"attend":33,"eff":10.5,"onTime":334,"scSum":3286.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":96.81,"cot":9.53,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":59.44,"cot":63.76,"wl":100.0,"unsat":100.0,"sd":100.0},"score":84.64,"okN":4,"badN":1,"warnN":0},{"n":"勒流","full":"佛山新盈-勒流站_新专送","done":146,"late":6,"doneC":146,"accept":205,"attend":22,"eff":6.6,"onTime":140,"scSum":1834.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":95.89,"cot":12.57,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":1,"wl":2,"unsat":2,"sd":2},"sc":{"t8":55.2,"cot":48.14,"wl":100.0,"unsat":100.0,"sd":100.0},"score":80.67,"okN":3,"badN":1,"warnN":1}],"city":{"n":12,"full":"全城合计","done":2980,"late":83,"doneC":3051,"accept":3787,"attend":347,"eff":8.8,"onTime":2897,"scSum":37934.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.21,"cot":12.73,"wl":1.0,"unsat":0.0,"sdAvg":2.58,"sdFull":3.0,"sdDoneN":5,"sdFailN":6,"sc":{"t8":71.16,"cot":47.4,"wl":100.0,"unsat":100.0,"sd":86.0},"score":80.91,"curRate":0.0,"okN":{"t8":3,"cot":8,"wl":12,"unsat":12,"sd":6},"allOk":1,"badN":6,"warnN":5}};
+<script>
+(function(){
+ function isExcl(o){return o.getAttribute('data-ms-excl')==='1'||o.value===''||o.value==='__all';}
+ function optList(sel){var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.getAttribute('data-ms-ph')==='1')continue;a.push(o);}return a;}
+ function vals(sel){if(!sel)return [];var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.selected&&!o.disabled&&!isExcl(o))a.push(o.value);}return a;}
+ function all(sel){return !vals(sel).length;}
+ function has(sel,v){return vals(sel).indexOf(v)>=0;}
+ function txt(a){if(!a||!a.length)return '';if(a.length<=3)return a.join('、');return a.slice(0,3).join('、')+' 等'+a.length+'站';}
+ function exclOpt(sel){var op=optList(sel);for(var i=0;i<op.length;i++)if(isExcl(op[i]))return op[i];return null;}
+ function label(sel){
+  var v=vals(sel);
+  if(!v.length){var e=exclOpt(sel);return e?e.textContent:'全部站点';}
+  if(sel.id==='rkCalcSite'&&v.length===1){var op=optList(sel);for(var i=0;i<op.length;i++)if(op[i].value===v[0])return op[i].textContent;return v[0];}
+  return txt(v);
+ }
+ function closeAll(){var ps=document.querySelectorAll('.msPanel.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open');var bs=document.querySelectorAll('.msBtn.open');for(var j=0;j<bs.length;j++)bs[j].classList.remove('open');}
+ document.addEventListener('click',closeAll);
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.keyCode===27)closeAll();});
+ function norm(sel){
+  var op=optList(sel),ex=[],nonse=[],selEx=[],nonseSel=false;
+  for(var i=0;i<op.length;i++){var o=op[i];if(isExcl(o)){ex.push(o);if(o.selected)selEx.push(o);}else{nonse.push(o);if(o.selected)nonseSel=true;}}
+  if(selEx.length){for(var j=0;j<ex.length;j++)ex[j].selected=false;selEx[0].selected=true;}
+  else if(ex.length&&!nonseSel){ex[0].selected=true;}
+ }
+ function enhance(sel){
+  if(sel._msDone||sel.multiple)return;
+  sel._msDone=true;
+  sel.multiple=true;
+  sel.classList.add('msNative');
+  var wrap=document.createElement('span');wrap.className='msWrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  var btn=document.createElement('button');btn.type='button';btn.className='msBtn';btn.setAttribute('aria-haspopup','listbox');
+  var lb=document.createElement('span');lb.className='msLb';btn.appendChild(lb);
+  var panel=document.createElement('div');panel.className='msPanel';
+  var list=document.createElement('div');list.className='msList';
+  var foot=document.createElement('div');foot.className='msFoot';
+  var hint=document.createElement('span');hint.textContent='可多选，多个站点自动汇总';
+  var clr=document.createElement('button');clr.type='button';clr.className='msClr';
+  foot.appendChild(hint);foot.appendChild(clr);
+  panel.appendChild(list);panel.appendChild(foot);
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  sel._msWrap=wrap;sel._msBtn=btn;sel._msPanel=panel;sel._msList=list;
+  function build(){
+   list.innerHTML='';
+   var op=optList(sel);
+   for(var i=0;i<op.length;i++){
+    (function(o){
+     var lab=document.createElement('label');lab.className='msOpt'+(isExcl(o)?' msAllOpt':'');
+     var cb=document.createElement('input');cb.type='checkbox';cb.value=o.value;
+     var sp=document.createElement('span');sp.textContent=o.textContent;
+     lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+     cb.addEventListener('change',function(){
+      var op2=optList(sel);
+      if(isExcl(o)){
+       for(var k=0;k<op2.length;k++)op2[k].selected=(op2[k]===o);
+      }else if(cb.checked){
+       for(var k2=0;k2<op2.length;k2++){if(isExcl(op2[k2]))op2[k2].selected=false;else if(op2[k2]===o)op2[k2].selected=true;}
+      }else{
+       o.selected=false;
+      }
+      norm(sel);sync();
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+    })(op[i]);
+   }
+   var e=exclOpt(sel);
+   if(e){clr.textContent='重置为'+e.textContent;clr.style.display='';}else{clr.style.display='none';}
+  }
+  function sync(){
+   var op=optList(sel),cbs=list.querySelectorAll('input[type=checkbox]');
+   for(var i=0;i<op.length&&i<cbs.length;i++){
+    cbs[i].checked=!!op[i].selected;
+    var pl=cbs[i].parentNode;if(pl)pl.classList.toggle('on',!!op[i].selected);
+   }
+   var t=label(sel),v=vals(sel);
+   lb.textContent=t;
+   btn.title=v.length>1?v.join('、'):(v.length?'':'点击选择站点，可多选');
+  }
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var was=panel.classList.contains('open');
+   closeAll();
+   if(!was){panel.classList.add('open');btn.classList.add('open');}
+  });
+  panel.addEventListener('click',function(ev){ev.stopPropagation();});
+  clr.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var e=exclOpt(sel),op=optList(sel);
+   if(e){for(var i=0;i<op.length;i++)op[i].selected=(op[i]===e);}
+   norm(sel);sync();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+   closeAll();
+  });
+  sel.addEventListener('change',function(){sync();});
+  if(window.MutationObserver){new MutationObserver(function(){build();norm(sel);sync();}).observe(sel,{childList:true});}
+  build();norm(sel);sync();
+ }
+ var allSel=document.querySelectorAll('select.tselect');
+ for(var i=0;i<allSel.length;i++){
+  var s=allSel[i];
+  if(s.id==='cpSite')continue;
+  if(s.id==='rkCalcSite'||s.getAttribute('aria-label')==='选择站点')enhance(s);
+ }
+ var rk=document.getElementById('rkCalcSite');
+ if(rk&&!rk._msDone)enhance(rk);
+ window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
+})();
+</script><script>const RK={"date":"2026-12-25","fetch":"2026-12-25 11:47","t8asof":"2026-12-25 11:31","cpasof":"11:30","rtasof":"11:36","penasof":"11:36","avgOrd":{"by":{"官窑":556.0,"和顺":586.0,"黄岐":3955.0,"嘉州":1246.0,"九江":629.0,"勒流":775.0,"龙江":1164.0,"罗村":816.0,"祥瑞":503.0,"新城":1642.0,"杏坛":2017.0,"洲村":580.0,"全城":14469.0},"asof":"2026-12-24","days":24,"from":"12/1","to":"12/24"},"mtd":{"by":{"官窑":{"t8":97.64,"cot":8.0,"wlz":1,"tq":2,"cp":0,"bp":0,"cl":4,"ord":556.0,"done":13345,"pwl":99.96,"pun":0.03,"sd":10.94,"sdf":12.0},"和顺":{"t8":96.92,"cot":10.0,"wlz":0,"tq":3,"cp":1,"bp":1,"cl":2,"ord":586.0,"done":14073,"pwl":99.96,"pun":0.0853,"sd":10.4,"sdf":12.0},"黄岐":{"t8":97.4,"cot":6.0,"wlz":9,"tq":6,"cp":2,"bp":1,"cl":33,"ord":3955.0,"done":94911,"pwl":99.98,"pun":0.0506,"sd":7.0,"sdf":12.0},"嘉州":{"t8":97.68,"cot":4.0,"wlz":3,"tq":0,"cp":0,"bp":0,"cl":6,"ord":1246.0,"done":29902,"pwl":99.99,"pun":0.0201,"sd":11.98,"sdf":12.0},"九江":{"t8":97.62,"cot":5.0,"wlz":2,"tq":2,"cp":0,"bp":0,"cl":4,"ord":629.0,"done":15099,"pwl":99.96,"pun":0.0265,"sd":10.85,"sdf":12.0},"勒流":{"t8":97.1,"cot":7.0,"wlz":2,"tq":0,"cp":1,"bp":0,"cl":4,"ord":775.0,"done":18602,"pwl":99.99,"pun":0.0484,"sd":11.42,"sdf":12.0},"龙江":{"t8":97.46,"cot":6.0,"wlz":1,"tq":1,"cp":0,"bp":0,"cl":5,"ord":1164.0,"done":27947,"pwl":99.99,"pun":0.0179,"sd":11.5,"sdf":12.0},"罗村":{"t8":97.92,"cot":6.0,"wlz":4,"tq":0,"cp":0,"bp":0,"cl":3,"ord":816.0,"done":19581,"pwl":99.98,"pun":0.0153,"sd":11.1,"sdf":12.0},"祥瑞":{"t8":98.23,"cot":3.0,"wlz":1,"tq":0,"cp":0,"bp":0,"cl":0,"ord":503.0,"done":12062,"pwl":99.99,"pun":0.0,"sd":12.0,"sdf":12.0},"新城":{"t8":96.96,"cot":9.0,"wlz":2,"tq":3,"cp":0,"bp":1,"cl":9,"ord":1642.0,"done":39403,"pwl":99.98,"pun":0.0355,"sd":9.44,"sdf":12.0},"杏坛":{"t8":98.3,"cot":3.0,"wlz":0,"tq":1,"cp":0,"bp":0,"cl":7,"ord":2017.0,"done":48409,"pwl":100.0,"pun":0.0145,"sd":11.67,"sdf":12.0},"洲村":{"t8":95.76,"cot":12.0,"wlz":0,"tq":3,"cp":1,"bp":0,"cl":7,"ord":580.0,"done":13919,"pwl":99.96,"pun":0.0862,"sd":5.17,"sdf":12.0},"全城":{"t8":97.48,"cot":7.0,"wlz":25,"tq":21,"cp":5,"bp":3,"cl":84,"ord":14469.0,"done":347253,"pwl":99.98,"pun":0.0357,"sd":10.29,"sdf":12.0}},"asof":"2026-12-24","days":24,"from":"12/1","to":"12/24"},"slot":"午高峰","win":"10:30–13:30","sites":[{"n":"罗村","full":"佛山新盈-罗村站_新专送","done":147,"late":3,"doneC":147,"accept":184,"attend":23,"eff":6.4,"onTime":144,"scSum":698.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.96,"cot":4.75,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.6667,"valid":2,"plan":3}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":98.54,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.04,"okN":3,"badN":0,"warnN":2},{"n":"官窑","full":"佛山新盈-官窑站_新专送","done":86,"late":5,"doneC":86,"accept":105,"attend":10,"eff":8.6,"onTime":81,"scSum":965.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":94.19,"cot":11.22,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐2","rate":0.75,"valid":3,"plan":4}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":1,"wl":2,"unsat":2,"sd":1},"sc":{"t8":47.38,"cot":54.37,"wl":100.0,"unsat":100.0,"sd":83.33},"score":77.02,"okN":2,"badN":1,"warnN":2},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","done":762,"late":21,"doneC":764,"accept":860,"attend":71,"eff":10.8,"onTime":741,"scSum":20999.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.24,"cot":27.56,"wl":1.0,"unsat":0.0,"sdScore":2.5,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"凌晨2","rate":0.9,"valid":9,"plan":10}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":0,"wl":2,"unsat":2,"sd":1},"sc":{"t8":72.26,"cot":0.0,"wl":100.0,"unsat":100.0,"sd":83.33},"score":71.12,"okN":2,"badN":1,"warnN":2},{"n":"洲村","full":"佛山新盈-洲村站_新专送","done":95,"late":1,"doneC":96,"accept":135,"attend":17,"eff":5.6,"onTime":94,"scSum":35.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":98.95,"cot":0.37,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.75,"valid":3,"plan":4}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":100.0,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.33,"okN":4,"badN":0,"warnN":1},{"n":"新城","full":"佛山新盈-新城站_新专送","done":561,"late":13,"doneC":564,"accept":703,"attend":48,"eff":11.8,"onTime":548,"scSum":3549.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.68,"cot":6.33,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":88.32,"cot":89.36,"wl":100.0,"unsat":100.0,"sd":100.0},"score":95.54,"okN":4,"badN":0,"warnN":1},{"n":"九江","full":"佛山新盈-九江站_新专送","done":130,"late":2,"doneC":130,"accept":162,"attend":18,"eff":7.2,"onTime":128,"scSum":876.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":98.46,"cot":6.74,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":100.0,"cot":86.08,"wl":100.0,"unsat":100.0,"sd":100.0},"score":97.22,"okN":5,"badN":0,"warnN":0},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","done":209,"late":9,"doneC":209,"accept":267,"attend":35,"eff":6.0,"onTime":200,"scSum":2046.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":95.69,"cot":9.79,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":54.28,"cot":61.68,"wl":100.0,"unsat":100.0,"sd":100.0},"score":83.19,"okN":4,"badN":1,"warnN":0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","done":59,"late":2,"doneC":59,"accept":96,"attend":11,"eff":5.4,"onTime":57,"scSum":909.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":96.61,"cot":15.41,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":0,"wl":2,"unsat":2,"sd":2},"sc":{"t8":58.52,"cot":35.03,"wl":100.0,"unsat":100.0,"sd":100.0},"score":78.71,"okN":3,"badN":2,"warnN":0},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","done":339,"late":9,"doneC":340,"accept":470,"attend":47,"eff":7.2,"onTime":330,"scSum":2676.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.35,"cot":7.9,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.9,"valid":9,"plan":10}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":1,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":76.27,"cot":76.8,"wl":100.0,"unsat":100.0,"sd":66.67},"score":83.95,"okN":3,"badN":0,"warnN":2},{"n":"和顺","full":"佛山新盈-和顺站_新专送","done":101,"late":1,"doneC":105,"accept":116,"attend":12,"eff":8.8,"onTime":100,"scSum":58.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":99.01,"cot":0.57,"wl":1.0,"unsat":0.0,"sdScore":2.0,"sdFull":3.0,"sdFails":1,"sdDoneN":5,"sdFailSlots":[{"slot":"早餐1","rate":0.5,"valid":1,"plan":2}],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":2,"cot":2,"wl":2,"unsat":2,"sd":1},"sc":{"t8":100.0,"cot":100.0,"wl":100.0,"unsat":100.0,"sd":66.67},"score":93.33,"okN":4,"badN":0,"warnN":1},{"n":"龙江","full":"佛山新盈-龙江站_新专送","done":345,"late":11,"doneC":347,"accept":411,"attend":33,"eff":10.5,"onTime":334,"scSum":3286.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":96.81,"cot":9.53,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":2,"wl":2,"unsat":2,"sd":2},"sc":{"t8":59.44,"cot":63.76,"wl":100.0,"unsat":100.0,"sd":100.0},"score":84.64,"okN":4,"badN":1,"warnN":0},{"n":"勒流","full":"佛山新盈-勒流站_新专送","done":146,"late":6,"doneC":146,"accept":205,"attend":22,"eff":6.6,"onTime":140,"scSum":1834.5,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":95.89,"cot":12.57,"wl":1.0,"unsat":0.0,"sdScore":3.0,"sdFull":3.0,"sdFails":0,"sdDoneN":5,"sdFailSlots":[],"sdCur":{"slot":"午高峰","rate":0.0},"lv":{"t8":0,"cot":1,"wl":2,"unsat":2,"sd":2},"sc":{"t8":55.2,"cot":48.14,"wl":100.0,"unsat":100.0,"sd":100.0},"score":80.67,"okN":3,"badN":1,"warnN":1}],"city":{"n":12,"full":"全城合计","done":2980,"late":83,"doneC":3051,"accept":3787,"attend":347,"eff":8.8,"onTime":2897,"scSum":37934.0,"compl":0,"badc":0,"claim":0,"wlz":0,"tq":0,"t8":97.21,"cot":12.73,"wl":1.0,"unsat":0.0,"sdAvg":2.58,"sdFull":3.0,"sdDoneN":5,"sdFailN":6,"sc":{"t8":71.16,"cot":47.4,"wl":100.0,"unsat":100.0,"sd":86.0},"score":80.91,"curRate":0.0,"okN":{"t8":3,"cot":8,"wl":12,"unsat":12,"sd":6},"allOk":1,"badN":6,"warnN":5}};
 
 (function(){
  var grid=document.getElementById('rkGrid'),cards=document.getElementById('rkCards'),tbl=document.getElementById('rkTbl'),listEl=document.getElementById('rkList');

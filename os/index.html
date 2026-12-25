@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114234"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>橙色风暴 · 佛山新盈</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="1225114759"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>橙色风暴 · 佛山新盈</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,6 +24,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
 .card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
 .tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.msWrap{position:relative;margin-left:auto;display:inline-flex;align-items:center}
+.msNative{display:none!important}
+.msBtn{margin-left:0;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:190px;line-height:1.4;white-space:nowrap}
+.msBtn .msLb{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.msBtn:after{content:"▾";font-size:9px;opacity:.6;flex:none}
+.msBtn.open{background:#eaf4ff;border-color:#a9cdec}
+.msPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:90;display:none;background:#fff;border:1px solid #c9daeb;border-radius:10px;box-shadow:0 8px 26px rgba(16,48,82,.18);padding:6px;min-width:210px;max-width:min(360px,calc(100vw - 24px));text-align:left}
+.msPanel.open{display:block}
+.msList{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:1px 6px;max-height:260px;overflow:auto}
+.msOpt{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;font-size:12px;font-weight:600;color:#1f3345;cursor:pointer;white-space:nowrap;margin:0}
+.msOpt:hover{background:#f2f8fe}
+.msOpt input{margin:0;accent-color:#2f6feb;cursor:pointer}
+.msOpt.on{background:#eaf4ff;color:#0d4a80}
+.msOpt.msAllOpt{grid-column:1/-1;border-bottom:1px solid #edf2f7;border-radius:7px 7px 0 0;padding-bottom:6px;margin-bottom:3px}
+.msFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 2px;border-top:1px solid #edf2f7;margin-top:4px;font-size:11px;color:#64747f}
+.msClr{font-family:inherit;font-size:11px;font-weight:700;color:#2b5f86;background:#f2f8fe;border:1px solid #d3e4f8;border-radius:999px;padding:2px 9px;cursor:pointer}
+.msClr:hover{background:#e5f2fd}
+.t1ctrl .msWrap{margin-left:0}
+.rkCaSel .msWrap{margin-left:0}
+.rkCaSel .msBtn{font-size:12.5px;font-weight:700;padding:4px 8px;border:1px solid #c6d2e0;border-radius:8px;background:#fff;color:#103e63}
 .tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
 .tailOpt input{margin:0;vertical-align:-1px}
 .tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
@@ -224,6 +244,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  table{font-size:11px}th,td{padding:5px 6px}
  .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
  .tselect{margin-left:0}
+ .msWrap{margin-left:0}
+ .msPanel{left:0;right:auto}
  .t1ctrl{margin-left:0}
  .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
  .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
@@ -299,7 +321,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </style>
 <div class="pbar"></div>
 <div class="phead">
-  <div><h2>橙色风暴</h2><div class="msub">今日 2026-12-25 抽检实时监控 ｜ 数据截至 2026-12-25 11:32（今日实时） ｜ 口径：风神 抽检3.0「橙色风暴」今日抽检明细（装备/刷脸抽检，抽检状态、不合格原因、申诉、处罚） ｜ 快照拉取 2026-12-25 11:32 ｜ 每 15 分钟更新</div></div>
+  <div><h2>橙色风暴</h2><div class="msub">今日 2026-12-25 抽检实时监控 ｜ 数据截至 2026-12-25 11:47（今日实时） ｜ 口径：风神 抽检3.0「橙色风暴」今日抽检明细（装备/刷脸抽检，抽检状态、不合格原因、申诉、处罚） ｜ 快照拉取 2026-12-25 11:47 ｜ 每 15 分钟更新</div></div>
   <div><span class="chip"><span class="pulse"></span>今日实时 · 每 15 分钟更新</span></div>
 </div>
 <div class="kpis" id="osCards"></div>
@@ -313,7 +335,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="hint">今日抽检状态＝<b>不通过</b> 的骑手记录（按抽检时间倒序）：<b>抽检图片</b>＝官方「抽检图片」列（拉取时保存当日本地副本，点击缩略图可查看大图；官方未返回图片的记录显示「无图片」），<b>不合格原因</b>＝官方「不合格原因」列，<b>申诉状态</b>＝不可申诉 / 待申诉 / 申诉待审核 / 申诉已通过 / 申诉不通过 / 超时未申诉（与官方列表一致；待申诉记录显示<b>申诉截止</b>时间），<b>处罚结果</b>＝无处罚 / 待处罚 / 处罚中 / 已处罚 / 已免罚，<b>处罚内容</b>＝罚款 / 拉灰 / 安全分 / 派单分，<b>处罚金额(元)</b>＝官方「处罚金额(元)」列原值。点击右上「复制图片」可截取本表图片，「复制表格」可复制为可直接粘贴到 Excel 的文本。<b>选择站点 / 选择申诉状态</b>＝只看所选条件的记录（可叠加），复制的图片 / 表格同步只含所选条件，图片标题与文件名注明筛选条件；无符合条件记录时显示空态。</div></div>
   <div class="osModal" id="osImgModal" aria-hidden="true"><div class="osModalBg" id="osImgBg"></div><div class="osModalBox" role="dialog" aria-modal="true" aria-label="抽检图片"><button type="button" class="osModalX" id="osImgClose" aria-label="关闭">×</button><div class="osModalTt" id="osImgTtl"></div><div class="osModalSub" id="osImgSub"></div><div class="osModalPic"><img id="osImgBig" alt="抽检图片"></div><div class="osModalFt"><a id="osImgOpen" href="#" target="_blank" rel="noopener">新窗口打开原图 ↗</a></div></div></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
-  <b>数据来源</b>：风神「抽检3.0」→ 服务奖惩 → 抽检 → 橙色风暴 tab（queryQcList 抽检明细），今日 00:00 至最新一条记录（按抽检时间 hitTime 归日），拉取 2026-12-25 11:32，数据截至 2026-12-25 11:32（今日实时），每 15 分钟自动更新。<br>
+  <b>数据来源</b>：风神「抽检3.0」→ 服务奖惩 → 抽检 → 橙色风暴 tab（queryQcList 抽检明细），今日 00:00 至最新一条记录（按抽检时间 hitTime 归日），拉取 2026-12-25 11:47，数据截至 2026-12-25 11:47（今日实时），每 15 分钟自动更新。<br>
   <b>字段口径</b>：抽检总数＝今日抽检记录数（含全部状态）；装备抽检 / 刷脸抽检 / 其他抽检＝按抽检类型 qcType 分类（equipment 装备抽检、face 刷脸抽检，车辆 / 口罩 / 冷链等计入其他抽检）；通过＝qualified；不通过＝unqualified；待审核＝waitjudge 待审核＋waitDoubleCheck 待复审＋waitZim 待刷脸审核；待上传＝waitsubmit；已判定通过率＝通过 ÷ (通过＋不通过)（不含待审核 / 待上传，无已判定记录显示 —）；待申诉＝不通过且申诉状态为待申诉（noappeal）；处罚结果取 newPunishStatus（无处罚 / 待处罚 / 处罚中 / 已处罚 / 已免罚）；处罚内容取 punishInfoList 的处罚方式（money 罚款 / gray 拉灰 / safetyScore 安全分 / deliveryScore 派单分）；处罚金额(元)＝Σ 官方「处罚金额(元)」列原值（punishAmount÷100，含已免罚记录的名义金额）。<br>
   <b>合计行</b>：各列为各站求和；已判定通过率按合计值重新计算；覆盖骑手数按今日抽检记录去重骑手ID计。<br>
   <b>今日不通过骑手明细</b>：仅列今日抽检状态＝不通过 的骑手记录（按抽检时间倒序）；<b>抽检图片</b>取官方 photoUrl（签名链接 10 分钟过期，拉取时下载当日本地副本 photos/&lt;抽检编号&gt;.jpg，仅保留当日不通过明细的图片并随快照清理；官方未返回图片则显示「无图片」）；申诉状态与官方页面一致（待申诉＝noappeal、申诉待审核＝appealed、申诉已通过＝appealpass、申诉不通过＝appealrefuse、超时未申诉＝expired、不可申诉＝disable）；申诉截止时间取 appealExpireTime（仅待申诉记录有）。<br>
@@ -321,7 +343,115 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>说明</b>：本页为今日实时过程监控（每 15 分钟快照），抽检与审核状态随时间动态变化，最终以平台为准。
   </div></details>
 </div>
-<script>const OS={"date":"2026-12-25","asof":"2026-12-25 11:32","asofTime":"11:32","fetchedAt":"2026-12-25T03:32:59.000Z","total":8,"stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":"917576909","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":"917581376","tot":2,"eq":0,"face":2,"other":0,"ok":2,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":2,"rate":1.0},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":"917583212","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":"917576363","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":"917578316","tot":2,"eq":0,"face":2,"other":0,"ok":2,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":2,"rate":1.0},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":"917582927","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null}],"totals":{"tot":8,"eq":0,"face":8,"other":0,"ok":8,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":8,"rate":1.0},"reasons":[],"unq":[],"source":"风神 抽检3.0「橙色风暴」（queryQcList）今日实时抽检明细"};
+<script>
+(function(){
+ function isExcl(o){return o.getAttribute('data-ms-excl')==='1'||o.value===''||o.value==='__all';}
+ function optList(sel){var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.getAttribute('data-ms-ph')==='1')continue;a.push(o);}return a;}
+ function vals(sel){if(!sel)return [];var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.selected&&!o.disabled&&!isExcl(o))a.push(o.value);}return a;}
+ function all(sel){return !vals(sel).length;}
+ function has(sel,v){return vals(sel).indexOf(v)>=0;}
+ function txt(a){if(!a||!a.length)return '';if(a.length<=3)return a.join('、');return a.slice(0,3).join('、')+' 等'+a.length+'站';}
+ function exclOpt(sel){var op=optList(sel);for(var i=0;i<op.length;i++)if(isExcl(op[i]))return op[i];return null;}
+ function label(sel){
+  var v=vals(sel);
+  if(!v.length){var e=exclOpt(sel);return e?e.textContent:'全部站点';}
+  if(sel.id==='rkCalcSite'&&v.length===1){var op=optList(sel);for(var i=0;i<op.length;i++)if(op[i].value===v[0])return op[i].textContent;return v[0];}
+  return txt(v);
+ }
+ function closeAll(){var ps=document.querySelectorAll('.msPanel.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open');var bs=document.querySelectorAll('.msBtn.open');for(var j=0;j<bs.length;j++)bs[j].classList.remove('open');}
+ document.addEventListener('click',closeAll);
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.keyCode===27)closeAll();});
+ function norm(sel){
+  var op=optList(sel),ex=[],nonse=[],selEx=[],nonseSel=false;
+  for(var i=0;i<op.length;i++){var o=op[i];if(isExcl(o)){ex.push(o);if(o.selected)selEx.push(o);}else{nonse.push(o);if(o.selected)nonseSel=true;}}
+  if(selEx.length){for(var j=0;j<ex.length;j++)ex[j].selected=false;selEx[0].selected=true;}
+  else if(ex.length&&!nonseSel){ex[0].selected=true;}
+ }
+ function enhance(sel){
+  if(sel._msDone||sel.multiple)return;
+  sel._msDone=true;
+  sel.multiple=true;
+  sel.classList.add('msNative');
+  var wrap=document.createElement('span');wrap.className='msWrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  var btn=document.createElement('button');btn.type='button';btn.className='msBtn';btn.setAttribute('aria-haspopup','listbox');
+  var lb=document.createElement('span');lb.className='msLb';btn.appendChild(lb);
+  var panel=document.createElement('div');panel.className='msPanel';
+  var list=document.createElement('div');list.className='msList';
+  var foot=document.createElement('div');foot.className='msFoot';
+  var hint=document.createElement('span');hint.textContent='可多选，多个站点自动汇总';
+  var clr=document.createElement('button');clr.type='button';clr.className='msClr';
+  foot.appendChild(hint);foot.appendChild(clr);
+  panel.appendChild(list);panel.appendChild(foot);
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  sel._msWrap=wrap;sel._msBtn=btn;sel._msPanel=panel;sel._msList=list;
+  function build(){
+   list.innerHTML='';
+   var op=optList(sel);
+   for(var i=0;i<op.length;i++){
+    (function(o){
+     var lab=document.createElement('label');lab.className='msOpt'+(isExcl(o)?' msAllOpt':'');
+     var cb=document.createElement('input');cb.type='checkbox';cb.value=o.value;
+     var sp=document.createElement('span');sp.textContent=o.textContent;
+     lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+     cb.addEventListener('change',function(){
+      var op2=optList(sel);
+      if(isExcl(o)){
+       for(var k=0;k<op2.length;k++)op2[k].selected=(op2[k]===o);
+      }else if(cb.checked){
+       for(var k2=0;k2<op2.length;k2++){if(isExcl(op2[k2]))op2[k2].selected=false;else if(op2[k2]===o)op2[k2].selected=true;}
+      }else{
+       o.selected=false;
+      }
+      norm(sel);sync();
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+    })(op[i]);
+   }
+   var e=exclOpt(sel);
+   if(e){clr.textContent='重置为'+e.textContent;clr.style.display='';}else{clr.style.display='none';}
+  }
+  function sync(){
+   var op=optList(sel),cbs=list.querySelectorAll('input[type=checkbox]');
+   for(var i=0;i<op.length&&i<cbs.length;i++){
+    cbs[i].checked=!!op[i].selected;
+    var pl=cbs[i].parentNode;if(pl)pl.classList.toggle('on',!!op[i].selected);
+   }
+   var t=label(sel),v=vals(sel);
+   lb.textContent=t;
+   btn.title=v.length>1?v.join('、'):(v.length?'':'点击选择站点，可多选');
+  }
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var was=panel.classList.contains('open');
+   closeAll();
+   if(!was){panel.classList.add('open');btn.classList.add('open');}
+  });
+  panel.addEventListener('click',function(ev){ev.stopPropagation();});
+  clr.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var e=exclOpt(sel),op=optList(sel);
+   if(e){for(var i=0;i<op.length;i++)op[i].selected=(op[i]===e);}
+   norm(sel);sync();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+   closeAll();
+  });
+  sel.addEventListener('change',function(){sync();});
+  if(window.MutationObserver){new MutationObserver(function(){build();norm(sel);sync();}).observe(sel,{childList:true});}
+  build();norm(sel);sync();
+ }
+ var allSel=document.querySelectorAll('select.tselect');
+ for(var i=0;i<allSel.length;i++){
+  var s=allSel[i];
+  if(s.id==='cpSite')continue;
+  if(s.id==='rkCalcSite'||s.getAttribute('aria-label')==='选择站点')enhance(s);
+ }
+ var rk=document.getElementById('rkCalcSite');
+ if(rk&&!rk._msDone)enhance(rk);
+ window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
+})();
+</script><script>const OS={"date":"2026-12-25","asof":"2026-12-25 11:47","asofTime":"11:47","fetchedAt":"2026-12-25T03:47:59.000Z","total":9,"stations":[{"n":"官窑","full":"佛山新盈-官窑站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"和顺","full":"佛山新盈-和顺站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"黄岐","full":"佛山新盈-黄岐站_新专送","sid":"917576909","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"嘉州","full":"佛山新盈-嘉州站_新专送","sid":"917581376","tot":2,"eq":0,"face":2,"other":0,"ok":2,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":2,"rate":1.0},{"n":"九江","full":"佛山新盈-九江站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"勒流","full":"佛山新盈-勒流站_新专送","sid":"917583212","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"龙江","full":"佛山新盈-龙江站_新专送","sid":"917583083","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"罗村","full":"佛山新盈-罗村站_新专送","sid":"917576363","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"祥瑞","full":"佛山新盈-祥瑞站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null},{"n":"新城","full":"佛山新盈-新城站_新专送","sid":"917578316","tot":2,"eq":0,"face":2,"other":0,"ok":2,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":2,"rate":1.0},{"n":"杏坛","full":"佛山新盈-杏坛站_新专送","sid":"917582927","tot":1,"eq":0,"face":1,"other":0,"ok":1,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":1,"rate":1.0},{"n":"洲村","full":"佛山新盈-洲村站_新专送","sid":"","tot":0,"eq":0,"face":0,"other":0,"ok":0,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":0,"rate":null}],"totals":{"tot":9,"eq":0,"face":9,"other":0,"ok":9,"ng":0,"wait":0,"waitUpload":0,"appealWait":0,"appealIng":0,"appealPass":0,"appealRefuse":0,"appealExpired":0,"punishWait":0,"punishDoing":0,"punished":0,"exempted":0,"amount":0.0,"riders":9,"rate":1.0},"reasons":[],"unq":[],"source":"风神 抽检3.0「橙色风暴」（queryQcList）今日实时抽检明细"};
 
 (function(){
  var el=document.getElementById('osTbl'),cards=document.getElementById('osCards');
