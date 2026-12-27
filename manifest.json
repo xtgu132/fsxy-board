@@ -1,6 +1,6 @@
 {
-  "name": "佛山新盈 · 数据看板",
-  "short_name": "新盈看板",
+  "name": "佛山见谦 · 数据看板",
+  "short_name": "见谦看板",
   "description": "KPI/T8/排班/时段/实时/质控 数据看板中心",
   "start_url": "/fsxy-board/",
   "scope": "/fsxy-board/",
