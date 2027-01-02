@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102115609"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102120205"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -172,6 +172,21 @@ tfoot td{background:#f7fafc;font-weight:700}
 #lrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
 #lrTbl td.lrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
 #lrHint b.lrS{color:#b3261e}
+#lrrTbl td.lrrDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#lrrTbl td.lrrSt,#lrrTbl td.lrrNm{font-weight:700;color:#17242d}
+#lrrTbl td.lrrL{text-align:left}
+#lrrTbl td.lrrId{font-variant-numeric:tabular-nums;color:#5b6b77;font-size:11.5px}
+#lrrTbl tr.lrrBad td{background:#fff5f2}
+#lrrTbl td.lrrNone,#lrrTbl td.lrrEx{color:#b3261e;font-weight:700}
+#lrrTbl .lrBadge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+#lrrTbl .lrBadge.r0{background:#fdf0e0;color:#a35a00}
+#lrrTbl .lrBadge.r1{background:#fde8e6;color:#b3301f}
+#lrrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
+#lrrTbl td.lrrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+#lrrWrap{max-height:600px;overflow:auto}
+#lrrTbl thead th{position:sticky;top:0;z-index:2}
+.lrrWhyRow{font-size:12.5px;line-height:1.9;color:#4a3a2c;background:#fff8f0;border:1px solid #f3dcc8;border-radius:9px;padding:8px 12px;margin-top:6px}
+.lrrWhyRow b{color:#a34a12}
 @media(max-width:720px){
  .ltMask{padding:8px}
  .ltBox{max-height:92vh;width:100%}
@@ -292,6 +307,10 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card" id="lrCard"><h3>规模达成率≥95% 但未过门槛 · 缺人骑手明细 <span class="tag" id="lrTag">截至 2027-01-01</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="lrSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="lrCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="lrCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll"><table id="lrTbl"></table></div>
   <div class="hint" id="lrHint"><span id="lrSum"></span>「缺人骑手」＝当日「是否有效出勤骑手=是」但未被判定为标准骑手（骑手达标标准为空）的骑手，其「不达标原因」命中即不计入标准1–5达标骑手数合计；「按门槛本应达」＝按其「完单量（不含改派）」与「有效在线时长」回推的标准档位（标准1–5：≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时）；「完单量（不含改派）」红色＝改派单剔除后低于含改派单量。数据源：风神 骑手日明细（QSRMX）＋ 月度运力标准&amp;定价同步（BASE_INFO）。运力门槛值为估算（标 *）时按估算门槛显示与判定。</div></div>
+  <div class="card" id="lrrCard"><h3>规模达成率≥95% 但未过门槛 · 站骑手明细 <span class="tag" id="lrrTag">截至 2027-01-01</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="lrrSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><select id="lrrScope" class="tselect" aria-label="选择骑手范围"><option value="eff">有效出勤骑手</option><option value="all">全部骑手（含非有效出勤）</option></select><button class="copyimg" id="lrrCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="lrrCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
+  <div id="lrrWhy"></div>
+  <div class="scroll" id="lrrWrap"><table id="lrrTbl"></table></div>
+  <div class="hint" id="lrrHint">「站骑手明细」＝规模达成率≥95% 但未过门槛站日（同上卡）当日风神「骑手日明细（QSRMX）」的骑手级数据：默认列「是否有效出勤骑手=是」的全部骑手（可切「全部骑手」含非有效出勤），未达标骑手（骑手达标标准为空）列最前并以红底标出；「达标标准」为源表骑手达标标准（标准1–5），「未达标」＝未被判定为标准骑手，其「不达标原因」为源表「运力标准不达标原因」，并回推缺口（按 完单量（不含改派）与 有效在线时长 对照标准1 门槛：≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时）；「缺人骑手」＝有效出勤但未达标者，即标准1–5达标骑手数合计与有效出勤的差额，也是未过门槛的缺口来源。数据源：风神 骑手日明细（QSRMX）＋ 月度运力标准&amp;定价同步（BASE_INFO）。运力门槛值为估算（标 *）时按估算门槛显示与判定。</div></div>
   <div class="card"><h3>2027-01-01 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div class="scroll"><table id="tbl"></table></div>
   <div class="hint">「标准1–5合计」为五档达标骑手数之和，是判定门槛的唯一口径；电动车不合规会导致骑手不被判定为标准骑手，从而压低该值（规模达成率可能仍显示正常）。平台运力门槛值未发布（源表返回 0）时，按「规模达成率目标 95%」估算：运力门槛值＝规划出勤骑手数×95% 进位取整，数值后标 *，平台补发后自动改用平台门槛值。</div></div>
@@ -301,6 +320,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <b>规模达成率</b>：＝源表「有效规模达成率」＝有效出勤骑手数 ÷ 规划出勤骑手数，可超过 100%（有效出勤大于规划时）。<br>
   <b>规模化门槛</b>：标准1、标准2、标准3、标准4、标准5达标骑手数合计 ≥ 运力门槛值，满足才计入规模化达成。该口径与「有效出勤骑手数」不同，未过门槛不代表规模达成率低。运力门槛值由平台在当月「月度运力标准&amp;定价同步」发布，源表返回 0 或空视为未发布：此时按「规模达成率目标 95%」估算——运力门槛值＝规划出勤骑手数×95% 进位取整（页面数值后标 *），门槛缺口 / 门槛达标 / 过门槛站数 / 低风险站日按估算门槛判定，仅作参考；平台补发后自动改用平台门槛值。<br>
   <b>规模达成率≥95% 但未过门槛</b>：规模达成率 ≥95%（有效出勤基本到位）但标准1–5达标骑手数合计仍 &lt; 运力门槛值的天数，单列统计（KPI 卡片、热力格红底白×角标、日期清单）。此类站日五档合计通常比有效出勤少 1 人（有效出勤中有骑手未被判定为标准骑手），所以会出现「规模达成率 100% 仍未免门槛」。运力门槛值为估算（标 *）的站日按估算门槛参与此判定。<br>
+  <b>站骑手明细</b>：第二个卡片列出上述站日（规模达成率≥95% 但未过门槛）当日的骑手级明细，取自风神「骑手日明细（QSRMX）」：默认列「是否有效出勤骑手=是」的全部骑手（可切「全部骑手」含非有效出勤），标注「骑手达标标准」（标准1–5）或「未达标」及「运力标准不达标原因」；未达标骑手红底列最前，并在卡片上方逐站日写明未过门槛原因（标准1–5合计与运力门槛值的差额，及缺口骑手的完单量 / 有效在线时长相对标准1 门槛的差距）。<br>
   <b>电动车不合规影响</b>：电动车不合规的骑手不被判定为标准骑手，会直接压低标准1–5达标骑手数合计，是该值骤降的常见原因（非月累计重置）。<br>
   <b>标准1–5 怎么判</b>：风神「骑手日明细」按当日「完单量（不含改派，改派单剔除后）」与「有效在线时长」双门槛把达标骑手分 5 档：标准1–5 需 ≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时（1 月佛山 12 站一致，出自「月度运力标准&amp;定价同步」，按月更新），每名骑手按达到的最高档计 1 人。骑手日明细「运力标准不达标原因」常见有：装备抽检（橙色风暴抽检不通过）、完单量-不含改派（改派单剔除后不够档）、电动车不合规、虚假运力 等，被命中即不判定为标准骑手、不计入标准1–5合计。<br>
   <b>12 月口径变化</b>：时段出勤不再考核，本页已去除时段部分；时段相关规则见「时段考核12分」板块。<br>
@@ -892,6 +912,256 @@ function lrInit(){
  });
  window.__lrRows=lrRows;window.__lrFiltered=lrFiltered;window.__lrTSV=lrTSV;window.__lrDraw=lrDraw;window.__lrRender=lrRender;
 }
+function lrrCells(){
+ var map={},cells=[];
+ ((typeof LRD!=='undefined'&&LRD&&LRD.days)||[]).forEach(function(e){map[(e.sid||'')+'|'+e.d]=e;});
+ (DS.stations||[]).forEach(function(s){(s.days||[]).forEach(function(c){if(c.rate!=null&&c.rate>=0.95&&c.okThr===false)cells.push({s:s,c:c,e:map[(s.sid||'')+'|'+c.d]||null});});});
+ cells.sort(function(a,b){var da=String(a.c.d),db=String(b.c.d);if(da!==db)return da<db?-1:1;return (a.s.order||99)-(b.s.order||99);});
+ return cells;
+}
+function lrrSiteVals(){var s=document.getElementById('lrrSite');return s?MS.vals(s):[];}
+function lrrSiteName(){var a=lrrSiteVals();return a.length?MS.txt(a):'';}
+function lrrScopeVal(){var s=document.getElementById('lrrScope');return (s&&s.value==='all')?'all':'eff';}
+function lrrCellsF(){var v=lrrSiteVals(),cells=lrrCells();if(!v.length)return cells;return cells.filter(function(x){return v.indexOf(x.s.name)>=0;});}
+function lrrRows(){
+ var scope=lrrScopeVal(),rows=[];
+ lrrCellsF().forEach(function(x){
+  var rs=(x.e&&x.e.riders&&x.e.riders.length)?x.e.riders:((x.e&&x.e.missing)?x.e.missing.map(function(m){var o={};for(var k in m)o[k]=m[k];o.eff='是';return o;}):[]);
+  rs.forEach(function(r){if(scope==='eff'&&r.eff!=='是')return;rows.push({s:x.s,c:x.c,e:x.e,r:r});});
+ });
+ return rows;
+}
+function lrrTh(x){var t=(typeof LRD!=='undefined'&&LRD&&LRD.meta&&LRD.meta.ths)||{};return t[(x.e&&x.e.sid)||x.s.sid]||null;}
+function lrrWhySegs(cells){
+ var out=[];
+ cells.forEach(function(x){
+  var c=x.c,e=x.e||{},th=lrrTh(x)||{orders:[18,24,30,36,45],hours:[6,6,6,7,8]},segs=[];
+  var gap=(c.s15!=null&&c.thr!=null)?(c.thr-c.s15):null;
+  segs.push({t:lrDf(c.d)+' '+x.s.name+' 未过门槛原因：',b:true});
+  segs.push({t:'规模达成率 '+lrPct(c.rate)+'（有效出勤 '+(c.eff==null?'—':c.eff)+' / 规划出勤 '+(c.plan==null?'—':c.plan)+' ≥ 95%），但标准1–5达标骑手合计 '+(c.s15==null?'—':c.s15)+' ＜ 运力门槛值 '+(c.thr==null?'—':(c.thr+(c.thrEst?'*':'')))+(c.thrEst?'（估算：规划出勤 '+c.plan+'×95% 进位）':'')+'，差 '+(gap==null?'—':gap)+' 人。'});
+  var riders=e.riders||[],effN=0,missL=[];
+  riders.forEach(function(r){if(r.eff==='是'){effN++;if(!r.tier)missL.push(r);}});
+  if(!missL.length&&e.missing&&e.missing.length)missL=e.missing.slice();
+  if(missL.length){
+   segs.push({t:'有效出勤 '+(effN||(c.eff==null?'—':c.eff))+' 人中 '+missL.length+' 人未被判定为标准骑手：'});
+   missL.forEach(function(m,i){
+    if(i)segs.push({t:'；'});
+    segs.push({t:m.name+'（骑手ID '+(m.rid||'—')+'）——不达标原因「'+(m.reason||'—')+'」：',b:true});
+    var parts=[];
+    if(m.tier){parts.push('按完单量与有效在线时长回推本应达标准'+m.tier+'，但未被判定为标准骑手');}
+    else{
+     var o0=(th.orders&&th.orders[0])||18,h0=(th.hours&&th.hours[0])||6;
+     if(m.orders!=null&&m.orders<o0)parts.push('不含改派完单量 '+m.orders+' 单 ＜ 标准1 门槛 '+o0+' 单（差 '+(o0-m.orders)+' 单）');
+     if(m.ordersEx!=null&&m.orders!=null&&m.orders<m.ordersEx)parts.push('含改派 '+m.ordersEx+' 单、剔除改派 '+(m.ordersEx-m.orders)+' 单');
+     else if(m.ordersEx!=null)parts.push('含改派 '+m.ordersEx+' 单');
+     if(m.validOnlineH!=null)parts.push('有效在线 '+m.validOnlineH+'h '+(m.validOnlineH>=h0?'≥':'＜')+' 标准1 门槛 '+h0+'h');
+     if(m.equipFail==='是')parts.push('装备抽检不通过');
+     if(m.evOk==='否')parts.push('电动车不合规');
+     if(m.fake==='是')parts.push('虚假运力');
+    }
+    segs.push({t:parts.length?parts.join('；')+'。':'—。'});
+   });
+  }else{
+   segs.push({t:'骑手日明细未返回缺人骑手记录，缺口原因待核。'});
+  }
+  out.push({x:x,segs:segs});
+ });
+ return out;
+}
+function lrrEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function lrrWhyHtml(){
+ var cells=lrrCellsF();
+ if(!cells.length)return '<div class="lrrWhyRow" style="color:#64747f">当前无「规模达成率≥95% 但未过门槛」的站日。</div>';
+ return lrrWhySegs(cells).map(function(o){
+  return '<div class="lrrWhyRow">'+o.segs.map(function(s){return s.b?'<b>'+lrrEsc(s.t)+'</b>':lrrEsc(s.t);}).join('')+'</div>';
+ }).join('');
+}
+function lrrTSV(){
+ var H=['日期','站点','骑手姓名','骑手ID','是否有效出勤','达标标准','完单量（含改派）','完单量（不含改派）','有效在线时长(h)','不达标原因'];
+ var out=[H.join('\t')];
+ lrrRows().forEach(function(x){
+  var r=x.r,c=x.c;
+  out.push([lrDf(c.d),x.s.name,r.name||'',r.rid||'',r.eff||'',
+   r.tier?('标准'+r.tier):(r.eff==='是'?'未达标':'—'),
+   r.ordersEx==null?'':r.ordersEx,r.orders==null?'':r.orders,
+   r.validOnlineH==null?'':r.validOnlineH,r.reason||''].join('\t'));
+ });
+ return out.join('\n');
+}
+function lrrRender(){
+ var tb=document.getElementById('lrrTbl');if(!tb)return;
+ var cells=lrrCellsF(),rows=lrrRows(),site=lrrSiteName(),scope=lrrScopeVal();
+ var wh=document.getElementById('lrrWhy');if(wh)wh.innerHTML=lrrWhyHtml();
+ var t='<thead><tr><th>日期</th><th>站点</th><th>骑手姓名</th><th>骑手ID</th><th>是否有效出勤</th><th>达标标准</th><th>完单量（含改派）</th><th>完单量（不含改派）</th><th>有效在线时长</th><th>不达标原因</th></tr></thead><tbody>';
+ if(!rows.length){
+  t+='<tr><td class="lrrEmpty" colspan="10">'+(cells.length?'暂无骑手明细':'当前无「规模达成率≥95% 但未过门槛」的站日')+'</td></tr>';
+ }else{
+  rows.forEach(function(x){
+   var r=x.r,c=x.c,bad=(r.eff==='是'&&!r.tier);
+   var ex=(r.ordersEx!=null&&r.orders!=null&&r.orders<r.ordersEx),tip='';
+   if(r.eff==='是'){
+    var th=lrrTh(x);
+    if(th&&th.orders&&th.hours){
+     var k=r.tier?r.tier-1:0;
+     tip='标准'+(k+1)+'：≥'+th.orders[k]+' 单 且 ≥'+th.hours[k]+' 小时（以不含改派完单量、有效在线时长计）'+(r.tier?'':'；不含改派完单量 '+(r.orders==null?'—':r.orders)+' 单、有效在线 '+(r.validOnlineH==null?'—':r.validOnlineH)+'h → 未达标准1');
+    }
+   }
+   var tt=r.tier?('标准'+r.tier):(r.eff==='是'?'未达标':'—');
+   t+='<tr'+(bad?' class="lrrBad"':'')+'><td class="lrrDt">'+lrDf(c.d)+'</td><td class="lrrSt">'+x.s.name+'</td>'
+    +'<td class="lrrNm lrrL">'+(r.name||'—')+'</td><td class="lrrId lrrL">'+(r.rid||'—')+'</td>'
+    +'<td class="c">'+(r.eff==='是'?'<b>是</b>':'<span style="color:#7b8a94">'+(r.eff||'—')+'</span>')+'</td>'
+    +'<td class="c'+(bad?' lrrNone':'')+'"'+(tip?' title="'+tip+'"':'')+'>'+tt+'</td>'
+    +'<td class="c">'+(r.ordersEx==null?'—':r.ordersEx)+'</td>'
+    +'<td class="c'+(ex?' lrrEx':'')+'"'+(ex?' title="改派单剔除 '+(r.ordersEx-r.orders)+' 单"':'')+'>'+(r.orders==null?'—':r.orders)+'</td>'
+    +'<td class="c"'+(r.onlineH!=null?' title="在线时长 '+r.onlineH+'h"':'')+'>'+(r.validOnlineH==null?'—':r.validOnlineH+'h')+'</td>'
+    +'<td class="c">'+(r.reason?lrReasonHtml(r.reason):'<span class="lrBadge rx">—</span>')+'</td></tr>';
+  });
+ }
+ t+='</tbody>';
+ tb.innerHTML=t;
+ var tg=document.getElementById('lrrTag');
+ if(tg){
+  var nEff=0,nAll=0,nMiss=0;
+  rows.forEach(function(x){nAll++;var r=x.r;if(r.eff==='是'){nEff++;if(!r.tier)nMiss++;}});
+  tg.textContent='截至 '+((DS.meta&&DS.meta.asof)||'—')+' · '+(site?site+' · ':'')+cells.length+' 站日 · '+(scope==='all'?('全部骑手 '+nAll+' 人（有效出勤 '+nEff+' 人 · 未达标 '+nMiss+' 人）'):('有效出勤骑手 '+nEff+' 人（未达标 '+nMiss+' 人）'));
+ }
+}
+function lrrWhyLines(ctx,segs,maxW,F){
+ var fb='700 10.5px '+F,fr='500 10.5px '+F,lines=[],cur=[],w=0;
+ function flush(){lines.push(cur);cur=[];w=0;}
+ segs.forEach(function(sg){
+  var bold=!!sg.b,txt=String(sg.t==null?'':sg.t);
+  ctx.font=bold?fb:fr;
+  for(var i=0;i<txt.length;i++){
+   var ch=txt.charAt(i);
+   if(ch==='\n'){flush();continue;}
+   var cw=ctx.measureText(ch).width;
+   if(w+cw>maxW&&cur.length){flush();ctx.font=bold?fb:fr;}
+   cur.push({ch:ch,b:bold});w+=cw;
+  }
+ });
+ if(cur.length||!lines.length)flush();
+ return lines;
+}
+function lrrDraw(){
+ var M=DS.meta||{},rows=lrrRows(),cells=lrrCellsF(),SITE=lrrSiteName(),SCOPE=lrrScopeVal();
+ if(!cells.length)return null;
+ var S=2,pad=22,F='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+ var cw=[46,48,72,82,50,52,82,96,60,124],tw=0;cw.forEach(function(w){tw+=w;});
+ var W=tw+pad*2,top=18,titleH=30,subH=20,sgap=10,hh=30,rh=26,gapW=8;
+ var mctx=document.createElement('canvas').getContext('2d'),why=[];
+ lrrWhySegs(cells).forEach(function(o){why.push(lrrWhyLines(mctx,o.segs,tw-16,F));});
+ var whyH=0;why.forEach(function(ls){whyH+=ls.length*15+10;});if(why.length>1)whyH+=(why.length-1)*6;
+ var y0=top+titleH+subH+sgap+whyH+gapW;
+ var H=y0+hh+rh*rows.length+42;
+ var cvs=document.createElement('canvas');cvs.width=W*S;cvs.height=H*S;
+ var ctx=cvs.getContext('2d');ctx.scale(S,S);
+ ctx.textBaseline='middle';
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+ ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
+ ctx.fillText('规模达成率≥95% 但未过门槛 · 站骑手明细',pad,top+titleH/2);
+ var scTxt='截至 '+M.asof+'（T-1） · '+(SITE?SITE+' · ':'')+cells.length+' 站日 · '+(SCOPE==='all'?('全部骑手 '+rows.length+' 人'):('有效出勤骑手 '+rows.length+' 人'));
+ ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
+ ctx.fillText(scTxt,W-pad,top+titleH/2+1);
+ function fit(txt,maxW,font){
+  txt=(txt==null?'':String(txt));ctx.font=font||('400 11.5px '+F);
+  if(ctx.measureText(txt).width<=maxW)return txt;
+  while(txt.length>1&&ctx.measureText(txt+'…').width>maxW)txt=txt.slice(0,-1);
+  return txt+'…';
+ }
+ ctx.textAlign='left';ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;
+ ctx.fillText(fit('范围：'+(SCOPE==='all'?'全部骑手（含非有效出勤）':'有效出勤骑手（是否有效出勤骑手=是）')+'｜未达标骑手红底列最前｜不达标原因＝源表「运力标准不达标原因」',tw),pad,top+titleH+subH/2);
+ var yw=top+titleH+subH+sgap;
+ why.forEach(function(ls){
+  var h=ls.length*15+10;
+  ctx.fillStyle='#fff8f0';ctx.fillRect(pad,yw,tw,h);
+  ctx.strokeStyle='#f3dcc8';ctx.lineWidth=1;ctx.strokeRect(pad+0.5,yw+0.5,tw-1,h-1);
+  var fb='700 10.5px '+F,fr='500 10.5px '+F;
+  ls.forEach(function(line,i){
+   var cx=pad+8,cy=yw+5+i*15+7.5;
+   line.forEach(function(o){ctx.font=o.b?fb:fr;ctx.fillStyle=o.b?'#a34a12':'#4a3a2c';ctx.textAlign='left';ctx.fillText(o.ch,cx,cy);cx+=ctx.measureText(o.ch).width;});
+  });
+  yw+=h+6;
+ });
+ var xs=[pad];cw.forEach(function(w){xs.push(xs[xs.length-1]+w);});
+ var HF='600 11.5px '+F,HC='#5b6b77';
+ function cell(x,y,w,h,txt,bg,color,font,align){
+  if(bg){ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);}
+  ctx.strokeStyle='#dfe6ec';ctx.lineWidth=1;ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  if(txt!=null){var f=font||('400 11.5px '+F);ctx.font=f;ctx.fillStyle=color||'#33434c';ctx.textAlign=align||'center';
+   var tx=align==='left'?x+8:x+w/2,tt=fit(txt,align==='left'?(w-14):(w-8),f);
+   ctx.fillText(tt,tx,y+h/2+0.5);}
+ }
+ var heads=['日期','站点','骑手姓名','骑手ID','有效出勤','达标标准','完单量(含改派)','完单量(不含改派)','有效在线','不达标原因'];
+ ctx.fillStyle='#f2f6fa';ctx.fillRect(xs[0],y0,tw,hh);
+ heads.forEach(function(h,i){cell(xs[i],y0,cw[i],hh,h,'#f2f6fa',HC,HF,(i===0||i===2||i===3||i===9)?'left':'center');});
+ var y=y0+hh;
+ rows.forEach(function(x){
+  var r=x.r,c=x.c,bad=(r.eff==='是'&&!r.tier);
+  if(bad){ctx.fillStyle='#fff5f2';ctx.fillRect(xs[0],y,tw,rh);}
+  cell(xs[0],y,cw[0],rh,lrDf(c.d),null,'#5b6b77','700 11px '+F,'left');
+  cell(xs[1],y,cw[1],rh,x.s.name,null,'#17242d','700 11.5px '+F);
+  cell(xs[2],y,cw[2],rh,r.name||'—',null,'#17242d','700 11.5px '+F,'left');
+  cell(xs[3],y,cw[3],rh,r.rid||'—',null,'#5b6b77','400 10.5px '+F,'left');
+  cell(xs[4],y,cw[4],rh,r.eff||'—',null,r.eff==='是'?'#1f7a4d':'#7b8a94',(r.eff==='是'?'700':'400')+' 11px '+F);
+  var tt=r.tier?('标准'+r.tier):(r.eff==='是'?'未达标':'—');
+  cell(xs[5],y,cw[5],rh,tt,null,bad?'#b3261e':(r.tier?'#33434c':'#9aa7ab'),(r.tier||bad?'700':'400')+' 11px '+F);
+  cell(xs[6],y,cw[6],rh,r.ordersEx==null?'—':String(r.ordersEx));
+  var ex=(r.ordersEx!=null&&r.orders!=null&&r.orders<r.ordersEx);
+  cell(xs[7],y,cw[7],rh,r.orders==null?'—':String(r.orders),null,ex?'#b3261e':'#33434c',(ex?'700':'400')+' 11.5px '+F);
+  cell(xs[8],y,cw[8],rh,r.validOnlineH==null?'—':r.validOnlineH+'h');
+  var rs=r.reason||'—';
+  cell(xs[9],y,cw[9],rh,rs,null,rs.indexOf('改派')>=0?'#b3301f':(rs.indexOf('抽检')>=0?'#a35a00':'#33434c'),(rs!=='—'?'700':'400')+' 11px '+F,'left');
+  y+=rh;
+ });
+ ctx.textAlign='left';ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;
+ ctx.fillText(fit('「有效出勤」＝源表「是否有效出勤骑手=是」；「达标标准」＝源表骑手达标标准（标准1–5），「未达标」＝有效出勤但未被判定为标准骑手（骑手达标标准为空），红底标出。',tw,'400 9.5px '+F),pad,y+13);
+ ctx.fillText(fit('标准1–5：'+DSSTD+'；数据来源：风神 骑手日明细（QSRMX）＋月度运力标准&定价同步（BASE_INFO），截至 '+M.asof+'（T-1）。',tw,'400 9.5px '+F),pad,y+27);
+ return cvs;
+}
+function lrrInit(){
+ var tb=document.getElementById('lrrTbl');if(!tb)return;
+ var sel=document.getElementById('lrrSite');
+ if(sel){
+  var seen={},names=[];
+  lrrCells().forEach(function(x){if(!seen[x.s.name]){seen[x.s.name]=1;names.push(x.s.name);}});
+  names.forEach(function(nm){var o=document.createElement('option');o.value=nm;o.textContent=nm;sel.appendChild(o);});
+  sel.addEventListener('change',lrrRender);
+ }
+ var sc=document.getElementById('lrrScope');
+ if(sc)sc.addEventListener('change',lrrRender);
+ lrrRender();
+ function lbl(btn,t){var s=btn&&btn.querySelector('.cpt');if(s)s.textContent=t;}
+ var bi=document.getElementById('lrrCopyImg');
+ if(bi)bi.addEventListener('click',function(){
+  var old='复制图片';
+  if(!lrrCellsF().length){lbl(bi,'无数据');setTimeout(function(){lbl(bi,old);},1500);return;}
+  var cvs=null;try{cvs=lrrDraw();}catch(e){}
+  if(!cvs){lbl(bi,'生成失败');setTimeout(function(){lbl(bi,old);},1500);return;}
+  var vs=lrrSiteVals();
+  var nm='站骑手明细_'+(lrrScopeVal()==='all'?'全部':'有效出勤')+(vs.length?'_'+vs.join('+'):'')+'_'+String((DS.meta&&DS.meta.asof)||'').replace(/-/g,'')+'.png';
+  function dl(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();
+   lbl(bi,'已下载');bi.classList.add('done');setTimeout(function(){lbl(bi,old);bi.classList.remove('done');URL.revokeObjectURL(a.href);},1800);}
+  cvs.toBlob(function(blob){
+   if(!blob){lbl(bi,'生成失败');setTimeout(function(){lbl(bi,old);},1500);return;}
+   if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+     lbl(bi,'已复制');bi.classList.add('done');
+     setTimeout(function(){lbl(bi,old);bi.classList.remove('done');},1800);
+    },function(){dl(blob);});
+   }else{dl(blob);}
+  },'image/png');
+ });
+ var bt=document.getElementById('lrrCopyTbl');
+ if(bt)bt.addEventListener('click',function(){
+  var old='复制表格',txt=lrrTSV();
+  function done(ok){lbl(bt,ok?'已复制':'复制失败');if(ok)bt.classList.add('done');setTimeout(function(){lbl(bt,old);bt.classList.remove('done');},1600);}
+  function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(ok);}catch(e){done(false);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},fb);}else fb();
+ });
+ window.__lrrCells=lrrCells;window.__lrrCellsF=lrrCellsF;window.__lrrRows=lrrRows;window.__lrrTSV=lrrTSV;window.__lrrDraw=lrrDraw;window.__lrrRender=lrrRender;window.__lrrWhyHtml=lrrWhyHtml;window.__lrrWhySegs=lrrWhySegs;
+}
 (function(){
  var b=document.getElementById('copyTbl');
  if(b)b.addEventListener('click',function(){dsCopyTbl(b);});
@@ -913,6 +1183,7 @@ function lrInit(){
   }else{fb();}
  });
  lrInit();
+ lrrInit();
 })();
 </script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
 (function(){
