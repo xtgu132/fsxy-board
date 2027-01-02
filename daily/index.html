@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102121325"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102121652"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -1056,10 +1056,16 @@ function lrrDraw(){
  ctx.textBaseline='middle';
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
  ctx.strokeStyle='#e3e9ef';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
- ctx.fillStyle='#103e63';ctx.font='700 18px '+F;ctx.textAlign='left';
- ctx.fillText('规模达成率≥95% 但未过门槛 · 有效出勤未达标骑手明细',pad,top+titleH/2);
- var scTxt='截至 '+M.asof+'（T-1） · '+(SITE?SITE+' · ':'')+cells.length+' 站日 · 有效出勤未达标骑手 '+rows.length+' 人';
- ctx.fillStyle='#64747f';ctx.font='400 11.5px '+F;ctx.textAlign='right';
+ var ttl='规模达成率≥95% 但未过门槛 · 有效出勤未达标骑手明细';
+ var scTxt='截至 '+M.asof+'（T-1） · '+(SITE?SITE+' · ':'')+cells.length+' 站日 · 未达标骑手 '+rows.length+' 人';
+ var tfs=18,sf=11.5;
+ ctx.font='700 '+tfs+'px '+F;var ttw=ctx.measureText(ttl).width;
+ ctx.font='400 '+sf+'px '+F;var stw=ctx.measureText(scTxt).width;
+ while(pad+ttw+14+stw>W-pad&&tfs>14){tfs--;ctx.font='700 '+tfs+'px '+F;ttw=ctx.measureText(ttl).width;}
+ while(pad+ttw+14+stw>W-pad&&sf>9.5){sf-=0.5;ctx.font='400 '+sf+'px '+F;stw=ctx.measureText(scTxt).width;}
+ ctx.fillStyle='#103e63';ctx.font='700 '+tfs+'px '+F;ctx.textAlign='left';
+ ctx.fillText(ttl,pad,top+titleH/2);
+ ctx.fillStyle='#64747f';ctx.font='400 '+sf+'px '+F;ctx.textAlign='right';
  ctx.fillText(scTxt,W-pad,top+titleH/2+1);
  function fit(txt,maxW,font){
   txt=(txt==null?'':String(txt));ctx.font=font||('400 11.5px '+F);
