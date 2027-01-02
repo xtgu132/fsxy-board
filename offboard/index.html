@@ -1,0 +1,834 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102190240"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>离职骑手档案库 · 佛山见谦</title><style>
+:root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.pbar{height:4px;background:linear-gradient(90deg,#0d4a80,#2b7bd8 55%,#5ab0f5)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:18px 22px 4px;max-width:1680px;margin:0 auto}
+.phead h2{margin:0;font-size:19px;color:#0f3c60}
+.phead .msub{margin-top:6px;font-size:12px;color:var(--mut);line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d4a80;background:#e4effb;border:1px solid #cfe1f7;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22b573;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 7px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:14px 22px 2px;max-width:1680px;margin:0 auto}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,42,67,.1)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--brand2)}
+.kpi.good:before{background:var(--good)}.kpi.bad:before{background:var(--bad)}.kpi.warn:before{background:var(--warn)}.kpi.pur:before{background:var(--pur)}.kpi.mut:before{background:#95a4ad}
+.kpi .kv{font-size:24px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .kv .unit{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.kpi .kl{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.kpi .sub{font-size:11px;margin-top:5px;font-weight:600}
+.wrap{max-width:1680px;margin:0 auto;padding:10px 22px 42px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:14px;color:#103e63;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-size:10.5px;font-weight:600;color:#0d4a80;background:#e7f0fb;border:1px solid #d3e4f8;border-radius:999px;padding:2px 8px}
+.card h3 .swipe{display:none;font-size:10px;font-weight:400;color:#9aa7ab}
+.tselect{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:160px}
+.msWrap{position:relative;margin-left:auto;display:inline-flex;align-items:center}
+.msNative{display:none!important}
+.msBtn{margin-left:0;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:700;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;cursor:pointer;max-width:190px;line-height:1.4;white-space:nowrap}
+.msBtn .msLb{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.msBtn:after{content:"▾";font-size:9px;opacity:.6;flex:none}
+.msBtn.open{background:#eaf4ff;border-color:#a9cdec}
+.msPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:90;display:none;background:#fff;border:1px solid #c9daeb;border-radius:10px;box-shadow:0 8px 26px rgba(16,48,82,.18);padding:6px;min-width:210px;max-width:min(360px,calc(100vw - 24px));text-align:left}
+.msPanel.open{display:block}
+.msList{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:1px 6px;max-height:260px;overflow:auto}
+.msOpt{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;font-size:12px;font-weight:600;color:#1f3345;cursor:pointer;white-space:nowrap;margin:0}
+.msOpt:hover{background:#f2f8fe}
+.msOpt input{margin:0;accent-color:#2f6feb;cursor:pointer}
+.msOpt.on{background:#eaf4ff;color:#0d4a80}
+.msOpt.msAllOpt{grid-column:1/-1;border-bottom:1px solid #edf2f7;border-radius:7px 7px 0 0;padding-bottom:6px;margin-bottom:3px}
+.msFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 2px;border-top:1px solid #edf2f7;margin-top:4px;font-size:11px;color:#64747f}
+.msClr{font-family:inherit;font-size:11px;font-weight:700;color:#2b5f86;background:#f2f8fe;border:1px solid #d3e4f8;border-radius:999px;padding:2px 9px;cursor:pointer}
+.msClr:hover{background:#e5f2fd}
+.t1ctrl .msWrap{margin-left:0}
+.rkCaSel .msWrap{margin-left:0}
+.rkCaSel .msBtn{font-size:12.5px;font-weight:700;padding:4px 8px;border:1px solid #c6d2e0;border-radius:8px;background:#fff;color:#103e63}
+.rkCaSel .msPanel{left:0;right:auto}
+.tailOpt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#5b6b77;cursor:pointer;white-space:nowrap}
+.tailOpt input{margin:0;vertical-align:-1px}
+.tailSum{font-size:12px;color:#47607a;margin:0 0 8px;line-height:1.7}
+.tailSum b{color:#103e63;font-variant-numeric:tabular-nums}
+#tailTbl td.st{text-align:left;font-weight:700}
+#tailTbl td.c{font-variant-numeric:tabular-nums}
+#tailTbl td.rdBad{color:var(--bad);font-weight:700}
+#tailTbl td.rdM{color:var(--mut)}
+#tailTbl td.rdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+.copyimg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e6f2;background:#f8fbfe;color:#2b5f86;border-radius:999px;font-size:11px;font-weight:600;padding:4px 12px;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.copyimg svg{flex:none;opacity:.85}
+.copyimg:hover{background:#eef6fd;border-color:#c5dcef}
+.copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.t1ctrl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t1ctrl .tselect{margin-left:0}
+.t1ctrl .copyimg{margin-left:0}
+.dssum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:13px;font-weight:700;line-height:1.6}
+.dssum .dstxt{flex:1 1 auto;min-width:200px;-webkit-user-select:text;user-select:text}
+.dssum .copyimg{margin-left:0;background:#fff;border-color:#ecc3bc;color:#a12a1c}
+.dssum .copyimg:hover{background:#fff5f3;border-color:#e3a9a0}
+.dssum .copyimg.done{background:#e9f7ef;border-color:#c4e6d2;color:#1c7a4a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:7px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#f2f6fa;color:#5b6b77;font-weight:600;font-size:11.5px}
+tbody tr:hover{background:#f8fbfe}
+td.st{text-align:left;font-weight:700}
+td.c{font-variant-numeric:tabular-nums}
+tfoot td{background:#f7fafc;font-weight:700}
+#mtx th,#mtx td{padding:8px 9px;border-bottom:1px solid #eef3f7}
+#mtx thead th{background:#f6f9fc;color:#5f6f7b;font-size:11px}
+#mtx tbody tr:hover td{background:#f7fbfe}
+#mtx tfoot td{border-top:2px solid #e4edf5;background:#f8fbfd}
+#mtx th:nth-child(7),#mtx td:nth-child(7){border-left:2px solid #e6eef5}
+#mtx thead tr:first-child th:nth-child(3){border-left:2px solid #e6eef5}
+#mtx td.wtc{position:relative;padding:0 9px}
+#mtx td.wtc .wtrack{position:absolute;left:8px;right:8px;top:50%;height:18px;transform:translateY(-50%);border-radius:5px;background:#f5f8fb;overflow:hidden}
+#mtx td.wtc .wtrack i{display:block;height:100%;border-radius:5px}
+#mtx td.wtc b{position:relative;font-weight:700}
+.wtlg{display:block;width:46px;height:4px;border-radius:2px;margin:4px auto 0;background:linear-gradient(90deg,hsl(8,58%,82%),hsl(42,58%,80%),hsl(150,50%,78%))}
+.det{display:inline}
+.det summary{cursor:pointer;color:#2b6f9e;font-size:11px;display:inline;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";font-size:9px}
+.det[open] summary:before{content:"▾ "}
+.det .detbody{margin-top:5px;color:var(--mut)}
+#mtx td.stk,#mtx th.stk{position:sticky;left:0;z-index:2;background:#fff}
+#mtx thead th.stk{background:#f6f9fc;z-index:3}
+#mtx tfoot td.stk{background:#f8fbfd}
+#mtx td.pcell{cursor:pointer;transition:box-shadow .12s}
+#mtx td.pcell:hover{box-shadow:inset 0 0 0 2px #0d4a80}
+.ltMask{position:fixed;inset:0;z-index:1200;background:rgba(16,42,67,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.ltMask.on{display:flex}
+.ltBox{background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(10,35,60,.3);width:min(1260px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.ltHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.ltTitle{font-size:15.5px;font-weight:800;color:#0f3c60;line-height:1.4}
+.ltSub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.ltX{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #dbe5ee;background:#f6f9fc;color:#47607a;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ltX:hover{background:#eef4fa}
+.ltScroll{overflow:auto;padding:6px 18px 4px;flex:1 1 auto}
+.ltTbl{min-width:1160px;font-size:12px}
+.ltTbl thead th{position:sticky;top:0;z-index:1;background:#f2f6fa;white-space:nowrap;font-size:11px}
+.ltTbl td{padding:6px 8px;vertical-align:top}
+.ltTbl td.ltL{text-align:left;white-space:normal}
+.ltTbl td.ltM{color:#9aa7ab}
+.ltTbl td.ltBad{color:#b3301f;font-weight:700}
+.ltTbl tbody tr:nth-child(even) td{background:#fbfdff}
+.ltTbl td.ltEmpty{text-align:center;color:var(--mut);padding:26px 10px;white-space:normal}
+.ltFoot{padding:9px 18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.7;background:#fbfdff}
+.ltFoot b{color:#47607a;font-weight:600}
+.sdRule{font-size:12px;line-height:1.85;color:#35506a;background:#f4f9fe;border:1px solid #d9e8f6;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.sdRule b{color:#0f3c60}
+.sdChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sdChip{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:#47607a;background:#f4f8fb;border:1px solid #e0eaf3;border-radius:999px;padding:3px 10px;line-height:1.6}
+.sdChip b{font-size:13px;color:#103e63;font-variant-numeric:tabular-nums}
+.sdChip.bad{border-color:#f0c8c2;background:#fdf1ef;color:#8e1f14}
+.sdChip.bad b{color:#b3301f}
+.sdChip.mut{color:#9aa7ab}
+.sdChip.mut b{color:#9aa7ab;font-weight:600}
+#sdMask .ltBox,#rtMask .ltBox{width:min(880px,96vw)}
+#sdTbl,#rtTbl{min-width:0;width:100%}
+#sdTbl td,#sdTbl th,#rtTbl td,#rtTbl th{white-space:nowrap}
+#sdTbl td.sdNm,#rtTbl td.sdNm{text-align:left;font-weight:700;color:#17242d}
+#sdTbl td.sdM,#rtTbl td.sdM{color:#64747f}
+#sdTbl td.sdGap,#rtTbl td.sdGap{color:#b3301f;font-weight:700}
+#sdTbl td.sdEmpty,#rtTbl td.sdEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal;line-height:1.8}
+.sdTg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+.sdTg.k0{background:#fde8e6;color:#b3301f}
+.sdTg.k1{background:#fdf0e0;color:#a35a00}
+.sdTg.k2{background:#eaf2fb;color:#1b5e9e}
+.sdTg.k3{background:#f1e8fb;color:#5b3a8e}
+.sdTg.k4{background:#eef1f4;color:#4b5b66}
+#srTbl th.srL{text-align:left}
+#srWrap{max-height:620px;overflow:auto}
+#srTbl thead th{position:sticky;top:0;z-index:2}
+#srTbl td.srDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#srTbl td.srSite{text-align:left;font-weight:700;color:#17242d;background:#fbfdff}
+#srTbl td.srNm{text-align:left;font-weight:700;color:#17242d}
+#srTbl td.srReq{color:#64747f;font-size:11.5px}
+#srTbl td.srM{color:#9aa7ab}
+#srTbl td.srGap{color:#b3301f;font-weight:700}
+#srTbl td.srNote{text-align:left;white-space:normal;color:#64747f;line-height:1.7;font-size:12px;min-width:420px}
+#srTbl tr.srNoteRow td{background:#fbfdff}
+#srTbl tr.srGrp td{border-top:2px solid #dfe8f2}
+#srTbl td.srEmpty{text-align:center;color:var(--mut);padding:22px 10px}
+.srSeg{display:inline-flex;align-items:center;gap:2px;border:1px solid #d3e4f8;background:#f2f8fe;border-radius:999px;padding:2px}
+.srSeg button{font-family:inherit;font-size:11.5px;font-weight:700;color:#2b5f86;background:transparent;border:0;border-radius:999px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.srSeg button.on{background:#1f6fc4;color:#fff;box-shadow:0 1px 2px rgba(15,60,96,.25)}
+#srTbl td.srTop{text-align:left;color:#33434c;font-weight:600;white-space:normal}
+#srTbl td.srTop .srSl{display:inline-block;max-width:300px;line-height:1.7;text-align:left;vertical-align:middle}
+#srTbl td.srDays{color:#17242d;font-weight:700}
+#srTbl .srP{font-variant-numeric:tabular-nums;white-space:nowrap}
+#srTbl .srP.k0{color:#b3301f;font-weight:700}
+#srTbl .srP.k1{color:#a35a00;font-weight:700}
+#srTbl .srP.k2{color:#1b5e9e;font-weight:700}
+#srTbl .srP.k3{color:#5b3a8e;font-weight:700}
+#srTbl .srP.kx{color:#9aa7ab}
+#lrTbl td.lrDt{color:#5b6b77;font-weight:700}
+#lrTbl td.lrSt,#lrTbl td.lrNm{font-weight:700;color:#17242d}
+#lrTbl td.lrId{font-variant-numeric:tabular-nums;color:#5b6b77;font-size:11.5px}
+#lrTbl td.lrGap,#lrTbl td.lrEx,#lrTbl td.lrNone{color:#b3261e;font-weight:700}
+#lrTbl .lrBadge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+#lrTbl .lrBadge.r0{background:#fdf0e0;color:#a35a00}
+#lrTbl .lrBadge.r1{background:#fde8e6;color:#b3301f}
+#lrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
+#lrTbl td.lrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+#lrHint b.lrS{color:#b3261e}
+#lrrTbl td.lrrDt{color:#5b6b77;font-weight:700;white-space:nowrap}
+#lrrTbl td.lrrSt,#lrrTbl td.lrrNm{font-weight:700;color:#17242d}
+#lrrTbl td.lrrL{text-align:left}
+#lrrTbl td.lrrId{font-variant-numeric:tabular-nums;color:#5b6b77;font-size:11.5px}
+#lrrTbl tr.lrrBad td{background:#fff5f2}
+#lrrTbl td.lrrNone,#lrrTbl td.lrrEx{color:#b3261e;font-weight:700}
+#lrrTbl .lrBadge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.7}
+#lrrTbl .lrBadge.r0{background:#fdf0e0;color:#a35a00}
+#lrrTbl .lrBadge.r1{background:#fde8e6;color:#b3301f}
+#lrrTbl .lrBadge.rx{background:#eef1f4;color:#4b5b66}
+#lrrTbl td.lrrEmpty{text-align:center;color:var(--mut);padding:22px 10px;white-space:normal}
+#lrrWrap{max-height:600px;overflow:auto}
+#lrrTbl thead th{position:sticky;top:0;z-index:2}
+.lrrWhyRow{font-size:12.5px;line-height:1.9;color:#4a3a2c;background:#fff8f0;border:1px solid #f3dcc8;border-radius:9px;padding:8px 12px;margin-top:6px}
+.lrrWhyRow b{color:#a34a12}
+@media(max-width:720px){
+ .ltMask{padding:8px}
+ .ltBox{max-height:92vh;width:100%}
+ .ltHead{padding:11px 12px 8px}
+ .ltScroll{padding:4px 10px}
+ .ltFoot{padding:7px 12px 9px}
+ .ltTbl{min-width:1080px}
+}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.hint{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.stalebar{margin:10px 22px 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #f2c3bc;color:#a12a1c;font-size:12.5px;line-height:1.75}
+.stalebar b{color:#8e1f14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.starnote{font-size:12.5px;line-height:1.9}
+#tMetric th,#tMetric td{padding:5px 6px;font-size:11px}
+#tMetric thead th{background:#4472C4;color:#fff;font-weight:600}
+#tMetric td.st{font-weight:700}
+#tMetric tbody tr:hover{background:transparent}
+.scoreGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 13px 9px;background:#fff}
+.sCard:after{content:"";position:absolute;right:-24px;top:-30px;width:78px;height:78px;border-radius:50%;background:var(--c);opacity:.06;pointer-events:none}
+.sHead{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sRank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sName{font-weight:700;font-size:13.5px;color:var(--ink);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sStars{font-size:10px;letter-spacing:.3px;color:var(--c);font-weight:700;white-space:nowrap}
+.sVal{font-size:26px;font-weight:800;line-height:1.25;margin-top:4px;color:var(--c);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.sVal .u{font-size:11px;color:var(--mut);font-weight:600;margin-left:2px}
+.sDelta{font-size:11.5px;margin-top:0;position:relative;z-index:1}
+.sDelta .mut{color:var(--mut);margin-left:4px;font-size:10.5px}
+.sFoot{font-size:10.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subHero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.subGrade{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eaf5ec,#d9eddf);color:#1e7a46;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+.subHero .sv{font-size:38px;font-weight:800;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.subHero .sl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.subPill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f7fafc;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut)}
+.subPill b{color:var(--ink)}
+.subFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px;padding:12px 0 4px;font-size:12.5px;color:var(--mut)}
+.subFacts b{color:var(--ink);font-weight:600}
+.subFacts .lbl{color:#93a1ab;margin-right:4px}
+.subDist{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;background:#fbfdff}
+.subDist svg{display:block;width:100%;height:auto}
+.subDims{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
+.subDim{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.subDim .dv{font-size:21px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.subDim .dl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.subDim .dr{display:inline-block;font-size:10.5px;font-weight:700;color:#b07d28;background:#fdf3e3;border-radius:999px;padding:1px 7px;margin-top:4px}
+.subOps{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.95}
+.subOps b{color:var(--ink)}
+.subAll{margin-top:10px}
+.subAll summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0;list-style:none}
+.subAll summary::-webkit-details-marker{display:none}
+.subAll summary:before{content:"\25B8";display:inline-block;margin-right:6px;color:#2b7bd8;transition:transform .15s}
+.subAll[open] summary:before{transform:rotate(90deg)}
+.subAll table{width:100%;border-collapse:collapse;font-size:12px}
+.subAll td{padding:5px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.subAll td.k{color:var(--mut);width:21%;white-space:nowrap}
+.subAll td.v{color:var(--ink);font-variant-numeric:tabular-nums;width:29%}
+details.card summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#103e63;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"\25B8";display:inline-block;margin-right:7px;color:#2b7bd8;transition:transform .15s}
+details.card[open] summary:before{transform:rotate(90deg)}
+.note{font-size:12px;line-height:1.9;color:#31414d}
+.note b{color:#103e63}
+#chart,#chart2,#chart3,#evalChart{overflow-x:auto}
+@media(max-width:760px){
+ .phead{padding:14px 12px 2px}.phead h2{font-size:16px}.phead .msub{font-size:10.5px}
+ .kpis{padding:10px 10px 2px;gap:8px;grid-template-columns:repeat(2,1fr)}
+ .kpi{padding:11px 12px;border-radius:12px}.kpi .kv{font-size:19px}.kpi .kl{font-size:10px}
+ .wrap{padding:8px 8px 30px}.card{padding:12px 12px;border-radius:12px;margin-bottom:10px}.card h3{font-size:13px}
+ table{font-size:11px}th,td{padding:5px 6px}
+ .hint{font-size:10.5px;line-height:1.7}.card h3 .swipe{display:inline}
+ .tselect{margin-left:0}
+ .msWrap{margin-left:0}
+ .msPanel{left:0;right:auto}
+ .t1ctrl{margin-left:0}
+ .scoreGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ .sCard{padding:9px 10px 8px}.sVal{font-size:21px}.sFoot{font-size:10px}
+ .subHero{gap:10px;padding-bottom:10px}.subGrade{width:52px;height:52px;font-size:28px;border-radius:13px}
+ .subHero .sv{font-size:30px}.subPill{font-size:11px;padding:4px 9px}
+ .subFacts{grid-template-columns:1fr;gap:6px;font-size:11.5px}
+ .subDims{grid-template-columns:repeat(2,1fr)}.subDim .dv{font-size:18px}
+ .subOps{font-size:11.5px}.subAll td{font-size:11px;padding:4px 5px}
+ .subAll td.k{width:26%}.subAll td.v{width:24%}
+ .stalebar{margin:8px 8px 0;font-size:11px;padding:9px 11px}
+ #chart svg,#chart2 svg,#chart3 svg,#evalChart svg{min-width:720px}
+ #evalTbl th:nth-child(3),#evalTbl td:nth-child(3),#evalTbl th:nth-child(5),#evalTbl td:nth-child(5),#evalTbl th:nth-child(9),#evalTbl td:nth-child(9){display:none}
+}
+
+#rf{position:fixed;right:16px;bottom:76px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-family:inherit}
+#rf .msg{max-width:min(78vw,340px);background:rgba(23,36,45,.92);color:#fff;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#rf .msg.err{background:rgba(160,35,24,.95)}
+#rf .msg.ok{background:rgba(24,112,68,.95)}
+#rf .bt{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#0d4a80,#2b7bd8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(13,74,128,.35)}
+#rf .bt:hover{filter:brightness(1.06)}
+#rf .bt:disabled{opacity:.75;cursor:default}
+#rf .bt .ic{display:inline-block;font-size:15px;line-height:1}
+#rf .bt.busy .ic{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#rf{right:10px;bottom:68px}}
+</style></head><body>
+<style>
+.offEntry{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.offBtn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;text-decoration:none;border:1px solid #cfe1f7;color:#0d4a80;background:#f4f9ff;transition:.15s;line-height:1.4}
+.offBtn:hover{background:#e7f2ff;border-color:#a9cdec}
+.offBtn.pri{background:linear-gradient(90deg,#1f6fc4,#3f9df0);color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(31,111,196,.25)}
+.offBtn.pri:hover{filter:brightness(1.05)}
+.offEntryNote{font-size:12px;color:#64747f;margin-top:10px;line-height:1.85}
+.offGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.offGrid .card{margin-bottom:0}
+@media(max-width:1100px){.offGrid{grid-template-columns:1fr}}
+.offEmpty{padding:24px 10px;text-align:center;color:#7b8b98;font-size:12.5px;line-height:1.9}
+.offEmpty .ic{font-size:26px;display:block;margin-bottom:4px}
+.offEmpty .offSub{font-size:11.5px;color:#9aa7ab}
+.offEmpty .offGo{margin-top:6px}
+.offEmpty .offGo a{color:#1f6fc4;font-weight:700;text-decoration:none}
+.offEmpty .offGo a:hover{text-decoration:underline}
+.offBarRow{display:flex;align-items:center;gap:7px;margin:6px 0;font-size:12px}
+.offBarLb{width:66px;flex:none;text-align:right;color:#33434c;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offBarTrack{flex:1;height:12px;background:#f0f5fb;border-radius:7px;overflow:hidden;min-width:30px}
+.offBarTrack i{display:block;height:100%;border-radius:7px}
+.offBarV{width:30px;flex:none;text-align:right;font-weight:800;color:#103e63;font-variant-numeric:tabular-nums}
+.offBarP{width:42px;flex:none;text-align:right;color:#7b8b98;font-size:11px;font-style:normal;font-variant-numeric:tabular-nums}
+.offDot{width:8px;height:8px;border-radius:50%;flex:none}
+.offZero{font-size:11px;color:#8fa0ae;margin-top:8px;line-height:1.7}
+.offTrend{width:100%;height:auto;display:block}
+.offQ{font-family:inherit;font-size:12px;font-weight:600;color:#103e63;border:1px solid #d3e4f8;background:#f8fbfe;border-radius:999px;padding:4px 10px;width:120px;outline:none}
+.offQ::placeholder{color:#8fa3b3;font-weight:500}
+.offTblWrap{max-height:640px;overflow:auto}
+#offTbl{border-collapse:collapse;width:100%;font-size:12px;border:1px solid #c6d2e0;min-width:1500px}
+#offTbl th,#offTbl td{border:1px solid #dbe3ee;padding:5px 7px;text-align:center;white-space:nowrap;background:#fff}
+#offTbl thead th{background:#c9d9f2;color:#12263f;font-weight:700;font-size:11.5px;line-height:1.4;position:sticky;top:0;z-index:2}
+#offTbl tbody td{font-weight:600;color:#152430;font-variant-numeric:tabular-nums}
+#offTbl td.offNm{text-align:left;font-weight:700;min-width:74px}
+#offTbl td.offId{color:#5b6b77;font-weight:500;font-size:11.5px}
+#offTbl td.offPh{color:#5b6b77;font-weight:500;font-size:11.5px;letter-spacing:.2px}
+#offTbl td.offAtt{text-align:left;white-space:normal;min-width:150px;max-width:240px;line-height:1.65}
+#offTbl td.offAtt a{color:#1f6fc4;text-decoration:none;font-weight:600}
+#offTbl td.offAtt a:hover{text-decoration:underline}
+#offTbl td.offRemark{text-align:left;white-space:normal;min-width:200px;max-width:320px;line-height:1.55;color:#43535e;font-weight:500}
+#offTbl td.offTdEmpty{text-align:center;color:#7b8b98;padding:26px 12px;white-space:normal;line-height:1.9;font-weight:500}
+#offTbl tbody tr:hover td{filter:brightness(.985)}
+.offSelfY{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;background:#fde8e6;color:#b3301f;line-height:1.7}
+.offSelfN{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;background:#e8f4ff;color:#1b5e9e;line-height:1.7}
+.kpi .ks{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.5}
+@media(max-width:760px){.offTblWrap{max-height:520px}.offQ{width:100px}}
+</style>
+<div class="pbar"></div>
+<div class="phead">
+  <div><h2>离职骑手档案库</h2><div class="msub">佛山见谦 12 站 ｜ 数据源：钉钉 AI 表格《离职档案》 ｜ 快照同步 2027-01-02 18:57 ｜ 手机号脱敏展示（前 3 位＋****＋后 4 位） ｜ 附件存于钉钉表格单元格</div></div>
+  <div><span class="chip"><span class="pulse"></span>钉钉 AI 表格 · 只读快照</span></div>
+</div>
+<div class="kpis" id="offCards"></div>
+<div class="wrap">
+  <div class="card" id="offEntryCard"><h3>钉钉登记入口 <span class="tag">离职骑手登记表</span></h3>
+    <div class="offEntry" id="offEntryBtns"></div>
+    <div class="offEntryNote">登记内容：必填 <b>骑手姓名 / 骑手ID·工号 / 所属站点 / 入职日期 / 离职日期 / 离职原因 / 附件</b>（至少 1 个）；选填 <b>手机号 / 是否自离 / 备注</b>；填写时间与登记人由钉钉自动记录。附件支持图片 / PDF / Word / Excel 等，AI 表格每个单元格最多 100 个附件。</div>
+  </div>
+  <div class="offGrid">
+    <div class="card" id="offSiteCard"><h3>站点离职分布 <span class="tag" id="offSiteTag">—</span></h3><div id="offSiteChart"></div></div>
+    <div class="card" id="offReasonCard"><h3>离职原因占比 <span class="tag" id="offReasonTag">—</span></h3><div id="offReasonChart"></div></div>
+    <div class="card" id="offTrendCard"><h3>近 6 个月离职趋势 <span class="tag" id="offTrendTag">—</span></h3><div id="offTrendChart"></div></div>
+  </div>
+  <div class="card" id="offListCard"><h3>离职档案明细 <span class="tag" id="offTblTag">—</span><span class="swipe">左右滑动查看</span>
+    <span class="t1ctrl">
+      <select id="offSite" class="tselect" aria-label="按站点筛选"><option value="">全部站点</option></select>
+      <select id="offReason" class="tselect" aria-label="按离职原因筛选"><option value="">全部原因</option></select>
+      <select id="offSelf" class="tselect" aria-label="按是否自离筛选"><option value="">是否自离（全部）</option><option value="是">是</option><option value="否">否</option></select>
+      <select id="offMonth" class="tselect" aria-label="按离职月份筛选"><option value="">全部月份</option></select>
+      <input id="offQ" class="offQ" type="search" placeholder="姓名 / 骑手ID" aria-label="搜索姓名或骑手ID" autocomplete="off">
+      <button class="copyimg" id="offCopy" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button>
+      <button class="copyimg" id="offCsv" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="cpt">导出 CSV</span></button>
+    </span></h3>
+    <div class="scroll offTblWrap" id="offWrap"><table id="offTbl"><thead><tr>
+      <th>姓名</th><th>骑手ID/工号</th><th>站点</th><th>手机号(脱敏)</th><th>入职日期</th><th>离职日期</th><th>在职时长(天)</th><th>离职原因</th><th>是否自离</th><th>附件</th><th>登记人</th><th>填写时间</th><th>备注</th>
+    </tr></thead><tbody id="offTbody"></tbody></table></div>
+    <div class="hint" id="offHint"><b>口径</b>：本页为钉钉 AI 表格《离职档案》的只读快照（<span id="offHintF">2027-01-02 18:57</span> 同步），覆盖佛山见谦 12 站。<b>在职时长（天）</b>＝离职日期 − 入职日期（表内公式 DATEDIF，缺失时按日期回算）；<b>离职月份</b>＝离职日期归月（表内公式）；<b>自离占比</b>＝「是否自离＝是」人数 ÷ 已标注是否自离人数；<b>近 6 个月</b>＝以快照同步月为末月的 6 个自然月（含当月）；<b>本月离职</b>＝离职月份等于快照同步月的人数；<b>手机号</b>为脱敏展示（前 3 位＋****＋后 4 位），完整信息请到钉钉档案表查看。<b>新增 / 修改档案</b>请点击上方「填写离职登记表」或直接编辑钉钉表格；本页为静态快照，钉钉侧登记后需重新同步才会更新。<b>筛选 / 搜索 / 复制表格 / 导出 CSV</b> 均作用于当前筛选结果。</div>
+  </div>
+  <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px" id="offNote">
+  <b>数据来源</b>：钉钉 AI 表格《佛山见谦 · 离职骑手档案库》→ 表「离职档案」（14 个字段：骑手姓名、手机号、骑手ID/工号、所属站点、入职日期、离职日期、离职原因、是否自离、备注、附件、在职时长(天)、登记人、填写时间、最后修改）。<br>
+  <b>字段口径</b>：骑手姓名 / 骑手ID/工号 / 所属站点（12 站：官窑、和顺、黄岐、嘉州、九江、勒流、龙江、罗村、祥瑞、新城、杏坛、洲村）/ 入职日期 / 离职日期 / 离职原因（9 类：个人原因、家庭原因、身体原因、收入不满意、工作强度、管理原因、转行、辞退劝退、其他）/ 是否自离（是 / 否）/ 备注 / 附件 由登记表单填写；在职时长(天)＝DATEDIF(入职日期, 离职日期, "d")；离职月份＝YEAR(离职日期)-MM；登记人 / 填写时间 / 最后修改由钉钉自动记录。<br>
+  <b>登记表单</b>：必填 骑手姓名、骑手ID/工号、所属站点、入职日期、离职日期、离职原因、附件（至少 1 个）；选填 手机号、是否自离、备注。附件支持图片 / PDF / Word / Excel 等，存放于钉钉表格单元格（AI 表格每个单元格附件最多 100 个、单个附件上限 3GB）。<br>
+  <b>统计口径</b>：站点离职分布＝各站档案条数；离职原因占比＝各原因条数 ÷ 档案总数；近 6 个月趋势＝以快照同步月为末月的 6 个自然月按离职月份计数；自离占比＝自离人数 ÷ 已标注是否自离人数；平均在职时长＝有在职时长(天)的档案均值（保留 1 位小数）。<br>
+  <b>隐私与权限</b>：看板为公网只读页，手机号仅展示脱敏形式（前 3 位＋****＋后 4 位）；完整档案、附件原文与编辑入口在钉钉（钉钉 AI 表格 / 表单 / 仪表盘，需组织内权限）。页面为快照，钉钉侧新增或修改后需运行同步（fetch_offboard.py）并重新构建才会反映到本页。
+  </div></details>
+</div>
+<script>
+(function(){
+ function isExcl(o){return o.getAttribute('data-ms-excl')==='1'||o.value===''||o.value==='__all';}
+ function optList(sel){var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.getAttribute('data-ms-ph')==='1')continue;a.push(o);}return a;}
+ function vals(sel){if(!sel)return [];var a=[];for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(o.selected&&!o.disabled&&!isExcl(o))a.push(o.value);}return a;}
+ function all(sel){return !vals(sel).length;}
+ function has(sel,v){return vals(sel).indexOf(v)>=0;}
+ function txt(a){if(!a||!a.length)return '';if(a.length<=3)return a.join('、');return a.slice(0,3).join('、')+' 等'+a.length+'站';}
+ function exclOpt(sel){var op=optList(sel);for(var i=0;i<op.length;i++)if(isExcl(op[i]))return op[i];return null;}
+ function label(sel){
+  var v=vals(sel);
+  if(!v.length){var e=exclOpt(sel);return e?e.textContent:'全部站点';}
+  if(sel.id==='rkCalcSite'&&v.length===1){var op=optList(sel);for(var i=0;i<op.length;i++)if(op[i].value===v[0])return op[i].textContent;return v[0];}
+  return txt(v);
+ }
+ function closeAll(){var ps=document.querySelectorAll('.msPanel.open');for(var i=0;i<ps.length;i++)ps[i].classList.remove('open');var bs=document.querySelectorAll('.msBtn.open');for(var j=0;j<bs.length;j++)bs[j].classList.remove('open');}
+ document.addEventListener('click',closeAll);
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.keyCode===27)closeAll();});
+ function norm(sel){
+  var op=optList(sel),ex=[],nonse=[],selEx=[],nonseSel=false;
+  for(var i=0;i<op.length;i++){var o=op[i];if(isExcl(o)){ex.push(o);if(o.selected)selEx.push(o);}else{nonse.push(o);if(o.selected)nonseSel=true;}}
+  if(selEx.length){for(var j=0;j<ex.length;j++)ex[j].selected=false;selEx[0].selected=true;}
+  else if(ex.length&&!nonseSel){ex[0].selected=true;}
+ }
+ function enhance(sel){
+  if(sel._msDone||sel.multiple)return;
+  sel._msDone=true;
+  sel.multiple=true;
+  sel.classList.add('msNative');
+  var wrap=document.createElement('span');wrap.className='msWrap';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  var btn=document.createElement('button');btn.type='button';btn.className='msBtn';btn.setAttribute('aria-haspopup','listbox');
+  var lb=document.createElement('span');lb.className='msLb';btn.appendChild(lb);
+  var panel=document.createElement('div');panel.className='msPanel';
+  var list=document.createElement('div');list.className='msList';
+  var foot=document.createElement('div');foot.className='msFoot';
+  var hint=document.createElement('span');hint.textContent='可多选，多个站点自动汇总';
+  var clr=document.createElement('button');clr.type='button';clr.className='msClr';
+  foot.appendChild(hint);foot.appendChild(clr);
+  panel.appendChild(list);panel.appendChild(foot);
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  sel._msWrap=wrap;sel._msBtn=btn;sel._msPanel=panel;sel._msList=list;
+  function build(){
+   list.innerHTML='';
+   var op=optList(sel);
+   for(var i=0;i<op.length;i++){
+    (function(o){
+     var lab=document.createElement('label');lab.className='msOpt'+(isExcl(o)?' msAllOpt':'');
+     var cb=document.createElement('input');cb.type='checkbox';cb.value=o.value;
+     var sp=document.createElement('span');sp.textContent=o.textContent;
+     lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+     cb.addEventListener('change',function(){
+      var op2=optList(sel);
+      if(isExcl(o)){
+       for(var k=0;k<op2.length;k++)op2[k].selected=(op2[k]===o);
+      }else if(cb.checked){
+       for(var k2=0;k2<op2.length;k2++){if(isExcl(op2[k2]))op2[k2].selected=false;else if(op2[k2]===o)op2[k2].selected=true;}
+      }else{
+       o.selected=false;
+      }
+      norm(sel);sync();
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+    })(op[i]);
+   }
+   var e=exclOpt(sel);
+   if(e){clr.textContent='重置为'+e.textContent;clr.style.display='';}else{clr.style.display='none';}
+  }
+  function sync(){
+   var op=optList(sel),cbs=list.querySelectorAll('input[type=checkbox]');
+   for(var i=0;i<op.length&&i<cbs.length;i++){
+    cbs[i].checked=!!op[i].selected;
+    var pl=cbs[i].parentNode;if(pl)pl.classList.toggle('on',!!op[i].selected);
+   }
+   var t=label(sel),v=vals(sel);
+   lb.textContent=t;
+   btn.title=v.length>1?v.join('、'):(v.length?'':'点击选择站点，可多选');
+  }
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var was=panel.classList.contains('open');
+   closeAll();
+   if(!was){panel.classList.add('open');btn.classList.add('open');}
+  });
+  panel.addEventListener('click',function(ev){ev.stopPropagation();});
+  clr.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   var e=exclOpt(sel),op=optList(sel);
+   if(e){for(var i=0;i<op.length;i++)op[i].selected=(op[i]===e);}
+   norm(sel);sync();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+   closeAll();
+  });
+  sel.addEventListener('change',function(){sync();});
+  if(window.MutationObserver){new MutationObserver(function(){build();norm(sel);sync();}).observe(sel,{childList:true});}
+  build();norm(sel);sync();
+ }
+ var allSel=document.querySelectorAll('select.tselect');
+ for(var i=0;i<allSel.length;i++){
+  var s=allSel[i];
+  if(s.id==='cpSite')continue;
+  if(s.id==='rkCalcSite'||s.getAttribute('aria-label')==='选择站点')enhance(s);
+ }
+ var rk=document.getElementById('rkCalcSite');
+ if(rk&&!rk._msDone)enhance(rk);
+ window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
+})();
+</script><script>const OFF={"meta":{"title":"离职骑手档案库","org":"佛山见谦","city":"佛山","baseId":"oP0MALyR8k7y6DmMtRmemAA183bzYmDO","tableId":"lA2j4uW","formId":"N0xVyY8","dashboardId":"dashboard-6c1a55b2-1d40-4981-9ba8-d9a6e379b9e3","urls":{"base":"https://alidocs.dingtalk.com/i/nodes/oP0MALyR8k7y6DmMtRmemAA183bzYmDO","table":"https://alidocs.dingtalk.com/i/nodes/oP0MALyR8k7y6DmMtRmemAA183bzYmDO?iframeQuery=entrance%3Ddata%26sheetId%3DlA2j4uW","form":"https://alidocs.dingtalk.com/notable/share/form/v01EZlwy1pWrL4BQqxA_lA2j4uW_N0xVyY8","dashboard":"https://alidocs.dingtalk.com/i/nodes/oP0MALyR8k7y6DmMtRmemAA183bzYmDO?iframeQuery=entrance%3Ddata%26applicationId%3Ddashboard-6c1a55b2-1d40-4981-9ba8-d9a6e379b9e3","dashboardShare":"https://docs.dingtalk.com/notable/share/dashboard/f2f05707ef3950f987b9a843870bba89_EZlwy1pWrL4BQqxA"},"stations":["官窑","和顺","黄岐","嘉州","九江","勒流","龙江","罗村","祥瑞","新城","杏坛","洲村"],"reasons":["个人原因","家庭原因","身体原因","收入不满意","工作强度","管理原因","转行","辞退劝退","其他"],"fetchedAt":"2027-01-02 18:57","source":"dws aitable record query（钉钉 AI 表格）"},"totalCount":0,"records":[]};
+
+(function(){
+ var DATA=OFF||{};
+ var META=DATA.meta||{};
+ var URLS=META.urls||{};
+ var STATIONS=(META.stations||[]).slice();
+ var REASONS=(META.reasons||[]).slice();
+ var RECS=(DATA.records||[]).slice();
+ var LAST6=[],CURYM='',SHOWN=[];
+ var BAR='linear-gradient(90deg,#c7dcff,#7db3f5)';
+ var RCOL=['#7db3f5','#8fd9b6','#ffcf8a','#c9a9ff','#ff9f9f','#7fd6d0','#f5b8dc','#b7c8dc','#ffd98a','#a9d5f5'];
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function find(id){return document.getElementById(id);}
+ function pad2(x){return x<10?'0'+x:''+x;}
+ function ymAdd(ym,k){var y=+ym.slice(0,4),m=+ym.slice(5,7),t=y*12+(m-1)+k;return Math.floor(t/12)+'-'+pad2(t%12+1);}
+ function anchorYM(){var m=/^(\d{4})-(\d{2})/.exec(String(META.fetchedAt||''));if(m)return m[1]+'-'+m[2];var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1);}
+ function recMonth(r){var m=r&&r.month;if(m&&/^\d{4}-\d{2}$/.test(m))return m;if(r&&r.leaveDate&&r.leaveDate.length>=7)return r.leaveDate.slice(0,7);return '';}
+ function last6(){var a=[];for(var i=5;i>=0;i--)a.push(ymAdd(CURYM,-i));return a;}
+ function fmtSize(b){if(!b)return '';if(b>=1048576)return (b/1048576).toFixed(1)+'MB';if(b>=1024)return Math.round(b/1024)+'KB';return b+'B';}
+ function emptyBox(msg){
+  var a=URLS.form?('<div class="offGo"><a href="'+esc(URLS.form)+'" target="_blank" rel="noopener">去填写离职登记表 →</a></div>'):'';
+  return '<div class="offEmpty"><span class="ic">📭</span><div>'+esc(msg)+'</div><div class="offSub">数据来自钉钉 AI 表格《离职档案》，登记并同步后自动生成</div>'+a+'</div>';
+ }
+ function renderEntry(){
+  var el=find('offEntryBtns');if(!el)return;
+  var h=[];
+  if(URLS.form)h.push('<a class="offBtn pri" href="'+esc(URLS.form)+'" target="_blank" rel="noopener">📝 填写离职登记表</a>');
+  if(URLS.table)h.push('<a class="offBtn" href="'+esc(URLS.table)+'" target="_blank" rel="noopener">📋 打开档案表格</a>');
+  var db=URLS.dashboardShare||URLS.dashboard;
+  if(db)h.push('<a class="offBtn" href="'+esc(db)+'" target="_blank" rel="noopener">📊 查看分析仪表盘</a>');
+  if(URLS.base)h.push('<a class="offBtn" href="'+esc(URLS.base)+'" target="_blank" rel="noopener">🔗 钉钉 Base</a>');
+  el.innerHTML=h.join('');
+ }
+ function renderCards(){
+  var el=find('offCards');if(!el)return;
+  var n=RECS.length,selfN=0,selfTot=0,dsum=0,dn=0,curN=0,m6N=0;
+  RECS.forEach(function(r){
+   if(r.selfLeave==='是')selfN++;
+   if(r.selfLeave==='是'||r.selfLeave==='否')selfTot++;
+   if(r.days!=null&&r.days!==''&&isFinite(r.days)){dsum+=(+r.days);dn++;}
+   var m=recMonth(r);
+   if(m===CURYM)curN++;
+   if(LAST6.indexOf(m)>=0)m6N++;
+  });
+  var avg=dn?(Math.round(dsum/dn*10)/10):null;
+  var h='';
+  h+='<div class="kpi"><div class="kv">'+n+'<span class="unit">人</span></div><div class="kl">累计离职人数</div><div class="ks">'+(n?('钉钉《离职档案》共 '+n+' 条登记'):'暂无离职登记')+'</div></div>';
+  h+='<div class="kpi"><div class="kv">'+m6N+'<span class="unit">人</span></div><div class="kl">近 6 个月离职</div><div class="ks">'+esc(LAST6[0])+' ~ '+esc(LAST6[5])+'</div></div>';
+  h+='<div class="kpi"><div class="kv">'+curN+'<span class="unit">人</span></div><div class="kl">本月离职（'+esc(CURYM)+'）</div><div class="ks">按离职日期归月</div></div>';
+  h+='<div class="kpi pur"><div class="kv">'+(selfTot?((selfN/selfTot*100).toFixed(1)+'<span class="unit">%</span>'):'—')+'</div><div class="kl">自离占比</div><div class="ks">'+(selfTot?('自离 '+selfN+' 人 · 已标注是否自离 '+selfTot+' 人'):'是否自离字段暂无标注')+'</div></div>';
+  h+='<div class="kpi pur"><div class="kv">'+(avg!=null?avg+'<span class="unit">天</span>':'—')+'</div><div class="kl">平均在职时长</div><div class="ks">'+(dn?('按在职时长（天）字段 · '+dn+' 人'):'在职时长＝DATEDIF(入职日期, 离职日期)')+'</div></div>';
+  el.innerHTML=h;
+ }
+ function renderSite(){
+  var el=find('offSiteChart'),tag=find('offSiteTag');if(!el)return;
+  if(!RECS.length){if(tag)tag.textContent='暂无登记';el.innerHTML=emptyBox('暂无离职登记记录');return;}
+  var cnt={};RECS.forEach(function(r){var k=r.station||'未填写';cnt[k]=(cnt[k]||0)+1;});
+  var names=STATIONS.slice();
+  Object.keys(cnt).forEach(function(k){if(names.indexOf(k)<0)names.push(k);});
+  names.sort(function(a,b){var d=(cnt[b]||0)-(cnt[a]||0);if(d)return d;var ia=STATIONS.indexOf(a),ib=STATIONS.indexOf(b);if(ia<0)ia=999;if(ib<0)ib=999;return ia-ib;});
+  names=names.filter(function(k){return (cnt[k]||0)>0;});
+  var max=0;names.forEach(function(k){if(cnt[k]>max)max=cnt[k];});
+  if(tag)tag.textContent='共 '+RECS.length+' 人';
+  var h='';
+  names.forEach(function(k){
+   var c=cnt[k],w=Math.max(4,Math.round(c/max*100));
+   h+='<div class="offBarRow"><span class="offBarLb" title="'+esc(k)+'">'+esc(k)+'</span><div class="offBarTrack"><i style="width:'+w+'%;background:'+BAR+'"></i></div><b class="offBarV">'+c+'</b></div>';
+  });
+  var zero=STATIONS.filter(function(s){return !cnt[s];});
+  if(zero.length)h+='<div class="offZero">其余 '+zero.length+' 站暂无离职登记：'+esc(zero.join('、'))+'</div>';
+  el.innerHTML=h;
+ }
+ function renderReason(){
+  var el=find('offReasonChart'),tag=find('offReasonTag');if(!el)return;
+  if(!RECS.length){if(tag)tag.textContent='暂无登记';el.innerHTML=emptyBox('暂无离职登记记录');return;}
+  var cnt={};RECS.forEach(function(r){var k=r.reason||'未填写';cnt[k]=(cnt[k]||0)+1;});
+  var names=Object.keys(cnt);
+  names.sort(function(a,b){var d=cnt[b]-cnt[a];if(d)return d;var ia=REASONS.indexOf(a),ib=REASONS.indexOf(b);if(ia<0)ia=999;if(ib<0)ib=999;return ia-ib;});
+  var max=0;names.forEach(function(k){if(cnt[k]>max)max=cnt[k];});
+  if(tag)tag.textContent='共 '+RECS.length+' 条';
+  var n=RECS.length,h='';
+  names.forEach(function(k,i){
+   var c=cnt[k],w=Math.max(4,Math.round(c/max*100)),pc=(c/n*100).toFixed(1)+'%',col=RCOL[i%RCOL.length];
+   h+='<div class="offBarRow"><span class="offDot" style="background:'+col+'"></span><span class="offBarLb" title="'+esc(k)+'">'+esc(k)+'</span><div class="offBarTrack"><i style="width:'+w+'%;background:'+col+';opacity:.75"></i></div><b class="offBarV">'+c+'</b><em class="offBarP">'+pc+'</em></div>';
+  });
+  el.innerHTML=h;
+ }
+ function renderTrend(){
+  var el=find('offTrendChart'),tag=find('offTrendTag');if(!el)return;
+  if(!RECS.length){if(tag)tag.textContent='暂无登记';el.innerHTML=emptyBox('暂无离职登记记录');return;}
+  var cnt={};LAST6.forEach(function(m){cnt[m]=0;});
+  RECS.forEach(function(r){var m=recMonth(r);if(cnt.hasOwnProperty(m))cnt[m]++;});
+  var max=0,sum=0;LAST6.forEach(function(m){if(cnt[m]>max)max=cnt[m];sum+=cnt[m];});
+  var W=640,H=230,L=44,R=18,T=26,B=44,iw=W-L-R,ih=H-T-B;
+  var bw=iw/LAST6.length,bar=Math.max(18,Math.min(46,Math.round(bw*0.46)));
+  var sc=max?ih/max:0;
+  var s='<svg class="offTrend" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="近 6 个月离职人数趋势">';
+  s+='<defs><linearGradient id="offGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8bbcf5"></stop><stop offset="100%" stop-color="#c7dcff"></stop></linearGradient></defs>';
+  s+='<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#e3eaf1" stroke-width="1"></line>';
+  LAST6.forEach(function(m,i){
+   var c=cnt[m],cx=L+i*bw+bw/2,h=Math.max(c>0?3:0,Math.round(c*sc)),x=Math.round(cx-bar/2),y=T+ih-h;
+   if(c>0)s+='<rect x="'+x+'" y="'+y+'" width="'+bar+'" height="'+h+'" rx="4" fill="url(#offGrad)"></rect>';
+   s+='<text x="'+Math.round(cx)+'" y="'+(T+ih-h-7)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(c>0?'#103e63':'#9aa7ab')+'">'+c+'</text>';
+   s+='<text x="'+Math.round(cx)+'" y="'+(T+ih+18)+'" text-anchor="middle" font-size="11" fill="#5b6b77">'+esc(m)+'</text>';
+  });
+  s+='</svg>';
+  if(tag)tag.textContent=LAST6[0]+' ~ '+LAST6[5]+' · '+sum+' 人';
+  el.innerHTML=s;
+ }
+ function selfTxt(v){if(v==='是')return '<span class="offSelfY">是</span>';if(v==='否')return '<span class="offSelfN">否</span>';return '—';}
+ function attHtml(r){
+  var a=r.attachments||[];
+  if(!a.length)return '—';
+  return a.map(function(x){
+   var nm=esc(x.name||'附件');
+   if(x.url)return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(nm+(x.size?' · '+fmtSize(x.size):''))+'">'+nm+'</a>';
+   return '<span>'+nm+'</span>';
+  }).join('<br>');
+ }
+ function rowHtml(r){
+  return '<tr>'
+   +'<td class="offNm">'+esc(r.name||'—')+'</td>'
+   +'<td class="offId">'+esc(r.riderId||'—')+'</td>'
+   +'<td>'+esc(r.station||'—')+'</td>'
+   +'<td class="offPh">'+esc(r.phone||'—')+'</td>'
+   +'<td>'+esc(r.hireDate||'—')+'</td>'
+   +'<td>'+esc(r.leaveDate||'—')+'</td>'
+   +'<td>'+(r.days==null?'—':esc(r.days))+'</td>'
+   +'<td>'+esc(r.reason||'—')+'</td>'
+   +'<td>'+selfTxt(r.selfLeave)+'</td>'
+   +'<td class="offAtt">'+attHtml(r)+'</td>'
+   +'<td>'+esc(r.creator||'—')+'</td>'
+   +'<td>'+esc(r.createdAt||'—')+'</td>'
+   +'<td class="offRemark">'+esc(r.remark||'—')+'</td>'
+   +'</tr>';
+ }
+ function curFilter(){
+  return {site:find('offSite').value,reason:find('offReason').value,self:find('offSelf').value,month:find('offMonth').value,q:(find('offQ').value||'').trim().toLowerCase()};
+ }
+ function applyFilter(){
+  var f=curFilter();
+  return RECS.filter(function(r){
+   if(f.site&&(r.station||'')!==f.site)return false;
+   if(f.reason&&(r.reason||'')!==f.reason)return false;
+   if(f.self&&(r.selfLeave||'')!==f.self)return false;
+   if(f.month&&recMonth(r)!==f.month)return false;
+   if(f.q){var s=((r.name||'')+' '+(r.riderId||'')+' '+(r.phone||'')).toLowerCase();if(s.indexOf(f.q)<0)return false;}
+   return true;
+  });
+ }
+ function renderTable(){
+  var tb=find('offTbody'),tag=find('offTblTag');if(!tb)return;
+  SHOWN=applyFilter();
+  if(tag)tag.textContent=RECS.length?('共 '+RECS.length+' 条'+(SHOWN.length!==RECS.length?(' · 筛选后 '+SHOWN.length+' 条'):'')):'暂无登记';
+  if(!RECS.length){tb.innerHTML='<tr><td colspan="13" class="offTdEmpty">暂无离职档案 · 在钉钉填写《离职骑手登记表》并同步后，档案会显示在这里</td></tr>';return;}
+  if(!SHOWN.length){tb.innerHTML='<tr><td colspan="13" class="offTdEmpty">当前筛选条件下没有符合条件的离职档案</td></tr>';return;}
+  var h='';SHOWN.forEach(function(r){h+=rowHtml(r);});tb.innerHTML=h;
+ }
+ function setOpts(sel,head,arr){
+  if(!sel)return;
+  var h='<option value="">'+head+'</option>';
+  arr.forEach(function(x){h+='<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>';});
+  sel.innerHTML=h;sel.value='';
+ }
+ function initFilters(){
+  setOpts(find('offSite'),'全部站点',STATIONS.map(function(s){return [s,s];}));
+  setOpts(find('offReason'),'全部原因',REASONS.map(function(s){return [s,s];}));
+  var ms={};RECS.forEach(function(r){var m=recMonth(r);if(m)ms[m]=1;});
+  var ml=Object.keys(ms).sort().reverse();
+  setOpts(find('offMonth'),'全部月份',ml.map(function(m){return [m,m];}));
+ }
+ function attNames(r){return (r.attachments||[]).map(function(x){return x.name||'附件';}).join('；');}
+ function tsvText(){
+  var H=['姓名','骑手ID/工号','站点','手机号(脱敏)','入职日期','离职日期','在职时长(天)','离职原因','是否自离','附件','登记人','填写时间','备注'];
+  var lines=[H.join('\t')];
+  SHOWN.forEach(function(r){
+   lines.push([r.name||'',r.riderId||'',r.station||'',r.phone||'',r.hireDate||'',r.leaveDate||'',r.days==null?'':r.days,r.reason||'',r.selfLeave||'',attNames(r),r.creator||'',r.createdAt||'',String(r.remark||'').replace(/\s+/g,' ')].join('\t'));
+  });
+  return lines.join('\n');
+ }
+ function bindCopy(){
+  var b=find('offCopy');if(!b)return;
+  b.addEventListener('click',function(){
+   var sp=b.querySelector('.cpt'),old=sp?sp.textContent:'复制表格';
+   function done(ok){if(!sp)return;sp.textContent=ok?'已复制':'复制失败';setTimeout(function(){sp.textContent=old||'复制表格';},1500);}
+   function fb(){try{var ta=document.createElement('textarea');ta.value=tsvText();ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok);}catch(e){done(false);}}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tsvText()).then(function(){done(true);},fb);}else fb();
+  });
+ }
+ function csvCell(s){s=String(s==null?'':s);return '"'+s.replace(/"/g,'""')+'"';}
+ function bindCsv(){
+  var b=find('offCsv');if(!b)return;
+  b.addEventListener('click',function(){
+   var H=['姓名','骑手ID/工号','站点','手机号(脱敏)','入职日期','离职日期','在职时长(天)','离职原因','是否自离','附件','登记人','填写时间','备注'];
+   var rows=[H];
+   SHOWN.forEach(function(r){rows.push([r.name||'',r.riderId||'',r.station||'',r.phone||'',r.hireDate||'',r.leaveDate||'',r.days==null?'':r.days,r.reason||'',r.selfLeave||'',attNames(r),r.creator||'',r.createdAt||'',r.remark||'']);});
+   var csv='\ufeff'+rows.map(function(x){return x.map(csvCell).join(',');}).join('\r\n');
+   try{
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    var d=new Date();a.download='foshan_offboard_'+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'.csv';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){try{URL.revokeObjectURL(a.href);}catch(e){}},3000);
+   }catch(e){}
+  });
+ }
+ function renderAll(){renderEntry();renderCards();renderSite();renderReason();renderTrend();renderTable();}
+ function bind(){
+  ['offSite','offReason','offSelf','offMonth'].forEach(function(id){var e=find(id);if(e)e.addEventListener('change',function(){renderTable();});});
+  var q=find('offQ');if(q)q.addEventListener('input',function(){renderTable();});
+  bindCopy();bindCsv();
+ }
+ function reset6(){CURYM=anchorYM();LAST6=last6();}
+ reset6();initFilters();bind();renderAll();
+ window.__offRender=function(d){
+  DATA=d||{};META=DATA.meta||{};URLS=META.urls||{};
+  STATIONS=(META.stations||[]).slice();REASONS=(META.reasons||[]).slice();RECS=(DATA.records||[]).slice();
+  reset6();initFilters();renderAll();
+ };
+ window.__offState=function(){return {total:RECS.length,shown:SHOWN.length,anchor:CURYM,last6:LAST6.slice(),urls:Object.keys(URLS)};};
+})();
+</script><script>(function(){if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=500)return;window.__isMobile=1;try{Object.defineProperty(window,"ClipboardItem",{get:function(){return undefined;}});}catch(e){}if(window.AndroidSave&&window.fetch){try{var _c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{var h=this.href||"";if(h.indexOf("blob:")===0&&this.download){var nm=this.download;window.fetch(h).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){try{window.AndroidSave.saveImage(String(fr.result),nm);}catch(e){}};fr.readAsDataURL(b);}).catch(function(){});return;}}catch(e){}return _c.apply(this,arguments);};}catch(e){}}var els=document.querySelectorAll(".copyimg .cpt");for(var i=0;i<els.length;i++){if(els[i].textContent==="复制图片")els[i].textContent="下载图片";}})();</script><script>
+(function(){
+ var BOARD='offboard';
+ var NAMES={today:'今日 T8 实时',daily:'日指标达成',kpi:'KPI 达成',eval:'合作商评价',sd:'时段考核12分',rt:'实时各时段达成明细',kg:'实时开工',pb:'排班达成',dl:'送达电联率',os:'橙色风暴',scale:'每天规模跟进',compass:'实施运营罗盘',rkpi:'各站实时 KPI 达成'};
+ var root=document.createElement('div');root.id='rf';
+ var msg=document.createElement('div');msg.className='msg';msg.style.display='none';
+ var btn=document.createElement('button');btn.className='bt';btn.type='button';
+ btn.innerHTML='<span class="ic">\u21bb</span><span class="tx">刷新数据</span>';
+ root.appendChild(msg);root.appendChild(btn);document.body.appendChild(root);
+ var busy=false;
+ function say(t,cls){msg.textContent=t;msg.className='msg'+(cls?' '+cls:'');msg.style.display='block';}
+ function reset(){busy=false;btn.disabled=false;btn.classList.remove('busy');btn.querySelector('.tx').textContent='刷新数据';}
+ function fail(t){reset();say(t,'err');}
+ function base(u){return String(u||'').replace(/\/+$/,'');}
+ function req(cfg,path,opt,toMs){
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},toMs||12000);
+  opt=opt||{};opt.cache='no-store';opt.signal=ctl.signal;
+  opt.headers=opt.headers||{};opt.headers['X-Refresh-Key']=cfg.key;
+  return fetch(base(cfg.base)+path,opt).then(function(r){
+   clearTimeout(to);
+   return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+  },function(e){clearTimeout(to);throw e;});
+ }
+ // 候选刷新通道：本机直连(local，或本地页面同源) + 公网隧道 bases（cloudflared / pinggy）；并行探测，谁先通用谁
+ function cands(cfg){
+  var out=[];
+  function add(u){u=base(u);if(u&&out.indexOf(u)<0)out.push(u);}
+  try{if(location.protocol==='http:'&&/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))add(location.origin);}catch(e){}
+  if(cfg.local)add(cfg.local);
+  if(cfg.bases&&cfg.bases.length)cfg.bases.forEach(add);
+  add(cfg.base);
+  return out;
+ }
+ function pick(cfg){
+  var list=cands(cfg);
+  return new Promise(function(res,rej){
+   if(!list.length){rej(new Error('no base'));return;}
+   var left=list.length,done=false;
+   list.forEach(function(u){
+    var ctl=new AbortController(),to=setTimeout(function(){try{ctl.abort();}catch(e){}},9000);
+    fetch(u+'/api/ping?ts='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(function(r){
+     clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});
+    }).then(function(x){
+     if(done)return;
+     if(x.s===200&&x.j&&x.j.ok){done=true;res(u);return;}
+     if(--left<=0){done=true;rej(new Error('no live base'));}
+    },function(){clearTimeout(to);if(done)return;if(--left<=0){done=true;rej(new Error('no live base'));}});
+   });
+  });
+ }
+ try{window.__rfCands=cands;window.__rfPick=pick;}catch(e){}
+ // 刷新完成后的载入：本机通道 → 直接从本机服务载入新页面（即时）；
+ // 远端（手机）→ 轮询线上页面 fsver 与本次构建号一致后再跳转（GitHub Pages 通常 20~40 秒）
+ function isLocal(u){try{var h=new URL(u).hostname;return h==='127.0.0.1'||h==='localhost'||h==='[::1]'||h==='::1';}catch(e){return false;}}
+ function goFresh(cfg,j){
+  var u=base(cfg.base);
+  if(isLocal(u)){location.replace(u+'/fsxy-board/'+BOARD+'/?v='+Date.now());return;}
+  var ver=j.ver||'',done=false;
+  function jump(){if(done)return;done=true;location.replace(location.pathname+'?v='+Date.now());}
+  if(!ver){setTimeout(jump,800);return;}
+  var t0=Date.now();
+  function chk(){
+   fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    if(t.indexOf('name="fsver" content="'+ver+'"')>=0){say('线上已更新，正在载入…','ok');jump();return;}
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,2500);
+   }).catch(function(){
+    if(Date.now()-t0>80000){jump();return;}
+    setTimeout(chk,3000);
+   });
+  }
+  say('已发布，等待线上生效（通常半分钟内）…','ok');
+  setTimeout(chk,1500);
+ }
+ function poll(cfg,id){
+  var t0=Date.now();
+  function tick(){
+   req(cfg,'/api/job?id='+encodeURIComponent(id)).then(function(res){
+    var j=res.j||{};
+    if(res.s!==200)throw new Error('job '+res.s);
+    if(j.state==='running'){
+     say((j.step||'执行中')+' · 已用 '+Math.round(j.elapsed||0)+' 秒');
+     setTimeout(tick,3500);return;
+    }
+    if(j.state==='done'){
+     say('采集完成，正在载入最新数据…','ok');
+     btn.querySelector('.tx').textContent='载入中…';
+     goFresh(cfg,j);
+     return;
+    }
+    fail('刷新失败：'+(j.error||'未知错误'));
+   }).catch(function(){
+    if(Date.now()-t0>15*60*1000){fail('任务超时，请稍后重试');return;}
+    setTimeout(tick,5000);
+   });
+  }
+  tick();
+ }
+ btn.addEventListener('click',function(){
+  if(busy)return;busy=true;btn.disabled=true;btn.classList.add('busy');
+  btn.querySelector('.tx').textContent='刷新中…';
+  say('正在连接采集服务…');
+  fetch('refresh.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('endpoint '+r.status);
+   return r.json();
+  }).then(function(cfg0){
+   if(!cfg0||!cfg0.key||(!cfg0.base&&!(cfg0.bases&&cfg0.bases.length)&&!cfg0.local))throw new Error('endpoint incomplete');
+   return pick(cfg0).then(function(u){
+    var cfg={base:u,key:cfg0.key};
+    return req(cfg,'/api/refresh',{method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({board:BOARD})}).then(function(res){
+      if(res.s===409&&res.j&&res.j.job){
+       var jb=res.j.job.board;
+       if(jb&&jb!==BOARD){fail('「'+(NAMES[jb]||jb)+'」正在刷新，请稍后重试');return;}
+       say('已有刷新任务，等待完成…');
+       poll(cfg,res.j.job.id);return;
+      }
+      if(res.s===429){fail('刚刚已刷新过，'+(((res.j||{}).wait)||60)+' 秒后可再试');return;}
+      if(res.s!==200)throw new Error(((res.j||{}).error)||('HTTP '+res.s));
+      poll(cfg,res.j.id);
+     });
+   });
+  }).catch(function(){
+   fail(navigator.onLine===false?'网络已断开，请检查网络后重试':'采集服务未在线（电脑可能休眠），页面显示的是上次同步的数据');
+  });
+ });
+})();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/fsxy-board/sw.js").catch(function(){})}</script></body></html>
