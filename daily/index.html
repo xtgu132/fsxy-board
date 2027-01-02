@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102113614"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="color-scheme" content="light"><meta name="theme-color" content="#2f6feb"><meta name="fsver" content="0102114055"><link rel="manifest" href="/fsxy-board/manifest.json"><link rel="icon" type="image/png" href="/fsxy-board/icons/icon-192.png"><link rel="apple-touch-icon" href="/fsxy-board/icons/apple-touch-icon.png"><title>1 月日指标达成 · 佛山见谦</title><style>
 :root{--ink:#17242d;--mut:#64747f;--line:#e3eaf1;--bg:#eef2f7;--card:#fff;--brand:#0d4a80;--brand2:#2b7bd8;--acc:#f27b1c;--good:#1f8a55;--bad:#cf3b2f;--warn:#d68910;--pur:#7a5bb5;--shadow:0 2px 10px rgba(16,42,67,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -275,7 +275,7 @@ details.card[open] summary:before{transform:rotate(90deg)}
 </style></head><body>
 <div class="pbar"></div>
 <div class="phead">
-  <div><h2>日指标达成 · 规模</h2><div class="msub">数据截至 2027-01-01（T-1） ｜ 周期 01/01（已运营 1 天） ｜ 口径：有效规模达成率 ＋ 规模化门槛（标准1–5达标骑手数合计 ≥ 运力门槛值） ｜ 快照拉取 2027-01-02 11:07 ｜ 12 月起时段出勤不再考核，本页仅看规模 ｜ 运力门槛值未发布（源表返回 0）时门槛列显示「—」、不判门槛达标</div></div>
+  <div><h2>日指标达成 · 规模</h2><div class="msub">数据截至 2027-01-01（T-1） ｜ 周期 01/01（已运营 1 天） ｜ 口径：有效规模达成率 ＋ 规模化门槛（标准1–5达标骑手数合计 ≥ 运力门槛值） ｜ 快照拉取 2027-01-02 11:36 ｜ 12 月起时段出勤不再考核，本页仅看规模 ｜ 运力门槛值未发布（源表返回 0）时按「规划出勤×95%」进位估算（数值后标 *）</div></div>
   <div><span class="chip">1 月 · 每日快照</span></div>
 </div>
 <div class="kpis" id="cards"></div>
@@ -283,28 +283,28 @@ details.card[open] summary:before{transform:rotate(90deg)}
   <div class="card"><h3>每日达标站数 &amp; 城市规模达成率 <span class="tag">01/01</span><span class="swipe">左右滑动查看</span></h3>
   <div class="legend" id="trLegend"></div>
   <div id="chart"></div>
-  <div class="hint">柱＝当日规模达成率 ≥100% 的站点数、过门槛站点数（标准1–5达标骑手数合计 ≥ 运力门槛值）；线＝城市规模达成率（Σ有效出勤 ÷ Σ规划出勤，加权，右轴）；红色虚线＝100%；运力门槛值未发布（源表返回 0）时不绘制过门槛柱、柱位标注「门槛未发布」。</div></div>
+  <div class="hint">柱＝当日规模达成率 ≥100% 的站点数、过门槛站点数（标准1–5达标骑手数合计 ≥ 运力门槛值）；线＝城市规模达成率（Σ有效出勤 ÷ Σ规划出勤，加权，右轴）；红色虚线＝100%；运力门槛值未发布（源表返回 0）时按 规划出勤×95% 进位估算门槛值（标 *）后照常计过门槛柱。</div></div>
   <div class="card"><h3>站点 × 日期 规模达成率热力 <span class="tag">% · 截至 2027-01-01</span></h3>
   <div class="legend" id="hmLegend"></div>
   <div class="scroll" id="heat"></div>
-  <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；格内右上角白底红字 <b style="color:#b3261e">×</b> 角标＝该日未过门槛（标准1–5达标骑手数合计 &lt; 运力门槛值），与格子颜色是两套口径；<b style="display:inline-block;padding:0 4px;border-radius:2px;background:#b3261e;color:#fff;font-size:10px;line-height:14px">×</b> 红底白字角标＝该日未过门槛但规模达成率仍 ≥95%；站名旁 ×n＝该站期间未过门槛的天数，≥95%·n天＝其中规模达成率≥95% 仍未免门槛的天数；运力门槛值未发布（源表返回 0）的服务日不判门槛达标、不标 ×、不计入未过门槛天数。</div>
+  <div class="hint">格子＝该站当日规模达成率（有效出勤 ÷ 规划出勤，可超 100%）；格内右上角白底红字 <b style="color:#b3261e">×</b> 角标＝该日未过门槛（标准1–5达标骑手数合计 &lt; 运力门槛值），与格子颜色是两套口径；<b style="display:inline-block;padding:0 4px;border-radius:2px;background:#b3261e;color:#fff;font-size:10px;line-height:14px">×</b> 红底白字角标＝该日未过门槛但规模达成率仍 ≥95%；站名旁 ×n＝该站期间未过门槛的天数，≥95%·n天＝其中规模达成率≥95% 仍未免门槛的天数；运力门槛值未发布（源表返回 0）的服务日按 规划出勤×95% 进位估算门槛值（标 *）后照常判定。</div>
   <div class="hint" id="hmFailList" style="margin-top:2px"></div></div>
   <div class="card" id="lrCard"><h3>规模达成率≥95% 但未过门槛 · 缺人骑手明细 <span class="tag" id="lrTag">截至 2027-01-01</span><span class="swipe">左右滑动查看</span><span class="t1ctrl"><select id="lrSite" class="tselect" aria-label="选择站点"><option value="">全部站点</option></select><button class="copyimg" id="lrCopyImg" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button><button class="copyimg" id="lrCopyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制表格</span></button></span></h3>
   <div class="scroll"><table id="lrTbl"></table></div>
-  <div class="hint" id="lrHint"><span id="lrSum"></span>「缺人骑手」＝当日「是否有效出勤骑手=是」但未被判定为标准骑手（骑手达标标准为空）的骑手，其「不达标原因」命中即不计入标准1–5达标骑手数合计；「按门槛本应达」＝按其「完单量（不含改派）」与「有效在线时长」回推的标准档位（标准1–5：≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时）；「完单量（不含改派）」红色＝改派单剔除后低于含改派单量。数据源：风神 骑手日明细（QSRMX）＋ 月度运力标准&amp;定价同步（BASE_INFO）。</div></div>
+  <div class="hint" id="lrHint"><span id="lrSum"></span>「缺人骑手」＝当日「是否有效出勤骑手=是」但未被判定为标准骑手（骑手达标标准为空）的骑手，其「不达标原因」命中即不计入标准1–5达标骑手数合计；「按门槛本应达」＝按其「完单量（不含改派）」与「有效在线时长」回推的标准档位（标准1–5：≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时）；「完单量（不含改派）」红色＝改派单剔除后低于含改派单量。数据源：风神 骑手日明细（QSRMX）＋ 月度运力标准&amp;定价同步（BASE_INFO）。运力门槛值为估算（标 *）时按估算门槛显示与判定。</div></div>
   <div class="card"><h3>2027-01-01 站点明细 <span class="tag">按风险排序 · 未过门槛优先</span><span class="swipe">左右滑动查看</span><button class="copyimg" id="copyTbl" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="cpt">复制图片</span></button></h3>
   <div class="scroll"><table id="tbl"></table></div>
-  <div class="hint">「标准1–5合计」为五档达标骑手数之和，是判定门槛的唯一口径；电动车不合规会导致骑手不被判定为标准骑手，从而压低该值（规模达成率可能仍显示正常）。</div></div>
+  <div class="hint">「标准1–5合计」为五档达标骑手数之和，是判定门槛的唯一口径；电动车不合规会导致骑手不被判定为标准骑手，从而压低该值（规模达成率可能仍显示正常）。平台运力门槛值未发布（源表返回 0）时，按「规模达成率目标 95%」估算：运力门槛值＝规划出勤骑手数×95% 进位取整，数值后标 *，平台补发后自动改用平台门槛值。</div></div>
   <div class="dssum"><span class="dstxt" id="dsSum">—</span><button class="copyimg" id="copySum" type="button"><span class="cpt">复制文字</span></button></div>
   <details class="card"><summary>口径与说明</summary><div class="note" style="margin-top:10px">
-  <b>数据来源</b>：风神「考核数据明细 · 日指标达成（TEAM_SUMMARY）」，每日更新至 T-1；本页快照拉取 2027-01-02 11:07，数据截至 2027-01-01，最终以月结为准。<br>
+  <b>数据来源</b>：风神「考核数据明细 · 日指标达成（TEAM_SUMMARY）」，每日更新至 T-1；本页快照拉取 2027-01-02 11:36，数据截至 2027-01-01，最终以月结为准。<br>
   <b>规模达成率</b>：＝源表「有效规模达成率」＝有效出勤骑手数 ÷ 规划出勤骑手数，可超过 100%（有效出勤大于规划时）。<br>
-  <b>规模化门槛</b>：标准1、标准2、标准3、标准4、标准5达标骑手数合计 ≥ 运力门槛值，满足才计入规模化达成。该口径与「有效出勤骑手数」不同，未过门槛不代表规模达成率低。运力门槛值由平台在当月「月度运力标准&amp;定价同步」发布，源表返回 0 或空视为未发布：此时「运力门槛值 / 门槛缺口 / 门槛达标」显示「—」，不计入过门槛 / 未过门槛 / 低风险站日判定，平台补发后自动恢复。<br>
-  <b>规模达成率≥95% 但未过门槛</b>：规模达成率 ≥95%（有效出勤基本到位）但标准1–5达标骑手数合计仍 &lt; 运力门槛值的天数，单列统计（KPI 卡片、热力格红底白×角标、日期清单）。此类站日五档合计通常比有效出勤少 1 人（有效出勤中有骑手未被判定为标准骑手），所以会出现「规模达成率 100% 仍未免门槛」。运力门槛值未发布的服务日不参与此判定。<br>
+  <b>规模化门槛</b>：标准1、标准2、标准3、标准4、标准5达标骑手数合计 ≥ 运力门槛值，满足才计入规模化达成。该口径与「有效出勤骑手数」不同，未过门槛不代表规模达成率低。运力门槛值由平台在当月「月度运力标准&amp;定价同步」发布，源表返回 0 或空视为未发布：此时按「规模达成率目标 95%」估算——运力门槛值＝规划出勤骑手数×95% 进位取整（页面数值后标 *），门槛缺口 / 门槛达标 / 过门槛站数 / 低风险站日按估算门槛判定，仅作参考；平台补发后自动改用平台门槛值。<br>
+  <b>规模达成率≥95% 但未过门槛</b>：规模达成率 ≥95%（有效出勤基本到位）但标准1–5达标骑手数合计仍 &lt; 运力门槛值的天数，单列统计（KPI 卡片、热力格红底白×角标、日期清单）。此类站日五档合计通常比有效出勤少 1 人（有效出勤中有骑手未被判定为标准骑手），所以会出现「规模达成率 100% 仍未免门槛」。运力门槛值为估算（标 *）的站日按估算门槛参与此判定。<br>
   <b>电动车不合规影响</b>：电动车不合规的骑手不被判定为标准骑手，会直接压低标准1–5达标骑手数合计，是该值骤降的常见原因（非月累计重置）。<br>
   <b>标准1–5 怎么判</b>：风神「骑手日明细」按当日「完单量（不含改派，改派单剔除后）」与「有效在线时长」双门槛把达标骑手分 5 档：标准1–5 需 ≥18 / 24 / 30 / 36 / 45 单 且 ≥6 / 6 / 6 / 7 / 8 小时（1 月佛山 12 站一致，出自「月度运力标准&amp;定价同步」，按月更新），每名骑手按达到的最高档计 1 人。骑手日明细「运力标准不达标原因」常见有：装备抽检（橙色风暴抽检不通过）、完单量-不含改派（改派单剔除后不够档）、电动车不合规、虚假运力 等，被命中即不判定为标准骑手、不计入标准1–5合计。<br>
   <b>12 月口径变化</b>：时段出勤不再考核，本页已去除时段部分；时段相关规则见「时段考核12分」板块。<br>
-  <b>其余字段</b>：运力上限值 / 运力门槛值取自当月「月度运力标准&amp;定价同步」，随站点规划动态变化；运力门槛值由平台按月发布，源表返回 0 或空即视为未发布（相关列显示「—」、不判达标），补发后自动恢复；规划出勤骑手数＝当日应到骑手数。
+  <b>其余字段</b>：运力上限值 / 运力门槛值取自当月「月度运力标准&amp;定价同步」，随站点规划动态变化；运力门槛值由平台按月发布，源表返回 0 或空即视为未发布，按「规划出勤×95% 进位」估算（数值后标 *）、补发后自动改用平台值；规划出勤骑手数＝当日应到骑手数。
   </div></details>
 </div>
 <script>
@@ -415,8 +415,8 @@ details.card[open] summary:before{transform:rotate(90deg)}
  if(rk&&!rk._msDone)enhance(rk);
  window.MS={vals:vals,all:all,has:has,txt:txt,label:function(sel){return label(sel||document.querySelector('.msNative'));},close:closeAll};
 })();
-</script><script>const DS={"meta":{"asof":"2027-01-01","period":"2027-01-01 ~ 2027-01-01","days":1,"dates":["20270101"],"source":"风神 考核数据明细·日指标达成（TEAM_SUMMARY）","planId":"202612293918902","fetchedAt":"2027-01-02T03:07:30.000Z"},"stations":[{"sid":"917695127","name":"官窑","order":0,"days":[{"rate":1.0,"eff":13,"plan":13,"upper":15,"thr":null,"s":[2,3,1,1,6],"s15":13,"okRate":true,"okThr":null,"d":"20270101"}],"avgRate":1.0,"sumEff":13,"sumPlan":13,"okDays":1,"thrDays":0},{"sid":"917695163","name":"和顺","order":1,"days":[{"rate":0.8235,"eff":14,"plan":17,"upper":19,"thr":null,"s":[0,1,0,7,6],"s15":14,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.8235,"sumEff":14,"sumPlan":17,"okDays":0,"thrDays":0},{"sid":"917695148","name":"黄岐","order":2,"days":[{"rate":0.8571,"eff":108,"plan":126,"upper":139,"thr":null,"s":[18,27,21,19,23],"s15":108,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.8571,"sumEff":108,"sumPlan":126,"okDays":0,"thrDays":0},{"sid":"917695124","name":"嘉州","order":3,"days":[{"rate":0.975,"eff":39,"plan":40,"upper":44,"thr":null,"s":[8,8,6,9,8],"s15":39,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.975,"sumEff":39,"sumPlan":40,"okDays":0,"thrDays":0},{"sid":"917695154","name":"九江","order":4,"days":[{"rate":1.0476,"eff":22,"plan":21,"upper":24,"thr":null,"s":[3,3,5,4,7],"s15":22,"okRate":true,"okThr":null,"d":"20270101"}],"avgRate":1.0476,"sumEff":22,"sumPlan":21,"okDays":1,"thrDays":0},{"sid":"917695118","name":"勒流","order":5,"days":[{"rate":0.8214,"eff":23,"plan":28,"upper":31,"thr":null,"s":[3,0,5,6,9],"s15":23,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.8214,"sumEff":23,"sumPlan":28,"okDays":0,"thrDays":0},{"sid":"917695100","name":"龙江","order":6,"days":[{"rate":0.9737,"eff":37,"plan":38,"upper":42,"thr":null,"s":[7,7,5,9,9],"s15":37,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.9737,"sumEff":37,"sumPlan":38,"okDays":0,"thrDays":0},{"sid":"917695151","name":"罗村","order":7,"days":[{"rate":1.0,"eff":29,"plan":29,"upper":32,"thr":null,"s":[4,6,10,6,3],"s15":29,"okRate":true,"okThr":null,"d":"20270101"}],"avgRate":1.0,"sumEff":29,"sumPlan":29,"okDays":1,"thrDays":0},{"sid":"917695103","name":"祥瑞","order":8,"days":[{"rate":1.0,"eff":11,"plan":11,"upper":13,"thr":null,"s":[1,0,1,4,5],"s15":11,"okRate":true,"okThr":null,"d":"20270101"}],"avgRate":1.0,"sumEff":11,"sumPlan":11,"okDays":1,"thrDays":0},{"sid":"917695130","name":"新城","order":9,"days":[{"rate":0.9516,"eff":59,"plan":62,"upper":69,"thr":null,"s":[6,13,17,10,12],"s15":58,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.9516,"sumEff":59,"sumPlan":62,"okDays":0,"thrDays":0},{"sid":"917695157","name":"杏坛","order":10,"days":[{"rate":0.8136,"eff":48,"plan":59,"upper":65,"thr":null,"s":[4,4,2,5,33],"s15":48,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.8136,"sumEff":48,"sumPlan":59,"okDays":0,"thrDays":0},{"sid":"917695142","name":"洲村","order":11,"days":[{"rate":0.875,"eff":21,"plan":24,"upper":27,"thr":null,"s":[2,10,2,5,2],"s15":21,"okRate":false,"okThr":null,"d":"20270101"}],"avgRate":0.875,"sumEff":21,"sumPlan":24,"okDays":0,"thrDays":0}],"city":{"days":[{"d":"20270101","eff":424,"plan":468,"rate":0.906,"okN":4,"thrN":0,"thrNA":12}],"asofRate":0.906,"okN":4,"thrN":0,"thrNA":12,"n":12}};
-const LRD={"meta":{"asof":"2027-01-01","period":"2027-01-01 ~ 2027-01-01","days":0,"fetchedAt":"2027-01-02T03:07:46.000Z","source":"风神 骑手日明细（QSRMX）+ 月度运力标准&定价同步（BASE_INFO）","planId":"202612293918902","ym":"202701","ths":{}},"days":[]};
+</script><script>const DS={"meta":{"asof":"2027-01-01","period":"2027-01-01 ~ 2027-01-01","days":1,"dates":["20270101"],"source":"风神 考核数据明细·日指标达成（TEAM_SUMMARY）","planId":"202612293918902","fetchedAt":"2027-01-02T03:36:43.000Z"},"stations":[{"sid":"917695127","name":"官窑","order":0,"days":[{"rate":1.0,"eff":13,"plan":13,"upper":15,"thr":13,"thrEst":true,"s":[2,3,1,1,6],"s15":13,"okRate":true,"okThr":true,"d":"20270101"}],"avgRate":1.0,"sumEff":13,"sumPlan":13,"okDays":1,"thrDays":1},{"sid":"917695163","name":"和顺","order":1,"days":[{"rate":0.8235,"eff":14,"plan":17,"upper":19,"thr":17,"thrEst":true,"s":[0,1,0,7,6],"s15":14,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.8235,"sumEff":14,"sumPlan":17,"okDays":0,"thrDays":0},{"sid":"917695148","name":"黄岐","order":2,"days":[{"rate":0.8571,"eff":108,"plan":126,"upper":139,"thr":120,"thrEst":true,"s":[18,27,21,19,23],"s15":108,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.8571,"sumEff":108,"sumPlan":126,"okDays":0,"thrDays":0},{"sid":"917695124","name":"嘉州","order":3,"days":[{"rate":0.975,"eff":39,"plan":40,"upper":44,"thr":38,"thrEst":true,"s":[8,8,6,9,8],"s15":39,"okRate":false,"okThr":true,"d":"20270101"}],"avgRate":0.975,"sumEff":39,"sumPlan":40,"okDays":0,"thrDays":1},{"sid":"917695154","name":"九江","order":4,"days":[{"rate":1.0476,"eff":22,"plan":21,"upper":24,"thr":20,"thrEst":true,"s":[3,3,5,4,7],"s15":22,"okRate":true,"okThr":true,"d":"20270101"}],"avgRate":1.0476,"sumEff":22,"sumPlan":21,"okDays":1,"thrDays":1},{"sid":"917695118","name":"勒流","order":5,"days":[{"rate":0.8214,"eff":23,"plan":28,"upper":31,"thr":27,"thrEst":true,"s":[3,0,5,6,9],"s15":23,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.8214,"sumEff":23,"sumPlan":28,"okDays":0,"thrDays":0},{"sid":"917695100","name":"龙江","order":6,"days":[{"rate":0.9737,"eff":37,"plan":38,"upper":42,"thr":37,"thrEst":true,"s":[7,7,5,9,9],"s15":37,"okRate":false,"okThr":true,"d":"20270101"}],"avgRate":0.9737,"sumEff":37,"sumPlan":38,"okDays":0,"thrDays":1},{"sid":"917695151","name":"罗村","order":7,"days":[{"rate":1.0,"eff":29,"plan":29,"upper":32,"thr":28,"thrEst":true,"s":[4,6,10,6,3],"s15":29,"okRate":true,"okThr":true,"d":"20270101"}],"avgRate":1.0,"sumEff":29,"sumPlan":29,"okDays":1,"thrDays":1},{"sid":"917695103","name":"祥瑞","order":8,"days":[{"rate":1.0,"eff":11,"plan":11,"upper":13,"thr":11,"thrEst":true,"s":[1,0,1,4,5],"s15":11,"okRate":true,"okThr":true,"d":"20270101"}],"avgRate":1.0,"sumEff":11,"sumPlan":11,"okDays":1,"thrDays":1},{"sid":"917695130","name":"新城","order":9,"days":[{"rate":0.9516,"eff":59,"plan":62,"upper":69,"thr":59,"thrEst":true,"s":[6,13,17,10,12],"s15":58,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.9516,"sumEff":59,"sumPlan":62,"okDays":0,"thrDays":0},{"sid":"917695157","name":"杏坛","order":10,"days":[{"rate":0.8136,"eff":48,"plan":59,"upper":65,"thr":57,"thrEst":true,"s":[4,4,2,5,33],"s15":48,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.8136,"sumEff":48,"sumPlan":59,"okDays":0,"thrDays":0},{"sid":"917695142","name":"洲村","order":11,"days":[{"rate":0.875,"eff":21,"plan":24,"upper":27,"thr":23,"thrEst":true,"s":[2,10,2,5,2],"s15":21,"okRate":false,"okThr":false,"d":"20270101"}],"avgRate":0.875,"sumEff":21,"sumPlan":24,"okDays":0,"thrDays":0}],"city":{"days":[{"d":"20270101","eff":424,"plan":468,"rate":0.906,"okN":4,"thrN":6,"thrNA":0,"thrEstN":12}],"asofRate":0.906,"okN":4,"thrN":6,"thrNA":0,"thrEstN":12,"n":12}};
+const LRD={"meta":{"asof":"2027-01-01","period":"2027-01-01 ~ 2027-01-01","days":1,"fetchedAt":"2027-01-02T03:37:03.000Z","source":"风神 骑手日明细（QSRMX）+ 月度运力标准&定价同步（BASE_INFO）","planId":"202612293918902","ym":"202701","ths":{"917695100":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695103":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695118":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695124":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695127":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695130":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695142":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695148":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695151":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695154":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695157":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]},"917695163":{"orders":[18,24,30,36,45],"hours":[6.0,6.0,6.0,7.0,8.0]}}},"days":[{"d":"20270101","station":"新城","sid":"917695130","rate":0.9516,"eff":59,"plan":62,"s15":58,"thr":59,"gap":1,"sig":"20270101,917695130,59,62,58,59,6,13,17,10,12","chk":{"effQ":59,"s15Q":58,"sQ":[6,13,17,10,12],"rows":80,"total":80},"missing":[{"name":"徐石明","rid":"1178215056","reason":"完单量-不含改派","orders":17,"ordersEx":20,"onlineH":9.6,"validOnlineH":9.6,"tier":null,"equipFail":"否","evOk":"是","fake":"否"}]}]};
 const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
 
 (function(){
@@ -430,6 +430,8 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
  var fail=st.filter(function(s){return lc(s).okThr===false;});
  var naSt=st.filter(function(s){return lc(s).okThr==null;});
  var thrPub=N-(CITY.thrNA!=null?CITY.thrNA:naSt.length);
+ var estN=st.filter(function(s){return lc(s).thrEst;}).length;
+ if(estN){var _ch=document.querySelector('.phead .chip');if(_ch&&_ch.textContent.indexOf('门槛值估算')<0)_ch.textContent+=' · 门槛值估算';}
  var LR=dsLrStats();
  var low=st.slice().filter(function(s){return lc(s).rate!=null;}).sort(function(a,b){return lc(a).rate-lc(b).rate;})[0];
  var prev=CITY.days.length>1?CITY.days[CITY.days.length-2]:null;
@@ -440,7 +442,7 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
   +'<div class="kpi '+(CITY.okN>=N?'good':'warn')+'"><div class="kv">'+CITY.okN+'<span class="unit">/'+N+'</span></div><div class="kl">规模达成率 ≥100% 站点</div></div>'
   +(thrPub<=0
     ?'<div class="kpi mut"><div class="kv">—</div><div class="kl">过门槛站点 · 运力门槛值未发布</div></div>'
-    :'<div class="kpi '+(CITY.thrN>=thrPub?'good':'bad')+'"><div class="kv">'+CITY.thrN+'<span class="unit">/'+thrPub+'</span></div><div class="kl">过门槛站点（标准1–5合计 ≥ 门槛值）'+((CITY.thrNA||0)>0?' ｜ 另 '+(CITY.thrNA)+' 站门槛值未发布':'')+'</div></div>')
+    :'<div class="kpi '+(CITY.thrN>=thrPub?'good':'bad')+'"><div class="kv">'+CITY.thrN+'<span class="unit">/'+thrPub+'</span></div><div class="kl">过门槛站点（标准1–5合计 ≥ 门槛值）'+((CITY.thrNA||0)>0?' ｜ 另 '+(CITY.thrNA)+' 站门槛值未发布':'')+(estN?' ｜ 门槛值为估算':'')+'</div></div>')
   +(thrPub<=0
     ?'<div class="kpi mut"><div class="kv">—</div><div class="kl">规模达成率≥95% 但未过门槛（运力门槛值未发布，暂不判定）</div></div>'
     :'<div class="kpi '+(LR.cells?'warn':'good')+'"><div class="kv">'+LR.cells+'<span class="unit">站日</span></div><div class="kl">规模达成率≥95% 但未过门槛（'+LR.days+' 天）'+(LR.cells?' · '+Object.keys(LR.bys).map(function(k){return k+LR.bys[k]+'天';}).join('、'):'')+'</div></div>')
@@ -468,7 +470,7 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
    var x1=cx-bw-2,x2=cx+2;
    g+='<rect x="'+x1.toFixed(1)+'" y="'+yC(d.okN).toFixed(1)+'" width="'+bw+'" height="'+(yb-yC(d.okN)).toFixed(1)+'" rx="3" fill="#1f6fc4" opacity="0.9"><title>'+dfmt(d.d)+' 规模达成率≥100% '+d.okN+' 站</title></rect>';
    if((d.thrNA||0)<N){
-    g+='<rect x="'+x2.toFixed(1)+'" y="'+yC(d.thrN).toFixed(1)+'" width="'+bw+'" height="'+(yb-yC(d.thrN)).toFixed(1)+'" rx="3" fill="#e29b2c" opacity="0.9"><title>'+dfmt(d.d)+' 过门槛 '+d.thrN+' 站'+((d.thrNA||0)>0?'（另 '+(d.thrNA)+' 站门槛值未发布）':'')+'｜城市规模达成率 '+(d.rate==null?'—':(d.rate*100).toFixed(2)+'%')+'</title></rect>';
+    g+='<rect x="'+x2.toFixed(1)+'" y="'+yC(d.thrN).toFixed(1)+'" width="'+bw+'" height="'+(yb-yC(d.thrN)).toFixed(1)+'" rx="3" fill="#e29b2c" opacity="0.9"><title>'+dfmt(d.d)+' 过门槛 '+d.thrN+' 站'+((d.thrNA||0)>0?'（另 '+(d.thrNA)+' 站门槛值未发布）':'')+(d.thrEstN?'（门槛值为估算：规划出勤×95%进位）':'')+'｜城市规模达成率 '+(d.rate==null?'—':(d.rate*100).toFixed(2)+'%')+'</title></rect>';
    }
    g+='<text x="'+cx.toFixed(1)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11" fill="#64747f">'+dfmt(d.d)+'</text>';
    pts.push([cx,yR((d.rate||0)*100)]);
@@ -479,7 +481,9 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
   g+='<text x="'+(lp[0]-6).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="700" fill="#0d4a80" stroke="#fff" stroke-width="3" paint-order="stroke">'+ratePct(CITY.asofRate)+'</text>';
   CITY.days.forEach(function(d,i){if((d.thrNA||0)>=N){var p=pts[i];g+='<text x="'+(p[0]+8).toFixed(1)+'" y="'+(p[1]+3.5).toFixed(1)+'" text-anchor="start" font-size="9" fill="#9aa7ab" stroke="#fff" stroke-width="3" paint-order="stroke">门槛未发布</text>';}});
   document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+g+'</svg>';
-  document.getElementById('trLegend').innerHTML='<span><i style="background:#1f6fc4"></i>规模达成率≥100% 站数（左轴）</span><span><i style="background:#e29b2c"></i>过门槛站数（左轴）</span><span><i style="background:#0d4a80"></i>城市规模达成率（右轴）</span><span><i style="background:#cf3b2f"></i>100% 基准线</span><span style="color:#9aa7ab">运力门槛值未发布日不画过门槛柱</span>';
+  document.getElementById('trLegend').innerHTML='<span><i style="background:#1f6fc4"></i>规模达成率≥100% 站数（左轴）</span><span><i style="background:#e29b2c"></i>过门槛站数（左轴）</span><span><i style="background:#0d4a80"></i>城市规模达成率（右轴）</span><span><i style="background:#cf3b2f"></i>100% 基准线</span>';
+  if(CITY.days.some(function(d){return (d.thrNA||0)>=N;}))document.getElementById('trLegend').innerHTML+='<span style="color:#9aa7ab">运力门槛值未发布日不画过门槛柱</span>';
+  if(CITY.days.some(function(d){return d.thrEstN;}))document.getElementById('trLegend').innerHTML+='<span style="color:#9aa7ab">运力门槛值未发布日按 规划出勤×95% 进位估算（*）</span>';
  })();
  function dsHeat(){
   var _he=document.getElementById('heat');
@@ -501,7 +505,7 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
     var x=L+j*cw;
     var gap=(c.s15!=null&&c.thr!=null)?(c.thr-c.s15):null;
     var lr=(c.rate!=null&&c.rate>=0.95&&c.okThr===false);
-    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(c.rate)+'"><title>'+s.name+' '+dfmt(c.d)+'｜规模达成率 '+(c.rate==null?'—':(c.rate*100).toFixed(1)+'%')+'｜有效出勤 '+c.eff+' / 规划 '+c.plan+'｜'+(c.okThr==null?'门槛未发布':(c.okThr?'门槛达标':'门槛未达'))+'：标准1–5合计 '+(c.s15==null?'—':c.s15)+' vs 门槛 '+(c.thr==null?(c.okThr==null?'未发布':'—'):c.thr)+(gap!=null&&gap>0?'（差 '+gap+'）':'')+(lr?'｜率≥95% 但未过门槛':'')+(c.okThr==null?'（运力门槛值源表未发布，不判门槛达标）':'')+'</title></rect>';
+    g+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(cw-2)+'" height="'+(rh-2)+'" rx="2" fill="'+rc(c.rate)+'"><title>'+s.name+' '+dfmt(c.d)+'｜规模达成率 '+(c.rate==null?'—':(c.rate*100).toFixed(1)+'%')+'｜有效出勤 '+c.eff+' / 规划 '+c.plan+'｜'+(c.okThr==null?'门槛未发布':(c.okThr?'门槛达标':'门槛未达'))+'：标准1–5合计 '+(c.s15==null?'—':c.s15)+' vs 门槛 '+(c.thr==null?(c.okThr==null?'未发布':'—'):(c.thr+(c.thrEst?'*':'')))+(gap!=null&&gap>0?'（差 '+gap+'）':'')+(lr?'｜率≥95% 但未过门槛':'')+(c.okThr==null?'（运力门槛值源表未发布，不判门槛达标）':'')+(c.thrEst?'（门槛值按规划出勤×95%进位估算）':'')+'</title></rect>';
     g+='<text x="'+(x+cw/2)+'" y="'+(y+rh/2+3.4)+'" text-anchor="middle" font-size="9.6" fill="'+(c.rate==null?'#b3bdc1':'#fff')+'">'+rtxt(c.rate)+'</text>';
     if(c.okThr===false){
      g+='<path d="M'+(x+cw-12.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+1.5)+' L'+(x+cw-1.5)+','+(y+12.5)+' Z" fill="'+(lr?'#b3261e':'#ffffff')+'" opacity="'+(lr?'1':'0.94')+'"/>';
@@ -510,7 +514,9 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
    });
   });
   document.getElementById('heat').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;max-width:none;height:auto">'+g+'</svg>';
-  document.getElementById('hmLegend').innerHTML='<span><i style="background:#1f8a55"></i>≥100%</span><span><i style="background:#d68910"></i>95–100%</span><span><i style="background:#cf3b2f"></i>&lt;95%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#b3261e;background:#fff;border:1px solid #cf3b2f;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 该日未过门槛</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:#b3261e;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 率≥95% 但未过门槛</span><span>站名旁 ×n＝未过门槛天数；≥95%·n天＝其中率≥95% 仍未免门槛天数</span><span style="color:#9aa7ab">运力门槛值未发布日不标 ×</span>';
+  document.getElementById('hmLegend').innerHTML='<span><i style="background:#1f8a55"></i>≥100%</span><span><i style="background:#d68910"></i>95–100%</span><span><i style="background:#cf3b2f"></i>&lt;95%</span><span><i style="background:#f1f4f5;border:1px solid #e3e9eb"></i>无数据</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#b3261e;background:#fff;border:1px solid #cf3b2f;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 该日未过门槛</span><span><b style="display:inline-block;width:12px;height:12px;line-height:10px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:#b3261e;border-radius:2px;vertical-align:-2px;box-sizing:border-box">×</b> 率≥95% 但未过门槛</span><span>站名旁 ×n＝未过门槛天数；≥95%·n天＝其中率≥95% 仍未免门槛天数</span>';
+  if(st.some(function(s){return s.days.some(function(c){return c.okThr==null;});}))document.getElementById('hmLegend').innerHTML+='<span style="color:#9aa7ab">运力门槛值未发布日不标 ×</span>';
+  if(st.some(function(s){return s.days.some(function(c){return c.thrEst;});}))document.getElementById('hmLegend').innerHTML+='<span style="color:#9aa7ab">运力门槛值未发布日按 规划出勤×95% 进位估算（*）后照常判定</span>';
   var fl=[];
   st.forEach(function(s){
    var ds=s.days.filter(function(c){return c.okThr===false;}).map(function(c){return dfmt(c.d);});
@@ -522,8 +528,9 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
    if(ds.length)lrl.push('<b>'+s.name+'</b> '+ds.length+' 天（'+ds.map(function(c){return dfmt(c.d)+' '+rtxt(c.rate)+'%';}).join('、')+'）');
   });
   var anyThr=st.some(function(s){return s.days.some(function(c){return c.okThr!=null;});});
+  var anyEst=st.some(function(s){return s.days.some(function(c){return c.thrEst;});});
   var _fl=document.getElementById('hmFailList');
-  if(_fl)_fl.innerHTML=(fl.length?('<span style="color:#b3261e;font-weight:600">未过门槛日期</span>（标准1–5达标骑手数合计＜运力门槛值）：'+fl.join('；')+'。'):(anyThr?'期间各站每日均过门槛。':'期间运力门槛值未发布（源表返回 0），门槛达标暂不判定。'))
+  if(_fl)_fl.innerHTML=(fl.length?('<span style="color:#b3261e;font-weight:600">未过门槛日期</span>（标准1–5达标骑手数合计＜运力门槛值）：'+fl.join('；')+'。'+(anyEst?'（运力门槛值未发布，按 规划出勤×95% 进位估算，标 *）':'')):(anyThr?'期间各站每日均过门槛。':'期间运力门槛值未发布（源表返回 0），门槛达标暂不判定。'))
    +'<div style="margin-top:2px">'+(lrl.length?('<span style="color:#b3261e;font-weight:600">规模达成率≥95% 但未过门槛</span>（'+LR.days+' 天 · '+LR.cells+' 站日，热力格红底白×）：'+lrl.join('；')+'。'):'期间无「规模达成率≥95% 但未过门槛」的站日。')+'</div>';
  }
  dsHeat();
@@ -548,9 +555,9 @@ const DSSTD="≥18/24/30/36/45 单 且 ≥6/6/6/7/8 小时";
     +'<td class="c" style="color:'+(dd==null?'#9aa7ab':(dd>=0?'#1f8a55':'#cf3b2f'))+'">'+(dd==null?'—':(dd>=0?'+':'')+dd.toFixed(1)+'pp')+'</td>'
     +'<td class="c">'+(c.okRate?'<span class="ok">达标</span>':'<span class="no">未达</span>')+'</td>'
     +'<td class="c" style="font-weight:700">'+(c.s15==null?'—':c.s15)+'</td>'
-    +'<td class="c">'+(c.thr==null?'—':c.thr)+'</td>'
+    +'<td class="c">'+(c.thr==null?'—':(c.thrEst?'<span title="运力门槛值未发布，按 规划出勤×95% 进位估算：'+c.plan+'×95% → '+c.thr+'" style="border-bottom:1px dotted #9aa7ab;cursor:help">'+c.thr+'*</span>':c.thr))+'</td>'
     +'<td class="c" style="font-weight:700;color:'+(gap==null?'#9aa7ab':(gap>=0?'#1f8a55':'#cf3b2f'))+'">'+(gap==null?'—':(gap>=0?'+'+gap:gap))+'</td>'
-    +'<td class="c">'+(c.okThr==null?'<span style="color:#b3bdc1" title="运力门槛值未发布">—</span>':(c.okThr?'<span class="ok">达标</span>':'<span class="no">未达标</span>'))+'</td>'
+    +'<td class="c">'+(c.okThr==null?'<span style="color:#b3bdc1" title="运力门槛值未发布">—</span>':(c.okThr?'<span class="ok"'+(c.thrEst?' title="按估算门槛 '+c.thr+'（规划出勤×95%进位）判定"':'')+'>达标</span>':'<span class="no"'+(c.thrEst?' title="按估算门槛 '+c.thr+'（规划出勤×95%进位）判定"':'')+'>未达标</span>'))+'</td>'
     +'<td class="c" style="font-size:11px;color:#64747f">'+c.s.map(function(v){return v==null?'—':v;}).join(' / ')+'</td></tr>';
   });
   var sumP=0,sumE=0,sumS=0;
@@ -582,7 +589,8 @@ function dsSummaryText(){
  else t2='全部过门槛'+(na.length?'（另 '+na.length+' 站运力门槛值未发布）':'');
  var lr=dsLrStats();
  var t3=lr.cells?('；MTD 规模达成率≥95% 但未过门槛 '+lr.days+' 天（'+lr.cells+' 站日：'+Object.keys(lr.bys).map(function(k){return k+' '+lr.bys[k]+' 天';}).join('、')+'）'):'；MTD 无「规模达成率≥95% 但未过门槛」的站日';
- return t1+'，'+t2+t3;
+ var estN=0;A.forEach(function(s){var c=s.days&&s.days[s.days.length-1];if(c&&c.thrEst)estN++;});
+ return t1+'，'+t2+t3+(estN?'（运力门槛值未发布，按 规划出勤×95% 进位估算）':'');
 }
 function dsTableRows(){
  var lc=function(s){return s.days[s.days.length-1];};
@@ -640,7 +648,7 @@ function dsDrawTbl(){
   cell(xs[4],y,cw[4],rh,dd==null?'—':((dd>=0?'+':'')+dd.toFixed(1)+'pp'),null,dd==null?'#9aa7ab':(dd>=0?'#1f8a55':'#cf3b2f'),'400 11.5px '+F);
   cell(xs[5],y,cw[5],rh,c.okRate?'达标':'未达',null,c.okRate?'#1f8a55':'#cf3b2f','700 11.5px '+F);
   cell(xs[6],y,cw[6],rh,c.s15==null?'—':String(c.s15),null,'#33434c','700 11.5px '+F);
-  cell(xs[7],y,cw[7],rh,c.thr==null?'—':String(c.thr));
+  cell(xs[7],y,cw[7],rh,c.thr==null?'—':(String(c.thr)+(c.thrEst?'*':'')),null,c.thrEst?'#b26a00':undefined);
   cell(xs[8],y,cw[8],rh,gap==null?'—':(gap>=0?'+'+gap:String(gap)),null,gap==null?'#9aa7ab':(gap>=0?'#1f8a55':'#cf3b2f'),'700 11.5px '+F);
   cell(xs[9],y,cw[9],rh,c.okThr==null?'—':(c.okThr?'达标':'未达标'),null,c.okThr==null?'#9aa7ab':(c.okThr?'#1f8a55':'#cf3b2f'),'700 11.5px '+F);
   cell(xs[10],y,cw[10],rh,(c.s||[]).map(function(v){return v==null?'—':v;}).join(' / '),null,'#64747f','400 11px '+F);
@@ -666,7 +674,7 @@ function dsDrawTbl(){
  y+=fh;
  ctx.fillStyle='#7b8a94';ctx.font='400 9.5px '+F;ctx.textAlign='left';
  ctx.fillText('口径：规模达成率＝有效出勤 ÷ 规划出勤（可超 100%）；「标准1–5合计」＝五档达标骑手数之和（判定门槛唯一口径），≥ 运力门槛值 → 门槛达标。',pad,y+14);
- ctx.fillText('运力门槛值未发布（源表返回 0）时门槛值/缺口/达标显示 —，不判达标；数据来源：风神 日指标达成（TEAM_SUMMARY），截至 '+M.asof+'（T-1），最终以月结为准。',pad,y+28);
+ ctx.fillText('运力门槛值未发布（源表返回 0）时按 规划出勤×95% 进位估算（数值后标 *），补发后自动改用平台值；数据来源：风神 日指标达成（TEAM_SUMMARY），截至 '+M.asof+'（T-1），最终以月结为准。',pad,y+28);
  return cvs;
 }
 function dsBtnLabel(btn,t){
@@ -737,7 +745,7 @@ function lrTSV(){
   var c=r.c,m=r.m||{};
   var gap=(c.s15!=null&&c.thr!=null)?(c.s15-c.thr):null;
   out.push([lrDf(c.d),r.s.name,lrPct(c.rate),c.eff==null?'':c.eff,c.plan==null?'':c.plan,
-   c.s15==null?'':c.s15,c.thr==null?'':c.thr,gap==null?'':gap,
+   c.s15==null?'':c.s15,c.thr==null?'':(String(c.thr)+(c.thrEst?'*':'')),gap==null?'':gap,
    m.name||'',m.rid||'',m.ordersEx==null?'':m.ordersEx,m.orders==null?'':m.orders,
    m.validOnlineH==null?'':m.validOnlineH,
    m.tier?('标准'+m.tier):(m.name?'未达标准1':''),m.reason||''].join('\t'));
@@ -758,7 +766,7 @@ function lrRender(){
     +'<td class="c" style="font-weight:700;color:'+rc+'">'+lrPct(c.rate)+'</td>'
     +'<td class="c">'+(c.eff==null?'—':c.eff)+' / '+(c.plan==null?'—':c.plan)+'</td>'
     +'<td class="c" style="font-weight:700">'+(c.s15==null?'—':c.s15)+'</td>'
-    +'<td class="c">'+(c.thr==null?'—':c.thr)+'</td>'
+    +'<td class="c">'+(c.thr==null?'—':(c.thrEst?'<span title="运力门槛值未发布，按 规划出勤×95% 进位估算：'+c.plan+'×95% → '+c.thr+'" style="border-bottom:1px dotted #9aa7ab;cursor:help">'+c.thr+'*</span>':c.thr))+'</td>'
     +'<td class="c lrGap">'+(gap==null?'—':(gap>=0?'+'+gap:gap))+'</td>';
    if(m){
     var ex=(m.ordersEx!=null&&m.orders!=null&&m.orders<m.ordersEx);
@@ -825,7 +833,7 @@ function lrDraw(){
   cell(xs[2],y,cw[2],rh,lrPct(c.rate),null,(c.rate!=null&&c.rate>=1)?'#1f8a55':'#d68910','700 11.5px '+F);
   cell(xs[3],y,cw[3],rh,(c.eff==null?'—':c.eff)+' / '+(c.plan==null?'—':c.plan));
   cell(xs[4],y,cw[4],rh,c.s15==null?'—':String(c.s15),null,'#33434c','700 11.5px '+F);
-  cell(xs[5],y,cw[5],rh,c.thr==null?'—':String(c.thr));
+  cell(xs[5],y,cw[5],rh,c.thr==null?'—':(String(c.thr)+(c.thrEst?'*':'')),null,c.thrEst?'#b26a00':undefined);
   cell(xs[6],y,cw[6],rh,gap==null?'—':(gap>=0?'+'+gap:String(gap)),null,gap==null?'#9aa7ab':(gap>=0?'#1f8a55':'#b3261e'),'700 11.5px '+F);
   cell(xs[7],y,cw[7],rh,m.name||'—',null,'#17242d','700 11.5px '+F,'left');
   cell(xs[8],y,cw[8],rh,m.rid||'—',null,'#5b6b77','400 11px '+F,'left');
